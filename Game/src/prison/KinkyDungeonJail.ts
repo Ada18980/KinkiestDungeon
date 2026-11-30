@@ -311,7 +311,8 @@ let KDGuiltMult = 0.1;
  * @param [force]
  */
 function KinkyDungeonStartChase(enemy: entity, Type: string, faction?: string, force?: boolean) {
-	if (!force && enemy && (!enemy.aware && !(enemy.vp > 0.5))) return;
+	let targetUnaware = !force && enemy && (!enemy.aware && !(enemy.vp > 0.5));
+	if (targetUnaware && !KDLocalChaseTypes.includes(Type)) return;
 	if (KDGetFaction(enemy) == "Player") return;
 	if ((!enemy && !KDLocalChaseTypes.includes(Type))) {
 		if (KDGameData.PrisonerState == 'jail' || KDGameData.PrisonerState == 'parole') {
@@ -338,6 +339,7 @@ function KinkyDungeonStartChase(enemy: entity, Type: string, faction?: string, f
 			KDGameData.PrisonerState = "chase";
 	} else if (KDLocalChaseTypes.includes(Type) && (enemy || faction)) {
 		for (let e of KDMapData.Entities) {
+			if (targetUnaware && (e == enemy || !(e.aware || e.vp > 0.5))) continue;
 			let cansignal = KDEnemyCanSignalOthers(enemy);
 			if ((KDHostile(e, undefined)
 				|| (KDSevereTypes.includes(Type)
@@ -378,6 +380,8 @@ function KinkyDungeonStartChase(enemy: entity, Type: string, faction?: string, f
 			}
 		}
 	}
+
+	if (targetUnaware) return;
 
 	if (enemy && KDFactionRelation(KDGetFaction(enemy), "Jail") > -0.1 && !enemy.Enemy.tags.peaceful) {
 		if (!enemy.hostile) {
