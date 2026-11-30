@@ -3197,15 +3197,20 @@ function KDDrawSpellInfo(showbg: boolean, xOffset: number, yOffset: number, spel
 }
 
 function KDDoMiscast(miscastChance: number, gaggedMiscastFlag: boolean, gaggedMiscastType: string) {
-	// Increment the pity timer
-	KinkyDungeonMiscastPityModifier += KinkyDungeonMiscastPityModifierIncrementPercentage * Math.max(1 - miscastChance, 0);
-
+	KDDoMiscastPity(miscastChance);
 	if (gaggedMiscastFlag)
 		KinkyDungeonSendActionMessage(10, TextGet("KinkyDungeonSpellMiscast" + gaggedMiscastType), KDBaseOrange, 2);
 	else
 		KinkyDungeonSendActionMessage(10, TextGet("KinkyDungeonSpellMiscast"), KDBaseOrange, 2);
 
 	return true;
+}
+
+function KDDoMiscastPity(miscastChance: number) {
+	
+	// Increment the pity timer
+	KinkyDungeonMiscastPityModifier += KinkyDungeonMiscastPityModifierIncrementPercentage * Math.max(1 - miscastChance, 0);
+
 }
 
 interface MiscastEventData {
