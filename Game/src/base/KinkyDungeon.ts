@@ -7139,6 +7139,9 @@ window.addEventListener('click', function(event) {
 	//CommonClick(event);
 });
 window.addEventListener('mousedown', function(event) {
+	if (document.activeElement != event.target && KDIsFocusable(document.activeElement)) {
+		(document.activeElement as HTMLElement).blur();
+	}
 	mouseDown = true;
 	HoldStartTime = CommonTime();
 	HoldMoved = false;
@@ -9470,6 +9473,11 @@ function KDGoToScreen(screen: string, noReset?: boolean) {
 		KDResetCollectionScreen();
 	}
 	KinkyDungeonDrawState = screen;
+	
+	// clear KDCurrentKeyBindSet when changing screens
+	if (KDCurrentKeyBindSet && !(KinkyDungeonState == "Toggles" && KDToggleTab == "Keybindings")) {
+		KDCurrentKeyBindSet = "";
+	}
 }
 
 function KDUpdateScreen() {
