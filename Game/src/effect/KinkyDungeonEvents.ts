@@ -12186,9 +12186,10 @@ let KDEventMapEnemy: Record<string, Record<string, (e: KinkyDungeonEvent, enemy:
 		},
 		// Simple spell checkerboard pattern
 		"spellX": (e, enemy, data) => {
+			// reduced the amount of spam from bear traps by making the always block conditional on some other things
 			if (data.delta
-				&& (e.always || enemy.aware || enemy.vp > 0.5)
-				&& (e.always || KDNearbyEnemies(enemy.x, enemy.y, 1.5, enemy).length > 0 || KinkyDungeonAggressive(enemy))
+				&& ((e.always && KDHostile(enemy) && KDRandom() < 0.25) || ((enemy.aware || enemy.vp > 0.5) && KDEnemyHasFlag(enemy, "aggression")))
+				&& ((e.always && KDHostile(enemy) && KDRandom() < 0.25) || KDNearbyEnemies(enemy.x, enemy.y, 1.5, enemy).length > 0 || KinkyDungeonAggressive(enemy))
 				&& KinkyDungeonCanCastSpells(enemy)
 				&& ((data.allied && KDAllied(enemy)) || (!data.allied && !KDAllied(enemy)))) {
 				if (!KDEnemyHasFlag(enemy, e.spell + "spellXCD") && (!e.chance || KDRandom() < e.chance)) {
