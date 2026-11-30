@@ -55794,3 +55794,5 @@ Kinky Dungeon 上次运行时加载模组失败。
 
 - Error loading save! Please copy save code and post a bug report.
 加载存档出错！请复制存档代码并发布错误报告。
+
+# - Return to Tile Editor
