@@ -954,29 +954,14 @@ function KinkyDungeonDrawPerkOrb() {
         let method = KinkyDungeonTilesGet(pshrine).Method;
         if (KDMapData.SelectedPerk == i) {
             DrawButtonKDEx(`AcceptContractButton${i}`, () => {
-                KDDelayedActionPrune(["Action", "World"]);
-                KDSendStatus('goddess', perks, 'takePerkOrb');
-                KDModalArea = false;
-                if (perks) {
-                    for (let p of perks) {
-                        KinkyDungeonStatsChoice.set(p, true);
-                    }
-                }
-                if (bondage) {
-                    for (let b of bondage) {
-                        KinkyDungeonAddRestraintIfWeaker(KinkyDungeonGetRestraintByName(b), 
-						20, true, "GoldPlus", true);
-                    }
-                }
-                if (method) {
-                    KDGameData.SelectedEscapeMethod = method;
-                }
-                KDMapData.PerkShrines.forEach((pshrine) => {
-                    KinkyDungeonMapSet(parseInt(pshrine.split(",")[0]), parseInt(pshrine.split(",")[1]), 'p')
-                    KinkyDungeonTilesGet(pshrine).Type = undefined;
-                })
-                KinkyDungeonSetFlag("choseperk", 3);
-                KinkyDungeonSendEvent("perkOrb", { x: pshrine.split(",")[0], y: pshrine.split(",")[1], perks: perks });
+				KDSendInput("perkorb", {
+					perks: perks,
+					bondage: bondage,
+					method: method,
+					x: parseInt(pshrine.split(",")[0]),
+					y: parseInt(pshrine.split(",")[1]),
+				});
+               
             }, true, KDModalArea_x + (360 * i) + 50, KDModalArea_y + 630, 250, 60, "Accept", KDBaseWhite, undefined, undefined, undefined, undefined, undefined, undefined, undefined, {
                 zIndex: 60.5
             });

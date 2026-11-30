@@ -1043,9 +1043,10 @@ let KDInputTypes: Record<string, (data: any) => string> = {
 	},
 	"perkorb": (data) => {
 		if (KinkyDungeonMapGet(data.x, data.y) == 'P') {
+			
 			KDDelayedActionPrune(["Action", "World"]);
 			KDSendStatus('goddess', data.perks, 'takePerkOrb');
-
+			KDModalArea = false;
 			if (data.perks) {
 				for (let p of data.perks) {
 					KinkyDungeonStatsChoice.set(p, true);
@@ -1053,24 +1054,19 @@ let KDInputTypes: Record<string, (data: any) => string> = {
 			}
 			if (data.bondage) {
 				for (let b of data.bondage) {
-					KinkyDungeonAddRestraintIfWeaker(
-						KinkyDungeonGetRestraintByName(b), 20, true, "Gold", true
-					);
+					KinkyDungeonAddRestraintIfWeaker(KinkyDungeonGetRestraintByName(b), 
+					20, true, "GoldPlus", true);
 				}
 			}
-			if(data.method) {
+			if (data.method) {
 				KDGameData.SelectedEscapeMethod = data.method;
 			}
-
-			KinkyDungeonMapSet(data.x, data.y, 'p');
-
-			KinkyDungeonSetFlag("choseperk", 3);
-			for (let x = 0; x < KDMapData.GridWidth; x++) {
-				if (KinkyDungeonMapGet(x, data.y) == 'P') {
-					KinkyDungeonMapSet(x, data.y, 'p');
-				}
-			}
-			KinkyDungeonSendEvent("perkOrb", {x: data.x, y: data.y, perks: data.perks});
+			KDMapData.PerkShrines.forEach((pshrine) => {
+				KinkyDungeonMapSet(parseInt(pshrine.split(",")[0]), parseInt(pshrine.split(",")[1]), 'p')
+				KinkyDungeonTilesGet(pshrine).Type = undefined;
+			})
+			KinkyDungeonSetFlag("choseperk", -1, -1);
+			KinkyDungeonSendEvent("perkOrb", { x: data.x, y: data.y, perks: data.perks });
 		}
 		return "";
 	},
