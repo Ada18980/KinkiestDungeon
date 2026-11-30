@@ -3326,7 +3326,7 @@ function KinkyDungeonMove(moveDirection: {x: number, y: number }, delta: number,
 					}
 					KinkyDungeonAdvanceTime((move && quick) ? 0 : 1);
 				}
-				KinkyDungeonInterruptSleep();
+				KinkyDungeonInterruptSomeActions();
 				//for (let d = 0; d < newDelta; d++)
 				// KinkyDungeonAdvanceTime(1, false, d != 0); // was moveDirection.delta, but became too confusing
 

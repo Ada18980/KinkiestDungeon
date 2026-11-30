@@ -607,10 +607,12 @@ interface KDGameDataBase {
 	ShopkeeperFavors: number,
 	SeenEntities?: Record<string, boolean>,
 	CustomPronouns:			Record<string, KDCustomPronounData>,
+	TestState: string,
 };
 
 
 let KDGameDataBase: KDGameDataBase = {
+	TestState: "",
 	CustomPronouns: {},
 	CorsetPower: 0,
 	CorsetPowerEffective: 0,
@@ -7624,7 +7626,7 @@ function KinkyDungeonSaveGame(ToString: boolean = false): KinkyDungeonSave {
 	// Make a deep copy
 	let save = JSON.parse(JSON.stringify(KinkyDungeonGenerateSaveData()));
 
-	if (!ToString) {
+	if (!ToString && !KDGameData.TestState) {
 		KDSaveQueue.push(save);
 	}
 

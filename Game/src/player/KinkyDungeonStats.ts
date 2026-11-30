@@ -493,6 +493,16 @@ function KDDisableAutoWait() {
 	KDSendInput("autoprune", {force: true});
 }
 
+
+function KinkyDungeonInterruptSomeActions() {
+	KDGameData.PlaySelfTurns = 0;
+	if (KinkyDungeonTempWait && !KDGameData.KinkyDungeonLeashedPlayer && !KinkyDungeonGetRestraintItem("ItemDevices") && !KinkyDungeonFlags.get("ZeroResistance")) {
+		KDAutoWaitDelayed = false;
+		KinkyDungeonAutoWait = false;
+	}
+	if (KinkyDungeonInDanger()) KinkyDungeonAutoWaitStruggle = false;	
+}
+
 function KinkyDungeonInterruptSleep() {
 	if (KDGameData.SleepTurns  > 0) {
 		let data = {
@@ -502,12 +512,7 @@ function KinkyDungeonInterruptSleep() {
 	}
 	KinkyDungeonFastMovePath = [];
 	KDGameData.SleepTurns = 0;
-	KDGameData.PlaySelfTurns = 0;
-	if (KinkyDungeonTempWait && !KDGameData.KinkyDungeonLeashedPlayer && !KinkyDungeonGetRestraintItem("ItemDevices") && !KinkyDungeonFlags.get("ZeroResistance")) {
-		KDAutoWaitDelayed = false;
-		KinkyDungeonAutoWait = false;
-	}
-	if (KinkyDungeonInDanger()) KinkyDungeonAutoWaitStruggle = false;	
+	KinkyDungeonInterruptSomeActions();
 }
 
 let KDBaseDamageTypes = {

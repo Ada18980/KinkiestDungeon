@@ -2348,7 +2348,9 @@ function KinkyDungeonDrawGame() {
 			}, true, 975, 550, 550, 64, TextGet("KinkyDungeonRestartNo"), KDBaseWhite, "");
 			DrawButtonKDEx("quit", () => {
 
-				if (KinkyDungeonIsPlayer()) {
+				if (KDIsTestGame()) {
+					KDReturnToTestState();
+				} else if (KinkyDungeonIsPlayer()) {
 					
 					if (KDSavingProgress()) {
 						if (KDSoundEnabled())
@@ -2374,33 +2376,34 @@ function KinkyDungeonDrawGame() {
 				return true;
 			}, true,
 				
-				975, 650, 550, 64, TextGet(KDSaveBusy ? "KDSaveBusy"
+				975, 650, 550, 64, TextGet(KDGameData.TestState ? "KDRestartTestState_" + KDGameData.TestState : KDSaveBusy ? "KDSaveBusy"
 				: (KDGameData.CurrentDialog ? "KinkyDungeonRestartQuitInDialogue" : "KinkyDungeonRestartQuitNoErase")
 			), KDBaseWhite, "");
-			DrawButtonKDEx("jailCapture", () => {
-				if (KinkyDungeonIsPlayer() && KDGameData.PrisonerState != 'jail' && KinkyDungeonNearestJailPoint(KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y)) {
+			if (!KDGameData.TestState)
+				DrawButtonKDEx("jailCapture", () => {
+					if (KinkyDungeonIsPlayer() && KDGameData.PrisonerState != 'jail' && KinkyDungeonNearestJailPoint(KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y)) {
 
-					if (KDConfirmDeleteSave) {
-						KDSendInput("defeat", {});
-						KDResetAlternateInventoryRender();
-						KDGoToScreen("Game");
+						if (KDConfirmDeleteSave) {
+							KDSendInput("defeat", {});
+							KDResetAlternateInventoryRender();
+							KDGoToScreen("Game");
 
 
-						KDRefreshCharacter.set(KinkyDungeonPlayer, true);
-						KinkyDungeonDressPlayer();
-					} else {
-						KDConfirmDeleteSave = true;
-						
-						if (KDSoundEnabled()) AudioPlayInstantSoundKD(KinkyDungeonRootDirectory + "Audio/ClickError.ogg");
+							KDRefreshCharacter.set(KinkyDungeonPlayer, true);
+							KinkyDungeonDressPlayer();
+						} else {
+							KDConfirmDeleteSave = true;
+							
+							if (KDSoundEnabled()) AudioPlayInstantSoundKD(KinkyDungeonRootDirectory + "Audio/ClickError.ogg");
+						}
 					}
-				}
-				return true;
-			}, true,
-				975, 800, 550, 64, 
-				TextGet("KinkyDungeonRestartCapture" + (KDConfirmDeleteSave ? "Confirm" : "")),  
-				(KDGameData.PrisonerState == 'jail' ||
-					!KinkyDungeonNearestJailPoint(KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y)) ? "Pink" : KDBaseWhite,
-					"");
+					return true;
+				}, true,
+					975, 800, 550, 64, 
+					TextGet("KinkyDungeonRestartCapture" + (KDConfirmDeleteSave ? "Confirm" : "")),  
+					(KDGameData.PrisonerState == 'jail' ||
+						!KinkyDungeonNearestJailPoint(KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y)) ? "Pink" : KDBaseWhite,
+						"");
 			DrawButtonKDEx("chechperks", () => {
 				KDGoToScreen("Perks2");
 				return true;

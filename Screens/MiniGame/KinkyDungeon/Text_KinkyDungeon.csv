@@ -35132,3 +35132,5 @@ KDDebug_Bind,Bind
 
 
 KDLoadError,Error loading save! Please copy save code and post a bug report.
+
+KDRestartTestState_TileEditor,Return to Tile Editor

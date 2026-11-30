@@ -553,6 +553,7 @@ function KinkyDungeonMakeVisionMap(width: number, height: number, Viewports: any
 
 	if (KinkyDungeonSeeAll) {
 		KDMapExtraData.VisionGrid = [];
+		KDMapExtraData.BrightnessGrid = [];
 		// Generate the grid
 		for (let X = 0; X < KDMapData.GridWidth; X++) {
 			for (let Y = 0; Y < KDMapData.GridHeight; Y++) {

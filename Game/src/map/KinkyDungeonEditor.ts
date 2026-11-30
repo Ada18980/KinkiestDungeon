@@ -4,6 +4,78 @@
 let KDMapTilesListEditor: Record<string, KDMapTile> = localStorage.getItem("KDMapTilesListEditor") ? JSON.parse(localStorage.getItem("KDMapTilesListEditor")) : Object.assign({}, KDMapTilesList);
 
 let KDTileToTest = null;
+/** Copy of the tile being tested, restored when returning to the editor */
+let KDTileTestReturnTile: KDMapTile = null;
+
+function KDIsTestGame() {
+	return !!KDGameData.TestState;
+}
+
+function KDReturnToTestStateBefore() {
+
+	let tileEditor = KDGameData.TestState == "TileEditor";
+	
+	if (tileEditor) {
+		KinkyDungeonSeeAll = true;
+	}
+	return {
+		tileEditor: tileEditor,
+	}
+}
+
+function KDReturnToTestStateAfter(returnData) {
+	if (returnData.tileEditor) {
+		if (KDTileTestReturnTile)
+			KDTE_LoadTile(KDTileTestReturnTile.name, KDTileTestReturnTile);
+		else
+			KDInitTileEditor();
+	}
+}
+
+function KDReturnToTestState() {
+	KDSaveQueue = [];
+	KinkyDungeonState = KDGameData.TestState;
+
+	let returnData = KDReturnToTestStateBefore();
+
+	KinkyDungeonInitialize(0);
+	KinkyDungeonDrawState = "Game";
+
+
+	KDReturnToTestStateAfter(returnData);
+	KinkyDungeonUpdateLightGrid = true;
+	KDClearLightmaps();
+}
+
+function KDClearLightmaps() {
+	kdlightmapGFX?.clear();
+
+	if (kdbrightnessmap) {
+		//@ts-ignore
+		PIXIapp.renderer.renderTexture.bind(kdbrightnessmap)
+		//@ts-ignore
+		PIXIapp.renderer.renderTexture.clear()
+	}
+	if (kdlightmap) {
+		//@ts-ignore
+		PIXIapp.renderer.renderTexture.bind(kdlightmap)
+		//@ts-ignore
+		PIXIapp.renderer.renderTexture.clear()
+	}
+
+	let empty = new PIXI.Container();
+	if (kdlightmap) PIXIapp.renderer.render(empty, {
+		renderTexture: kdlightmap,
+		clear: true});
+	if (kdbrightnessmap) PIXIapp.renderer.render(empty, {
+		renderTexture: kdbrightnessmap,
+		clear: true});
+	empty.destroy();
+
+	
+	KDCullSpritesList(kdpixifogsprites);
+	KDCullSpritesList(kdpixibrisprites);
+}
 
 // localStorage.setItem("KDMapTilesListEditor", JSON.stringify(KDMapTilesList))
 
@@ -293,6 +365,10 @@ function KDGetTileIndexImg(index: string) {
 let KDTE_State = "";
 
 function KDDrawTileEditor() {
+
+	//if (kdmapboard.filters?.length > 1) {
+	//	kdmapboard.filters = [kdgammafilter];
+	//}
 
 	if (KinkyDungeonCanvas) {
 
@@ -635,7 +711,9 @@ function KDDrawEditorUI() {
 	DrawButtonKDEx("TileTest", () => {
 		KDTE_CloseUI();
 		KDTileToTest = KDTE_ExportTile();
+		KDTileTestReturnTile = JSON.parse(JSON.stringify(KDTileToTest));
 		KinkyDungeonStartNewGame();
+		KDGameData.TestState = "TileEditor"
 		return true;
 	}, true, 1910, 10, 80, 40, TextGet("KDTileEditor_TestTile"), KDBaseWhite, "");
 
@@ -1374,12 +1452,7 @@ function KDTE_Create(w: number, h: number, chkpoint: string = 'grv', closed: boo
 	KDInitCanvas();
 	KDVisionUpdate = 1;
 	KinkyDungeonResetFog();
-	if (kdbrightnessmap) {
-		//@ts-ignore
-		PIXIapp.renderer.renderTexture.bind(kdbrightnessmap)
-		//@ts-ignore
-		PIXIapp.renderer.renderTexture.clear()
-	}
+	KDClearLightmaps();
 	KinkyDungeonMakeBrightnessMap(KDMapData.GridWidth, KDMapData.GridHeight, KDMapData.MapBrightness, [], KDVisionUpdate);
 	KinkyDungeonMakeVisionMap(KDMapData.GridWidth, KDMapData.GridHeight, [], [], KDVisionUpdate, KDMapData.MapBrightness);
 	KDVisionUpdate = 0;
@@ -1454,12 +1527,7 @@ function KDTE_LoadTile(name: any, loadedTile?: KDMapTile) {
 	}
 
 	KDVisionUpdate = 1;
-	if (kdbrightnessmap) {
-		//@ts-ignore
-		PIXIapp.renderer.renderTexture.bind(kdbrightnessmap)
-		//@ts-ignore
-		PIXIapp.renderer.renderTexture.clear()
-	}
+	KDClearLightmaps();
 	KinkyDungeonMakeBrightnessMap(KDMapData.GridWidth, KDMapData.GridHeight, KDMapData.MapBrightness, [], KDVisionUpdate);
 	KinkyDungeonMakeVisionMap(KDMapData.GridWidth, KDMapData.GridHeight, [], [], KDVisionUpdate, KDMapData.MapBrightness);
 	KDVisionUpdate = 0;
