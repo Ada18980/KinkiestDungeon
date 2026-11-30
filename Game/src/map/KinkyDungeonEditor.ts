@@ -366,10 +366,6 @@ let KDTE_State = "";
 
 function KDDrawTileEditor() {
 
-	//if (kdmapboard.filters?.length > 1) {
-	//	kdmapboard.filters = [kdgammafilter];
-	//}
-
 	if (KinkyDungeonCanvas) {
 
 		KinkyDungeonContext.fillStyle = "rgba(0,0,0.0,1.0)";
