@@ -553,10 +553,38 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 		return "Fail";
 	},
 	"CommandWord": (spell, data, targetX, targetY, _tX, _tY, _entity, _enemy, _moveDirection, _bullet, _miscast, _faction, _cast, _selfCast) => {
-		if (!KDSpellIgnoreComp(spell) && (data.gaggedMiscastFlag && KinkyDungeonGagTotal() >= 0.25)) {
-			KinkyDungeonSendTextMessage(8, TextGet("KDCommandWordFail_Miscast"), KDBaseRed, 1);
+		
+		let lockTileLocation = targetX + "," + targetY;
+		let lockTile = KinkyDungeonTilesGet(lockTileLocation);
+		
+		let gagTotal = KinkyDungeonGagTotal();
+		if (!KDSpellIgnoreComp(spell) && (data.gaggedMiscastFlag && gagTotal >= 0.25)) {
+			KinkyDungeonSendTextMessage(8, 
+				TextGet(
+					lockTile?.Lock?.includes("Purple") ? "KinkyDungeonUnlockDoorPurpleUseGaggedFail"
+					: "KDCommandWordFail_Miscast"), KDBaseRed, 1);
 			if (KDSoundEnabled()) AudioPlayInstantSoundKD(KinkyDungeonRootDirectory + "Audio/SoftShield.ogg");
 			return "Miscast";
+		}
+		
+		if (lockTile?.Lock?.includes("Purple") && !KinkyDungeonEnemyAt(targetX, targetY)) {
+			lockTile.OGLock = lockTile.Lock;
+			lockTile.Lock = undefined;
+			lockTile.LockSeen = undefined;
+			if (lockTile.Type == "Lock") delete lockTile.Type;
+			KDUpdateDoorNavMap();
+			if (KinkyDungeonTargetTileLocation == lockTileLocation) {
+				KinkyDungeonTargetTile = null;
+				KinkyDungeonTargetTileLocation = "";
+			}
+			KDModalArea = false;
+			if (gagTotal) {
+				KinkyDungeonSendActionMessage(10, TextGet("KinkyDungeonUnlockDoorPurpleUseGagged"), "#aa44ff", 1);
+			} else {
+				KinkyDungeonSendActionMessage(10, TextGet("KinkyDungeonUnlockDoorPurpleUse"), "#aa44ff", 1);
+			}
+			KDChangeMana(spell.name, "spell", "cast", -KinkyDungeonGetManaCost(spell));
+			return "Cast";
 		}
 		let en = KinkyDungeonEnemyAt(targetX, targetY);
 		if (en) {

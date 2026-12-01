@@ -13,7 +13,7 @@
 // trail, trailchance, traildamage, traillifetime: for lingering projectiles left behind the projectile
 // onhit: What happens on AoE. Deals aoedamage damage, or just power otherwise
 
-let KDCommandWord: spell = {name: "CommandWord", tags: ["command", "binding", "utility", "defense"], sfx: "Magic", school: "Conjure", manacost: 6, components: ["Verbal"], level:1, type:"special", special: "CommandWord", noMiscast: true,
+let KDCommandWord: spell = {name: "CommandWord", tags: ["command", "binding", "utility", "defense"], sfx: "Magic", school: "Conjure", manacost: 6, components: ["Verbal"], level:1, type:"special", special: "CommandWord", noMiscast: true, CastInWalls: true,
 	onhit:"", time:25, power: 2, range: 2.8, size: 1, damage: ""};
 let KDBondageSpell: spell = {name: "Bondage", tags: ["binding", "utility", "offense", "truss"], quick: true, school: "Any", manacost: 0, components: ["Arms"], level:1, spellPointCost: 0, type:"special", special: "Bondage", noMiscast: true,
 	onhit:"", time:25, power: 0, range: 1.5, size: 1, damage: ""};
@@ -1301,7 +1301,7 @@ let KinkyDungeonSpellList: Record<string, spell[]> = { // List of spells you can
 			events: [{type: "SagittaAssault", trigger: "playerCast", power: 3}]},
 
 		{name: "CommandWordGreater", tags: ["command", "binding", "utility", "defense"], sfx: "Magic",
-			school: "Conjure", manacost: 14, components: ["Verbal"], level:1, type:"special", special: "CommandWord", noMiscast: true,
+			school: "Conjure", manacost: 14, components: ["Verbal"], level:1, type:"special", special: "CommandWord", noMiscast: true, CastInWalls: true,
 			prerequisite: "CommandWord",
 			onhit:"", time:100, power: 10, aoe: 0.5, range: 4.5, size: 1, damage: ""},
 

@@ -561,69 +561,11 @@ let KDInputTypes: Record<string, (data: any) => string> = {
 		return "";
 	},
 	"commandunlock": (data) => {
-		KDDelayedActionPrune(["Action", "Cast"]);
-		let tile = KinkyDungeonTilesGet(data.targetTile);
-		KinkyDungeonTargetTile = tile;
-		KinkyDungeonTargetTileLocation = data.targetTile;
-		let player = KDPlayer();
-
-
-		if (KinkyDungeonTargetTile?.Lock) {
-			let spell = KinkyDungeonFindSpell("CommandWord", true);
-			let miscast = KinkyDungeonMiscastChance;
-			let gagTotal = KinkyDungeonGagTotal();
-			if (KinkyDungeoCheckComponents(KinkyDungeonFindSpell("CommandWord"), 
-				player.x, player.y).failed.length > 0) {
-				miscast = miscast + Math.max(0, 1 - miscast) * Math.min(1, 
-					!KDSpellIgnoreComp(spell) ? gagTotal : 0);
-			}
-			if (KDRandom() > miscast) {
-				KinkyDungeonTargetTile.OGLock = KinkyDungeonTargetTile.Lock;
-				KinkyDungeonTargetTile.Lock = undefined;
-				KinkyDungeonTargetTile.LockSeen = undefined;
-				if (KinkyDungeonTargetTile.Type == "Lock") delete KinkyDungeonTargetTile.Type;
-				KDUpdateDoorNavMap();
-				KinkyDungeonTargetTile = null;
-				KinkyDungeonTargetTileLocation = "";
-				KDModalArea = false;
-				if (gagTotal) {
-					KinkyDungeonSendActionMessage(10, TextGet("KinkyDungeonUnlockDoorPurpleUseGagged"), "#aa44ff", 1);
-				} else {
-					KinkyDungeonSendActionMessage(10, TextGet("KinkyDungeonUnlockDoorPurpleUse"), "#aa44ff", 1);
-				}
-				KDChangeMana(spell.name,"spell", "cast", -KinkyDungeonGetManaCost(spell));
-				
-				KinkyDungeonAdvanceTime(1, true);
-			} else {
-
-				KDDoMiscastPity(
-					miscast);
-				if (!spell.special) {
-					
-					let x =  data.targetTile.split(',')[0];
-					let y =  data.targetTile.split(',')[1];
-					if (KDSoundEnabled()) AudioPlayInstantSoundKD(KinkyDungeonRootDirectory + "Audio/" + (spell.miscastSfx || "SoftShield") + ".ogg");
-					KinkyDungeonSendEvent("miscast", {
-						spell: spell,
-						targetX: x,
-						targetY: y,
-						originX: player.x,
-						originY: player.y,
-						flags: {
-							miscastChance: miscast
-						},
-						enemy: null,
-						bullet: null,
-						player: player,
-					} as MiscastEventData);
-					KinkyDungeonSetFlag("miscast", 1);
-					KDStunTurns(1, true);
-				}
-
-				KinkyDungeonSendActionMessage(10, TextGet("KinkyDungeonUnlockDoorPurpleUseGaggedFail"), KDBaseRed, 1);
-			}
-			KinkyDungeonMultiplayerUpdate(KinkyDungeonNextDataSendTimeDelay);
-		}
+		let spell = KinkyDungeonFindSpell("CommandWord", true);
+		let x = parseInt(data.targetTile.split(',')[0]);
+		let y = parseInt(data.targetTile.split(',')[1]);
+		KDInputTypes.tryCastSpell({tx: x, ty: y, spell: spell, player: KDPlayer()});
+		KinkyDungeonMultiplayerUpdate(KinkyDungeonNextDataSendTimeDelay);
 
 		return "";
 	},
