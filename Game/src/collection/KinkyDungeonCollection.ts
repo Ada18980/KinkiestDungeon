@@ -1312,7 +1312,7 @@ function KDDrawCollectionInventory(x: number, y: number, drawCallback?: (value: 
 		list: KDScrollableListData) => {
 			let offscreen = visualIndex <= -1 || visualIndex >= list.num_per_page;
 			let fullyVisible = !offscreen && isClickable && visualIndex > -0.5 && visualIndex < list.num_per_page - 0.5;
-			for (let i = 0; i < row.length; i++) {
+			for (let i = 0; i < row?.length || 0; i++) {
 				let value = row[i];
 				let index = listRow * KDCollectionColumns + i;
 				let hk = selectedIndex > 0

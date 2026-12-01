@@ -526,7 +526,7 @@ function KDDrawScrollableList(name: string, useContainer: boolean, drawCallback:
 				}
 			}
 
-			if (!drawnFirst) {
+			if (!drawnFirst && list.items.length > 0) {
 				let i = -list.index;
 				if (drawCallback(container, ( i >= 0 && i <= list.num_per_page), list.items[i + list.index], i + list.index,
 						i + diffReal,
@@ -535,7 +535,7 @@ function KDDrawScrollableList(name: string, useContainer: boolean, drawCallback:
 					selected = list.items[i + list.index];
 				}
 			}
-			if (!drawnLast) {
+			if (!drawnLast && list.items.length > 0) {
 				let i = -list.index + list.items.length - 1;
 				if (drawCallback(container, ( i >= 0 && i <= list.num_per_page), list.items[i + list.index], i + list.index,
 						i + diffReal,
