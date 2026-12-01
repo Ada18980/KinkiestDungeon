@@ -3,8 +3,11 @@
 
 interface PathCondition {
 	customPassMarker?: string,
+	customPassIcon?: (attemptingNPC: entity, thisNPC: entity) => string,
 	/** Returns true if the attemptingNPC can path through thisNPC. No side effects. */
 	query: (attemptingNPC: entity, thisNPC: entity) => boolean,
+	/** Returns true to bypass the default behavior of failing if the query fails. no side effects*/
+	passthrough?: (attemptingNPC: entity, thisNPC: entity) => boolean,
 	/** Returns true if this can be displaced. TODO implement */
 	displaceAttempt?: (power: number, thisNPC: entity) => boolean,
 	/** Returns 1 if the attemptingNPC can pass through thisNPC. Has side effects (like destroying the passthrough NPC)
@@ -72,7 +75,14 @@ let KDPathConditions : Record<string, PathCondition> = {
 		},
 	},
 	puppetstrings: {
-		customPassMarker: "Destroy",
+		customPassIcon: (att, thisnpc) => {
+			if (att.Enemy?.immobile) return "Destroy";
+			return "Pass";
+		},
+		passthrough: (at, thisnpc) => {
+			// Puppetmasters mistakenly has this set... this shouldnt be an issue, except that we dont want player to delete party members
+			return true;
+		},
 		query: (attemptingNPC: entity, thisNPC: entity) => {
 			if (attemptingNPC?.player) {
 				if (KDGetFaction(thisNPC) == "Player") return true;

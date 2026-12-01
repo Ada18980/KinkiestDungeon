@@ -4556,7 +4556,10 @@ function KDCanPassEnemy(player: entity, Enemy: entity, force?: boolean, ignoreIf
 	let succPathCondition = (Enemy.Enemy?.pathcondition
 		&& KDPathConditions[Enemy.Enemy.pathcondition]?.query
 		&& KDPathConditions[Enemy.Enemy.pathcondition].query(player, Enemy));
-	if (!succPathCondition && Enemy.Enemy?.pathcondition) return false;
+	if (!succPathCondition && Enemy.Enemy?.pathcondition && !(
+		KDPathConditions[Enemy.Enemy.pathcondition]?.passthrough
+		&& KDPathConditions[Enemy.Enemy.pathcondition]?.passthrough(player, Enemy)
+	)) return false;
 	return (succPathCondition || !KDIsImmobile(Enemy))
 	&& ((!KinkyDungeonAggressive(Enemy) && !Enemy.playWithPlayer) || (KDHelpless(Enemy)))
 	&& ((force || (KinkyDungeonToggleAutoPass

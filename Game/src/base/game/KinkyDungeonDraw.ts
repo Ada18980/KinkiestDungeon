@@ -6422,15 +6422,16 @@ function KDHotkeyToTextSilent(hotkey: string): string {
 
 
 function KDGetTargetRetType(x: number, y: number): string {
+	let player = KDPlayer();
 	let enemy = KinkyDungeonEnemyAt(x, y);
 
 	if (enemy && KinkyDungeonVisionGet(x, y) > 0.1) {
 		let agg = KinkyDungeonAggressive(enemy);
-		if (KDCanPassEnemy(KinkyDungeonPlayerEntity, enemy) &&
+		if (KDCanPassEnemy(player, enemy) &&
 			(!agg || KDHelpless(enemy))) {
 				return (enemy?.Enemy?.pathcondition
-					&& KDPathConditions[enemy?.Enemy?.pathcondition].customPassMarker
-				) ? KDPathConditions[enemy?.Enemy?.pathcondition].customPassMarker : "Pass";
+					&& (KDPathConditions[enemy?.Enemy?.pathcondition].customPassMarker || KDPathConditions[enemy?.Enemy?.pathcondition].customPassIcon)
+				) ? (KDPathConditions[enemy?.Enemy?.pathcondition].customPassIcon(player, enemy) || KDPathConditions[enemy?.Enemy?.pathcondition].customPassMarker) : "Pass";
 			}
 		if (KDHostile(enemy) && agg) return "Attack";
 		if (!KDHostile(enemy) && (agg
