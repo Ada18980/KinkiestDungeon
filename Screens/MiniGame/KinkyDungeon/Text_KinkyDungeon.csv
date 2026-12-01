@@ -5818,14 +5818,14 @@ RestraintIceLegs,Ice (Legs)
 RestraintIceLegsDesc,"Frigid restraints made out of ice."
 RestraintIceLegsDesc2,"There's no way to remove it without breaking it off."
 
-RestraintGlueBoots,Glue (Feet)
-RestraintGlueBootsDesc,"A latex-derived glue that attaches you to the floor! It's very stretchy."
+RestraintGlueBoots,Sticky Latex (Feet)
+RestraintGlueBootsDesc,"A sticky latex-derived substance that attaches you to the floor! It's very stretchy."
 RestraintGlueBootsDesc2,"Just touching it makes it stick all over..."
-RestraintGlueFeet,Glue (Ankles)
-RestraintGlueFeetDesc,"A latex-derived glue that attaches you to the floor! It's very stretchy."
+RestraintGlueFeet,Sticky Latex (Ankles)
+RestraintGlueFeetDesc,"A sticky latex-derived substance that attaches you to the floor! It's very stretchy."
 RestraintGlueFeetDesc2,"Just touching it makes it stick all over..."
-RestraintGlueLegs,Glue (Legs)
-RestraintGlueLegsDesc,"A latex-derived glue that attaches you to the floor! It's very stretchy."
+RestraintGlueLegs,Sticky Latex (Legs)
+RestraintGlueLegsDesc,"A sticky latex-derived substance that attaches you to the floor! It's very stretchy."
 RestraintGlueLegsDesc2,"Just touching it makes it stick all over..."
 
 RestraintSlimeBoots,Slime (Feet)
@@ -6369,7 +6369,7 @@ KDEffectTileTooltipLatexThinPink,Liquid Latex
 KDEffectTileTooltipLatexThinPinkDesc,"Engulfs toys (like you)"
 KDEffectTileTooltipSlime,Slime
 KDEffectTileTooltipSlimeDesc,"Slows creatures"
-KDEffectTileTooltipGlue,Glue
+KDEffectTileTooltipGlue,Sticky Latex
 KDEffectTileTooltipGlueDesc,"Slows creatures"
 KDEffectTileTooltipIce,Ice
 KDEffectTileTooltipIceDesc,"Chilling and slippery"
@@ -6589,7 +6589,7 @@ KinkyDungeonCrystalDrainResist,"You resist the mental drain of the crystal energ
 
 KinkyDungeonSpellShatterAmpule,The ampule shatters on impact!
 KinkyDungeonSpellShatterAmpuleGreen,The gas ampule shatters on impact!
-KinkyDungeonSpellShatterAmpuleYellow,The glue ampule shatters on impact!
+KinkyDungeonSpellShatterAmpuleYellow,The sticky ampule shatters on impact!
 KinkyDungeonSpellShatterAmpuleRed,The rubber ampule shatters on impact!
 KinkyDungeonSpellShatterBindAmpuleBlue,The latex ampule shatters on impact and forms a restraint!
 KinkyDungeonSpellShatterDressAmpuleBlue,The latex ampule shatters on impact and coats your body!
@@ -6714,10 +6714,10 @@ KinkyDungeonSpellApprenticeKnowledge,Arcane Knowledge
 KinkyDungeonSpellDescriptionApprenticeKnowledge,"Unlocks knowledge and critical-strike spells. Learn True Steel, and unlocks advanced tooltips for enemies."
 
 
-KinkyDungeonSpellGlue,Glue
-KinkyDungeonGlue,The glue sticks to you and engulfs your legs!
-KinkyDungeonGlueSlow,The glue slows you down!
-KinkyDungeonGlueSlowDamage,The glue slows you down! (-DamageDealt SP)
+KinkyDungeonSpellGlue,Sticky Bomb
+KinkyDungeonGlue,The sticky material sticks to you and engulfs your legs!
+KinkyDungeonGlueSlow,The sticky material slows you down!
+KinkyDungeonGlueSlowDamage,The sticky material slows you down! (-DamageDealt SP)
 
 KinkyDungeonSpellFirebolt,Firebolt
 KinkyDungeonSpellAllyFirebolt,Elemental's Firebolt
@@ -29729,11 +29729,11 @@ AttackPinkLabAssistantBind,"The assistant restrains you! (+RestraintAdded)"
 AttackPinkLabAssistant,"The assistant gropes you playfully! (DamageTaken)"
 AttackPinkLabAssistantLock,"The assistant applies a lock! (DamageTaken)"
 AttackPinkLabAssistantBlind,"The assistant splashes a solvent in your face, blinding you! (DamageTaken)"
-NamePinkGlueTechnician,...Glue Technician?
-KillPinkGlueTechnician,You rescue the glue technician.
+NamePinkGlueTechnician,...Sticky Technician?
+KillPinkGlueTechnician,You rescue the sticky technician.
 AttackPinkGlueTechnicianBind,"The technician slaps adhesive restraints onto your body! (+RestraintAdded)"
 AttackPinkGlueTechnician,"The technician polishes your restraints thoroughly! (DamageTaken)"
-AttackPinkGlueTechnicianSlow,"The technician pours glue on you to make you stay still! (DamageTaken)"
+AttackPinkGlueTechnicianSlow,"The technician pours sticky rubber on you to make you stay still! (DamageTaken)"
 AttackPinkGlueTechnicianLocks,"The technician inspects your restraints and adds a lock to spec! (DamageTaken)"
 
 
@@ -29744,13 +29744,13 @@ AttackLabAssistant,"The assistant gropes you playfully! (DamageTaken)"
 AttackLabAssistantLock,"The assistant applies a lock! (DamageTaken)"
 AttackLabAssistantBlind,"The assistant splashes a solvent in your face, blinding you! (DamageTaken)"
 
-KinkyDungeonSpellGlueBomb,Glue Bomb
+KinkyDungeonSpellGlueBomb,Sticky Bomb
 
-NameGlueTechnician,Glue Technician
-KillGlueTechnician,"The technician trips and glues ${Ethem}self to the floor."
+NameGlueTechnician,Sticky Technician
+KillGlueTechnician,"The technician trips and sticks ${Ethem}self to the floor."
 AttackGlueTechnicianBind,"The technician slaps adhesive restraints onto your body! (+RestraintAdded)"
 AttackGlueTechnician,"The technician polishes your restraints thoroughly! (DamageTaken)"
-AttackGlueTechnicianSlow,"The technician pours glue on you to make you stay still! (DamageTaken)"
+AttackGlueTechnicianSlow,"The technician pours sticky rubber on you to make you stay still! (DamageTaken)"
 AttackGlueTechnicianLocks,"The technician inspects your restraints and adds a lock to spec! (DamageTaken)"
 
 KDEffectTileTooltipCMDGlue,"Quite sticky, innit?"
@@ -33171,7 +33171,7 @@ KinkyDungeonSpellWitchRopeBoltLaunchMany,Ropestorm
 KinkyDungeonSpellAmpuleBlue,Essentia Aliquam
 KinkyDungeonSpellLatexBubble,Aliquam Orbis
 KinkyDungeonSpellAmpuleGreen,Potio Requiem
-KinkyDungeonSpellAmpuleYellow,Ultimate Glue no. 91
+KinkyDungeonSpellAmpuleYellow,RubberBond no. 91
 KinkyDungeonSpellBubbleBurstSlime,Slime Encapsulation
 KinkyDungeonSpellCelestialBolt,Judgement Bolt
 KinkyDungeonSpellHeatBolt,Flame Bolt
