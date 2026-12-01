@@ -1512,7 +1512,7 @@ function KDIsItemBlocked(item: item): boolean {
 		(tag) => {
 			return KinkyDungeonPlayerTags.get(tag)
 		}
-	)) true;
+	)) return true;
 	let base = KinkyDungeonGetRestraintItem(KDRestraint(item)?.Group);
 	if (base) {
 		return KDDynamicLinkListSurface(base).findIndex((it) => {
@@ -4595,7 +4595,7 @@ function KinkyDungeonRestraintPower(item: item, NoLink?: boolean, toLink?: restr
 function KDRestraintPower(r: restraint, variant?: string, newLock?: string, newCurse?: string): number {
 	if (r) {
 		let lockMult = r ? KinkyDungeonGetLockMult(newLock || r.DefaultLock) : 1;
-		let power = r.power * lockMult + KDCursePower(newCurse || r.curse); + KDVariantPower(variant);
+		let power = r.power * lockMult + KDCursePower(newCurse || r.curse) + KDVariantPower(variant);
 
 		
 		return power;

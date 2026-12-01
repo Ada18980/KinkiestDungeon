@@ -592,7 +592,7 @@ function KDSmokePuff(x: number, y: number, radius: number, density: number, noms
 		KinkyDungeonSendTextMessage(2, TextGet("KDSmokePuff"), KDBaseWhite, 2);
 	for (let X = x - Math.floor(radius); X <= x + Math.floor(radius); X++)
 		for (let Y = y - Math.floor(radius); Y <= y + Math.floor(radius); Y++) {
-			if ((!density || KDRandom() < density || (X == x && Y == Y)) && KDistEuclidean(X - x, Y - y) <= radius) {
+			if ((!density || KDRandom() < density || (X == x && Y == y)) && KDistEuclidean(X - x, Y - y) <= radius) {
 				let spell = KinkyDungeonFindSpell("SmokePuff", true);
 				if (spell) {
 					KinkyDungeonCastSpell(X, Y, spell, undefined, undefined, undefined);
@@ -606,7 +606,7 @@ function KDSteamPuff(x: number, y: number, radius: number, density: number, noms
 		KinkyDungeonSendTextMessage(2, TextGet("KDSteamPuff"), KDBaseWhite, 2);
 	for (let X = x - Math.floor(radius); X <= x + Math.floor(radius); X++)
 		for (let Y = y - Math.floor(radius); Y <= y + Math.floor(radius); Y++) {
-			if ((!density || KDRandom() < density || (X == x && Y == Y)) && KDistEuclidean(X - x, Y - y) <= radius) {
+			if ((!density || KDRandom() < density || (X == x && Y == y)) && KDistEuclidean(X - x, Y - y) <= radius) {
 				let spell = KinkyDungeonFindSpell("SteamPuff", true);
 				if (spell) {
 					KinkyDungeonCastSpell(X, Y, spell, undefined, undefined, undefined);

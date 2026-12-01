@@ -78,6 +78,7 @@ Must do
 
 5.5.14
 - Added an outfit for the warden
+- Tugging a leash snares the leasher
 - Bugfix: Gag strength display changed
 - fixed enemy distribution in mapgen
 - fix various crashes
