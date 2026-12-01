@@ -391,9 +391,14 @@ function KinkyDungeonUpdateTether(delta: number, Msg: boolean, Entity: entity, x
 
 				//return true;
 				if (Entity.player) {
-					if (KinkyDungeonFlags.get("didLeashTug")) {
-						KinkyDungeonSetFlag("leashtug", 3);
-						KinkyDungeonSetFlag("didLeashTug", 5);
+					if (!KinkyDungeonFlags.get("didLeashTug")) {
+						let leasher = leash.entity ? KDLookupID(leash.entity, false) : null;
+						if (leasher) {
+							KinkyDungeonSetFlag("didLeashTug", 5);
+							let bindTime = KinkyDungeonSlowLevel > 3 ? 1 : (KinkyDungeonSlowLevel > 1 ? 2 : 3);
+							leasher.bind = Math.max(leasher.bind || 0, bindTime);
+							if (Msg) KinkyDungeonSendTextMessage(6, TextGet("KDLeashTugSlow", KDGetGenericDialogueParams(KDPlayer(), leasher)), KDBaseOrange, 2);
+						}
 					}
 				}
 				else KinkyDungeonSetEnemyFlag(Entity, "leashtug", 3);
