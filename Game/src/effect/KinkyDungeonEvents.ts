@@ -4115,10 +4115,11 @@ const KDEventMapBuff: Record<string, Record<string, (e: KinkyDungeonEvent, buff:
 	},
 	"beforePlayerLaunchAttack": {
 		"FriendlyFireDebuff": (e, buff, entity, data) => {
-			let player = KDPlayer()
-			if (player == entity && (KDGetFaction(data.enemy) == "Player"
+			let player = KDPlayer();
+			let target = data.target || data.enemy;
+			if (target && player == entity && (KDGetFaction(target) == "Player"
 						|| KDGameData.Party?.some((pm) => {
-							return pm.id == data.enemy.id;
+							return pm.id == target.id;
 						}))) {
 				if (buff.power >= 100 && data.allowed && data.allowedPri < 9) {
 					data.missMsg = "KDFriendlyFireCant";
@@ -10747,7 +10748,7 @@ let KDEventMapBullet: Record<string, Record<string, (e: KinkyDungeonEvent, b: KD
 								attData.damage *= KinkyDungeonPlayerDamage.stam50mult;
 							}
 							let dd = {
-								target: data.enemy,
+								target: en,
 								attackCost: 0.0, // Important
 								attackCostOrig: 0.0,
 								skipTurn: false,
@@ -10813,7 +10814,7 @@ let KDEventMapBullet: Record<string, Record<string, (e: KinkyDungeonEvent, b: KD
 										attData.damage *= weapon.stam50mult;
 									}
 									let dd = {
-										target: data.enemy,
+										target: en,
 										attackCost: 0.0, // Important
 										attackCostOrig: 0.0,
 										skipTurn: false,
