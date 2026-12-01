@@ -171,7 +171,7 @@ function KDCommanderUpdateRoles(data: KDCommanderOrderData) {
 	if (data.delta > 0) {
 		for (let enemy of KDMapData.Entities) {
 			// Set roles if there isn't one
-			if (!KDCommanderRoles.get(enemy.id)) {
+			if (!KDCommanderRoles.get(enemy.id) && !KDEnemyHasFlag(enemy, "overrideMove")) {
 				data.aggressive = KinkyDungeonAggressive(enemy);
 				let role = KDGetByWeight(KDGetOrdersList(enemy, data));
 				if (role && KDCommanderOrders[role]) {
@@ -200,7 +200,8 @@ function KDCommanderUpdateOrders(data: KDCommanderOrderData) {
 				data.aggressive = KinkyDungeonAggressive(enemy);
 				let role = KDCommanderOrders[id[1]];
 				if (role) {
-					if (enemy != KinkyDungeonJailGuard() && enemy != KinkyDungeonLeashingEnemy() && KDBoundEffects(enemy) < 4 && role.maintain(enemy, data)) {
+					if (enemy != KinkyDungeonJailGuard() && enemy != KinkyDungeonLeashingEnemy() && KDBoundEffects(enemy) < 4
+						&& !KDEnemyHasFlag(enemy, "overrideMove") && role.maintain(enemy, data)) {
 						if (role.update(enemy, data)) {
 							KDCommanderRoles.delete(enemy.id);
 							role.remove(enemy, data);

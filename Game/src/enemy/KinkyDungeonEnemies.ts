@@ -3463,7 +3463,7 @@ function KinkyDungeonEnemyCheckHP(enemy: entity, E: number, mapData: KDMapDataTy
 		}
 
 
-		if (!(enemy.lifetime < 9000)) {
+		if (!(enemy.lifetime < 9000) && !enemy.Enemy.tags?.temporary) {
 			if (enemy.playerdmg) {
 
 				if (!KDEntityHasFlag(enemy, "killedOnce")) {

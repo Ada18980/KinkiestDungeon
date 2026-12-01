@@ -1008,7 +1008,8 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 			for (let s of slots) {
 				if (n < maxCount) {
 					KDChangeMana(spell.name, "spell", "cast", -cost);
-					KinkyDungeonSummonEnemy(s.x, s.y, "SmallSlime", 1, 0.5, undefined, 50, undefined, undefined, "Player");
+					KinkyDungeonSummonEnemy(s.x, s.y, "SmallSlime", 1, 0.5, undefined, 50, undefined, undefined, "Player",
+						undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, true);
 					n += 1;
 				}
 			}
@@ -1043,7 +1044,8 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 			let cost = KinkyDungeonGetManaCost(spell) / 3;
 			let s = slots[Math.floor(KDRandom() * slots.length)];
 			KDChangeMana(spell.name, "spell", "cast", -cost);
-			KinkyDungeonSummonEnemy(s.x, s.y, "BigSlime", 1, 0.5, undefined, 90, undefined, undefined, "Player");
+			KinkyDungeonSummonEnemy(s.x, s.y, "BigSlime", 1, 0.5, undefined, 90, undefined, undefined, "Player",
+				undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined, true);
 			KinkyDungeonSendActionMessage(3, TextGet("KinkyDungeonSpellCast"+spell.name, KDGetGenericDialogueParams(_entity)), "#88AAFF", 2 + (spell.channel ? spell.channel - 1 : 0));
 			return "Cast";
 		} else return "Fail";
