@@ -1165,8 +1165,11 @@ function KinkyDungeonPlaceEnemies(spawnPoints: any[], InJail: boolean, mapmodtag
 	// Higher dd = more spread out
 	let dd = 3.5;
 	for (let X = 1; X < width - 1.01 - dd; X += dd)
-		for (let Y = 1; Y < width - 1.01 - dd; Y += dd) {
-			enemyPoints.push({x: Math.round(X + KDRandom() * dd), y: Math.round(Y + KDRandom() * dd)});
+		for (let Y = 1; Y < height - 1.01 - dd; Y += dd) {
+			let px = Math.round(X + KDRandom() * dd), py = Math.round(Y + KDRandom() * dd);
+			let tile = KinkyDungeonMapGet(px, py);
+			if (KinkyDungeonMovableTilesEnemy.includes(tile) && !"Dd".includes(tile) && KDMapData.RandomPathablePoints[px + "," + py])
+				enemyPoints.push({x: px, y: py});
 		}
 
 	let eep = [];
@@ -1176,14 +1179,21 @@ function KinkyDungeonPlaceEnemies(spawnPoints: any[], InJail: boolean, mapmodtag
 		eep.push(enemyPoints[index]);
 		enemyPoints.splice(index, 1);
 	}
+	enemyPoints = eep;
 
 	// Sort so that smaller rooms are prioritized
-	enemyPoints.sort((a, b) => {
-		let sizea = KinkyDungeonGetAccessibleRoom(a.x, a.y).length;
-		let sizeb = KinkyDungeonGetAccessibleRoom(b.x, b.y).length;
-		return sizeb - sizea;
+	let RoomLen: Record<string, number> = {};
 
-	});
+	let roomsize = (p) => {
+		let key = p.x + ',' + p.y;
+		if (RoomLen[key] == undefined) {
+			let room = KinkyDungeonGetAccessibleRoom(p.x, p.y);
+			for (let t of room) RoomLen[t] = room.length;
+			if (RoomLen[key] == undefined) RoomLen[key] = room.length;
+		}
+		return RoomLen[key];
+	};
+	enemyPoints.sort((a, b) => roomsize(a) - roomsize(b));
 
 	let culledSpawns = false;
 
@@ -1206,7 +1216,7 @@ function KinkyDungeonPlaceEnemies(spawnPoints: any[], InJail: boolean, mapmodtag
 			if (spawns.length == 0) break;
 		}
 
-		let pointIndex = Math.floor(KDRandom() * 0.5 * enemyPoints.length);
+		let pointIndex = Math.floor(KDRandom() * (0.25 + 0.75 * KDRandom()) * enemyPoints.length);
 		let point = enemyPoints[pointIndex];
 		let X = point ? point.x : (1 + Math.floor(KDRandom()*(width - 1)));
 		let Y = point ? point.y : (1 + Math.floor(KDRandom()*(height - 1)));
@@ -1214,12 +1224,13 @@ function KinkyDungeonPlaceEnemies(spawnPoints: any[], InJail: boolean, mapmodtag
 
 
 		if (point && KinkyDungeonBoringGet(X, Y) > 0 && KDRandom() < 0.5) {
+			tries++;
 			continue;
 			// Half of all enemies will be placed along the main path
 		}
 
 		if (point) {
-			enemyPoints.splice(pointIndex);
+			enemyPoints.splice(pointIndex, 1);
 		}
 
 		let required = [];
