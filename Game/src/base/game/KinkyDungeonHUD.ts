@@ -3184,7 +3184,7 @@ function KDProcessBuffIcons(minXX: number, minYY: number, side: boolean = false)
 
 let KDSideBuffBarRightX = 566;
 let KDSideBuffBarBottomY = 350;
-let KDSideBuffBarBottomMaxY = 370;
+let KDSideBuffBarBottomMaxY = 500;
 
 function KDDrawBuffIcons(minXX: number, minYY: number, statsDraw: Record<string, statInfo>, side: boolean) {
 	// Draw the buff icons
