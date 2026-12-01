@@ -31,7 +31,8 @@ let KDMajorCurses: Record<string, KDMajorCurse> = {
                 infinite: true,
                 buffSprite: true,
                 data: {
-                    weaponname: data?.weapon?.name
+                    weaponname: data?.weapon?.name,
+                    curse: "DollMirror",
                 },
                 //aura: "Null", // this will get added to make the buff visible after it "awakens"
                 tags: ["majorcurse", "weaponcurse", "majorcurse_angel"],
@@ -43,6 +44,24 @@ let KDMajorCurses: Record<string, KDMajorCurse> = {
             return true;
         },
     }
+}
+
+function KDWeaponCurseLevel(buff: KDBuff): number {
+    let curse = KDMajorCurses[buff.data?.curse]
+        // fallback for old curses before heavenly crunch version
+        || Object.values(KDMajorCurses).find((c) => {return c.name + "Curse" == buff.id;});
+    return curse ? curse.level : 0;
+}
+
+/** filters curse buffs on the player that a purification of this level can remove, optionally only for one weapon */
+function KDGetRemovableWeaponCurses(player: entity, level: number, weaponName?: string): KDBuff[] {
+    return Object.values(KDGetBuffsWithTag(player, "weaponcurse"))
+        .filter((buff) => {
+        return buff.data?.weaponname
+            && (!weaponName || buff.data.weaponname == weaponName)
+            && KinkyDungeonInventoryGet(buff.data.weaponname)
+            && KDWeaponCurseLevel(buff) <= level;
+    });
 }
 
 function KDGetMajorCurse(player: entity, tags: string[], minlevel: number = 0, maxlevel: number = 10, culled: boolean = true): string {

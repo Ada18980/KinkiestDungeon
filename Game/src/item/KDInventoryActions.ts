@@ -637,14 +637,21 @@ let KDInventoryAction: Record<string, KDInventoryActionDef> = {
 		icon: (_player, _item) => {
 			return "InventoryAction/Macaron";
 		},
-		valid: (_player, item) => {
+		valid: (player, item) => {
+			if (item?.type == Weapon) return KDGetRemovableWeaponCurses(player, KDGameData.CurseLevel, item.name).length > 0;
 			if (!(item?.type == Restraint)) return false;
 			return KDHasRemovableCurse(item, KDGameData.CurseLevel) || KDHasRemovableHex(item, KDGameData.CurseLevel);
 		},
 		/** Happens when you click the button */
 		click: (player, item) => {
-			if (KDHasRemovableCurse(item, KDGameData.CurseLevel) || KDHasRemovableHex(item, KDGameData.CurseLevel)) {
-				if (KDHasRemovableCurse(item, KDGameData.CurseLevel)) {
+			let weaponCurses = item?.type == Weapon ? KDGetRemovableWeaponCurses(player, KDGameData.CurseLevel, item.name) : [];
+			if (weaponCurses.length > 0) {
+				for (let buff of weaponCurses) {
+					KinkyDungeonExpireBuff(player, buff.id);
+				}
+			}
+			if (weaponCurses.length > 0 || (item?.type == Restraint && (KDHasRemovableCurse(item, KDGameData.CurseLevel) || KDHasRemovableHex(item, KDGameData.CurseLevel)))) {
+				if (item.type == Restraint && KDHasRemovableCurse(item, KDGameData.CurseLevel)) {
 					if (item.curse && KDCurses[item.curse]) {
 						let res = KDCurses[item.curse].remove(item, KDGetRestraintHost(item), true);
 						KinkyDungeonSendEvent("removeCurse", {
@@ -663,29 +670,31 @@ let KDInventoryAction: Record<string, KDInventoryActionDef> = {
 						KinkyDungeonRestraintVariants[inventoryAs].curse = undefined;
 					}
 				}
-				let removeHexes = {};
-				for (let e of KDGetRemovableHex(item, KDGameData.CurseLevel)) {
-					removeHexes[e.original] = true;
-				}
-				let newEvents: KinkyDungeonEvent[] = [];
-				for (let event of item.events) {
-					if (!event.original || !removeHexes[event.original]) newEvents.push(event);
-				}
-				item.events = newEvents;
-				//let transform = false;
-				//for (let event of newEvents) {
-				//	if (event.trigger == "CurseTransform") transform = true;
-				//}
-				//if (!transform) {
-				for (let event of newEvents) {
-					if (event.trigger == "curseCount" || event.removeOnUncurse) {
-						newEvents.splice(newEvents.indexOf(event), 1);
+				if (item.type == Restraint) {
+					let removeHexes = {};
+					for (let e of KDGetRemovableHex(item, KDGameData.CurseLevel)) {
+						removeHexes[e.original] = true;
 					}
-				}
-				if (KDGetRestraintVariant(item)) {
-					KDGetRestraintVariant(item).events = JSON.parse(JSON.stringify(item.events));
-					if (KDGetRestraintVariant(item).suffix == "Cursed") KDGetRestraintVariant(item).suffix = "Purified";
-					if (KDGetRestraintVariant(item).prefix == "Cursed") KDGetRestraintVariant(item).prefix = "Purified";
+					let newEvents: KinkyDungeonEvent[] = [];
+					for (let event of item.events) {
+						if (!event.original || !removeHexes[event.original]) newEvents.push(event);
+					}
+					item.events = newEvents;
+					//let transform = false;
+					//for (let event of newEvents) {
+					//	if (event.trigger == "CurseTransform") transform = true;
+					//}
+					//if (!transform) {
+					for (let event of newEvents) {
+						if (event.trigger == "curseCount" || event.removeOnUncurse) {
+							newEvents.splice(newEvents.indexOf(event), 1);
+						}
+					}
+					if (KDGetRestraintVariant(item)) {
+						KDGetRestraintVariant(item).events = JSON.parse(JSON.stringify(item.events));
+						if (KDGetRestraintVariant(item).suffix == "Cursed") KDGetRestraintVariant(item).suffix = "Purified";
+						if (KDGetRestraintVariant(item).prefix == "Cursed") KDGetRestraintVariant(item).prefix = "Purified";
+					}
 				}
 
 				if (KDSoundEnabled()) AudioPlayInstantSoundKD(KinkyDungeonRootDirectory + "Audio/Evil.ogg");
@@ -716,7 +725,8 @@ let KDInventoryAction: Record<string, KDInventoryActionDef> = {
 		cancel: (_player, delta) => {
 			if (delta > 0) {
 				if (KinkyDungeonLastTurnAction != "Wait"
-					|| !(KinkyDungeonAllRestraintDynamic().some((r) => {return KDHasRemovableCurse(r.item, KDGameData.CurseLevel) || KDHasRemovableHex(r.item, KDGameData.CurseLevel);}))) {
+					|| !(KinkyDungeonAllRestraintDynamic().some((r) => {return KDHasRemovableCurse(r.item, KDGameData.CurseLevel) || KDHasRemovableHex(r.item, KDGameData.CurseLevel);})
+						|| KDGetRemovableWeaponCurses(KDPlayer(), KDGameData.CurseLevel).length > 0)) {
 					KDGameData.UsingConsumable = "";
 					return true;
 				}

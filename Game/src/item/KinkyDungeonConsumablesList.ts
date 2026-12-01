@@ -189,12 +189,13 @@ let KDConsumableEffects: Record<string, (Consumable: consumable, entity: entity,
 	},
 	"RemoveCurseOrHex": (Consumable, entity) => {
 		if (!entity?.player) return;
-		if (KinkyDungeonAllRestraintDynamic().some((r) => {return KDHasRemovableCurse(r.item, Consumable.power) || KDHasRemovableHex(r.item, Consumable.power);})) {
+		let restraintTarget = KinkyDungeonAllRestraintDynamic().some((r) => {return KDHasRemovableCurse(r.item, Consumable.power) || KDHasRemovableHex(r.item, Consumable.power);});
+		if (restraintTarget || KDGetRemovableWeaponCurses(entity, Consumable.power).length > 0) {
 			KDGameData.InventoryAction = "RemoveCurseOrHex";
 			KDGameData.CurseLevel = Consumable.power;
 			KDGameData.UsingConsumable = Consumable.name;
 			KDShowInventory(null);
-			KinkyDungeonCurrentFilter = Restraint;
+			KinkyDungeonCurrentFilter = restraintTarget ? Restraint : Weapon;
 			KinkyDungeonSendTextMessage(8, TextGet("KDRemoveCurseOrHex"), KDBaseRed, 1, true);
 		} else {
 			KinkyDungeonSendTextMessage(8, TextGet("KDRemoveCurseOrHexFail"), KDBaseRed, 1, true);
