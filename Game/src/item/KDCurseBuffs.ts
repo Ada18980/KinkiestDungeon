@@ -53,7 +53,7 @@ function KDWeaponCurseLevel(buff: KDBuff): number {
     return curse ? curse.level : 0;
 }
 
-/** filters curse buffs on the player that a purification of this level can remove, optionally only for one weapon */
+/** filters eaponcurse curse buffs on the player that a purification of this level can remove, optionally only for one weapon */
 function KDGetRemovableWeaponCurses(player: entity, level: number, weaponName?: string): KDBuff[] {
     return Object.values(KDGetBuffsWithTag(player, "weaponcurse"))
         .filter((buff) => {

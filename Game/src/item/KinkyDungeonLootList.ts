@@ -1553,7 +1553,7 @@ let KDLootEvents: Record<string, lootEventFunc> = {
 
 		let chance = KinkyDungeonFlags.get("DollMirrorFirst") ? KDDollMirrorChanceFirst : KDDollMirrorChance;
 
-		if (KDRandom() < chance) {
+		if (_Loot?.forceCurse || KDRandom() < chance) {
 			// Basic major curse application code
 			let curse = KDGetMajorCurse(player, ["doll"]);
 			if (curse && KDMajorCurses[curse]) KDMajorCurses[curse].onApply(player, {weapon: data?.itemAdded});
@@ -1571,6 +1571,24 @@ let KDLootEvents: Record<string, lootEventFunc> = {
 
 let KDDollMirrorChanceFirst = 0.8;
 let KDDollMirrorChance = 0.25;
+
+/** debug-only command e.g. KDCommandAddCursedWeapon("DollMirror") */
+function KDCommandAddCursedWeapon(weapon: string = "DollMirror", enchanted: boolean = true): string {
+	if (!KinkyDungeonWeapons[weapon]) {
+		console.log("No such weapon: " + weapon);
+		return "";
+	}
+	if (!KDLootEvents[weapon]) console.log("No loot event for " + weapon + ", it will not be cursed");
+	let msg = KinkyDungeonLootEvent({
+		name: weapon,
+		weapon: weapon,
+		enchantlist: enchanted ? "CommonTrinket" : undefined,
+		enchantchance: 1.0,
+		forceCurse: true,
+	}, MiniGameKinkyDungeonLevel, TextGet("LootChestWeapon"));
+	if (msg) KinkyDungeonSendTextMessage(8, msg, KDBaseWhite, 2);
+	return msg;
+}
 
 interface KDMinorLootEntry {
 	rarity: number,
