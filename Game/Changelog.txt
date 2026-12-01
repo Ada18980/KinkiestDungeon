@@ -78,6 +78,17 @@ Must do
 
 5.5.14
 - Added an outfit for the warden
+- Bugfix: Gag strength display changed
+- fixed enemy distribution in mapgen
+- fix various crashes
+- mascara is invisible if eyes closed
+- summons do not cost rep to kill
+- buffs move out of player portrait if hogtied
+- moved party member display
+- moved key display
+- collection respects right click more
+- z-sorting of friendly bullets moved under Enemies
+- hitting an enemy aggroes nearby enemies that see you
 
 5.5.13
 - Reduced VRAM usage by a lot (50% for desktop, 75% for mobile)
