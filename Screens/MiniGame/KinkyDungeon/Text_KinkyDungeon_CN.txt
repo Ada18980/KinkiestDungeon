@@ -1847,7 +1847,7 @@ Sub
 
 - Copy (clipboard)
 复制 ( 到剪贴板 )
-- Paste (clipboard)
+- Import (clipboard)
 粘贴 ( 从剪贴板 )
 
 
@@ -4541,9 +4541,10 @@ RESTRAINTNAME 已经没有可添加的束缚了，将进入一段休眠期。
 攻击
 -  (${FRACTIONORIG}% base)
 ( 基础 ${FRACTIONORIG}% )
+# -  (${FRACTIONORIG} base)
 - Reduces max SP by ${FRACTION}%
 最大 SP 降低 ${FRACTION}%
-- Gag strength: ${FRACTION}%
+- Gag power: ${FRACTION}
 堵嘴强度 : ${FRACTION}%
 - Deaf level: ${FRACTION}%
 失聪程度 : ${FRACTION}%
@@ -11464,9 +11465,9 @@ RestraintName 上的诅咒解除了！
 - Ice (Legs)
 冰 ( 腿 )
 
-- Glue (Feet)
+- Sticky Latex (Feet)
 胶体 ( 脚 )
-- A latex-derived glue that attaches you to the floor! It's very stretchy.
+- A sticky latex-derived substance that attaches you to the floor! It's very stretchy.
 一种乳胶衍生的胶体，可将你固定在地板上！它非常有弹性。
 # :: RestraintGlueBootsDesc
 # :: RestraintGlueFeetDesc
@@ -11476,9 +11477,9 @@ RestraintName 上的诅咒解除了！
 # :: RestraintGlueBootsDesc2
 # :: RestraintGlueFeetDesc2
 # :: RestraintGlueLegsDesc2
-- Glue (Ankles)
+- Sticky Latex (Ankles)
 胶体 ( 脚踝 )
-- Glue (Legs)
+- Sticky Latex (Legs)
 胶体( 腿 )
 
 - Slime (Feet)
@@ -12840,11 +12841,8 @@ RestraintName 上的诅咒解除了！
 减慢生物速度
 # :: KDEffectTileTooltipSlimeDesc
 # :: KDEffectTileTooltipGlueDesc
-- Glue
+- Sticky Latex
 胶体
-# :: KDEffectTileTooltipGlue
-# :: KinkyDungeonSpellGlue
-# :: KinkyDungeonDamageTypeglue
 - Ice
 寒冰
 # :: KDEffectTileTooltipIce
@@ -13290,7 +13288,7 @@ Ars烟火
 安瓿瓶一碰就碎了！
 - The gas ampule shatters on impact!
 气体安瓿瓶一碰就碎了！
-- The glue ampule shatters on impact!
+- The sticky ampule shatters on impact!
 胶体安瓿瓶在撞击时破碎！
 - The rubber ampule shatters on impact!
 橡胶安瓿瓶一碰就碎了！
@@ -13494,11 +13492,15 @@ Ars烟火
 允许学习知识和暴击法术。解锁对敌人的高级提示信息，显示敌人的弱点，并习得法术 “斩铁剑”。
 
 
-- The glue sticks to you and engulfs your legs!
+- Sticky Bomb
+胶体
+# :: KinkyDungeonSpellGlue
+# :: KinkyDungeonSpellGlueBomb
+- The sticky material sticks to you and engulfs your legs!
 胶体粘在你身上，吞没了你的腿！
-- The glue slows you down!
+- The sticky material slows you down!
 胶体让你慢下来！
-- The glue slows you down! (-DamageDealt SP)
+- The sticky material slows you down! (-DamageDealt SP)
 胶体让你慢下来！ (-DamageDealt SP)
 
 - Firebolt
@@ -17357,6 +17359,8 @@ AMNT% 的概率命中你
 # :: m_WolfCuffs_l_Chain
 - Gas
 气体
+- Glue
+胶体
 - Physical
 物理
 # :: KinkyDungeonDamageTypemelee
@@ -27790,6 +27794,8 @@ ENEMYNAME 将附近的玩偶变成了${Ptheir}臣民！
 导出所有属性
 - Copy
 复制
+# - LAYER
+# - ITEM
 - Paste
 粘贴
 - Not Set
@@ -47037,9 +47043,9 @@ LKTYP 锁锁在了你的一个拘束具上！
 助理把溶剂泼到你的脸上，让你致盲了！ ( DamageTaken )
 # :: AttackPinkLabAssistantBlind
 # :: AttackLabAssistantBlind
-- ...Glue Technician?
+- ...Sticky Technician?
 …胶水技师？
-- You rescue the glue technician.
+- You rescue the sticky technician.
 你救下了胶水技师。
 - The technician slaps adhesive restraints onto your body! (+RestraintAdded)
 技师将将胶水拘束具粘在了你的身上！ ( +RestraintAdded )
@@ -47049,7 +47055,7 @@ LKTYP 锁锁在了你的一个拘束具上！
 技师彻底打磨你的拘束具！ ( DamageTaken )
 # :: AttackPinkGlueTechnician
 # :: AttackGlueTechnician
-- The technician pours glue on you to make you stay still! (DamageTaken)
+- The technician pours sticky rubber on you to make you stay still! (DamageTaken)
 技师将胶水倒在你身上，让你无法动弹！ ( DamageTaken )
 # :: AttackPinkGlueTechnicianSlow
 # :: AttackGlueTechnicianSlow
@@ -47064,12 +47070,10 @@ LKTYP 锁锁在了你的一个拘束具上！
 - The assistant envelops ${Ethem}self in ${Etheir} own bubble for protection.
 助理将自己包裹在自己的泡泡中以求保护。
 
-- Glue Bomb
-胶水炸弹
 
-- Glue Technician
+- Sticky Technician
 胶水技师
-- The technician trips and glues ${Ethem}self to the floor.
+- The technician trips and sticks ${Ethem}self to the floor.
 技师绊倒了，把自己和地板粘在了一起。
 
 - Quite sticky, innit?
@@ -52608,7 +52612,7 @@ ENMY 解开了 ITMN 的锁!
 乳胶宝珠
 - Potio Requiem
 安魂曲药水
-- Ultimate Glue no. 91
+- RubberBond no. 91
 91号终极胶水
 - Slime Encapsulation
 粘液封装
