@@ -2062,14 +2062,14 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 									
 									let en = KinkyDungeonFindID(KDGameData.CurrentDialogMsgValue.OriginalSpeaker);
 									KDGameData.CurrentDialogEntity = en;
-									KDGameData.CurrentDialogMsgSpeaker = en.Enemy?.name;
+									KDGameData.CurrentDialogMsgSpeaker = en?.Enemy?.name;
 									KDGameData.CurrentDialogMsgID = KDGameData.CurrentDialogMsgValue.OriginalSpeaker;
 									if (en) {
 										let added = KinkyDungeonAddRestraintIfWeaker("SpiritbondCollar",0, true, "",
 											true, false, undefined, undefined, true, undefined,
 											en, false, undefined, {npc: en.id}
 										);
-										if (added && KDAddToParty(en)) {
+										if (added && (KDIsInParty(en) || KDAddToParty(en))) {
 											
 											KDUnlockPerk("DollShoppeStart");
 											KDRemoveLeashRemovedRestraints(player)
@@ -2077,9 +2077,13 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 											delete en.goToDespawn;
 											delete en.despawnY;
 											delete en.specialdialogue;
+											KinkyDungeonSetEnemyFlag(en, "despawn", 0);
+											KinkyDungeonSetEnemyFlag(en, "vis_despawn", 0);
+											KinkyDungeonSetEnemyFlag(en, "wander", 0);
 											KinkyDungeonSetFlag("Spiritbound", 2);
 											KDGameData.PrisonerState = 'parole';
 											KinkyDungeonSetFlag("noPlay", 12);
+											KDUpdatePersistentNPC(en.id);
 											return false;
 										}
 									}

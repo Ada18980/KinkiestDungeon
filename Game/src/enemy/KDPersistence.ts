@@ -476,6 +476,7 @@ function KDGetPersistentNPCInlevel(coord: WorldCoord): number[] {
 
 /**
  * Syncs a persistent NPC with the world entity, if present
+ * makes the entity on the map into the entity in the persistentNPC
  * force param makes it make the NPC persistent if desired
  */
 function KDUpdatePersistentNPC(id: number, force: boolean = false) {

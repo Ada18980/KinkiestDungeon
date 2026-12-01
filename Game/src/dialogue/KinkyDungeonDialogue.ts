@@ -92,7 +92,7 @@ function KDCheckDialogueGreyout(entry: KinkyDialogue, gagged: boolean, player: e
 	let result = !entry.greyoutFunction;
 
 	if (!result)
-		if (!KDdialoguecheckPrereqMap.get(entry) || (KDdialoguecheckGreyoutMap.get(entry)?.[0] || 0) + KDdialoguecheckPrereqInterval < CommonTime()) {
+		if (!KDdialoguecheckGreyoutMap.get(entry) || (KDdialoguecheckGreyoutMap.get(entry)?.[0] || 0) + KDdialoguecheckPrereqInterval < CommonTime()) {
 			result = (!entry.greyoutFunction || entry.greyoutFunction(gagged, player));
 			KDdialoguecheckGreyoutMap.set(entry, [CommonTime(), result]);
 		} else if (KDdialoguecheckGreyoutMap.get(entry)) return KDdialoguecheckGreyoutMap.get(entry)[1];
