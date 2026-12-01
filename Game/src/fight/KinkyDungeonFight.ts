@@ -25,6 +25,7 @@ let KDUnfocusedParams = {
 
 interface KDBulletVisual {
 	end: boolean,
+	noFF?: boolean,
 	temporary: boolean,
 	zIndex: number,
 	spin: number,
@@ -2174,6 +2175,7 @@ function KinkyDungeonUpdateSingleBulletVisual(b: KDBullet, end: boolean, delay?:
 		zIndex += b.bullet.spell?.power || 0;
 		KinkyDungeonBulletsVisual.set(b.spriteID, {
 			end: end,
+			noFF: KDBulletWontHitPlayer(b),
 			zIndex: zIndex,
 			temporary: temp,
 			spin: b.bullet.bulletSpin,
@@ -3177,15 +3179,7 @@ function KinkyDungeonBulletsCheckCollision(bullet: KDBullet, AoE: boolean, force
 
 function KDBulletAoECanHitEntity(bullet: KDBullet, enemy: entity): boolean {
 	if (enemy.player) {
-		return (bullet.bullet.spell && (bullet.bullet.spell.playerEffect || bullet.bullet.playerEffect)
-			&& (!bullet.bullet.spell?.noHitAlliedPlayer
-				|| !bullet.bullet.faction
-				|| bullet.bullet.spell.friendlyfire
-				|| (!KDFactionFavorable(bullet.bullet.faction, "Player")
-					|| !(bullet.bullet.spell.enemySpell || bullet.bullet.spell.allySpell)))
-			&& !(bullet.bullet.faction
-				&& bullet.bullet.spell.noFF
-				&& !KDFactionHostile(bullet.bullet.faction, "Player"))
+		return (KDBulletCanEverHitPlayer(bullet, true)
 			&& AOECondition(bullet.x, bullet.y, KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y, bullet.bullet.aoe || 0.5, KDBulletAoEMod(bullet)))
 			&& (!bullet.bullet.spell || !bullet.bullet.spell.noUniqueHits || !KDUniqueBulletHits.get(KDBulletID(bullet, KinkyDungeonPlayerEntity)));
 	} else {
@@ -3201,22 +3195,37 @@ function KDBulletAoECanHitEntity(bullet: KDBullet, enemy: entity): boolean {
 				&& (!bullet.bullet.spell || !bullet.bullet.spell.noUniqueHits || !KDUniqueBulletHits.get(KDBulletID(bullet, enemy)));
 	}
 }
+/** Independent of location */
+function KDBulletCanEverHitPlayer(bullet: KDBullet, aoe: boolean): boolean {
+	if (!(bullet.bullet.spell && (bullet.bullet.spell.playerEffect || bullet.bullet.playerEffect))) return false;
+	if (bullet.bullet.faction
+		&& bullet.bullet.spell.noFF
+		&& !KDFactionHostile(bullet.bullet.faction, "Player")) return false;
+	if (aoe) {
+		return !bullet.bullet.spell.noHitAlliedPlayer
+			|| !bullet.bullet.faction
+			|| bullet.bullet.spell.friendlyfire
+			|| !KDFactionFavorable(bullet.bullet.faction, "Player")
+			|| !(bullet.bullet.spell.enemySpell || bullet.bullet.spell.allySpell);
+	}
+	if (bullet.bullet.noEnemyCollision
+		&& !bullet.bullet.alwaysCollideTags?.includes("PlayerChar")) return false;
+	return !bullet.bullet.faction
+		|| bullet.bullet.spell.friendlyfire
+		|| ((!KDFactionFavorable(bullet.bullet.faction, "Player")
+			|| !(bullet.bullet.spell.enemySpell || bullet.bullet.spell.allySpell))
+			&& (!bullet.bullet.damage || bullet.bullet.damage.type != "heal"))
+		|| (!KDFactionHostile(bullet.bullet.faction, "Player") && (bullet.bullet.damage && bullet.bullet.damage.type == "heal"));
+}
+/** Check if the bullet can ever hit the player (in current state) */
+function KDBulletWontHitPlayer(bullet: KDBullet): boolean {
+	if (bullet.reflected || !bullet.bullet.faction || KDFactionHostile(bullet.bullet.faction, "Player")) return false;
+	return !KDBulletCanEverHitPlayer(bullet, !!bullet.bullet.aoe);
+}
 function KDBulletCanHitEntity(bullet: KDBullet, enemy: entity, inWarningOnly?: boolean, overrideCollide?: boolean): boolean {
 	if (enemy.player) {
-		return bullet.bullet.spell && (bullet.bullet.spell.playerEffect || bullet.bullet.playerEffect)
-			&& (!bullet.bullet.noEnemyCollision ||
-				(bullet.bullet.spell && bullet.bullet.alwaysCollideTags && bullet.bullet.alwaysCollideTags.includes("PlayerChar")))
+		return KDBulletCanEverHitPlayer(bullet, false)
 			&& KinkyDungeonPlayerEntity.x == bullet.x && KinkyDungeonPlayerEntity.y == bullet.y
-			&& !(bullet.bullet.faction
-				&& bullet.bullet.spell.noFF
-				&& !KDFactionHostile(bullet.bullet.faction, "Player"))
-			&& (!bullet.bullet.spell || !bullet.bullet.faction
-				|| bullet.bullet.spell.friendlyfire
-				|| ((!KDFactionFavorable(bullet.bullet.faction, "Player")
-					|| !(bullet.bullet.spell.enemySpell || bullet.bullet.spell.allySpell))
-					&& (!bullet.bullet.damage || bullet.bullet.damage.type != "heal"))
-				|| (!KDFactionHostile(bullet.bullet.faction, "Player") && (bullet.bullet.damage && bullet.bullet.damage.type == "heal"))
-			)
 			&& (!inWarningOnly || (bullet.warnings && bullet.warnings.includes(KinkyDungeonPlayerEntity.lastx + "," + KinkyDungeonPlayerEntity.lasty)))
 			&& (!bullet.bullet.spell || !bullet.bullet.spell.noUniqueHits || !KDUniqueBulletHits.get(KDBulletID(bullet, KinkyDungeonPlayerEntity)));
 	} else {
@@ -3588,7 +3597,10 @@ function KinkyDungeonDrawFight(_canvasOffsetX: number, _canvasOffsetY: number, C
 					bullet.end = true;
 				}
 
-				KDDraw(kdbulletboard, kdpixisprites, bullet.spriteID, KinkyDungeonRootDirectory + "Bullets/" + sprite + ".png",
+				let board = bullet.noFF ? kdfriendlybulletboard : kdbulletboard;
+				let existing = kdpixisprites.get(bullet.spriteID);
+				if (existing?.parent && existing.parent != board) board.addChild(existing);
+				KDDraw(board, kdpixisprites, bullet.spriteID, KinkyDungeonRootDirectory + "Bullets/" + sprite + ".png",
 					(tx - CamX + 0.5) * KinkyDungeonGridSizeDisplay,
 					(ty - CamY + 0.5) * KinkyDungeonGridSizeDisplay,
 					bullet.size * scale * KinkyDungeonGridSizeDisplay,
