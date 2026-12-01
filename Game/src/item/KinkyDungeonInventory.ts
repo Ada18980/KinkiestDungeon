@@ -1011,6 +1011,8 @@ function KinkyDungeonFilterInventory(Filter: string, enchanted?: boolean, ignore
 	let filter_orig = Filter;
 	if (KDFilterTransform[Filter]) Filter = KDFilterTransform[Filter];
 
+	let player = KDPlayer();
+
 	let ret = [];
 	let values: item[] = overrideInventory ? Object.values(overrideInventory).filter((inv) => {
 			return Filter == "All" || inv.type == Filter;
@@ -1059,7 +1061,7 @@ function KinkyDungeonFilterInventory(Filter: string, enchanted?: boolean, ignore
 
 			// Auto-filter from inventory action
 			if (!ignoreAutoFilter && KDGameData.InventoryAction && KDInventoryAction[KDGameData.InventoryAction]?.autoFilter) {
-				if (!KDInventoryAction[KDGameData.InventoryAction].autoFilter(item)) continue;
+				if (!KDInventoryAction[KDGameData.InventoryAction].autoFilter(player, item)) continue;
 			}
 
 			let preview = KDGetItemPreview(item);

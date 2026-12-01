@@ -1042,7 +1042,7 @@ function KDDrawStatusBars(x: number, y: number, width: number = 125) {
 
 function KDDrawStatusResources(x: number, y: number, width: number) {
 	let size = 36;
-	let resources: {id: string, count: number, name: string, scale: number}[] = [
+	let resources: {id: string, count: number, name: string, scale: number, click?: () => void}[] = [
 		{id: "Gold", count: KinkyDungeonGold, name: "KinkyDungeonInventoryItemGold", scale: 1.6},
 		{id: "Pick", count: KinkyDungeonConsumableCount("Pick"), name: "KinkyDungeonInventoryItemLockpick", scale: 1},
 		{id: "RedKey", count: KinkyDungeonConsumableCount("RedKey"), name: "KinkyDungeonInventoryItemRedKey", scale: 1},
@@ -1056,7 +1056,9 @@ function KDDrawStatusResources(x: number, y: number, width: number) {
 		name: "KinkyDungeonInventoryItemMistressKey", scale: 1});
 	if (KinkyDungeonConsumableCount("DivineTear") > 0)
 		resources.push({id: "DivineTear", count: KinkyDungeonConsumableCount("DivineTear"),
-		name: "KinkyDungeonInventoryItemDivineTear", scale: 1});
+		name: "KinkyDungeonInventoryItemDivineTear", scale: 1, click: () => {
+			KDSendInput("consumable", {item: "DivineTear", quantity: 1});
+		}});
 
 	let spacing = Math.min(50, (width) / (resources.length-1));
 	
@@ -1071,6 +1073,7 @@ function KDDrawStatusResources(x: number, y: number, width: number) {
 			});
 		DrawTextFitKD("" + r.count, xx + size/2, y + size - 6, spacing - 2, KDBaseWhite, "#333333", 14, undefined, 90);
 		DrawButtonKDEx("statusres_" + r.id, (_bdata) => {
+			if (r.click) r.click();
 			return true;
 		}, true, xx + size/2 - spacing/2, y, spacing, size, "", KDButtonColor, undefined, undefined, false, true,
 		KDBaseBlack, undefined, undefined, 

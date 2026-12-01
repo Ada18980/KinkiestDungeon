@@ -634,6 +634,9 @@ let KDInventoryAction: Record<string, KDInventoryActionDef> = {
 
 	"RemoveCurseOrHex": {
 		doubleSize: true,
+		autoFilter: (player, item) => {
+			return KDInventoryAction.RemoveCurseOrHex.valid(player, item);
+		},
 		icon: (_player, _item) => {
 			return "InventoryAction/Macaron";
 		},
@@ -747,7 +750,7 @@ let KDInventoryAction: Record<string, KDInventoryActionDef> = {
 			if (!(item?.type == Restraint)) return false;
 			return KDMagicLocks.includes(item.lock);
 		},
-		autoFilter: (item) => {
+		autoFilter: (player, item) => {
 			return KDMagicLocks.includes(item.lock);
 		},
 		/** Happens when you click the button */

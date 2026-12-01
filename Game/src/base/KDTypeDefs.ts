@@ -2973,7 +2973,7 @@ interface KDInventoryActionDef {
 	hotkeyPress?: () => string,
 	alsoShow?: string[],
 	/** Auto-filter inventory items when this action is active */
-	autoFilter?: (item: item) => boolean,
+	autoFilter?: (player: entity, item: item) => boolean,
 }
 
 interface KinkyDungeonSave {
