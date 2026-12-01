@@ -4792,6 +4792,11 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 						let created = DialogueCreateEnemy(e.x, e.y, "Bandit");
 						created.allied = 9999;
 						created.personality = e.personality;
+						let stolen = KDGetStolenItems(e);
+						if (stolen.length > 0) {
+							if (!created.items) created.items = [];
+							created.items.push(...stolen);
+						}
 						if (KDFactionRelation("Player", "Bandit") < -0.5) {
 							for (let enemy of KDMapData.Entities) {
 								if (enemy.Enemy.tags.bandit) {

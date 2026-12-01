@@ -3422,6 +3422,7 @@ function KDConsumeItem(enemy: entity, item: string, includeStolen: boolean = tru
 }
 
 /**
+ * clears the stolen items and gets
  * @param enemy
  */
 function KDGetStolenItems(enemy: entity): string[] {
@@ -4968,7 +4969,7 @@ function KinkyDungeonUpdateEnemies(maindelta: number, Allied: boolean) {
 							KDCaptureNearby(enemy, true);
 
 						if (['s','S','H'].includes(KinkyDungeonMapGet(enemy.x, enemy.y)) && KDEnemyHasFlag(enemy, "despawn")) {
-							KDClearItems(enemy);
+							KDClearStolenItems(enemy);
 							KDRemoveEntity(enemy, false, false, true);
 						}
 
@@ -10920,12 +10921,14 @@ function KDDespawnEnemy(enemy: entity, E: number,  mapData: KDMapDataType, moveT
 
 	if (!KDIsNPCPersistent(enemy.id) && !KDIsInEnemyParty(enemy)) {
 
-		if (moveThruExit == undefined) {
+		if (moveThruExit == undefined || !enemy.homeCoord) {
 			KDClearStolenItems(enemy);
 			DisposeEntity(enemy.id);
 		}
 
-	} else if (KDIsInEnemyParty(enemy) && !KDIsPartyLeaderCapturedOrGone(enemy.partyLeader)) {
+	} else if (KDIsInEnemyParty(enemy) && KDIsPartyLeaderCapturedOrGone(enemy.partyLeader)) {
+		KDClearStolenItems(enemy);
+	} else if (KDIsInEnemyParty(enemy)) {
 
 		let npc = KDGetPersistentNPC(enemy.partyLeader);
 		if (npc?.entity) {

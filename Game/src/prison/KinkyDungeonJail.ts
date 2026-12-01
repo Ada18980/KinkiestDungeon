@@ -758,7 +758,7 @@ function KinkyDungeonHandleJailSpawns(delta: number, useExistingGuard: boolean =
 
 				if (g.temporary) {
 					console.log("Despawned guard");
-					KDClearItems(g);
+					KDClearStolenItems(g);
 					KDRemoveEntity(KinkyDungeonJailGuard());
 					let doorOff = 1;
 					//KDSpliceIndex(KDMapData.Entities.indexOf(KinkyDungeonJailGuard()), 1);
