@@ -239,6 +239,43 @@ let KDColorSliders: LayerFilter = {
 }
 let KDProps: LayerPropertiesType = {
 };
+
+let KDCopyFieldModeWidth = 60;
+let KDCopyFieldItem = false;
+
+
+function KDDrawCopyFieldModeButton(field: string, x: number, y: number) {
+	DrawButtonKDEx(field + "Mode", () => {
+		KDCopyFieldItem = !KDCopyFieldItem;
+		ElementValue(field, "");
+		let element = document.getElementById(field);
+		if (element?.onclick) element.onclick(new MouseEvent("click"));
+		return true;
+	}, true, x, y, KDCopyFieldModeWidth, 30, TextGet(KDCopyFieldItem ? "KDCopyMode_Item" : "KDCopyMode_Layer"),
+	KDCopyFieldItem ? KDBaseOrange : KDBaseCyan,
+	undefined, undefined, undefined, undefined, undefined, 14);
+}
+
+function KDAddSelectionBehavior(element: HTMLInputElement) {
+	// scope fuckery means we don't need a global variable or property for this
+	let justFocused = false;
+	element.addEventListener("focus", () => {
+		justFocused = true;
+	});
+	element.addEventListener("blur", () => {
+		justFocused = false;
+	});
+	element.addEventListener("click", () => {
+		if (justFocused) {
+			justFocused = false;
+			element.select();
+		}
+	});
+}
+
+function KDSetCopyFilterField(filters: Record<string, LayerFilter>, layer: string) {
+	ElementValue("KDCopyFilter", JSON.stringify(KDCopyFieldItem ? (filters || {}) : filters?.[layer]));
+}
 let KDColorSliderColor = {
 	red: KDBaseRed,
 	green: KDBaseNeon,
@@ -486,34 +523,28 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 			}, true, X, YY - 40, width/2 - 10, 30, TextGet("KDPasteLayer"), KDBaseWhite);
 		} else {
 			let CF = KDTextField("KDCopyProperties", X, YY - 40,
-				width, 30, undefined, undefined, "300", 12);
+				width - KDCopyFieldModeWidth - 15, 30, undefined, undefined, "100000", 12);
+			KDDrawCopyFieldModeButton("KDCopyProperties", X + width - KDCopyFieldModeWidth, YY - 40);
+			CF.Element.kdCurrent = {C, Model, Properties};
 			if (CF.Created) {
 				CF.Element.oninput = (_event: any) => {
+					let {C, Model} = CF.Element.kdCurrent;
 					let value = ElementValue("KDCopyProperties");
 					try {
 						let parsed = JSON.parse(value);
-						if (value) {
+						if (parsed && typeof parsed == "object") {
 							KDChangeWardrobe(C);
-							if (!Model.Properties) Model.Filters = {};
-							if (!Model.Properties[KDCurrentLayer])
-								Model.Properties[KDCurrentLayer] = Object.assign({}, KDProps);
-							for (let type in KDGetLayerPropFields()) {
-								Model.Properties[KDCurrentLayer][type] = parsed[KDCurrentLayer][type]
+							if (KDCopyFieldItem) {
+								Model.Properties = JSON.parse(JSON.stringify(parsed));
+							} else {
+								if (!Model.Properties) Model.Properties = {};
+								Model.Properties[KDCurrentLayer] = Object.assign({}, parsed);
 							}
-							/*Model.Properties[KDCurrentLayer].LayerBonus = parsed.LayerBonus;
-							Model.Properties[KDCurrentLayer].Rotation = parsed.Rotation;
-							Model.Properties[KDCurrentLayer].XOffset = parsed.XOffset;
-							Model.Properties[KDCurrentLayer].YOffset = parsed.YOffset;
-							Model.Properties[KDCurrentLayer].XPivot = parsed.XPivot;
-							Model.Properties[KDCurrentLayer].YPivot = parsed.YPivot;
-							Model.Properties[KDCurrentLayer].XScale = parsed.XScale;
-							Model.Properties[KDCurrentLayer].Protected = parsed.Protected;
-							Model.Properties[KDCurrentLayer].NoOverride = parsed.NoOverride;
-							Model.Properties[KDCurrentLayer].HideOverridden = parsed.HideOverridden;
-							Model.Properties[KDCurrentLayer].YScale = parsed.YScale;*/
 							Object.assign(KDCurrentModels.get(C).Models.get(Model.Name), JSON.parse(JSON.stringify(Model)));
 							UpdateModels(C);
 							KDRefreshProps = true;
+							lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
+							ForceRefreshModels(C);
 						}
 					} catch (err) {
 						console.log("Invalid Properties");
@@ -521,8 +552,11 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 
 				};
 				CF.Element.onclick = (_event: any) => {
-					ElementValue("KDCopyProperties", JSON.stringify(Model.Properties))
+					let {Model, Properties} = CF.Element.kdCurrent;
+					ElementValue("KDCopyProperties", JSON.stringify(
+						KDCopyFieldItem ? (Model.Properties || {}) : Properties));
 				}
+				KDAddSelectionBehavior(CF.Element);
 			}
 		}
 		YY += 60;
@@ -636,6 +670,8 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 					Model.Filters[KDCurrentLayer] = Object.assign({}, parsed);
 					Object.assign(KDCurrentModels.get(C).Models.get(Model.Name), JSON.parse(JSON.stringify(Model)));
 					UpdateModels(C);
+					lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
+					ForceRefreshModels(C);
 				}
 			},
 			(parsed) => {
@@ -656,6 +692,8 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 				Model.Filters[KDCurrentLayer].colorize = parsed.colorize;
 				Object.assign(KDCurrentModels.get(C).Models.get(Model.Name), JSON.parse(JSON.stringify(Model)));
 				UpdateModels(C);
+				lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
+				ForceRefreshModels(C);
 			},
 			(key) => {
 				let force = false;
@@ -692,7 +730,7 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 						bb}`);
 				}
 				
-				ElementValue("KDCopyFilter", JSON.stringify(Model.Filters[KDCurrentLayer]));
+				KDSetCopyFilterField(Model.Filters, KDCurrentLayer);
 				lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
 				ForceRefreshModels(C);
 				return force;
@@ -723,7 +761,7 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 					gg}${
 					bb}`);
 				
-				ElementValue("KDCopyFilter", JSON.stringify(Model.Filters[KDCurrentLayer]));
+				KDSetCopyFilterField(Model.Filters, KDCurrentLayer);
 				ForceRefreshModels(C);
 			}, 
 			(key) => {
@@ -765,7 +803,7 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 						gg}${
 						bb}`);
 				}
-				ElementValue("KDCopyFilter", JSON.stringify(Model.Filters[KDCurrentLayer]));
+				KDSetCopyFilterField(Model.Filters, KDCurrentLayer);
 			},
 			(r, g, b) => {
 				KDChangeWardrobe(C);
@@ -822,6 +860,14 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 				lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
 				ForceRefreshModels(C);
 				UpdateModels(C);
+			},
+			(parsed) => {
+				KDChangeWardrobe(C);
+				Model.Filters = JSON.parse(JSON.stringify(parsed));
+				Object.assign(KDCurrentModels.get(C).Models.get(Model.Name), JSON.parse(JSON.stringify(Model)));
+				UpdateModels(C);
+				lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
+				ForceRefreshModels(C);
 			}
 		).YY;
 	}
@@ -1754,8 +1800,19 @@ function KDDrawWardrobe(_screen: string, Character: Character) {
 				palette, 
 				top, X,
 				300, undefined, undefined, undefined, undefined, undefined, undefined,
-				undefined, undefined, undefined, undefined, undefined, undefined, 
-				UpdateFunc);
+				undefined, undefined, undefined, undefined, undefined, undefined,
+				UpdateFunc,
+				(parsed) => {
+					if (!C.metadata) C.metadata = DefaultOutfitMetadata();
+					if (!C.metadata.customColors) C.metadata.customColors = {};
+					let newPalette = JSON.parse(JSON.stringify(parsed));
+					C.metadata.customColors[selectedPalette] = newPalette;
+					KDCurrentCharacterPalettes[selectedPalette] = newPalette;
+					if (KDPIXIPaletteFilters.has(pid + selectedPalette))
+						KDPIXIPaletteFilters.delete(pid + selectedPalette);
+					KDRefreshCharacter.set(C, true);
+					KDDressWardrobeChar(C);
+				});
 				
 			DrawButtonKDEx("tab_ColorPickerSimple", (_b) => {
 				KDToggles.SimpleColorPicker = true;
@@ -3138,7 +3195,8 @@ function KDDrawColorPicker(id: string,
 	pid?: string,
 	factionFilterDef?: FactionFilterDef,
 	debug?: boolean,
-	updateFunc?: Function
+	updateFunc?: Function,
+	callback_pasteitem?: (parsed: Record<string, LayerFilter>) => void,
 
 ): {YY: number, updated: boolean} {
 	let targ_filter = targetFilter;
@@ -3196,13 +3254,27 @@ function KDDrawColorPicker(id: string,
 		}, true, X, YY - 40, width/2 - 10, 30, TextGet("KDPasteLayer"), KDBaseWhite)
 		 && MouseClicked) res.updated = true;
 	} else {
-		let CF = KDTextField("KDCopyFilter", X, YY - 40, width, 30, undefined, undefined, "300", 12);
+		let CF = KDTextField("KDCopyFilter", X, YY - 40, 
+			width - KDCopyFieldModeWidth - 15, 30, 
+			undefined, undefined, "100000", 12);
+		KDDrawCopyFieldModeButton("KDCopyFilter", X + width - KDCopyFieldModeWidth, YY - 40);
+		CF.Element.kdCurrent = {targetFilter, targetFilters, currentLayerName, callback_pastefield, callback_pasteitem, updateFunc};
 		if (CF.Created) {
 			CF.Element.oninput = (_event: any) => {
+				let {targetFilters, currentLayerName, callback_pastefield, callback_pasteitem, updateFunc} = CF.Element.kdCurrent;
 				let value = ElementValue("KDCopyFilter");
 				try {
 					let parsed = JSON.parse(value);
-					if (value) {
+					if (!parsed || typeof parsed != "object") return;
+					if (KDCopyFieldItem) {
+						if (callback_pasteitem) callback_pasteitem(parsed);
+						else if (targetFilters) {
+							for (const prop of Object.getOwnPropertyNames(targetFilters)) {
+								delete targetFilters[prop];
+							}
+							Object.assign(targetFilters, JSON.parse(JSON.stringify(parsed)));
+						}
+					} else if (value) {
 						if (callback_pastefield) callback_pastefield(parsed);
 						else {
 							if (!targetFilters[currentLayerName])
@@ -3218,6 +3290,7 @@ function KDDrawColorPicker(id: string,
 							targetFilters[currentLayerName].saturation = parsed.saturation;
 							targetFilters[currentLayerName].hue = parsed.hue == undefined ? -1 : parsed.hue;
 							targetFilters[currentLayerName].colorize = parsed.colorize;
+							if (updateFunc) updateFunc(targetFilters[currentLayerName]);
 						}
 					}
 				} catch (err) {
@@ -3226,10 +3299,14 @@ function KDDrawColorPicker(id: string,
 
 			};
 			CF.Element.onclick = (_event: any) => {
-				if (targetFilter) {
+				let {targetFilter, targetFilters} = CF.Element.kdCurrent;
+				if (KDCopyFieldItem) {
+					ElementValue("KDCopyFilter", JSON.stringify(targetFilters || {}));
+				} else if (targetFilter) {
 					ElementValue("KDCopyFilter", JSON.stringify(targetFilter))
 				}
 			}
+			KDAddSelectionBehavior(CF.Element);
 		}
 	}
 
@@ -3343,7 +3420,7 @@ function KDDrawColorPicker(id: string,
 								gg}${
 								bb}`);
 						}
-						ElementValue("KDCopyFilter", JSON.stringify(targetFilters[currentLayerName]));
+						KDSetCopyFilterField(targetFilters, currentLayerName);
 					}
 					
 					lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
@@ -3464,7 +3541,7 @@ function KDDrawColorPicker(id: string,
 						rr}${
 						gg}${
 						bb}`);
-					ElementValue("KDCopyFilter", JSON.stringify(targetFilters[currentLayerName]));
+					KDSetCopyFilterField(targetFilters, currentLayerName);
 				}
 
 				lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
@@ -3542,7 +3619,7 @@ function KDDrawColorPicker(id: string,
 								gg}${
 								bb}`);
 						}
-						ElementValue("KDCopyFilter", JSON.stringify(targetFilters[currentLayerName]));
+						KDSetCopyFilterField(targetFilters, currentLayerName);
 					}
 				}
 				lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
@@ -3562,7 +3639,7 @@ function KDDrawColorPicker(id: string,
 					targetFilters[currentLayerName].colorize = 1;
 				}
 				
-				ElementValue("KDCopyFilter", JSON.stringify(targetFilters[currentLayerName]));
+				KDSetCopyFilterField(targetFilters, currentLayerName);
 				lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
 
 				if (C) {
@@ -3598,7 +3675,7 @@ function KDDrawColorPicker(id: string,
 			targetFilters[currentLayerName].hue = 0;
 			if (targetFilters[currentLayerName].saturation > 2) targetFilters[currentLayerName].saturation = 2;
 			if (targetFilters[currentLayerName].alpha > 2) targetFilters[currentLayerName].alpha = 2;
-			ElementValue("KDCopyFilter", JSON.stringify(targetFilters[currentLayerName]));
+			KDSetCopyFilterField(targetFilters, currentLayerName);
 			lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
 
 			if (targetFilters[currentLayerName]?.red != 1 || targetFilters[currentLayerName]?.green != 1 || targetFilters[currentLayerName]?.blue != 1)
@@ -3631,7 +3708,7 @@ function KDDrawColorPicker(id: string,
 				targetFilters[currentLayerName] = Object.assign({}, KDColorSliders);
 			targetFilters[currentLayerName].hue = -2;
 			targetFilters[currentLayerName].colorize = 0;
-			ElementValue("KDCopyFilter", JSON.stringify(targetFilters[currentLayerName]));
+			KDSetCopyFilterField(targetFilters, currentLayerName);
 			lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
 			if (C) {
 				KDRefreshCharacter.set(C, true);

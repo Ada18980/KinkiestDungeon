@@ -88,7 +88,8 @@ let KDStateBG = {
 	GenMap: "Logo",
 }
 
-let KDClipboardDisabled = window.location.host.includes('itch.zone');
+let KDClipboardDisabled = window.location.host.includes('itch.zone')
+	|| !["0", "false", null].includes(new URLSearchParams(window.location.search).get('noclipboard'));
 (async function() {
 	let queryOpts = { name: 'clipboard-read', allowWithoutGesture: false };
 	try {

@@ -14838,6 +14838,8 @@ KDExportAllLayers,Export All Layers
 KDResetAllLayers,Reset All Layers
 KDExportAllProps,Export All Props
 KDCopyLayer,Copy
+KDCopyMode_Layer,LAYER
+KDCopyMode_Item,ITEM
 KDPasteLayer,Paste
 KDNotSet,Not Set
 
