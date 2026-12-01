@@ -897,6 +897,9 @@ let KDPlayerEffects: Record<string, (target: any, damage: string, playerEffect: 
 				type: "SlowLevel",
 				aura: "#ff6767", auraSprite: "AuraSeal",
 				buffSprite: true,
+				events: [
+					{trigger: "tick", type: "ApplyHarmless", time: 2},
+				],
 			});
 		}, );
 		return {sfx: "Evil", effect: true};

@@ -4546,7 +4546,15 @@ const KDEventMapBuff: Record<string, Record<string, (e: KinkyDungeonEvent, buff:
 		},
 	},
 	"tick": {
-		
+		"ApplyHarmless": (e, _buff, entity, _data) => {
+			KDApplyBuffToEntity(entity, {
+				id: "Harmless",
+				type: "Harmless",
+				duration: e.time || 2,
+				power: 1,
+			});
+		},
+
 		"HypnosisStats": (e, buff, entity, data) => {
 			let power = Math.max(0, Math.min(1, buff.power * 0.01));
 

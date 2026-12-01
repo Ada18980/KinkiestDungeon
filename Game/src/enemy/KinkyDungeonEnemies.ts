@@ -5536,11 +5536,14 @@ function KinkyDungeonEnemyLoop(enemy: entity, player: any, delta: number, vision
 		|| enemy == KinkyDungeonLeashingEnemy()
 		|| enemy == KinkyDungeonJailGuard() || (KDEnemyHasFlag(enemy, "keys"));
 	if (KinkyDungeonJailGuard()) KinkyDungeonSetEnemyFlag(enemy, "keys", 100);
-	AIData.harmless = (KinkyDungeonPlayerDamage.damage <= enemy.Enemy.armor || !KinkyDungeonHasWill(0.1))
+	AIData.harmless = 
+			KinkyDungeonHasBuff(KinkyDungeonPlayerBuffs, "Harmless")
+			|| 
+		((KinkyDungeonPlayerDamage.damage <= enemy.Enemy.armor || !KinkyDungeonHasWill(0.1))
 		&& !KinkyDungeonFlags.has("PlayerCombat")
 		&& !KinkyDungeonCanTalk()
 		&& (!KinkyDungeonCanUseWeapon() || KinkyDungeonPlayerDamage?.unarmed)
-		&& KinkyDungeonSlowLevel > 1;
+		&& KinkyDungeonSlowLevel > 1);
 
 	AIData.directionOffset = enemy.Enemy.nonDirectional ? 0 : (enemy.flip ? Math.max(1, AIData.visionRadius - 2) : -Math.max(1, AIData.visionRadius - 2));
 
