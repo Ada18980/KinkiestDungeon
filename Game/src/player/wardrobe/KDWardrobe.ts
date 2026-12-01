@@ -3731,8 +3731,10 @@ function KDDrawColorPicker(id: string,
 		if (!KDToggles.HSL || KDToggles.SimpleColorPicker) {
 			DrawTextFitKD(TextGet("KDColorHex"),X + width/2, YY - 40, 300, KDBaseWhite, KDTextGray0, undefined, "center");
 			let TF = KDTextField("KDSelectedColor", X, YY - 20, width, 30);
-			if (TF.Created || KDSelectedModel != KDlastSelectedModel) {
+			TF.Element.kdCurrent = {targetFilters, currentLayerName, callback_textfield, updateFunc};
+			if (TF.Created) {
 				TF.Element.oninput = (_event: any) => {
+					let {targetFilters, currentLayerName, callback_textfield, updateFunc} = TF.Element.kdCurrent;
 					let value = ElementValue("KDSelectedColor");
 					let RegExp = /^#[0-9A-Fa-f]{6}$/i;
 		
@@ -3756,6 +3758,7 @@ function KDDrawColorPicker(id: string,
 								targetFilters[currentLayerName].green = g;
 								targetFilters[currentLayerName].blue = b;
 								targetFilters[currentLayerName].hue = -1;
+								if (updateFunc) updateFunc(targetFilters[currentLayerName]);
 							}
 						}
 					}

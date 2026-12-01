@@ -3211,65 +3211,17 @@ function KinkyDungeonRun() {
 
 		if (!KDClipboardDisabled)
 			DrawButtonKDEx("copyperks", (_bdata) => {
-				let txt = "";
-				for (let k of KinkyDungeonStatsChoice.keys()) {
-					if (!k.startsWith("arousal") && !k.endsWith("Mode")) txt += (txt ? "\n" : "") + k;
-				}
-				navigator.clipboard.writeText(txt);
+				navigator.clipboard.writeText(KDGetPerkListText("\n"));
 				return true;
 			}, true, 1850, 930, 140, 54, TextGet("KinkyDungeonCopyPerks"), KDBaseWhite, "");
-		else {
-			let CF = KDTextField("KDCopyPerks", 1700, 930, 280, 54, undefined, undefined, "10000");
-			if (CF.Created) {
-				CF.Element.oninput = (_event: InputEvent) => {
-					let text = ElementValue("KDCopyPerks");
-					try {
-						let list = text.split(/\||\\n|\n/);
-						let changed = 1;
-						let iter = 0;
-						while (changed > 0 && iter < 1000) {
-							changed = 0;
-							for (let l of list) {
-								let lp = l.replace('\r','');// List processed
-								// Find the perk that matches the name
-								for (let perk of Object.entries(KinkyDungeonStatsPresets)) {
-									if (perk[0] == lp && KDValidatePerk(perk[1])) {
-										KinkyDungeonStatsChoice.set(perk[0], true);
-										changed += 1;
-									}
-								}
-							}
-							iter += 1;
-						}
-					} catch (err) {
-						console.log("Invalid perks");
-					}
-
-				};
-			}
-		}
+		else
+			KDDrawCopyPerksField(1700, 930, 280, 54, true);
 
 		if (!KDClipboardDisabled)
 			DrawButtonKDEx("pasteperks", (_bdata) => {
 				navigator.clipboard.readText()
 					.then(text => {
-						let list = text.split('\n');
-						let changed = 1;
-						let iter = 0;
-						while (changed > 0 && iter < 1000) {
-							changed = 0;
-							for (let l of list) {
-								let lp = l.replace('\r','');// List processed
-								// Find the perk that matches the name
-								for (let perk of Object.entries(KinkyDungeonStatsPresets)) {
-									if (perk[0] == lp && KDValidatePerk(perk[1])) {
-										KinkyDungeonStatsChoice.set(perk[0], true);
-										changed += 1;
-									}
-								}
-							}
-							iter += 1;
-						}
+						KDImportPerkList(text);
 					})
 					.catch(err => {
 						console.error('Failed to read clipboard contents: ', err);

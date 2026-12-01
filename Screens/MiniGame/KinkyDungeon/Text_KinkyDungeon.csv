@@ -913,7 +913,7 @@ KinkyDungeonStatDescUnidentifiedWear,"Enchanted (and cursed) wearables and weapo
 KDUnidentified,"Unknown "
 
 KinkyDungeonCopyPerks,Copy (clipboard)
-KinkyDungeonPastePerks,Paste (clipboard)
+KinkyDungeonPastePerks,Import (clipboard)
 
 
 KDConductionDamageTaken,DAMAGEDEALT electric damage conducts to you!!!

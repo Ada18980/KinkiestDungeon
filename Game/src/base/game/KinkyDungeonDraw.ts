@@ -2438,16 +2438,8 @@ function KinkyDungeonDrawGame() {
 					navigator.clipboard.writeText(txt);
 					return true;
 				}, true, 1400, 930, 200, 54, TextGet("KinkyDungeonCopyPerks"), KDBaseWhite, "");
-			else {
-				let CF = KDTextField("KDCopyPerks", 1400, 930, 200, 54, undefined, undefined, "10000");
-				if (CF.Created) {
-					let txt = "";
-					for (let k of KinkyDungeonStatsChoice.keys()) {
-						if (!k.startsWith("arousal") && !k.endsWith("Mode")) txt += (txt ? "|" : "") + k;
-					}
-					ElementValue("KDCopyPerks", txt);
-				}
-			}
+			else
+				KDDrawCopyPerksField(1400, 930, 200, 54, KDDebugPerks);
 		} else if (KDCustomDrawState[KinkyDungeonDrawState]) {
 			KDCustomDrawState[KinkyDungeonDrawState]();
 		}

@@ -674,6 +674,57 @@ function KDSolvePerkRules(rules: String, validperks: string[]): number{
 	return result;
 }
 
+function KDGetPerkListText(separator: string = "|"): string {
+	let txt = "";
+	for (let k of KinkyDungeonStatsChoice.keys()) {
+		if (KinkyDungeonStatsChoice.get(k) && KinkyDungeonStatsPresets[k]) txt += (txt ? separator : "") + k;
+	}
+	return txt;
+}
+
+function KDImportPerkList(text: string) {
+	let list = text.split(/\||\\n|\n/).map((l) => l.replace('\r', '').trim()).filter((l) => KinkyDungeonStatsPresets[l]);
+	if (list.length == 0) return;
+	for (let k of Array.from(KinkyDungeonStatsChoice.keys())) {
+		if (KinkyDungeonStatsPresets[k]) KinkyDungeonStatsChoice.delete(k);
+	}
+	let changed = true;
+	let iter = 0;
+	while (changed && iter < 1000) {
+		changed = false;
+		for (let lp of list) {
+			if (KinkyDungeonStatsPresets[lp] && !KinkyDungeonStatsChoice.get(lp)
+				&& (!KinkyDungeonStatsPresets[lp].locked || KDUnlockedPerks.includes(lp))
+				&& KDCanPickPerk(lp)) {
+				KinkyDungeonStatsChoice.set(lp, true);
+				changed = true;
+			}
+		}
+		iter += 1;
+	}
+	localStorage.setItem('KinkyDungeonStatsChoice' + KinkyDungeonPerksConfig, JSON.stringify(Array.from(KinkyDungeonStatsChoice.keys())));
+}
+
+function KDDrawCopyPerksField(x: number, y: number, w: number, h: number, editable: boolean) {
+	let CF = KDTextField("KDCopyPerks", x, y, w, h, undefined, undefined, "10000");
+	CF.Element.readOnly = !editable;
+	if (CF.Created) {
+		ElementValue("KDCopyPerks", KDGetPerkListText());
+		CF.Element.addEventListener("focus", () => {
+			ElementValue("KDCopyPerks", KDGetPerkListText());
+		});
+		KDAddSelectionBehavior(CF.Element);
+		CF.Element.oninput = (event: InputEvent) => {
+			if (!CF.Element.readOnly && (event.inputType == "insertFromPaste" || event.data?.includes("|")))
+				KDImportPerkList(ElementValue("KDCopyPerks"));
+		};
+		CF.Element.onchange = () => {
+			if (!CF.Element.readOnly)
+				KDImportPerkList(ElementValue("KDCopyPerks"));
+		};
+	}
+}
+
 /**
  * General validation for a perk
  * @param stat
@@ -1197,11 +1248,7 @@ function KinkyDungeonDrawPerks(NonSelectable: boolean): boolean {
 							localStorage.setItem('KinkyDungeonStatsChoice' + KinkyDungeonPerksConfig, JSON.stringify(Array.from(KinkyDungeonStatsChoice.keys())));
 						}
 						if (KDClipboardDisabled) {
-							let txt = "";
-							for (let k of KinkyDungeonStatsChoice.keys()) {
-								if (!k.startsWith("arousal") && !k.endsWith("Mode")) txt += (txt ? "|" : "") + k;
-							}
-							ElementValue("KDCopyPerks", txt);
+							ElementValue("KDCopyPerks", KDGetPerkListText());
 						}
 						return true;
 					}, !NonSelectable && (KinkyDungeonState == "Stats" || (KinkyDungeonDrawState == "Perks2" && KDDebugPerks)), XX, YY, KDPerksButtonWidth, KDPerksButtonHeight,
