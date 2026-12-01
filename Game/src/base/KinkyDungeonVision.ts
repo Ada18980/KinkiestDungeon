@@ -441,35 +441,43 @@ function KinkyDungeonMakeVisionMap(width: number, height: number, Viewports: any
 	if (visionAdjustTotal > 0 && delta > 0) {
 		let avg = visionAdjustPoints / visionAdjustTotal;
 		KDGameData.visionBlind = 0;
-		if (KDGameData.visionAdjust - delta * flags.visionAdjustMult > Math.max(-1, avg))
-			KDGameData.visionAdjust -= delta * flags.visionAdjustMult;
-		else if (KDGameData.visionAdjust + delta * flags.visionAdjustMult < Math.min(1, avg)) {
-			KDGameData.visionAdjust += delta * flags.visionAdjustMult;
-			if (avg > 0.1) {
-				if (KDGameData.visionBlind == 0) {
-					KinkyDungeonUpdateLightGrid = true;
-				}
-				let amnt = 0.2*Math.max(0, (avg - KDGameData.visionAdjust) * KinkyDungeonMultiplicativeStat(KinkyDungeonGetBuffedStat(KinkyDungeonPlayerBuffs, "blindResist")));
-				if (avg - KDGameData.visionAdjustBlind > 0.3 &&
-					!(KDGameData.visionBlind > amnt)
-				) {
-					KDGameData.visionBlind = amnt;
-					if (KDGameData.visionBlind > 0.04)
-						KinkyDungeonSendTextMessage(4, TextGet("KDVisionBlind"), KDBaseWhite, 1, false, true, undefined, "Ambient");
-				}
+
+		if (KinkyDungeonStatsChoice.get("HDR")) {
+			KDGameData.visionAdjustBlind = 0;
+			KDGameData.visionAdjust = 0;
+			 
+		} else {
+			// The game simulates eyes adjusting to darkness
+			if (KDGameData.visionAdjust - delta * flags.visionAdjustMult > Math.max(-1, avg))
+				KDGameData.visionAdjust -= delta * flags.visionAdjustMult;
+			else if (KDGameData.visionAdjust + delta * flags.visionAdjustMult < Math.min(1, avg)) {
+				KDGameData.visionAdjust += delta * flags.visionAdjustMult;
+				if (avg > 0.1) {
+					if (KDGameData.visionBlind == 0) {
+						KinkyDungeonUpdateLightGrid = true;
+					}
+					let amnt = 0.2*Math.max(0, (avg - KDGameData.visionAdjust) * KinkyDungeonMultiplicativeStat(KinkyDungeonGetBuffedStat(KinkyDungeonPlayerBuffs, "blindResist")));
+					if (avg - KDGameData.visionAdjustBlind > 0.3 &&
+						!(KDGameData.visionBlind > amnt)
+					) {
+						KDGameData.visionBlind = amnt;
+						if (KDGameData.visionBlind > 0.04)
+							KinkyDungeonSendTextMessage(4, TextGet("KDVisionBlind"), 
+							KDBaseWhite, 3, false, false, 
+							undefined, "Ambient");
+					}
 
 
+				}
 			}
+
+			if (delta == 1) {
+				KDGameData.visionAdjustBlind = ((KDGameData.visionAdjustBlind || 0) + KDGameData.visionAdjust * 9)/10;
+			}
+			if (Math.abs(KDGameData.visionAdjust - avg) < delta * flags.visionAdjustMult * 1.1) KDGameData.visionAdjust = avg;
+			if (KDGameData.visionAdjust > 1) KDGameData.visionAdjust = 1;
+			else if (KDGameData.visionAdjust < -1) KDGameData.visionAdjust = -1;
 		}
-
-		if (delta == 1) {
-			KDGameData.visionAdjustBlind = ((KDGameData.visionAdjustBlind || 0) + KDGameData.visionAdjust * 9)/10;
-		}
-		if (Math.abs(KDGameData.visionAdjust - avg) < delta * flags.visionAdjustMult * 1.1) KDGameData.visionAdjust = avg;
-		if (KDGameData.visionAdjust > 1) KDGameData.visionAdjust = 1;
-		else if (KDGameData.visionAdjust < -1) KDGameData.visionAdjust = -1;
-
-
 	}
 
 

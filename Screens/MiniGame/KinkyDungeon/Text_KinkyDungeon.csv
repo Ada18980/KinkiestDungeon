@@ -796,6 +796,8 @@ KinkyDungeonStatNightOwl,"Night Owl"
 KinkyDungeonStatDescNightOwl,"Your vision in dark areas is improved."
 KinkyDungeonStatNightBlindness,"Fear of the Dark"
 KinkyDungeonStatDescNightBlindness,"Your vision in dark areas is reduced."
+KinkyDungeonStatHDR,"Advanced Optics"
+KinkyDungeonStatDescHDR,"Your vision is always fully adjusted to darkness, and does not get blinded when exposed to sudden light."
 
 KinkyDungeonStatMutualDarkness,"Mutually Assured Darkness"
 KinkyDungeonStatDescMutualDarkness,"Darkness is twice as effective in hiding from enemies, but your night vision is also reduced."

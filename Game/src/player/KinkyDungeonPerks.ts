@@ -480,6 +480,7 @@ let KinkyDungeonStatsPresets: Record<string, KDPerk> = {
 	//"MutualDarkness": {category: "Senses", id: "NightOwl", cost: 2, block: ["NightBlindness", "NightOwl"]},
 	"Stalker": {category: "Senses", id: "Stalker", cost: 2,},
 	"NightBlindness": {category: "Senses", id: "NightBlindness", cost: -1, block: ["NightOwl", "MutualDarkness"]},
+	"HDR": {category: "Senses", id: "HDR", cost: 0.5},
 	"Nearsighted": {category: "Senses", id: "Nearsighted", cost: -1.5, block: ["ArchersEye"]},
 	"KeenHearing": {category: "Senses", id: "KeenHearing", cost: 1},
 	"ArchersEye": {category: "Senses", id: "ArchersEye", cost: 1, block: ["Nearsighted"]},

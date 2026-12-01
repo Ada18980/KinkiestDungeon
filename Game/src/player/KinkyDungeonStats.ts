@@ -370,8 +370,10 @@ function KinkyDungeonGetVisionRadius(entity?: entity) {
 			blindRadius: KDGameData.visionBlind || 0,
 		};
 		data.blindMult *= 1/ (KDSensesTrainingBoost(entity));
-		if (KinkyDungeonStatsChoice.get("NightBlindness") && KinkyDungeonBrightnessGet(KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y) < KDShadowThreshold) {
-			data.min = Math.min(data.min, KDGameData.visionAdjust < -0.1 ? 1.5 : 0.5);
+		if (KinkyDungeonStatsChoice.get("NightBlindness")
+			&& KinkyDungeonBrightnessGet(KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y) < KDShadowThreshold) {
+			data.min = Math.min(data.min, 
+				(KDGameData.visionAdjust < -0.1 || KinkyDungeonStatsChoice.get("HDR")) ? 1.5 : 0.5);
 		}
 		KinkyDungeonSendEvent("calcVision", data);
 		if (data.blindRadius > 0) {
