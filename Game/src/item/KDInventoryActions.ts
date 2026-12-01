@@ -647,6 +647,8 @@ let KDInventoryAction: Record<string, KDInventoryActionDef> = {
 			let weaponCurses = item?.type == Weapon ? KDGetRemovableWeaponCurses(player, KDGameData.CurseLevel, item.name) : [];
 			if (weaponCurses.length > 0) {
 				for (let buff of weaponCurses) {
+					if (!buff.data) buff.data = {};
+					buff.data.purified = true;
 					KinkyDungeonExpireBuff(player, buff.id);
 				}
 			}

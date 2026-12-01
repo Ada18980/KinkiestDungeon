@@ -4028,7 +4028,7 @@ const KDEventMapBuff: Record<string, Record<string, (e: KinkyDungeonEvent, buff:
 	},
 	"expireBuff": {
 		"DollMirrorCurse": (_e, buff, entity, data) => {
-			if (buff.id == data.buff && entity.player) {
+			if (buff == data.buff && entity.player && !buff.data?.purified) {
 				let weapon = KinkyDungeonInventoryGet(buff.data?.weaponname);
 				if (weapon) {
 					if (KinkyDungeonPlayerWeapon == weapon.name) {
