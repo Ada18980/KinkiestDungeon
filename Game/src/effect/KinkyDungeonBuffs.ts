@@ -372,13 +372,18 @@ function KinkyDungeonGetMaxBuffedStat(list: Record<string, KDBuff>, Stat: string
  * @param entity
  * @param key
  */
+interface KDExpireBuffEventData {
+	entity: entity,
+	buff: KDBuff,
+}
+
 function KinkyDungeonExpireBuff(entity: entity, key: string): void {
 	let list = null;
 	if (entity == KinkyDungeonPlayerEntity)
 		list = KinkyDungeonPlayerBuffs;
 	else if (entity.buffs) list = entity.buffs;
 	if (list && list[key]) {
-		let data = {
+		let data: KDExpireBuffEventData = {
 			entity: entity,
 			buff: list[key],
 		};

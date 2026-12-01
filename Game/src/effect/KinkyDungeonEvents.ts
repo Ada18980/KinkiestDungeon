@@ -4027,7 +4027,7 @@ const KDEventMapBuff: Record<string, Record<string, (e: KinkyDungeonEvent, buff:
 		},
 	},
 	"expireBuff": {
-		"DollMirrorCurse": (_e, buff, entity, data) => {
+		"DollMirrorCurse": (_e, buff, entity, data: KDExpireBuffEventData) => {
 			if (buff == data.buff && entity.player && !buff.data?.purified) {
 				let weapon = KinkyDungeonInventoryGet(buff.data?.weaponname);
 				if (weapon) {
@@ -4041,7 +4041,7 @@ const KDEventMapBuff: Record<string, Record<string, (e: KinkyDungeonEvent, buff:
 				}	
 			}
 		},
-		"poisonSleep": (_e, buff, entity, data) => {
+		"poisonSleep": (_e, buff, entity, data: KDExpireBuffEventData) => {
 			if (buff != data.buff || KDIsImmuneToDrugs(entity)) return;
 			//if (KDIsImmuneToSleep(entity)) return;
 			if (entity.player) {
@@ -4051,7 +4051,7 @@ const KDEventMapBuff: Record<string, Record<string, (e: KinkyDungeonEvent, buff:
 					Math.round(12 * KinkyDungeonMultiplicativeStat(KDEntityBuffedStat(KinkyDungeonPlayerEntity, "poisonDamageResist"))));
 			}
 		},
-		"TeleportHostUnlessStunned": (_e, buff, entity, data) => {
+		"TeleportHostUnlessStunned": (_e, buff, entity, data: KDExpireBuffEventData) => {
 			if (buff == data.buff && buff.data?.x && buff.data?.y && !KinkyDungeonIsDisabled(entity)) {
 				if (KinkyDungeonMovableTilesEnemy.includes(KinkyDungeonMapGet(buff.data.x, buff.data.y))
 					&& !KinkyDungeonEntityAt(buff.data.x, buff.data.y)
@@ -4062,7 +4062,7 @@ const KDEventMapBuff: Record<string, Record<string, (e: KinkyDungeonEvent, buff:
 					}
 			}
 		},
-		"ChaoticOverflow": (e, buff, _entity, data) => {
+		"ChaoticOverflow": (e, buff, _entity, data: KDExpireBuffEventData) => {
 			if (buff == data.buff) {
 				let restraintToAdd = KinkyDungeonGetRestraint({ tags: ["crystalRestraints", "crystalRestraintsHeavy"] }, KDGetEffLevel() + 10, KDCurrIndex(),
 					true, "Gold", false, false, false);
