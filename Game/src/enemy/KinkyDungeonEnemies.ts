@@ -5485,6 +5485,13 @@ function KDGetEnemyPlayLine(enemy: entity): string {
 function KDEnemyCanTalk(enemy: entity): boolean {
 	return enemy?.Enemy && !enemy.Enemy.tags?.gagged && (enemy.Enemy.tags.jailer || enemy.Enemy.tags.jail || KDGetEnemyPlayLine(enemy)) && !(enemy.silence > 0);
 }
+/**
+ * @param enemy
+ */
+function KDEnemyCanEat(enemy: entity): boolean {
+	return enemy?.Enemy && !enemy.Enemy.tags?.gagged
+		&& (enemy.Enemy.tags.jailer || enemy.Enemy.tags.jail || KDGetEnemyPlayLine(enemy)) && !(enemy.silence > 2);
+}
 
 let AIData: KDAIData = {};
 

@@ -483,6 +483,13 @@ function KinkyDungeonCanDrink(byEnemy?: boolean, strict?: boolean): boolean {
 	if (KDGroupBlocked("ItemMouth", byEnemy)) return false;
 	return KinkyDungeonCanTalk(!strict);
 }
+function KinkyDungeonCanEat(byEnemy?: boolean): boolean {
+	for (let inv of KinkyDungeonAllRestraint()) {
+		if (KDRestraint(inv).allowEat) return true;
+	}
+	if (KDGroupBlocked("ItemMouth", byEnemy)) return false;
+	return KinkyDungeonCanTalk(false);
+}
 
 function KinkyDungeonAttemptConsumable(Name: any, Quantity: number, target: entity = null, tx: number = 0, ty: number = 0): boolean {
 	if (KDGameData.SleepTurns > 0 || KDGameData.SlowMoveTurns > 0) return false;

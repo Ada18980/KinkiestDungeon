@@ -598,6 +598,8 @@ interface KDRestraintPropsBase {
 	potionCollar?: boolean,
 	/** Always allows potions while this restraint is on */
 	allowPotions?: boolean,
+	/** Always allows baked goods while this restraint is on */
+	allowEat?: boolean,
 	/** Allows the user to walk across slime */
 	slimeWalk?: boolean,
 	/** Allows the user to walk across soap */

@@ -9,6 +9,8 @@ let KDBasicPotionFields = {
 		return KDAttemptPotion(inv, quantity, user, target, tx, ty);}
 }
 
+
+
 interface PotionEffect {
 	playerEffect: (inv: item, quantity: number, user: entity, target: entity, tx: number, ty: number) => ItemEffectResult,
 	entityEffect: (inv: item, quantity: number, user: entity, target: entity, tx: number, ty: number) => ItemEffectResult,

@@ -109,6 +109,9 @@
         "Game/src/player/KinkyDungeonDressList.ts",
         "Game/src/item/KinkyDungeonConsumables.ts",
         "Game/src/item/KinkyDungeonConsumablesList.ts",
+        
+        "Game/src/item/KDBakery.ts",
+        "Game/src/item/KDBakeryList.ts",
         "Game/src/item/KDPotions.ts",
         "Game/src/item/KDPotionsList.ts",
         "Game/src/item/AlternateInventory.ts",

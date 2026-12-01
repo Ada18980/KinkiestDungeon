@@ -553,7 +553,7 @@ KinkyDungeonStatDesc56,"Switching spells and casting from spellbook does not tak
 KinkyDungeonStat57,"Disorganized"
 KinkyDungeonStatDesc57,"Switching weapons, learning/choosing spells, and casting from spellbook takes 3 turns."
 KinkyDungeonStatSavourTheTaste,"Savour the Taste"
-KinkyDungeonStatDescSavourTheTaste,"Drinking a potion takes 2 turns"
+KinkyDungeonStatDescSavourTheTaste,"Drinking a potion and eating food takes 2 turns"
 
 KinkyDungeonStatMagicHands,"Magic Hands"
 KinkyDungeonStatDescMagicHands,"Enemies can add restraints underneath existing restraints."
@@ -29633,9 +29633,17 @@ KDChaoticOverflow_End,"Chaotic energy overtakes you, crystallizing into physical
 
 ItemPickupDivineTear,"You find a shimmering macaron."
 KinkyDungeonInventoryItemDivineTear,Heavenly Crunch Macaron
-KinkyDungeonInventoryItemDivineTearUse,"You feel holy energy neutralizing the cursed magic permanently."
+KinkyDungeonInventoryItemDivineTearUse,"You feel pure energy neutralizing the cursed magic permanently."
 KinkyDungeonInventoryItemDivineTearDesc,"Some say it comes from a bakery in heaven itself. Others say it is simply made from lab-grade materials, and actually tastes awful."
-KinkyDungeonInventoryItemDivineTearDesc2,"Purifies and unlocks a cursed item and/or removes all curses from one currently worn item of your choice."
+KinkyDungeonInventoryItemDivineTearDesc2,"A vital ingredient in the most common purification ritual, to purify and remove curses from a cursed item whether worn or in inventory."
+
+
+ItemPickupUnhypnoCookie,"You find an incredibly bitter cookie."
+KinkyDungeonInventoryItemUnhypnoCookie,Worldly Snickerdoodle
+KinkyDungeonInventoryItemUnhypnoCookieUse,"The cookie's distinctive tang snaps you back to reality."
+KinkyDungeonInventoryItemUnhypnoCookieDesc,"An incredibly tangy baked good with a rare ingredient used as an antidote to mind-altering effects."
+KinkyDungeonInventoryItemUnhypnoCookieDesc2,"Reduces all forms of hypnosis and conditioning by 50. Cannot consume if fully gagged."
+
 
 rCommercePortal,"Congratulations! Your continued patronage has earned you|one (1) round trip to the nearest affiliated shop!|Simply step into the portal to continue...|(the Goddess is not responsible for any mishaps or fraud pertaining to the use of this portal)"
 rCommercePortalGo,"(You step through the portal. An unperturbed shopkeeper greets you.)|Another visitor? Oh, it's just you~"
@@ -34051,6 +34059,8 @@ KDInvalidTarget_Strength,Target must have muscles.
 KDInvalidTarget_Humanity,Target must be a doll.
 KDInvalidTarget_Gagged,Target must not be gagged.
 KDInvalidTargetSelf_Gagged,You must not be gagged.
+KDInvalidTarget_FullGagged,Target must not be fully gagged.
+KDInvalidTargetSelf_FullGagged,You must not be fully gagged.
 KDUseTarget_Strength,${Target} gains immense physical strength!
 KDUseTarget_Humanity,${Target} becomes flesh-and-blood!
 KDUseSelf_Strength,You gain immense physical strength!
