@@ -4556,7 +4556,7 @@ function KDDrawExtraItemInfo(item: itemPreviewEntry, xOffset: number, yOffset: n
 	if (KDRestraint(item.item)?.gag)
 		DrawTextKD(TextGet("KDGagDesc", {
 			FRACTION: Math.round(KDRestraint(item.item)?.gag * 100 * KDGagReductionMult(player)),
-			}) + (KDGagReductionMult(player) < 1 ? TextGet("KDRestraintDescBaseTag", {
+			}) + (KDGagReductionMult(player) < 1 ? TextGet("KDRestraintDescBaseTagNum", {
 				FRACTIONORIG: Math.round(KDRestraint(item.item)?.gag * 100),
 			}): ""),
 			xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale*(1-1.0/3.35), 

@@ -2198,8 +2198,9 @@ KinkyDungeonAngelUnlock,"(The angel looks puzzled and unlocks your divine restra
 
 KDGenericAttack,attack
 KDRestraintDescBaseTag," (${FRACTIONORIG}% base)"
+KDRestraintDescBaseTagNum," (${FRACTIONORIG} base)"
 KDCorsetDesc,Reduces max SP by ${FRACTION}%
-KDGagDesc,Gag strength: ${FRACTION}%
+KDGagDesc,Gag power: ${FRACTION}
 KDDeafDesc,Deaf level: ${FRACTION}%
 KDBlindDesc,Blind level: ${FRACTION}%
 
