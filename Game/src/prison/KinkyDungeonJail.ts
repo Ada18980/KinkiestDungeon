@@ -344,6 +344,7 @@ function KinkyDungeonStartChase(enemy: entity, Type: string, faction?: string, f
 			if ((KDHostile(e, undefined)
 				|| (KDSevereTypes.includes(Type)
 					&& (e == enemy
+						|| (faction ? faction : KDGetFaction(enemy)) == KDGetFaction(e)
 						|| (KDFactionAllied(faction ? faction : KDGetFaction(enemy),
 							e, undefined,
 							-KDOpinionRepMod(e, KDPlayer())) // We lower the strength of faction alliances based on opinion
