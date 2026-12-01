@@ -4530,58 +4530,72 @@ function KDGetDescOffset(item: itemPreviewEntry) {
 	return ((item.item?.type == Weapon) ? 10 : 0);
 }
 
+interface KDExtraItemInfoEntry {
+	condition: (item: itemPreviewEntry, player: entity) => boolean,
+	text?: (item: itemPreviewEntry, player: entity) => string,
+
+	draw?: (item: itemPreviewEntry, x: number, y: number, player: entity) => number,
+
+	color?: string,
+	backColor?: string,
+}
+
+/** Drawn bottom-up in order */
+let KDExtraItemInfo: KDExtraItemInfoEntry[] = [
+	{
+		condition: (item) => !!(KDItem(item.item) as any)?.nostack,
+		text: (item) => TextGet("KDWeaponNoStackDesc", {
+			BuffType: TextGet("KDWeaponNoStack_" + (KDItem(item.item) as any).nostack),
+		}),
+	},
+	{
+		condition: (item) => !!KDRestraint(item.item)?.corset,
+		text: (item, player) => TextGet("KDCorsetDesc", {
+			FRACTION: Math.round(KDRestraint(item.item)?.corset * 100 * KDCorsetSPReductionMult(player)),
+		}) + (KDCorsetSPReductionMult(player) < 1 ? TextGet("KDRestraintDescBaseTag", {
+			FRACTIONORIG: Math.round(KDRestraint(item.item)?.corset * 100),
+		}) : ""),
+	},
+	{
+		condition: (item) => !!KDRestraint(item.item)?.gag,
+		text: (item, player) => TextGet("KDGagDesc", {
+			FRACTION: Math.round(KDRestraint(item.item)?.gag * 100 * KDGagReductionMult(player)),
+		}) + (KDGagReductionMult(player) < 1 ? TextGet("KDRestraintDescBaseTagNum", {
+			FRACTIONORIG: Math.round(KDRestraint(item.item)?.gag * 100),
+		}) : ""),
+	},
+	{
+		condition: (item) => !!KDRestraint(item.item)?.deaf,
+		text: (item) => TextGet("KDDeafDesc", {
+			FRACTION: Math.round(KDRestraint(item.item)?.deaf * 10),
+		}),
+	},
+	{
+		condition: (item) => !!KDRestraint(item.item)?.blindfold,
+		text: (item, player) => TextGet("KDBlindDesc", {
+			FRACTION: Math.round(KDRestraint(item.item)?.blindfold * 10 / (KDSensesTrainingBoost(player, false))),
+		}) + (KDSensesTrainingBoost(player) > 1 ? TextGet("KDRestraintDescBaseTag", {
+			FRACTIONORIG: Math.round(KDRestraint(item.item)?.blindfold * 10),
+		}) : ""),
+	},
+];
+
 function KDDrawExtraItemInfo(item: itemPreviewEntry, xOffset: number, yOffset: number, player: entity) {
 	let yy = 0;
-	
-	//@ts-ignore
-	if (KDItem(item.item)?.nostack)
-		DrawTextKD(TextGet("KDWeaponNoStackDesc", {
-	        //@ts-ignore
-			BuffType: TextGet("KDWeaponNoStack_" + KDItem(item.item).nostack),
-			}),
-			xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale*(1-1.0/3.35), 
-			yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + 435 + (20 * yy--),
-			KDBookText, KDTextTan, 22,
-			 undefined, 130);
-	if (KDRestraint(item.item)?.corset)
-		DrawTextKD(TextGet("KDCorsetDesc", {
-			FRACTION: Math.round(KDRestraint(item.item)?.corset * 100 * KDCorsetSPReductionMult(player)),
-			}) + (KDCorsetSPReductionMult(player) < 1 ? TextGet("KDRestraintDescBaseTag", {
-				FRACTIONORIG: Math.round(KDRestraint(item.item)?.corset * 100),
-			}): ""),
-			xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale*(1-1.0/3.35), 
-			yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + 435 + (20 * yy--),
-			KDBookText, KDTextTan, 22,
-			 undefined, 130);
-	if (KDRestraint(item.item)?.gag)
-		DrawTextKD(TextGet("KDGagDesc", {
-			FRACTION: Math.round(KDRestraint(item.item)?.gag * 100 * KDGagReductionMult(player)),
-			}) + (KDGagReductionMult(player) < 1 ? TextGet("KDRestraintDescBaseTagNum", {
-				FRACTIONORIG: Math.round(KDRestraint(item.item)?.gag * 100),
-			}): ""),
-			xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale*(1-1.0/3.35), 
-			yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + 435 + (20 * yy--),
-			KDBookText, KDTextTan, 22,
-			 undefined, 130);
-	if (KDRestraint(item.item)?.deaf)
-		DrawTextKD(TextGet("KDDeafDesc", {
-			FRACTION: Math.round(KDRestraint(item.item)?.deaf * 10),
-			}),
-			xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale*(1-1.0/3.35), 
-			yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + 435 + (20 * yy--),
-			KDBookText, KDTextTan, 22,
-			 undefined, 130);
-	if (KDRestraint(item.item)?.blindfold)
-		DrawTextKD(TextGet("KDBlindDesc", {
-			FRACTION: Math.round(KDRestraint(item.item)?.blindfold * 10 / (KDSensesTrainingBoost(player, false))),
-			}) + (KDSensesTrainingBoost(player) > 1 ? TextGet("KDRestraintDescBaseTag", {
-				FRACTIONORIG: Math.round(KDRestraint(item.item)?.blindfold * 10),
-			}): ""),
-			xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale*(1-1.0/3.35), 
-			yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + 435 + (20 * yy--),
-			KDBookText, KDTextTan, 22,
-			 undefined, 130);
-			
-	
+	let x = xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale*(1-1.0/3.35);
+	let yBase = yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + 435;
+	for (let entry of KDExtraItemInfo) {
+		if (!entry.condition(item, player)) continue;
+		let y = yBase + 20 * yy;
+		if (entry.draw) {
+			let lines = entry.draw(item, x, y, player);
+			yy -= lines != undefined ? lines : 1;
+		} else if (entry.text) {
+			DrawTextKD(entry.text(item, player), x, y,
+				entry.color || KDBookText, entry.backColor || KDTextTan, 22,
+				undefined, 130);
+			yy -= 1;
+		}
+	}
 }
 
