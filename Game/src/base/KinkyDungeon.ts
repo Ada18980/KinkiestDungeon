@@ -1698,6 +1698,7 @@ let mouseHoldTaken = "";
 function KinkyDungeonRun() {
 	
 	KinkyDungeonSFX_Frame = new Set();
+	KDPathGraphics.visible = false;
 
 	documentcache = new Map();
 	if (!mouseDown)

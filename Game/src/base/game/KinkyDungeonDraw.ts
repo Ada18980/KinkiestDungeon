@@ -1450,9 +1450,6 @@ function KinkyDungeonDrawGame() {
 					})
 				}
 
-				KDPathGraphics.visible = false;
-
-
 				// Draw targeting reticule
 				if (!KinkyDungeonMessageToggle && !KDIsAutoAction()
 					&& !(KinkyDungeonShowInventory && !KinkyDungeonTargetingSpell) && KinkyDungeonIsPlayer()
