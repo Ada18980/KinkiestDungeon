@@ -4124,7 +4124,7 @@ function DrawButtonKDEx (
 			NoBorder, FillColor,
 			FontSize, ShiftText, undefined,
 			options?.zIndex, options, name);
-	else if (hover && !CommonIsMobile) KDButtonHovering = 2;
+	else if (hover && !CommonIsMobile && !options?.noblockplayable) KDButtonHovering = 2;
 	KDButtonsCache[name] = params
 	if (hover && options?.onHover) options.onHover(params);
 	return MouseIn(Left,Top,Width,Height);

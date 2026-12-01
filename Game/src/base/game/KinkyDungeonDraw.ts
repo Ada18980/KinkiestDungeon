@@ -4226,10 +4226,14 @@ type ButtonOptions = {
 	bordercolor?: string,
 	fillcolor?: string,
 	highlightcolor?: string,
-	/** hovering in here counts as not being in playable area */
+	/** hovering in here counts as not being in playable area
+	 * DEPRECATED is the default behavior no
+	 */
 	nonplayable?: boolean,
 	/** Registers the button for clicks/hotkeys without drawing it */
 	invisible?: boolean,
+	/** Hovering this button does not block the playable area, use for tooltips that dont block the play area but desire a button (e.g. targeting? in future?)*/
+	noblockplayable?: boolean,
 	
 	/// Custom data passed to onHover callback
 	hoverData?:   any;
@@ -4363,7 +4367,7 @@ function DrawButtonVisTo (
 			LineWidth: 2,
 			zIndex: zIndex + 0.005,
 		});
-		KDButtonHovering = 2;
+		if (!options?.noblockplayable) KDButtonHovering = 2;
 	}
 
 	// Draw the text or image
@@ -6403,7 +6407,8 @@ function KDPointInPlayableArea(X: number, Y: number): boolean {
 }
 
 function KDMouseInPlayableArea(): boolean {
-	if (KDContextMenu && MouseIn(KDContextXX, KDContextYY, KDContextW, KDContextH)) return false;
+	if (KDContextMenu && MouseIn(KDContextXX, KDContextYY, KDContextW, KDContextH))
+		return false;
 
 	
 	return KDPointInPlayableArea(MouseX, MouseY)
