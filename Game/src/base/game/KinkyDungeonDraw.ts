@@ -7,6 +7,8 @@ let lastExtraTooltipCycleTimeAuto_ManualDelay = 30000;
 let KDGamePlayerZIndex = 4.5;
 let KDMenuPlayerZIndex = 4.5;
 
+let KDPlayerPortraitWidth = 500;
+
 let KDCenterPlayerOffset = 6;
 
 let KDFastPathWidth = 5;

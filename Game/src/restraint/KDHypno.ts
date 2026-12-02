@@ -126,6 +126,15 @@ function KDAddHypnoButton(buff: string, amount: number, textKey: string, textDat
         button.x = Math.round(Math.cos(angle) * length);
         button.y = Math.round(Math.sin(angle) * length);
     }
+
+    let isOnScreen: (button: HypnoButton) => boolean = (button) => {
+        let rx = KDPlayer().x - KinkyDungeonCamX + button.x;
+        let ry = KDPlayer().y - KinkyDungeonCamY + button.y;
+        return rx >= KDPlayerPortraitWidth/KinkyDungeonGridSizeDisplay && ry >= 0
+            && rx + button.width <= Math.floor(PIXIWidth/KinkyDungeonGridSizeDisplay)
+            && ry + button.height <= Math.floor(PIXIHeight/KinkyDungeonGridSizeDisplay);
+    }
+
     let button: HypnoButton = {
         x: x || 0,
         y: y || 0,
@@ -151,6 +160,7 @@ function KDAddHypnoButton(buff: string, amount: number, textKey: string, textDat
     if (!x && !y) {
         setPoint(button);
     }
+    
     // check for overlaps
     let ii = 0;
     while (ii++ < KDMaxHypnoButtonPlacementAttempts) {
@@ -161,13 +171,15 @@ function KDAddHypnoButton(buff: string, amount: number, textKey: string, textDat
                 || (hb.x-1) == button.x
             ) && hb.y == button.y
             )) {
-                setPoint(button)
+                setPoint(button);
             } else if (((
                 (button.x) == 0
                 || (button.x+1) == 0
             ) && button.y == 0
             )) {
-                setPoint(button)
+                setPoint(button);
+            } else if (!isOnScreen(button)) {
+                setPoint(button);
             }
         }
     }
@@ -178,6 +190,8 @@ function KDAddHypnoButton(buff: string, amount: number, textKey: string, textDat
     KDGameData.HypnoButtons.push(button);
     return button;
 }
+
+
 
 let KDMinHypnoButtonAlpha = 0.75;
 

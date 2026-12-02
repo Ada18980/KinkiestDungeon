@@ -1914,15 +1914,6 @@ function KinkyDungeonRun() {
 		canvasOffsetY = 0;
 		KinkyDungeonCanvas.width = 2000;
 		KinkyDungeonCanvas.height = 1000;
-	} else {
-
-		// @ts-ignore
-		KinkyDungeonGridWidthDisplay = 16;
-		KinkyDungeonGridHeightDisplay = 9;
-		canvasOffsetX = canvasOffsetX_ui;
-		canvasOffsetY = canvasOffsetY_ui;
-		KinkyDungeonCanvas.width = KinkyDungeonGridSizeDisplay * KinkyDungeonGridWidthDisplay;
-		KinkyDungeonCanvas.height = KinkyDungeonGridSizeDisplay * KinkyDungeonGridHeightDisplay;
 	}
 	// Check to see whether the player (outside of KD) needs a refresh
 	KinkyDungeonCheckPlayerRefresh();
