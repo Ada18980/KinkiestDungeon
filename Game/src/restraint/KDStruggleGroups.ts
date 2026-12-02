@@ -282,6 +282,52 @@ let KDStruggleButtons: Record<string, (data: KDStruggleButtonData, i: number, qu
 		return {i: i,
             image: "UseTool", allowed: allowed, type: "Pick"};
 	},
+	CommandWord: (data, i, query, target, entity) => {
+		let {sg, item} = {...data};
+		let spell = KDHasSpell("CommandWord") ? KinkyDungeonFindSpell("CommandWord", true)
+			: null;
+		let allowed = !!(spell && target?.player && item?.lock
+			&& KDMagicLocks.includes(item.lock)
+            && KDIsItemAccessible(item));
+		if (!query) return {i: i, allowed: false, type: "CommandWord"};
+		return {
+			i: 4, // repurpose i as priority
+			allowed: allowed,
+			type: "CommandWord",
+			image: KinkyDungeonRootDirectory + "InventoryAction/CommandWord.png",
+			text: spell ? TextGet("KinkyDungeonSpell" + spell.name) : undefined,
+			action: !allowed ? null : (_b) => {
+				KDSendInput("tryCastSpell", {
+					tx: KDPlayer().x, ty: KDPlayer().y,
+					spellname: spell.name, player: KDPlayer(),
+					lockGroup: sg.group, lockIndex: KDStruggleGroupLinkIndex[sg.group],
+				});
+				return true;
+			},
+		};
+	},
+    CommandWordGreater: (data, i, query, target, entity) => {
+		let {sg, item} = {...data};
+		let spell = KDHasSpell("CommandWordGreater") ?
+            KinkyDungeonFindSpell("CommandWordGreater", true) : null;
+		let allowed = !!(spell && target?.player && item?.lock
+			&& KDMagicLocks.includes(item.lock) && KDIsItemAccessible(item));
+		if (!query) return {i: i, allowed: false, type: "CommandWordGreater"};
+		return {
+			i: 4, // repurpose i as priority
+			allowed: allowed,
+			type: "CommandWordGreater",
+			image: KinkyDungeonRootDirectory + "Spells/CommandWordGreater.png",
+			text: spell ? TextGet("KinkyDungeonSpell" + spell.name) : undefined,
+			action: !allowed ? null : (_b) => {
+				KDSendInput("tryCastSpell", {
+					tx: KDPlayer().x, ty: KDPlayer().y,
+					spellname: spell.name, player: KDPlayer(),
+				});
+				return true;
+			},
+		};
+	},
 	ContextMenu: (data, i, query, target, entity) => {
         if (query) {
             return {
@@ -324,5 +370,5 @@ function KDGetStruggleButtons(data: KDStruggleButtonGetData) {
 }
 
 function KDGetStruggleContextMenu(item: item, sg: StruggleGroup, target: entity, entity: entity) {
-	return ["Struggle", "CurseInfo", "CurseUnlock", "CurseUnlock2", "Cut", "Remove", "Pick"];
+	return ["Struggle", "CurseInfo", "CurseUnlock", "CurseUnlock2", "Cut", "Remove", "Pick", "CommandWord", "CommandWordGreater"];
 }

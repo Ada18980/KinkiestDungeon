@@ -634,6 +634,18 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 				KinkyDungeonSendTextMessage(4, TextGet("KinkyDungeonPurpleLockRemove"), "#e7cf1a", 2);
 				KDChangeMana(spell.name, "spell", "cast", -KinkyDungeonGetManaCost(spell));
 				if (KDSoundEnabled()) AudioPlayInstantSoundKD(KinkyDungeonRootDirectory + "Audio/Magic.ogg");
+			} else if (data.lockGroup) {
+				let item = KinkyDungeonGetRestraintItem(data.lockGroup);
+				if (item && data.lockIndex) {
+					item = KDDynamicLinkList(item, true)[data.lockIndex];
+				}
+				if (item && KDMagicLocks.includes(item.lock) && KDIsItemAccessible(item)) {
+					KinkyDungeonLock(item, "");
+					KinkyDungeonSendTextMessage(4, TextGet("KinkyDungeonPurpleLockRemove"), "#e7cf1a", 2);
+					KDChangeMana(spell.name, "spell", "cast", -KinkyDungeonGetManaCost(spell));
+					if (KDSoundEnabled()) AudioPlayInstantSoundKD(KinkyDungeonRootDirectory + "Audio/Magic.ogg");
+					unlocking = true;
+				}
 			} else {
 				let items = KinkyDungeonPlayerGetRestraintsWithLocks(KDMagicLocks, true);
 				items = items.filter(i => KDIsItemAccessible(i));

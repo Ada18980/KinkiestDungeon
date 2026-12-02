@@ -1,4 +1,3 @@
-
 let KDUISmoothness = 6;
 
 let KDInteracting = false;
@@ -3986,29 +3985,6 @@ function KDDrawStruggleGroups() {
 				zIndex: 40,
 				alpha: 0.1,
 			});*/
-			if (KDToggles.StruggleBars && !mini && (item.struggleProgress > 0 || item.cutProgress > 0)) {
-				if (item.struggleProgress > 0)
-					FillRectKD(kdcanvas, kdpixisprites, "progress"+sg.group, {
-						Left: x + (sg.left ? (item.cutProgress ? 5 : 1) : 12) + 250*(item.cutProgress || 0),
-						Top: y + 37,
-						Width: Math.max(1, 250 * (item.struggleProgress) - (item.cutProgress ? 4 : 0)),
-						Height: 9,
-						Color: "#aaaaaa",
-						zIndex: 41,
-						alpha: 0.7,
-					});
-				if (item.cutProgress > 0)
-					FillRectKD(kdcanvas, kdpixisprites, "progresscut"+sg.group, {
-						Left: x + (sg.left ? 1 : 12),
-						Top: y + 37,
-						Width: 250 * item.cutProgress,
-						Height: 9,
-						Color: KDBaseRed,
-						zIndex: 42,
-						alpha: 0.7,
-					});
-			}
-
 
 
 
@@ -4283,8 +4259,10 @@ function KDDrawScrollableItemList(x: number, y: number, size: number, width: num
 
 			if (icon) {
 				KDDraw(container, kdpixisprites, "icon" + sg.name + icon + listItem.id, KinkyDungeonRootDirectory + `Locks/${icon}.png`,
-					list.x + visualIndex * size, list.y, size/2 - 10, 
-					size/2 - 10, undefined, {zIndex: zIndex + 1});
+					list.x + visualIndex * size + size/2, list.y + size/2, size/2 - 2, 
+					size/2 - 2, undefined, {zIndex: zIndex + 0.1,
+						filters: icon != "Blocked" ? [KDLockOutlineFilter] : null
+					});
 			}
 			if (surfaceItems.findIndex((it) => {
 				return it.id == listItem.id;
@@ -4293,6 +4271,35 @@ function KDDrawScrollableItemList(x: number, y: number, size: number, width: num
 					KinkyDungeonRootDirectory + `Locks/Blocked.png`,
 					list.x + visualIndex * size, list.y, size, 
 					size, undefined, {zIndex: zIndex + 2});
+			}
+
+			if (KDToggles.StruggleBars && (listItem.struggleProgress > 0 || listItem.cutProgress > 0)) {
+				let barPad = 4;
+				let barHeight = 6;
+				let barWidth = size - 2 * barPad;
+				let barX = list.x + visualIndex * size + barPad;
+				let barY = list.y + size - barPad - barHeight;
+				let cut = Math.min(1, listItem.cutProgress || 0);
+				if (listItem.struggleProgress > 0)
+					FillRectKD(container, kdpixisprites, "progress" + sg.name + listItem.id, {
+						Left: barX + barWidth * cut,
+						Top: barY,
+						Width: Math.max(1, barWidth * Math.min(1 - cut, listItem.struggleProgress)),
+						Height: barHeight,
+						Color: "#aaaaaa",
+						zIndex: zIndex + 3,
+						alpha: 0.85,
+					});
+				if (cut > 0)
+					FillRectKD(container, kdpixisprites, "progresscut" + sg.name + listItem.id, {
+						Left: barX,
+						Top: barY,
+						Width: barWidth * cut,
+						Height: barHeight,
+						Color: KDBaseRed,
+						zIndex: zIndex + 3.1,
+						alpha: 0.85,
+					});
 			}
 
 			let GroupText = (sg.name && item) ? (KDGetItemName(item)) : ( TextGet("KinkyDungeonGroup"+ sg.group)); // The name of the group to draw.
@@ -4402,3 +4409,6 @@ function KDToggleTooltip(toggle: string): HoverObject | undefined {
 	if (!desc || desc == key) return undefined;
 	return KDButtonTooltip(desc, PIXIWidth * 0.25, "right", undefined, true);
 }
+
+let KDLockOutlineFilter = new PIXI.filters.OutlineFilter(2, 0x111111, 0.1, 1, false);
+KDLockOutlineFilter.resolution = KDResolution;

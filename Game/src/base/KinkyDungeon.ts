@@ -1324,6 +1324,7 @@ function KinkyDungeonLoad(): void {
 		if (CommonIsMobile || document.activeElement?.type == "text" || document.activeElement?.type == "textarea") {
 			// Trigger mouse clicked
 			//MouseClicked = true;
+			let wasContextOpen = KDContextMenu;
 			if (KDDrawGameContextMenu[KDCurrentHoverButton?.contextMenu]) {
 				if (KDDrawGameContextMenu[KDCurrentHoverButton.contextMenu](false, MouseX, MouseY).length > 0) {
 					KDContextMenu = !KDContextMenu;
@@ -1337,13 +1338,14 @@ function KinkyDungeonLoad(): void {
 				KDContextX = MouseX;
 				KDContextY = MouseY;
 				KDContextStage = "";
-			} else {
+			} else if (!wasContextOpen) {
 				// @ts-ignore
 				KDNonContextActions(CommonIsMobile, document.activeElement?.type == "text" || document.activeElement?.type == "textarea");
 			}
 
 		} else {
 			event.preventDefault();
+			let wasContextOpen = KDContextMenu;
 			if (KDDrawGameContextMenu[KDCurrentHoverButton?.contextMenu]) {
 				if (KDDrawGameContextMenu[KDCurrentHoverButton.contextMenu](false, MouseX, MouseY).length > 0) {
 					KDContextMenu = !KDContextMenu;
@@ -1362,7 +1364,7 @@ function KinkyDungeonLoad(): void {
 				KDContextX = MouseX;
 				KDContextY = MouseY;
 				KDContextStage = "";
-			} else {
+			} else if (!wasContextOpen) {
 				cancel = KDNonContextActions(false, false);
 			}
 
@@ -7193,6 +7195,7 @@ window.addEventListener('touchend', function(event: TouchEvent) {
 	} else {
 		if (!HoldMoved && LastHoldTime > LongHoldThresh) {
 			if (KDMouseInPlayableArea()) {
+				let wasContextOpen = KDContextMenu;
 				if (KDContextMenu && KDCurrentHoverButton?.contextMenu) {
 					if (KDDrawGameContextMenu[KDCurrentHoverButton.contextMenu](false, MouseX, MouseY).length > 0) {
 						KDContextMenu = !KDContextMenu;
@@ -7206,7 +7209,7 @@ window.addEventListener('touchend', function(event: TouchEvent) {
 					KDContextX = MouseX;
 					KDContextY = MouseY;
 					KDContextStage = "";
-				} else {
+				} else if (!wasContextOpen) {
 					// @ts-ignore
 					KDNonContextActions(CommonIsMobile, document.activeElement?.type == "text" || document.activeElement?.type == "textarea");
 				}
