@@ -6,9 +6,6 @@ let KDBasicBakeryFields = {
 	onFailure: function (result: ItemEffectResult, inv: item, quantity: number, user: entity, target: entity, tx: number, ty: number): ItemEffectResult {
 		return result;},// no adverse effects from failure yet
 	canAttempt: function (inv: item, quantity: number, user: entity, target: entity, tx: number, ty: number): boolean {
-		if (KDConsumable(inv)?.itemEffect && KDItemEffects[KDConsumable(inv)?.itemEffect]?.canAttempt) {
-			return KDItemEffects[KDConsumable(inv)?.itemEffect]?.canAttempt(inv, quantity, user, target, tx, ty);
-		}
 		return KDCanAttemptBakedGood(inv, quantity, user, target, tx, ty);},
 	onAttempt: function (inv: item, quantity: number, user: entity, target: entity, tx: number, ty: number): ItemAttemptResult {
 		return KDAttemptBakedGood(inv, quantity, user, target, tx, ty);}
@@ -17,6 +14,7 @@ interface BakedGoodEffect {
 	playerEffect: (inv: item, quantity: number, user: entity, target: entity, tx: number, ty: number) => ItemEffectResult,
 	entityEffect: (inv: item, quantity: number, user: entity, target: entity, tx: number, ty: number) => ItemEffectResult,
 	tileEffect: (inv: item, quantity: number, user: entity, target: entity, tx: number, ty: number) => ItemEffectResult,
+    /** can override */
 	canAttempt?: (inv: item, quantity: number, user: entity, target: entity, tx: number, ty: number) => boolean,
 }
 function KDGetBakedGoodRange(item: item, itemEffect: string) {

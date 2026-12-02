@@ -11,17 +11,18 @@ let KinkyDungeonConsumables: Record<string, consumable> = {
 	"SmokeBomb" : {name: "SmokeBomb", noHands: true, rarity: 2, costMod: -1, shop: false, noConsumeOnUse: true, type: "targetspell", sfx: "FireSpell", spell: "SmokeBomb"},
 	"FlashBomb" : {name: "FlashBomb", noHands: true, rarity: 3, costMod: -1, shop: false, noConsumeOnUse: true, type: "targetspell", sfx: "FireSpell", spell: "FlashBomb"},
 	"Flashbang" : {name: "Flashbang", noHands: true, rarity: 4, costMod: -1, shop: false, noConsumeOnUse: true, type: "targetspell", sfx: "FireSpell", spell: "Flashbang"},
-	"PotionInvisibility" : {name: "PotionInvisibility", potion: true, itemEffect: "PotionDrink", contains: "Invisibility", pour: true, noConfirmDump: true, suspicious: 0, taste: 1,
+	"PotionInvisibility" : {name: "PotionInvisibility", potion: true, itemEffect: "PotionDrink", contains: "Invisibility", pour: true, noConfirmDump: true, taste: 1,
+		suspicious: -25,
 		rarity: 3, costMod: -1, shop: true, type: "target", gagFloor: 0.5, spell: "Invisibility", sfx: "PotionDrink"},
 
 	"PotionStrength" : {name: "PotionStrength", potion: true, itemEffect: "PotionDrink",
-		contains: "Strength", suspicious: 0, taste: 1,
+		contains: "Strength", suspicious: -25, taste: 1,
 		rarity: 2, shop: true, type: "target", gagFloor: 0.5, sfx: "PotionDrink"},
 
 
 		
 	"PotionHumanity" : {name: "PotionHumanity", potion: true, itemEffect: "PotionDrink",
-		contains: "Humanity", needMouth: true, suspicious: 0,
+		contains: "Humanity", needMouth: true, suspicious: -50,
 		rarity: 5, shop: false, type: "target", sfx: "PotionDrink"},
 
 

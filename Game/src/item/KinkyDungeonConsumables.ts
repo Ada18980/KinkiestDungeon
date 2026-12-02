@@ -929,6 +929,7 @@ function KDNPCRefusesConsumable(target: entity, consumable: consumable, user?: e
 			KDGetFaction(user), 
 			KDGetFaction(target)))) return false;
 	if (KDEntityBuffedStat(target, "Hypnosis") >= KDMaxHypnosis) return false;
+	if (KinkyDungeonIsDisabled(target)) return false;
 	let opinion = KDGetModifiedOpinionID(target.id, true, true, true);
 	if (consumable.obviouslyDetrimental && !(opinion >= 100)) return true;
 	if (consumable.suspicious != undefined && opinion <= consumable.suspicious) return true;

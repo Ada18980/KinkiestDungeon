@@ -25,7 +25,7 @@ let KDPotionTypes: Record<string, PotionEffect> = {
 			return {success: false, consumed: 0, time: 0, componentfailure: "", miscast: false,
 				affected: [],
 			};
-		}
+		},
 	},
 	Strength: {
 		playerEffect: (inv, quantity, user, target, tx, ty) => {
