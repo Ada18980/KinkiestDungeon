@@ -13531,11 +13531,11 @@ let KDEventMapGeneric: Record<string, Record<string, (e: string, data: any) => v
 				let index = KinkyDungeonSpells.findIndex((spell) => {
 					return spell.name == "SpeciesDoll";
 				});
-				if (index > 0) {
+				if (index >= 0) {
 					KinkyDungeonSpells.splice(index, 1);
 					KDRefreshSpellCache = true;
 				}
-				
+
 				KinkyDungeonSetFlag("SpeciesDollSpell", 0);
 			}
 		},

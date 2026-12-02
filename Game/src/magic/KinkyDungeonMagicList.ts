@@ -129,7 +129,7 @@ let KinkyDungeonLearnableSpells = [
 			"Sowing",
 			"OrgasmMana1", "EdgeMana1",
 		],
-		[
+		["SpeciesDoll", // unique
 			"BattleCrit", "BattleCost",
 			"RogueTraps", "RogueTraps2", "RogueStudy",
 			"ManaHarvesting",
