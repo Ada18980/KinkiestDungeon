@@ -1155,7 +1155,7 @@ Sub
 切换武器、学习/选择法术和从法术书中施放需要 3 个回合。
 - Savour the Taste
 细细品味
-- Drinking a potion takes 2 turns
+- Drinking a potion and eating food takes 2 turns
 喝一瓶药水需要 2 回合。
 
 - Magic Hands
@@ -1622,6 +1622,8 @@ Sub
 黑暗恐惧症
 - Your vision in dark areas is reduced.
 你在黑暗区域的视力将会降低。
+# - Adaptive Optics
+# - Your vision is always fully adjusted to darkness, and does not get blinded when exposed to sudden light.
 
 - Mutually Assured Darkness
 与暗同行
@@ -3682,7 +3684,7 @@ ${You}还没有找到本层的钥匙。
 你喝了意志力药水，感觉斗志昂扬。
 - A sweet potion, brimming with determination.
 充满坚定意志的甜蜜药水
-- Restores 25% willpower instantly. Can be used while gagged.
+- Restores 25% willpower instantly. Can be used while gagged.\n\nCan be used on others.
 立刻回复 25% 意志力，可以在佩戴口塞的情况下使用。
 - Frigid Potion
 冰心药水
@@ -3760,9 +3762,9 @@ ${You}还没有找到本层的钥匙。
 隐形药水
 - You chug the concoction and see your body fading away.
 你大口喝下药水，看着你的身体逐渐消失。
-- You feel liquid inside, but you can't see it!
+- You feel liquid inside, but you can't see anything...
 你感觉里面有液体，但你看不到它！
-- Casts Vanish on yourself.
+- Casts Vanish on yourself or another. Does not need to be drunk to gain its effects.
 对自己施放隐身术。
 - Ectoplasm
 灵浆
@@ -3821,7 +3823,7 @@ ${You}还没有找到本层的钥匙。
 你享受着甜甜圈，陶醉在它甜蜜的美味中。
 - A delicious fried snack, covered in a sugary glaze and topped with sprinkles.
 这是一种美味的小吃，覆盖着糖霜，并撒上彩色糖粒。
-- Restores 10% willpower. Takes a few turns to eat.
+- Restores 10% willpower. Takes a few turns to eat.\n\nCan be used on others.
 恢复 10% 意志力，需要几个回合的时间吃掉。
 # :: KinkyDungeonInventoryItemDonutDesc2
 # :: KinkyDungeonInventoryItemCookieDesc2
@@ -3834,7 +3836,7 @@ ${You}还没有找到本层的钥匙。
 你慢慢地品尝着这块饼干，享受着它蓬松的口感。
 - It tempts you with sweet promises, but you feel like eating it would be admitting something about yourself.
 它用甜蜜的承诺诱惑着你，但你总觉得，一旦吃了它，就仿佛是承认了某个事实。
-- Restores 15% willpower and adds +5 submissiveness. Takes a few turns to eat.
+- Restores 15% willpower and adds +5 submissiveness. Takes a few turns to eat.\n\nCan be used on others.
 恢复 15% 意志力并 +5 服从度，需要几个回合的时间吃掉。
 
 - You find a chocolate-chip cookie!
@@ -16687,6 +16689,7 @@ EnemyName 远程使您的玩具嗡嗡作响！！！
 
 - You run up against the TETHER pulling you back.
 你逃跑的同时 TETHER 在把你拉回来。
+# - You tug on the leash, slowing down your leasher!
 - You are yanked back by the TETHER!
 你被 TETHER 拉了回来！
 - We will be going for a walk. Follow me.
@@ -45382,7 +45385,7 @@ Kjus眼5
 你喜欢一口一口的吃松软可口的布朗尼。
 - A decadent blend of butter and chocolate topped with fudge and baked to perfection.
 一种由黄油和巧克力混合而成的颓废混合物，上面涂有软糖，烤得恰到好处。
-- Restores 30% willpower. Takes a few turns to eat.
+- Restores 30% willpower. Takes a few turns to eat.\n\nCan be used on others.
 恢复30%意志力。需要几回合食用。
 
 - The ghost haunting you decides to have a little fun! (+RestraintAdded)
@@ -46867,12 +46870,20 @@ Oblivion, 秘密的守护者
 你发现了一个闪闪发光的马卡龙。
 - Heavenly Crunch Macaron
 神圣脆脆马卡龙
-- You feel holy energy neutralizing the cursed magic permanently.
+- You feel pure energy neutralizing the cursed magic permanently.
 你感觉到神圣的能量永久地中和了被诅咒的魔法。
 - Some say it comes from a bakery in heaven itself. Others say it is simply made from lab-grade materials, and actually tastes awful.
 有人说它来自天堂的面包店。其他人则说它只是由实验室材料制成，实际上味道很糟糕。
-- Purifies and unlocks a cursed item and/or removes all curses from one currently worn item of your choice.
+- A vital ingredient in the most common purification ritual, to purify and remove curses from a cursed item whether worn or in inventory.
 净化并解锁一件被诅咒的物品 和/或 选择你当前佩戴的一件物品，移除其所有诅咒。
+
+
+# - You find an incredibly bitter cookie.
+# - Worldly Snickerdoodle
+# - The cookie's distinctive tang snaps you back to reality.
+# - An incredibly tangy baked good with a rare ingredient used as an antidote to mind-altering effects.
+# - Reduces all forms of hypnosis and conditioning by 50. Cannot consume if fully gagged.
+
 
 - Congratulations! Your continued patronage has earned you|one (1) round trip to the nearest affiliated shop!|Simply step into the portal to continue...|(the Goddess is not responsible for any mishaps or fraud pertaining to the use of this portal)
 恭喜！你的持续惠顾为您赢得了|一次往返最近的附属商店的机会！|只需进入传送门即可继续...| ( 女神对与使用此传送门有关的任何事故或欺诈概不负责 )
@@ -54014,6 +54025,9 @@ NME 由于不够显要，被自动释放
 
 - ${Target} refuses to take the potion.
 ${Target} 拒绝使用药水。
+# - ${Target} refuses to consume that!
+# - Confirm to dump potion on floor!
+# - There is nobody there to eat it.
 
 - Target must have muscles.
 目标必须有肌肉。
@@ -54023,6 +54037,8 @@ ${Target} 拒绝使用药水。
 目标不能处于被堵嘴状态。
 - You must not be gagged.
 你不能处于堵嘴状态
+# - Target must not be fully gagged.
+# - You must not be fully gagged.
 - ${Target} gains immense physical strength!
 ${Target} 获得了强大的力量！
 - ${Target} becomes flesh-and-blood!
@@ -54033,8 +54049,11 @@ ${Target}化为了血肉之躯！
 药水的作用使你的身体变得温暖且充满活力！
 - You dump the potion on the ground and nothing happens.
 你把药水倒到地上，什么也没有发生。
-- This potion cannot be used on the ground!
+# - ${Target} fades from view!
+- You can't make the ground invisible.
 这种药水不能对地面使用！
+# :: KDUseTile_Invisibility
+# :: KDUseTile_Humanity
 - You are strong!
 你感到力大无比！
 
@@ -54046,7 +54065,7 @@ ${Target}化为了血肉之躯！
 # :: KinkyDungeonInventoryItemPotionHumanityUse
 - The bottle is bursting with pressure. The cap is glued on, but you feel as if it will pop off at the slightest touch.
 瓶子里压力极大，几乎要爆裂了。瓶盖被胶水密封，但你觉得哪怕轻轻碰一下，它都会砰地一下弹开。
-- For 50 turns, increase the base damage of physical weapons by 20. Also increases escape power by 5 and gives a bonus to struggle of up to 15, if bonus is below 15.
+- For 50 turns, increase the base damage of physical weapons by 20. Also increases escape power by 5 and gives a bonus to struggle of up to 15, if bonus is below 15.\n\nCan be used on others.
 50 回合内，武器物理伤害 +20。提供 5 点脱缚加成。若挣扎加成小于 15 则提供 15 点挣扎加成。
 
 - ${Count}x${Item} moved to storage
@@ -55059,7 +55078,7 @@ ${Weapon}为了自身安全，自行收起……
 人类药水
 - A potion said to grant the gift of life to an artificial being made of clockwork. Must be drunk normally, does not work with Potion Absorber or other means of drinking potions while gagged.
 一种据说能赋予发条人造生命以生命之礼的药水。
-- Transforms a doll into a living creature.
+- Transforms a doll into a living creature.\n\nCan be used on others.
 将玩偶变为活物。
 
 - The strings wrap around your limbs and tug back on you!
