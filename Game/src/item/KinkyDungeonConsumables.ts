@@ -798,19 +798,20 @@ function KDStandardConsumableHandsCheck(item: item, Quantity: number): boolean {
 	let needArms = !(item && KDConsumable(item) && KDConsumable(item).noHands);
 	let strictness = KinkyDungeonStrictness(false, "ItemHands");
 	let maxStrictness = (item && KDConsumable(item) && KDConsumable(item).maxStrictness) ? KDConsumable(item).maxStrictness : 1000;
+	// Poured potions dont use drinking features
+	let drinkable = item && KDConsumable(item)?.potion && !KDConsumable(item).pour;
 
 
 	if (!(KinkyDungeonHasHelp())
 		&& needArms
 		&& !KinkyDungeonStatsChoice.get("Psychic")
-		&& !(item && KDConsumable(item).potion
+		&& !(drinkable
 			&& !KinkyDungeonIsArmsBound()
 			&& (!KinkyDungeonStatsChoice.has("WeakGrip")
 				|| !KinkyDungeonIsHandsBound(false, false)))
 		&& (KinkyDungeonIsHandsBound(false, true)
 			|| (KinkyDungeonStatsChoice.has("WeakGrip")
-			&& item
-			&& KDConsumable(item).potion))
+			&& drinkable))
 		&& !KinkyDungeonCanUseFeet()) {
 		let allowPotions = KinkyDungeonPotionCollar();
 		let nohands = KinkyDungeonIsHandsBound(false, true);
@@ -820,7 +821,7 @@ function KDStandardConsumableHandsCheck(item: item, Quantity: number): boolean {
 			nohands = true;
 		}
 
-		if (KDConsumable(item).potion && allowPotions) {
+		if (drinkable && allowPotions) {
 			//KDGameData.AncientEnergyLevel = Math.max(0, KDGameData.AncientEnergyLevel - energyCost);
 		} else if (!nohands && KinkyDungeonCanKneel() && KDGameData.KneelTurns < 1) {
 			if (!KDGameData.KneelTurns) KDGameData.KneelTurns = 2;
@@ -920,4 +921,88 @@ function KDMaxInventoryStorage(item: item, entity: entity) {
 
 function KDIsFood(item: item) {
 	return !!KDConsumable(item)?.food;
+}
+
+function KDNPCRefusesConsumable(target: entity, consumable: consumable, user?: entity): boolean {
+	if (!target || target.player || !consumable || target == user || (
+		target && user && KDFactionFavorable(
+			KDGetFaction(user), 
+			KDGetFaction(target)))) return false;
+	if (KDEntityBuffedStat(target, "Hypnosis") >= KDMaxHypnosis) return false;
+	let opinion = KDGetModifiedOpinionID(target.id, true, true, true);
+	if (consumable.obviouslyDetrimental && !(opinion >= 100)) return true;
+	if (consumable.suspicious != undefined && opinion <= consumable.suspicious) return true;
+	return false;
+}
+
+let KDFoodHealOpinionMult = 2;
+
+function KDGetFoodOpinion(consumable: consumable): number {
+	return (consumable?.wp_instant || 0) * KDFoodHealOpinionMult + (consumable?.taste || 0);
+}
+
+function KDHasItemEffect(item: Named): boolean {
+	let itemEffect = KDConsumable(item)?.itemEffect;
+	return !!(itemEffect && KDItemEffects[itemEffect]);
+}
+
+/**
+ * @returns "Cast", "Fail" or "Miscast"
+ */
+function KDUseItemEffectOn(itemEffect: string, item: item | consumable, quantity: number, user: entity, target: entity,
+	tx: number, ty: number, noAggro?: boolean): string {
+	let consumable = KDConsumable(item);
+	let effect = KDItemEffects[itemEffect];
+	if (!effect || !consumable) return "Fail";
+	if (!effect.canAttempt(item as item, quantity, user, target, tx, ty)) return "Fail";
+	let res = effect.onAttempt(item as item, quantity, user, target, tx, ty);
+	if (!res.success) return "Fail";
+
+	if (res.delayed && res.time > 0) {
+		let maxtime = consumable.delay || 2;
+		for (let i = 1; i <= maxtime; i++)
+			KDAddDelayedAction({
+				commit: i == maxtime ? "ConsumableEffect" : undefined,
+				update: i < maxtime ? "ConsumableEffect" : undefined,
+				data: {
+					Name: consumable.name,
+					Quantity: res.quantity,
+					id: target?.id,
+					tX: tx,
+					tY: ty,
+					noAggro: noAggro,
+					itemEffect: itemEffect,
+				},
+				time: i,
+				tick: i - 1,
+				maxtime: maxtime,
+				tags: effect.delayedTags || ["Action", "Remove", "Restrain"],
+			});
+		KDDelayedActionStart();
+		return "Cast";
+	}
+
+	let result = effect.onUse(item as item, quantity, user, target, tx, ty);
+	if (result.miscast) {
+		effect.onMiscast(result, item as item, quantity, user, target, tx, ty);
+		return "Miscast";
+	} else if (!result.success) {
+		effect.onFailure(result, item as item, quantity, user, target, tx, ty);
+		return "Fail";
+	}
+
+	if (result.consumed > 0) {
+		KDChangeConsumable("entity_" + user?.id, "item", "cast", consumable, -result.consumed);
+	}
+	if (!noAggro)
+		KinkyDungeonAggroAction('item', {});
+
+	if (result.time) {
+		if (result.time == 1) {
+			KinkyDungeonAdvanceTime(1);
+		} else {
+			KDStunTurns(result.time, true);
+		}
+	}
+	return "Cast";
 }

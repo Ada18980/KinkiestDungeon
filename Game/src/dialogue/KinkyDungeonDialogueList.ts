@@ -2948,11 +2948,16 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 							KDGameData.CurrentDialogMsg = "TableFoodEatDoll";
 						} else {
 							// Perform the deed
-							let Willmulti = Math.max(KinkyDungeonStatWillMax / KDMaxStatStart);
-							let amount = tile.Amount ? tile.Amount : 1.0;
-							KDChangeWill(tile.Food, "food", "consumable",
-								amount * Willmulti);
-								
+							let theft = KDFood[tile.Food]?.Theft;
+							if (theft && KinkyDungeonFindConsumable(theft)?.itemEffect) {
+								KDForceEatConsumable(theft);
+							} else {
+								let Willmulti = Math.max(KinkyDungeonStatWillMax / KDMaxStatStart);
+								let amount = tile.Amount ? tile.Amount : 1.0;
+								KDChangeWill(tile.Food, "food", "consumable",
+									amount * Willmulti);
+							}
+
 							if (KDFood[tile.Food]?.OnEat) {
 								KDOnEatScripts[KDFood[tile.Food].OnEat](KDGameData.InteractTargetX, KDGameData.InteractTargetY,
 									tile, KDFood[tile.Food]);
@@ -7229,9 +7234,12 @@ function KDMakeIntoDoll(player: entity) {
 				}
 				
 				KinkyDungeonSendTextMessage(10, TextGet("KDTransformToDoll"), KDBaseLavender);
+				
+				return true;
 			} else {
 				KinkyDungeonSendTextMessage(10, TextGet("KDTransformFailDoll"), KDBaseLavender);
 
+				return false;
 			}
 			
 
@@ -7239,15 +7247,17 @@ function KDMakeIntoDoll(player: entity) {
 			KinkyDungeonSendTextMessage(10, TextGet("KDTransformFail"), KDBaseLavender)
 
 			
+			return false;
 		}
 	} else {
 		// TODO
 	}
+	return false;
 }
 
 
 function KDMakeIntoHuman
-(player: entity) {
+(player: entity): boolean {
 	if (player.player) {
 		if (KinkyDungeonStatsChoice.get("SpeciesDoll")) {
 			if (true) { // KDIsArtificial(player)
@@ -7285,6 +7295,7 @@ function KDMakeIntoHuman
 				}
 				
 				KinkyDungeonSendTextMessage(10, TextGet("KDTransformToHuman"), KDBaseLavender);
+				return true;
 			} else {
 				KinkyDungeonSendTextMessage(10, TextGet("KDTransformFailHuman"), KDBaseLavender);
 
@@ -7294,11 +7305,12 @@ function KDMakeIntoHuman
 		} else {
 			KinkyDungeonSendTextMessage(10, TextGet("KDTransformFail"), KDBaseLavender)
 
-			
+			return false;
 		}
 	} else {
 		// TODO
 	}
+	return false;
 }
 
 

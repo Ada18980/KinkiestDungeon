@@ -113,6 +113,8 @@ interface consumable extends NamedAndTyped {
 	potion?: boolean,
 	latexsolvent?: number,
 	noHands?: boolean,
+	// DOnt ask for confirmation before dumping on floor. Good for poisons or sticky glue
+	noConfirmDump?: boolean,
 	arousalMode?: boolean,
 	/** Data var */
 	data?: Record<string, string|number>,
@@ -120,6 +122,14 @@ interface consumable extends NamedAndTyped {
 	itemEffect?: string,
 	/** Whats inside the potion??? */
 	contains?: string,
+	/** NPCs refuse unless 100 opinion or 100 trance */
+	obviouslyDetrimental?: boolean,
+	/** NPCs refuse unless [suspicious] opinion or 100 trance */
+	suspicious?: number,
+	/** Opinion bonus */
+	taste?: number,
+	/** No mouth needed but still needs hands*/
+	pour?: boolean,
 	/** Requirement that overrides all other requirements */
 	prereq?: string,
 	/** Requirement in addition to all other requirements such as not being gagged for potions, bound, etc */

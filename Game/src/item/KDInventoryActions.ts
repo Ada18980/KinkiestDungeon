@@ -1425,13 +1425,19 @@ let KDInventoryAction: Record<string, KDInventoryActionDef> = {
 		icon: (_player, _item) => {
 			return "InventoryAction/Cookie";
 		},
+
+		autoFilter: (player, item) => {
+			return !!KDConsumable(item)?.wp_instant || KDHasItemEffect(item);
+		},
 		
 		/** Returns if the button is greyed out */
 		valid: (player, item) => {
-			if (!(item?.type == Consumable) || item.quantity < 1 || !KDConsumable(item)?.wp_instant) return false;
+			if (!(item?.type == Consumable) || item.quantity < 1) return false;
+			let useEffect = KDHasItemEffect(item) && !KDInventoryActionContainer(player);
+			if (!useEffect && !KDConsumable(item)?.wp_instant) return false;
 			let nearby = KDNearbyEnemies(player.x, player.y, 1.5);
 			for (let enemy of nearby) {
-				if (enemy.id == KDGameData.FoodTarget && enemy.hp < enemy.Enemy.maxhp) {
+				if (enemy.id == KDGameData.FoodTarget && (useEffect || enemy.hp < enemy.Enemy.maxhp)) {
 					return true;
 				}
 			}
@@ -1442,32 +1448,11 @@ let KDInventoryAction: Record<string, KDInventoryActionDef> = {
 			let nearby = KDNearbyEnemies(player.x, player.y, 1.5);
 			for (let enemy of nearby) {
 				if (enemy.id == KDGameData.FoodTarget) {
-					enemy.hp = Math.min(enemy.Enemy.maxhp, enemy.hp + KDConsumable(item)?.wp_instant * 5);
-					let faction2 = KDGetFaction(enemy);
-					if (!KinkyDungeonHiddenFactions.has(faction2)) {
-						KinkyDungeonChangeFactionRep(faction2, 0.01 * KDConsumable(item)?.wp_instant);
+					if (KDHasItemEffect(item) && !KDInventoryActionContainer(player)) {
+						KDUseItemEffectOn(KDConsumable(item).itemEffect, item, 1, player, enemy, enemy.x, enemy.y, true);
+						break;
 					}
-
-					if (KDConsumable(item)?.sideEffects) {
-						for (let effect of KDConsumable(item).sideEffects) {
-							KinkyDungeonConsumableEffectNPC(KDConsumable(item), enemy, effect, item);
-						}
-					}
-
-					KinkyDungeonSendTextMessage(10,
-						TextGet("KDGiveFood")
-							.replace("RSTR", KDGetItemName(item))//TextGet("Restraint" + KDRestraint(item)?.name))
-							.replace("ENNME", TextGet("Name" + enemy.Enemy.name))
-							.replace("AMNT1", "" + Math.round(10 * enemy.hp))
-							.replace("AMNT2", "" + Math.round(10 * enemy.Enemy.maxhp)),
-						KDBaseWhite, 1);
-
-
-					if (KDSoundEnabled()) AudioPlayInstantSoundKD(KinkyDungeonRootDirectory + "Audio/Cookie.ogg");
-
-					if (item.quantity > 1) item.quantity -= 1;
-					else KinkyDungeonInventoryRemoveSafe(item, KDInventoryActionContainer(player));
-					KinkyDungeonAdvanceTime(1, true, true);
+					KDUseFoodItemOn(player, item, enemy);
 
 					break;
 				}
@@ -1552,4 +1537,35 @@ function KDInventoryActionContainer(player: entity): KDContainer {
 		}
 	}
 	return null;
+}
+
+
+function KDUseFoodItemOn(player: entity, item: item, enemy: entity) {
+	enemy.hp = Math.min(enemy.Enemy.maxhp, enemy.hp + KDConsumable(item)?.wp_instant * 5);
+	let faction2 = KDGetFaction(enemy);
+	if (!KinkyDungeonHiddenFactions.has(faction2)) {
+		KinkyDungeonChangeFactionRep(faction2, 0.01 * KDConsumable(item)?.wp_instant);
+	}
+	if (player?.player && KDGetFoodOpinion(KDConsumable(item))) KDAddOpinionPersistent(enemy.id, KDGetFoodOpinion(KDConsumable(item)));
+
+	if (KDConsumable(item)?.sideEffects) {
+		for (let effect of KDConsumable(item).sideEffects) {
+			KinkyDungeonConsumableEffectNPC(KDConsumable(item), enemy, effect, item);
+		}
+	}
+
+	KinkyDungeonSendTextMessage(10,
+		TextGet("KDGiveFood")
+			.replace("RSTR", KDGetItemName(item))//TextGet("Restraint" + KDRestraint(item)?.name))
+			.replace("ENNME", TextGet("Name" + enemy.Enemy.name))
+			.replace("AMNT1", "" + Math.round(10 * enemy.hp))
+			.replace("AMNT2", "" + Math.round(10 * enemy.Enemy.maxhp)),
+		KDBaseWhite, 1);
+
+
+	if (KDSoundEnabled()) AudioPlayInstantSoundKD(KinkyDungeonRootDirectory + "Audio/Cookie.ogg");
+
+	if (item.quantity > 1) item.quantity -= 1;
+	else KinkyDungeonInventoryRemoveSafe(item, KDInventoryActionContainer(player));
+	KinkyDungeonAdvanceTime(1, true, true);
 }

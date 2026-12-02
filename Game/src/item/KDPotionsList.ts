@@ -1,5 +1,32 @@
 
 let KDPotionTypes: Record<string, PotionEffect> = {
+	Invisibility: {
+		playerEffect: (inv, quantity, user, target, tx, ty) => {
+			KinkyDungeonSendActionMessage(7, TextGet("KinkyDungeonInventoryItem" + KDConsumable(inv).name + "Use"),
+				KDBaseMint, 2);
+			KinkyDungeonCastSpell(target.x, target.y, KinkyDungeonFindSpell(KDConsumable(inv).spell, true), undefined, undefined, undefined);
+			return {success: true, consumed: 1, time: 1, componentfailure: "", miscast: false,
+				affected: [target],
+			};
+		},
+		entityEffect: (inv, quantity, user, target, tx, ty) => {
+			KinkyDungeonSendActionMessage(7, TextGet("KDUseTarget_" + KDConsumable(inv).contains)
+				.replace("${Target}", KDEnemyName(target)),
+				KDBaseMint, 2);
+			KinkyDungeonCastSpell(target.x, target.y, KinkyDungeonFindSpell(KDConsumable(inv).spell, true), undefined, undefined, undefined);
+			if (user?.player && KDGetFoodOpinion(KDConsumable(inv))) KDAddOpinionPersistent(target.id, KDGetFoodOpinion(KDConsumable(inv)));
+			return {success: true, consumed: 1, time: 1, componentfailure: "", miscast: false,
+				affected: [target],
+			};
+		},
+		tileEffect: (inv, quantity, user, target, tx, ty) => {
+			KinkyDungeonSendActionMessage(7, TextGet("KDUseTile_" + KDConsumable(inv).contains),
+				KDBaseOrange, 2);
+			return {success: false, consumed: 0, time: 0, componentfailure: "", miscast: false,
+				affected: [],
+			};
+		}
+	},
 	Strength: {
 		playerEffect: (inv, quantity, user, target, tx, ty) => {
 			KinkyDungeonSendActionMessage(7, TextGet("KDUseSelf_" + KDConsumable(inv).contains),
@@ -23,36 +50,26 @@ let KDPotionTypes: Record<string, PotionEffect> = {
 			// buff NPC strength if possible
 			if (target.Enemy?.attack?.includes("Melee")) {
 
-				if (KDFactionFavorable(KDGetFaction(user), KDGetFaction(target))
-					|| (user == KDPlayer() && KDGetModifiedOpinionID(target.id) > 0)) {
-						KinkyDungeonSendActionMessage(7, TextGet("KDUseTarget_" + KDConsumable(inv).contains)
-						.replace("${Target}", KDEnemyName(target)),
-						KDBaseMint, 2);
-						KDApplyBuffToEntity(target,
-							{id: "PotionStrength", aura: "#ff8800",
-								type: "StrugglePower", duration: 50, power: 0.5,
-								tags: ["struggle"]},
-						);
-						if (KinkyDungeonMeleeDamageTypes.includes(target.Enemy.dmgType || "grope")) {
-							KDApplyBuffToEntity(target,
-								{id: "PotionStrength2",
-									type: "AttackDmg", duration: 50, power: 2.0,
-									tags: ["struggle"]},
-							);
-						}
-
-					return {success: true, consumed: 1, time: 1, componentfailure: "", miscast: false,
-						affected: [target],
-					};
-				} else {
-					KinkyDungeonSendActionMessage(7, TextGet("KDUseTargetRefusePotion")
-						.replace("${Target}", KDEnemyName(target)),
-						KDBaseMint, 2);
-
-					return {success: false, consumed: 0, time: 0, componentfailure: "", miscast: false,
-						affected: [],
-					};
+				KinkyDungeonSendActionMessage(7, TextGet("KDUseTarget_" + KDConsumable(inv).contains)
+					.replace("${Target}", KDEnemyName(target)),
+					KDBaseMint, 2);
+				KDApplyBuffToEntity(target,
+					{id: "PotionStrength", aura: "#ff8800",
+						type: "StrugglePower", duration: 50, power: 0.5,
+						tags: ["struggle"]},
+				);
+				if (KinkyDungeonMeleeDamageTypes.includes(target.Enemy.dmgType || "grope")) {
+					KDApplyBuffToEntity(target,
+						{id: "PotionStrength2",
+							type: "AttackDmg", duration: 50, power: 2.0,
+							tags: ["struggle"]},
+					);
 				}
+				if (user?.player && KDGetFoodOpinion(KDConsumable(inv))) KDAddOpinionPersistent(target.id, KDGetFoodOpinion(KDConsumable(inv)));
+
+				return {success: true, consumed: 1, time: 1, componentfailure: "", miscast: false,
+					affected: [target],
+				};
 			} else {
 				KinkyDungeonSendActionMessage(7, TextGet("KDInvalidTarget_" + KDConsumable(inv).contains),
 				KDBaseOrange, 1);
@@ -92,26 +109,17 @@ let KDPotionTypes: Record<string, PotionEffect> = {
 			// buff NPC strength if possible
 			if (target.Enemy?.tags?.dollconvertible) {
 				// TODO
-				if (KDFactionFavorable(KDGetFaction(user), KDGetFaction(target))
-					|| (user == KDPlayer() && KDGetModifiedOpinionID(target.id) > 0)) {
-						KinkyDungeonSendActionMessage(7, TextGet("KDUseTarget_" + KDConsumable(inv).contains)
-						.replace("${Target}", KDEnemyName(target)),
-						KDBaseMint, 2);
-						KDMakeIntoHuman(target)
+				KinkyDungeonSendActionMessage(7, TextGet("KDUseTarget_" + KDConsumable(inv).contains)
+					.replace("${Target}", KDEnemyName(target)),
+					KDBaseMint, 2);
+				if (KDMakeIntoHuman(target)) {
+					KDAddOpinionPersistent(target.id, 100);
 
-
-					return {success: true, consumed: 1, time: 1, componentfailure: "", miscast: false,
-						affected: [target],
-					};
-				} else {
-					KinkyDungeonSendActionMessage(7, TextGet("KDUseTargetRefusePotion")
-						.replace("${Target}", KDEnemyName(target)),
-						KDBaseMint, 2);
-
-					return {success: false, consumed: 0, time: 0, componentfailure: "", miscast: false,
-						affected: [],
-					};
 				}
+
+				return {success: true, consumed: 1, time: 1, componentfailure: "", miscast: false,
+					affected: [target],
+				};
 			} else {
 				KinkyDungeonSendActionMessage(7, TextGet("KDInvalidTarget_" + KDConsumable(inv).contains),
 				KDBaseOrange, 1);

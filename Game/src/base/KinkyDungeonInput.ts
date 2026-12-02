@@ -1414,9 +1414,15 @@ let KDInputTypes: Record<string, (data: any) => string> = {
 					KinkyDungeonSendActionMessage(10, TextGet("KinkyDungeonFoodEatenGag"), KDBaseOrange, 1);
 				} else {
 					// Perform the deed
-					let Willmulti = Math.max(KinkyDungeonStatWillMax / KDMaxStatStart);
-					let amount = tile.Amount ? tile.Amount : 1.0;
-					KDChangeWill(tile.Food, "food", "consumable", amount * Willmulti);
+					let theft = KDFood[tile.Food]?.Theft;
+					let eatAsItem = theft && KinkyDungeonFindConsumable(theft)?.itemEffect;
+					if (eatAsItem) {
+						KDForceEatConsumable(theft);
+					} else {
+						let Willmulti = Math.max(KinkyDungeonStatWillMax / KDMaxStatStart);
+						let amount = tile.Amount ? tile.Amount : 1.0;
+						KDChangeWill(tile.Food, "food", "consumable", amount * Willmulti);
+					}
 					if (KDFood[tile.Food]?.OnEat) {
 						let x = parseInt(data.targetTile.split(',')[0]);
 						let y = parseInt(data.targetTile.split(',')[1]);
@@ -1427,7 +1433,8 @@ let KDInputTypes: Record<string, (data: any) => string> = {
 
 					// Send the message and advance time
 					KinkyDungeonAdvanceTime(1);
-					KinkyDungeonSendActionMessage(10, TextGet("KinkyDungeonFoodEaten"), KDBaseLightGreen, 1);
+					if (!eatAsItem)
+						KinkyDungeonSendActionMessage(10, TextGet("KinkyDungeonFoodEaten"), KDBaseLightGreen, 1);
 
 					// Remove the food
 					tile.Food = "Plate";

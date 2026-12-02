@@ -1791,7 +1791,7 @@ KinkyDungeonInventoryItemPotionStaminaDesc2,"Restores 50% stamina and 250% more 
 KinkyDungeonInventoryItemPotionWill,Willpower Potion
 KinkyDungeonInventoryItemPotionWillUse,You drink the willpower potion and feel motivated.
 KinkyDungeonInventoryItemPotionWillDesc,"A sweet potion, brimming with determination."
-KinkyDungeonInventoryItemPotionWillDesc2,"Restores 25% willpower instantly. Can be used while gagged."
+KinkyDungeonInventoryItemPotionWillDesc2,"Restores 25% willpower instantly. Can be used while gagged.\n\nCan be used on others."
 KinkyDungeonInventoryItemPotionFrigid,Frigid Potion
 KinkyDungeonInventoryItemPotionFrigidUse,"You chug the concoction and your senses numb, helping you concentrate."
 KinkyDungeonInventoryItemPotionFrigidDesc,"Like bottled snow. Helps to get your mind on track."
@@ -1829,8 +1829,8 @@ KinkyDungeonInventoryItem3FlashbangDesc2,"Blinds for 24 turns in a 3x3 area. And
 
 KinkyDungeonInventoryItemPotionInvisibility,Invisibility Potion
 KinkyDungeonInventoryItemPotionInvisibilityUse,You chug the concoction and see your body fading away.
-KinkyDungeonInventoryItemPotionInvisibilityDesc,"You feel liquid inside, but you can't see it!"
-KinkyDungeonInventoryItemPotionInvisibilityDesc2,"Casts Vanish on yourself."
+KinkyDungeonInventoryItemPotionInvisibilityDesc,"You feel liquid inside, but you can't see anything..."
+KinkyDungeonInventoryItemPotionInvisibilityDesc2,"Casts Vanish on yourself or another. Does not need to be drunk to gain its effects."
 KinkyDungeonInventoryItemEctoplasm,Ectoplasm
 KinkyDungeonInventoryItemEctoplasmUse,"Like a moisturizing cream, except it's made from coagulated souls."
 KinkyDungeonInventoryItemEctoplasmDesc,"Can be used without hands. Just apply directly to the forehead!"
@@ -1862,19 +1862,19 @@ ItemPickupDonut,"You find a donut with sprinkles!"
 KinkyDungeonInventoryItemDonut,Donut (Sprinkles)
 KinkyDungeonInventoryItemDonutUse,"You enjoy the donut and relish in its sweet delights."
 KinkyDungeonInventoryItemDonutDesc,"A delicious fried snack, covered in a sugary glaze and topped with sprinkles."
-KinkyDungeonInventoryItemDonutDesc2,"Restores 10% willpower. Takes a few turns to eat."
+KinkyDungeonInventoryItemDonutDesc2,"Restores 10% willpower. Takes a few turns to eat.\n\nCan be used on others."
 
 ItemPickupCookieJailer,"You pick up a sugar cookie slathered in pink frosting!"
 KinkyDungeonInventoryItemCookieJailer,Good-Girl Gift
 KinkyDungeonInventoryItemCookieJailerUse,"You slowly eat the cookie, savoring its fluffy texture."
 KinkyDungeonInventoryItemCookieJailerDesc,"It tempts you with sweet promises, but you feel like eating it would be admitting something about yourself."
-KinkyDungeonInventoryItemCookieJailerDesc2,"Restores 15% willpower and adds +5 submissiveness. Takes a few turns to eat."
+KinkyDungeonInventoryItemCookieJailerDesc2,"Restores 15% willpower and adds +5 submissiveness. Takes a few turns to eat.\n\nCan be used on others."
 
 ItemPickupCookie,"You find a chocolate-chip cookie!"
 KinkyDungeonInventoryItemCookie,Cookie (Chocolate Chip)
 KinkyDungeonInventoryItemCookieUse,"You enjoy the cookie one chocolatey bite at a time."
 KinkyDungeonInventoryItemCookieDesc,"A delicious baked good made with butter, sugar, and chocolate chips, baked until golden brown."
-KinkyDungeonInventoryItemCookieDesc2,"Restores 10% willpower. Takes a few turns to eat."
+KinkyDungeonInventoryItemCookieDesc2,"Restores 10% willpower. Takes a few turns to eat.\n\nCan be used on others."
 
 KinkyDungeonConsumableLessEffective,The potion was less effective due to your gag!
 
@@ -28708,7 +28708,7 @@ ItemPickupBrownies,"You find some delicious brownies!"
 KinkyDungeonInventoryItemBrownies,Double Fudge Brownie
 KinkyDungeonInventoryItemBrowniesUse,"You enjoy the brownie one soft, delicious bite at a time."
 KinkyDungeonInventoryItemBrowniesDesc,"A decadent blend of butter and chocolate topped with fudge and baked to perfection."
-KinkyDungeonInventoryItemBrowniesDesc2,"Restores 30% willpower. Takes a few turns to eat."
+KinkyDungeonInventoryItemBrowniesDesc2,"Restores 30% willpower. Takes a few turns to eat.\n\nCan be used on others."
 
 KDHaunting,"The ghost haunting you decides to have a little fun! (+RestraintAdded)"
 KDHauntingDeal,"The ghost you made a deal with decides to have a little fun! (+RestraintAdded)"
@@ -34056,6 +34056,9 @@ KDNotEnoughStamStruggle,"(Need ${Need} SP, have ${Current})"
 
 
 KDUseTargetRefusePotion,${Target} refuses to take the potion.
+KDNPCRefusesConsumable,"${Target} refuses to consume that!"
+KDConfirmPotionDump,"Confirm to dump potion on floor!"
+KDBakedGoodNoTarget,"There is nobody there to eat it."
 
 KDInvalidTarget_Strength,Target must have muscles.
 KDInvalidTarget_Humanity,Target must be a doll.
@@ -34068,13 +34071,15 @@ KDUseTarget_Humanity,${Target} becomes flesh-and-blood!
 KDUseSelf_Strength,You gain immense physical strength!
 KDUseSelf_Humanity,The potion causes your body to grow warm and living!
 KDUseTile_Strength,You dump the potion on the ground and nothing happens.
-KDUseTile_Humanity,This potion cannot be used on the ground!
+KDUseTarget_Invisibility,${Target} fades from view!
+KDUseTile_Invisibility,You can't make the ground invisible.
+KDUseTile_Humanity,You can't make the ground invisible.
 KinkyDungeonPotionStrength,You are strong!
 
 KinkyDungeonInventoryItemPotionStrength,Strength Potion
 KinkyDungeonInventoryItemPotionStrengthUse,Choose who should drink the potion.
 KinkyDungeonInventoryItemPotionStrengthDesc,"The bottle is bursting with pressure. The cap is glued on, but you feel as if it will pop off at the slightest touch."
-KinkyDungeonInventoryItemPotionStrengthDesc2,"For 50 turns, increase the base damage of physical weapons by 20. Also increases escape power by 5 and gives a bonus to struggle of up to 15, if bonus is below 15."
+KinkyDungeonInventoryItemPotionStrengthDesc2,"For 50 turns, increase the base damage of physical weapons by 20. Also increases escape power by 5 and gives a bonus to struggle of up to 15, if bonus is below 15.\n\nCan be used on others."
 
 KDMovedToStorage,${Count}x${Item} moved to storage
 KDNotEnoughInventorySpace,Not Enough Inventory Space
@@ -34689,7 +34694,7 @@ dNext,(...)
 KinkyDungeonInventoryItemPotionHumanity,Potion of Humanity
 KinkyDungeonInventoryItemPotionHumanityUse,Choose who should drink the potion.
 KinkyDungeonInventoryItemPotionHumanityDesc,"A potion said to grant the gift of life to an artificial being made of clockwork. Must be drunk normally, does not work with Potion Absorber or other means of drinking potions while gagged."
-KinkyDungeonInventoryItemPotionHumanityDesc2,"Transforms a doll into a living creature."
+KinkyDungeonInventoryItemPotionHumanityDesc2,"Transforms a doll into a living creature.\n\nCan be used on others."
 
 KinkyDungeonPuppetStrings,The strings wrap around your limbs and tug back on you!
 

@@ -11,16 +11,17 @@ let KinkyDungeonConsumables: Record<string, consumable> = {
 	"SmokeBomb" : {name: "SmokeBomb", noHands: true, rarity: 2, costMod: -1, shop: false, noConsumeOnUse: true, type: "targetspell", sfx: "FireSpell", spell: "SmokeBomb"},
 	"FlashBomb" : {name: "FlashBomb", noHands: true, rarity: 3, costMod: -1, shop: false, noConsumeOnUse: true, type: "targetspell", sfx: "FireSpell", spell: "FlashBomb"},
 	"Flashbang" : {name: "Flashbang", noHands: true, rarity: 4, costMod: -1, shop: false, noConsumeOnUse: true, type: "targetspell", sfx: "FireSpell", spell: "Flashbang"},
-	"PotionInvisibility" : {name: "PotionInvisibility", potion: true, rarity: 3, costMod: -1, shop: true, type: "spell", gagFloor: 0.5, spell: "Invisibility", sfx: "PotionDrink"},
+	"PotionInvisibility" : {name: "PotionInvisibility", potion: true, itemEffect: "PotionDrink", contains: "Invisibility", pour: true, noConfirmDump: true, suspicious: 0, taste: 1,
+		rarity: 3, costMod: -1, shop: true, type: "target", gagFloor: 0.5, spell: "Invisibility", sfx: "PotionDrink"},
 
 	"PotionStrength" : {name: "PotionStrength", potion: true, itemEffect: "PotionDrink",
-		contains: "Strength",
+		contains: "Strength", suspicious: 0, taste: 1,
 		rarity: 2, shop: true, type: "target", gagFloor: 0.5, sfx: "PotionDrink"},
 
 
 		
 	"PotionHumanity" : {name: "PotionHumanity", potion: true, itemEffect: "PotionDrink",
-		contains: "Humanity", needMouth: true,
+		contains: "Humanity", needMouth: true, suspicious: 0,
 		rarity: 5, shop: false, type: "target", sfx: "PotionDrink"},
 
 
@@ -83,11 +84,11 @@ let KinkyDungeonConsumables: Record<string, consumable> = {
 
 // Separate for organizational purposes
 let KDCookies: Record<string, consumable> = {
-	"Cookie" : {name: "Cookie", tags: ["food", "will"], rarity: 0, food: true, shop: true, type: "restore", wp_instant: 1.0, wp_gradual: 0, scaleWithMaxWP: true, needMouth: true, delay: 3, gagMax: 0.59, duration: 0, sfx: "Cookie"},
-	"Brownies" : {name: "Brownies", tags: ["food", "will"], rarity: 1, food: true, shop: true, type: "restore", wp_instant: 3.0, wp_gradual: 0, scaleWithMaxWP: true, needMouth: true, delay: 4, gagMax: 0.59, duration: 0, sfx: "Cookie"},
-	"Donut" : {name: "Donut", tags: ["food", "will"], rarity: 0, shop: true, food: true, type: "restore", wp_instant: 1.0, wp_gradual: 0, scaleWithMaxWP: true, needMouth: true, delay: 3, gagMax: 0.59, duration: 0, sfx: "Cookie"},
+	"Cookie" : {name: "Cookie", tags: ["food", "will"], rarity: 0, food: true, shop: true, itemEffect: "BakeryEat", contains: "Restore", type: "restore", wp_instant: 1.0, wp_gradual: 0, scaleWithMaxWP: true, needMouth: true, delay: 3, gagMax: 0.59, duration: 0, sfx: "Cookie"},
+	"Brownies" : {name: "Brownies", tags: ["food", "will"], rarity: 1, food: true, shop: true, itemEffect: "BakeryEat", contains: "Restore", type: "restore", wp_instant: 3.0, wp_gradual: 0, scaleWithMaxWP: true, needMouth: true, delay: 4, gagMax: 0.59, duration: 0, sfx: "Cookie"},
+	"Donut" : {name: "Donut", tags: ["food", "will"], rarity: 0, shop: true, food: true, itemEffect: "BakeryEat", contains: "Restore", type: "restore", wp_instant: 1.0, wp_gradual: 0, scaleWithMaxWP: true, needMouth: true, delay: 3, gagMax: 0.59, duration: 0, sfx: "Cookie"},
 	"CookieJailer" : {name: "CookieJailer", tags: ["food", "will", "sub"], isSubby: true, food: true, rarity: 0, shop: true,
-		type: "restore", wp_instant: 1.5, wp_gradual: 0, scaleWithMaxWP: true, needMouth: true,
+		itemEffect: "BakeryEat", contains: "Restore", taste: 3, type: "restore", wp_instant: 1.5, wp_gradual: 0, scaleWithMaxWP: true, needMouth: true,
 		delay: 3, gagMax: 0.59, duration: 0, sfx: "Cookie",
 		sideEffects: ["subAdd"],
 		maxInventory: 30,

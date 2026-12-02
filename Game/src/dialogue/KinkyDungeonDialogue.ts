@@ -918,7 +918,8 @@ function KDAllyDialogue(name: string, requireTags: string[], requireSingleTag: s
 		prerequisiteFunction: (_gagged, _player) => {
 			let enemy = KinkyDungeonFindID(KDGameData.CurrentDialogMsgID);
 			if (enemy && enemy.Enemy.name == KDGameData.CurrentDialogMsgSpeaker) {
-				return enemy.hp < enemy.Enemy.maxhp;
+				return enemy.hp < enemy.Enemy.maxhp
+					|| KinkyDungeonAllConsumable().some((inv) => KDHasItemEffect(inv));
 			}
 			return false;
 		},
