@@ -810,6 +810,7 @@ AddModel({
 			OffsetY: 200,
 			Invariant: true,
 			NoOverride: true,
+			IgnoreStackOrder: true,
 			SwapLayerPose: {XrayFace: "GagStraps", LatexOTN: "GagMuzzle"},
 		},
 	])

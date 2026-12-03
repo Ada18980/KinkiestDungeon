@@ -18,9 +18,6 @@ AddModel({
 			Invariant: true,
 			NoOverride: true,
 			InheritColor: "Rubber",
-			AddPriWithPose: {
-				ItemMouthRubberOver: 45,
-			},
 			DisplacementSources: ["Head", "FaceGag"],
 		},
 	])
@@ -39,9 +36,6 @@ AddModel({
 			Invariant: true,
 			NoOverride: true,
 			InheritColor: "Rubber",
-			AddPriWithPose: {
-				ItemHeadRubberOver: 45,
-			},
 		},
 	])
 });
@@ -62,9 +56,6 @@ AddModel({
 			Invariant: true,
 			NoOverride: true,
 			InheritColor: "Rubber",
-			AddPriWithPose: {
-				ItemHeadRubberOver: 10,
-			},
 			DisplacementSources: ["Head", "FaceGag"],
 		},
 	])
@@ -85,9 +76,6 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["KneelClosed", "Hogtie"]),
 			NoOverride: true,
 			InheritColor: "Rubber",
-			AddPriWithPose: {
-				ItemBootsRubberOver: 45,
-			},
 			ApplyFilterToLayerGroup: ToMap(["SlimeFeet", "BelowShoes", "Shoes"]),
 			DisplaceLayers: ToMap(["Heels"]),
 			DisplaceAmount: 100,
@@ -100,9 +88,6 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["KneelClosed", "Hogtie"]),
 			NoOverride: true,
 			InheritColor: "Rubber",
-			AddPriWithPose: {
-				ItemBootsRubberOver: 45,
-			},
 			ApplyFilterToLayerGroup: ToMap(["SlimeFeet", "BelowShoes", "Shoes"]),
 			DisplaceLayers: ToMap(["HeelRight"]),
 			DisplaceAmount: 100,
@@ -127,9 +112,6 @@ AddModel({
 			InheritColor: "Rubber",
 			MorphPoses: {KneelClosed: "Kneel"},
 			HideWhenOverridden: true,
-			AddPriWithPose: {
-				ItemLegsRubberOver: 45,
-			},
 		},
 	])
 });
@@ -148,9 +130,6 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["KneelClosed", "Hogtie"]),
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
-			AddPriWithPose: {
-				ItemLegsRubberOver: 45,
-			},
 			DisplaceAmount: 100,
 			DisplaceLayers: ToMap(["SlimeThighs"]),
 			DisplacementSprite: "SlimeThighs",
@@ -161,9 +140,6 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["KneelClosed", "Hogtie"]),
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
-			AddPriWithPose: {
-				ItemLegsRubberOver: 45,
-			},
 		},
 	])
 });
@@ -200,9 +176,6 @@ AddModel({
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
 			ApplyFilterToLayerGroup: ToMap(["SlimeFeet", "BelowShoes", "Shoes"]),
-			AddPriWithPose: {
-				ItemFeetRubberOver: 45,
-			},
 			DisplaceLayers: {StockingLeft: true,},
 			DisplacementSprite: "SockLSquish_Mid",
 			DisplaceAmount: 10,
@@ -213,9 +186,6 @@ AddModel({
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
 			ApplyFilterToLayerGroup: ToMap(["SlimeFeet", "BelowShoes", "Shoes"]),
-			AddPriWithPose: {
-				ItemFeetRubberOver: 45,
-			},
 			DisplaceLayers: {StockingRight: true,},
 			DisplacementSprite: "SockRSquish_Mid",
 			DisplaceAmount: 10,
@@ -255,9 +225,6 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["Front", "Crossed"]),
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
-			AddPriWithPose: {
-				ItemArmsRubberOver: 45,
-			},
 		},
 	])
 });
@@ -276,9 +243,6 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["Front", "Crossed"]),
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
-			AddPriWithPose: {
-				ItemArmsRubberOver: 45,
-			},
 		},
 	])
 });
@@ -297,9 +261,6 @@ AddModel({
 			HideOverrideLayerMulti: ["TopBinding"],
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
-			AddPriWithPose: {
-				ItemArmsRubberOver: 45,
-			},
 			EraseLayers: ToMap(["BustierPoses"]),
 			EraseInvariant: true,
 			EraseSprite: "SlimeCorsetErase",
@@ -312,9 +273,6 @@ AddModel({
 			HideOverrideLayerMulti: ["ChestBinding"],
 			ForceSingleOverride: true,
 			MorphPoses: {Crossed: "Crossed", Boxtie: "Boxtie", Wristtie: "Wristtie"},
-			AddPriWithPose: {
-				ItemArmsRubberOver: 45,
-			},
 		},
 	])
 });
@@ -353,9 +311,6 @@ AddModel({
 			InheritColor: "Rubber",
 			EraseSprite: "Mitts",
 			EraseLayers: ToMap(["Mitts"]),
-			AddPriWithPose: {
-				ItemHandsRubberOver: 45,
-			},
 		},
 	])
 });
@@ -374,9 +329,6 @@ AddModel({
 			HidePoses: ToMap(["HideHands"]),
 			GlobalDefaultOverride: ToMap(["Front"]),
 			InheritColor: "Rubber",
-			AddPriWithPose: {
-				ItemHandsRubberOver: 45,
-			},
 		},
 	])
 });

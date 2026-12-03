@@ -366,7 +366,8 @@ function KinkyDungeonDressPlayer (
 												}
 											}
 											drawnRestraints.push(inv);
-											KDApplyItem(Character, inv, customPlayerTags || KinkyDungeonPlayerTags, customFaction, forceCustomFaction);
+											KDApplyItem(Character, inv, customPlayerTags || KinkyDungeonPlayerTags, customFaction, forceCustomFaction,
+												inv.dynamicLink ? (KDRestraint(inv).Group || inv.name) : undefined, 0);
 											if (KDRestraint(inv).Model) {
 
 												restraintModels[KDRestraint(inv).Model] = true;
@@ -414,7 +415,8 @@ function KinkyDungeonDressPlayer (
 															}
 														}
 														drawnRestraints.push(link);
-														KDApplyItem(Character, link, customPlayerTags || KinkyDungeonPlayerTags, customFaction, forceCustomFaction);
+														KDApplyItem(Character, link, customPlayerTags || KinkyDungeonPlayerTags, customFaction, forceCustomFaction,
+															KDRestraint(inv)?.Group || inv.name, I + 1);
 
 														if (KDRestraint(link).Model) {
 															restraintModels[KDRestraint(link).Model] = true;
@@ -1101,7 +1103,9 @@ function KDCharacterAppearanceNaked(C: Character): void {
  * @param tags
  * @param customFaction
  */
-function KDApplyItem(C: Character, inv: item, tags: any, customFaction: string = undefined, forceCustomFaction?: boolean): void {
+function KDApplyItem(C: Character, inv: item, tags: any, customFaction: string = undefined, forceCustomFaction?: boolean,
+	stackGroup?: string,
+	stackDepth?: number): void {
 	if (StandalonePatched) {
 		let restraint = KDRestraint(inv);
 		let AssetGroup = restraint.Group;
@@ -1180,15 +1184,15 @@ function KDApplyItem(C: Character, inv: item, tags: any, customFaction: string =
 		}
 
 		if (placed) {
-			// legacy BC code??? remove???
-			let type = restraint.Type;
-			if (restraint.changeRenderType && Object.keys(restraint.changeRenderType).some((k) => {return tags.has(k);})) {
-				let key = Object.keys(restraint.changeRenderType).filter((k) => {return tags.has(k);})[0];
-				if (key) {
-					type = restraint.changeRenderType[key];
-				}
+			if (stackGroup && placed.Model) {
+				// set stack at runtime
+				placed.Model.RestraintStack = stackGroup;
+				placed.Model.RestraintDepth = stackDepth || 0;
+			} else {
+				delete placed.Model.RestraintStack;
+				delete placed.Model.RestraintDepth;
 			}
-			placed.Property = {Type: type, Difficulty: restraint.power, LockedBy: inv.lock || (KDGetCurse(inv) && KDCurses[KDGetCurse(inv)].lock) ? "MetalPadlock" : undefined};
+			placed.Property = {Difficulty: restraint.power, LockedBy: inv.lock || (KDGetCurse(inv) && KDCurses[KDGetCurse(inv)].lock) ? "MetalPadlock" : undefined};
 		}
 		return;
 	}

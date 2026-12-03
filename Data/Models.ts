@@ -139,6 +139,7 @@ class ModelContainer {
 
 	public HighestPriority: {[_: string]: number};
 	public HiddenLayers: {[_: string]: number};
+	public StackPriBonus: {[_: string]: number};
 	public XRayFilters: string[];
 
 	lastDrawn: number;
@@ -1057,7 +1058,95 @@ function LayerLayer(MC: ModelContainer, l: ModelLayer, m: Model, Mods?: PoseMod[
 	return layer;
 }
 
+/** Minimum gap for stack prioritization system*/
+let KDStackPriGap = 0.7;
+
+/** goes thru goes thru all models raises the layers of higher items
+ * so they sit above other items in the same stack */
+function KDComputeRestraintStackBonus(MC: ModelContainer, Models: Map<string, Model>): Record<string, number> {
+	let stacks: Record<string, Model[]> = {};
+	let bonus: Record<string, number> = {};
+	let maxPri = LAYER_INCREMENT/2 - 1; // layer boundary in one direction
+
+	// prepopulate the stacks, we only care about these
+	for (let m of Models.values()) {
+		if (m.RestraintStack) {
+			if (!stacks[m.RestraintStack]) stacks[m.RestraintStack] = [];
+			stacks[m.RestraintStack].push(m);
+		}
+	}
+
+	// go thru the stacks and set the bonuses
+	for (let list of Object.values(stacks)) {
+		if (list.length <= 1) continue; // no need
+
+		list.sort((a, b) => {
+			return (b.RestraintDepth || 0) - (a.RestraintDepth || 0)
+		});
+
+		let below: Record<string, number> = {};
+
+		for (let m of list) {
+			let minOwn: Record<string, number> = {};
+			let maxOwn: Record<string, number> = {};
+
+			// Find the min and max pri of its own layers, split by layer
+			for (let l of Object.values(m.Layers)) {
+				if (l.IgnoreStackOrder) continue;
+				if (LayerIsHidden(MC, l, m, [])) continue;
+				if (!ModelDrawLayer(MC, m, l, 
+					MC.Poses, true)) continue;
+
+
+				let layer = LayerLayer(MC, l, m); // Only the specific layer for this item
+
+				let pri = LayerBasePri(MC, l, m) || 0;
+
+				minOwn[layer] = minOwn[layer] == undefined ? pri :
+					Math.min(minOwn[layer], pri);
+				maxOwn[layer] = maxOwn[layer] == undefined ? pri :
+					Math.max(maxOwn[layer], pri);
+			}
+
+
+			// Look by layers next to determine the pri
+			// Keep track of pri of items which are supposed to be below
+			// and increase the bonus to ensure the item is rendered over all other items below it
+			// per layer
+			for (let layer of Object.keys(minOwn)) {
+				let b = 0;
+				if (below[layer] == undefined) {
+					// start with 0 to bonus
+					below[layer] = maxOwn[layer];
+				} else {
+
+					b = Math.max(0, 
+						Math.min(
+							below[layer] + KDStackPriGap - minOwn[layer],
+							maxPri - maxOwn[layer]));
+
+					if (b > 0)
+						bonus[m.Name + "," + layer] = b;
+					
+					below[layer] = Math.max(below[layer], maxOwn[layer] + b);
+				}
+			}
+		}
+	}
+	return bonus;
+}
+
 function LayerPri(MC: ModelContainer, l: ModelLayer, m: Model, Mods?: PoseMod[]) : number {
+	let base = LayerBasePri(MC, l, m, Mods);
+	if (m.RestraintStack && MC.StackPriBonus && !l.IgnoreStackOrder) {
+		let bonus = MC.StackPriBonus[m.Name + "," + LayerLayer(MC, l, m, Mods)];
+		if (bonus) return (base || 0) + bonus;
+	}
+	return base;
+}
+
+/** Layer priority without the restraint stack bonus */
+function LayerBasePri(MC: ModelContainer, l: ModelLayer, m: Model, Mods?: PoseMod[]) : number {
 	if (l.SwapPriorityPose) {
 		for (let p of Object.entries(l.SwapPriorityPose)) {
 			if (MC.Poses[p[0]] || MC.TempPoses[p[0]]) return p[1];
@@ -1144,6 +1233,7 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 		}
 	}
 
+	MC.StackPriBonus = KDComputeRestraintStackBonus(MC, Models);
 
 	for (let m of Models.values()) {
 
@@ -1162,7 +1252,7 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 			}
 
 			let Mods = [...(StartMods || []), ...(EndMods || [])]
-			let pri = LayerPri(MC, l, m, Mods);
+			let pri = LayerBasePri(MC, l, m, Mods);
 			if (!l.DontAlwaysOverride && LayerIsHidden(MC, l, m, Mods)) continue;
 
 
@@ -1174,12 +1264,17 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 				if (l.HideOverrideLayerMulti) {
 					for (let hideGroup of l.HideOverrideLayerMulti) {
 						for (let hideLayer of Object.keys(LayerGroups[hideGroup])) {
-							MC.HighestPriority[hideLayer] = Math.max(MC.HighestPriority[hideLayer] || -500, pri || -500);
+							MC.HighestPriority[hideLayer] = Math.max(MC.HighestPriority[hideLayer] || -500, (pri + 
+								(l.CrossHideOverrideBonus ? l.CrossHideOverrideBonus[hideLayer]  : 0)
+							) || -500);
 						}
 					}
 				}
 				if (l.HideOverrideLayer)
-					MC.HighestPriority[l.HideOverrideLayer] = Math.max(MC.HighestPriority[l.HideOverrideLayer] || -500, pri || -500);
+					MC.HighestPriority[l.HideOverrideLayer] = Math.max(MC.HighestPriority[l.HideOverrideLayer] || -500, 
+					(pri + 
+								(l.CrossHideOverrideBonus ? l.CrossHideOverrideBonus[l.HideOverrideLayer]  : 0)
+							) || -500);
 			}
 			if (!l.NoOverride && l.ExtraOverrideLayers) {
 				for (let hideLayer of l.ExtraOverrideLayers) {
@@ -2220,7 +2315,7 @@ const KDAdjustmentFilterCache: Map<string, PIXIFilter[]> = new Map();
  * @param {Record<string, boolean>} Poses
  * @returns {boolean}
  */
-function ModelDrawLayer(MC: ModelContainer, Model: Model, Layer: ModelLayer, Poses: Record<string, boolean>): boolean {
+function ModelDrawLayer(MC: ModelContainer, Model: Model, Layer: ModelLayer, Poses: Record<string, boolean>, ignoreOverride?: boolean): boolean {
 	// Hide if not highest
 	let prop: LayerPropertiesType = null;
 	if (Model.Properties) {
@@ -2232,8 +2327,8 @@ function ModelDrawLayer(MC: ModelContainer, Model: Model, Layer: ModelLayer, Pos
 		}
 	}
 
-	if ((Layer.HideWhenOverridden && !(prop?.HideOverridden != undefined && prop?.HideOverridden == 0))
-		|| (prop?.HideOverridden == 1)) {
+	if (!ignoreOverride && ((Layer.HideWhenOverridden && !(prop?.HideOverridden != undefined && prop?.HideOverridden == 0))
+		|| (prop?.HideOverridden == 1))) {
 		if (Layer.HideOverrideLayerMulti && !Layer.ForceSingleOverride) {
 			for (let hideGroup of Layer.HideOverrideLayerMulti) {
 				for (let LL of Object.keys(LayerGroups[hideGroup])) {
@@ -2300,7 +2395,7 @@ function ModelDrawLayer(MC: ModelContainer, Model: Model, Layer: ModelLayer, Pos
 		}
 		if (prop && prop.ExtraHidePrefixPose) {
 			for (let p of prop.ExtraHidePrefixPose) {
-				if (Poses[p + LayerPri(MC, Layer, Model)]) {
+				if (Poses[p + LayerBasePri(MC, Layer, Model)]) {
 					return false;
 				}
 				if (prop.ExtraHidePrefixPoseSuffix) {

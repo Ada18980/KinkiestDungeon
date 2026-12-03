@@ -113,6 +113,10 @@ interface Model extends Namable {
 	LockType?: string,
 	/** Hardcoded body filters */
 	ImportBodyFilters?: boolean,
+	/** Group or Name of the top level item */
+	RestraintStack?: string,
+	/** 0 for top layer, +1 for each level under */
+	RestraintDepth?: number,
 }
 
 interface ModelLayer extends Namable {
@@ -241,6 +245,7 @@ interface ModelLayer extends Namable {
 	HideOverrideLayer?: string,
 	/** This is the layer(s) used for HideWhenOverridden rather than the default layer. Uses layer groups*/
 	HideOverrideLayerMulti?: string[],
+	CrossHideOverrideBonus?: Record<string, number>,
 	/** Only the main override layer is used for hiding THIS item */
 	ForceSingleOverride?: boolean,
 	/** This makes it so HideOverrideLayer is the layer for overriding purposes. Pair with NoOverride to complete the effect */
@@ -278,6 +283,8 @@ interface ModelLayer extends Namable {
 	AnchorModY?: number,
 	/** Increases layer priority but only if the pose is present */
 	AddPriWithPose?: Record<string, number>,
+	/** Ignores restraint stack pri changing feature */
+	IgnoreStackOrder?: boolean,
 }
 
 type LayerFilter = {

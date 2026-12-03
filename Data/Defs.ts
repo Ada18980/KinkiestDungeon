@@ -637,6 +637,14 @@ let LayerGroups = {
 		"Shirt",
 		"ShirtOver",
 	]),
+	"Swimsuit": ToMap([
+		"Bodysuit",
+		"Panties",
+	]),
+	"SwimsuitOver": ToMap([
+		"BodysuitOver",
+		"Panties",
+	]),
 	"ChestBinding": ToMap([
 		"Chest",
 		"Chestplate",
