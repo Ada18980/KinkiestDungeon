@@ -290,7 +290,7 @@ let KDTeaseAttacks: KDTeaseAttacksType = {
 		blockable: true, dodgeable: true,
 		filter: (enemy, player, aiData) => {
 			return KDBasicTeaseAttack(enemy, player, aiData)
-				&& !KinkyDungeonIsSlowed(enemy)
+				&& !KinkyDungeonIsSlowed(enemy, false)
 				&& !KDIsDisarmed(enemy)
 				&& KDHasArms(enemy)
 				&& !aiData.ignore
@@ -341,7 +341,7 @@ let KDTeaseAttacks: KDTeaseAttacksType = {
 		blockable: true, dodgeable: true,
 		filter: (enemy, player, aiData) => {
 			return KDBasicTeaseAttack(enemy, player, aiData)
-				&& !KinkyDungeonIsSlowed(enemy)
+				&& !KinkyDungeonIsSlowed(enemy, false)
 				&& !KDIsDisarmed(enemy)
 				&& KDHasArms(enemy)
 				&& !aiData.ignore
@@ -385,7 +385,7 @@ let KDTeaseAttacks: KDTeaseAttacksType = {
 		blockable: true, dodgeable: true,
 		filter: (enemy, player, aiData) => {
 			if (KDBasicTeaseAttack(enemy, player, aiData)
-				&& !KinkyDungeonIsSlowed(enemy)
+				&& !KinkyDungeonIsSlowed(enemy, false)
 				&& !KDIsDisarmed(enemy)
 				&& KDHasArms(enemy)
 				&& !aiData.ignore
@@ -652,7 +652,7 @@ let KDTeaseAttacks: KDTeaseAttacksType = {
 		blockable: true, dodgeable: true,
 		filter: (enemy, player, aiData) => {
 			if (KDistChebyshev(enemy.x - player.x, enemy.y - player.y) < 1.5
-				&& !KinkyDungeonIsSlowed(enemy)
+				&& !KinkyDungeonIsSlowed(enemy, false)
 				&& (
 					aiData.attack.includes("Bind")
 					&& enemy.Enemy.disarm
@@ -689,7 +689,7 @@ let KDTeaseAttacks: KDTeaseAttacksType = {
 		blockable: true, dodgeable: true,
 		filter: (enemy, player, aiData) => {
 			if (KDistChebyshev(enemy.x - player.x, enemy.y - player.y) < 1.5
-				&& !KinkyDungeonIsSlowed(enemy)
+				&& !KinkyDungeonIsSlowed(enemy, false)
 				&& (
 					player.player && aiData.attack.includes("Bind") && KDCanPickpocketPlayer(player) && !KDEnemyHasFlag(enemy, "nosteal")
 					&& !enemy.Enemy.nopickpocket && KDMapData.KeysHeld==0 && KDCanPickpocket(enemy)
@@ -792,7 +792,7 @@ let KDTeaseAttacks: KDTeaseAttacksType = {
 		blockable: true, dodgeable: true,
 		filter: (enemy, player, aiData) => {
 			if (KDBasicTeaseAttack(enemy, player, aiData,true)
-				&& !KinkyDungeonIsSlowed(enemy)
+				&& !KinkyDungeonIsSlowed(enemy, false)
 				&& !aiData.ignore
 				&& aiData.wantsToAttack
 				&& (

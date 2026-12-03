@@ -1288,7 +1288,7 @@ function KDDamageEnemy(Enemy: entity, Damage: damageInfo, Ranged: boolean, NoMsg
 					if (KinkyDungeonIsDisabled(Enemy)) {
 						predata.bindEff *= 2;
 						effmult *= 2;
-					} else if (KinkyDungeonIsSlowed(Enemy)) {
+					} else if (KinkyDungeonIsSlowed(Enemy, false)) {
 						predata.bindEff *= 1.5;
 						effmult *= 1.5;
 					}

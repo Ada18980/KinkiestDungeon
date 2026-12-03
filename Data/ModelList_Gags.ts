@@ -387,6 +387,7 @@ AddModel({
 			OffsetX: 942,
 			OffsetY: 200,
 			Invariant: true,
+			NoOverride: true,
 		},
 	])
 });
@@ -680,6 +681,7 @@ AddModel({
 			DisplacementSources: ["Head", "FaceGag"],
 			
 			SwapLayerPose: {LatexOTN: "GagMuzzle"},
+			SwapPriorityPose: {LatexOTN: -100}
 		},
 	])
 });
@@ -705,6 +707,7 @@ AddModel({
 			//AppendPose: {PlugMouth: "Plug", BallMouthLarge: "Ball", BallMouth: "Ball1", StuffMouth: "Flat"},
 			DisplacementSources: ["Head", "FaceGag"],
 			SwapLayerPose: {LatexOTN: "GagMuzzle"},
+			SwapPriorityPose: {LatexOTN: -100}
 		},
 	])
 });
@@ -747,6 +750,7 @@ AddModel({
 			InheritColor: "Latex",
 			DisplacementSources: ["Head", "FaceGag"],
 			SwapLayerPose: {LatexOTN: "GagMuzzle"},
+			SwapPriorityPose: {LatexOTN: -100}
 		},
 		{ Name: "MuteLogo", Layer: "GagFlat", Pri: 30.1,
 			OffsetX: 942,
@@ -757,6 +761,7 @@ AddModel({
 			InheritColor: "Symbol",
 			DisplacementSources: ["Head", "FaceGag"],
 			SwapLayerPose: {LatexOTN: "GagMuzzle"},
+			SwapPriorityPose: {LatexOTN: -100}
 		},
 	])
 });
@@ -804,6 +809,7 @@ AddModel({
 			OffsetX: 942,
 			OffsetY: 200,
 			Invariant: true,
+			NoOverride: true,
 			SwapLayerPose: {XrayFace: "GagStraps", LatexOTN: "GagMuzzle"},
 		},
 	])
@@ -959,6 +965,7 @@ AddModel({
 			OffsetX: 942,
 			OffsetY: 200,
 			Invariant: true,
+			NoOverride: true,
 			SwapLayerPose: {XrayFace: "GagStraps"},
 		},
 	])
@@ -1551,6 +1558,7 @@ AddModel({
 			OffsetX: 942,
 			OffsetY: 200,
 			Invariant: true,
+			NoOverride: true,
 			SwapLayerPose: {XrayFace: "GagStraps"},
 		},
 	])

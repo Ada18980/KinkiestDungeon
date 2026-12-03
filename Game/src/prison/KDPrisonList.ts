@@ -108,6 +108,7 @@ function KDLostJailTrack(player) {
 	let label = KDMapData.Labels?.Training ? KDMapData.Labels.Training[0] : null;
 	let rad = 4;
 	if (player?.player && !KDGameData.PrisonerState) return "NotJailed";
+	if (player?.player && KDGameData.PrisonerState == "parole") return "Parole";
 	if (label && KDistChebyshev(player.x - label.x, player.y - label.y) < rad) return "InTraining";
 	if (player?.player && KinkyDungeonPlayerTags.get("Furniture")) return "Furniture";
 	if (!KinkyDungeonLeashingEnemy()) {

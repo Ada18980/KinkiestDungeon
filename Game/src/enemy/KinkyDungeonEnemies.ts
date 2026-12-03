@@ -2373,6 +2373,12 @@ function KinkyDungeonDrawEnemiesHP(delta: number, canvasOffsetX: number, canvasO
 								KinkyDungeonGridSizeDisplay, KinkyDungeonGridSizeDisplay, undefined, {
 									zIndex: 22,
 								});
+						} else if (enemy.aware && enemy.playWithPlayer > 0 && !KinkyDungeonAggressive(enemy) && enemy.Enemy.movePoints < 90 && !KDAmbushAI(enemy)) {
+							KDDraw(kdenemystatusboard, kdpixisprites, enemy.id + "_play", KinkyDungeonRootDirectory + "Conditions/Heart.png",
+								canvasOffsetX + (xx - CamX)*KinkyDungeonGridSizeDisplay, canvasOffsetY + (yy - CamY)*KinkyDungeonGridSizeDisplay - KinkyDungeonGridSizeDisplay/2 + yboost,
+								KinkyDungeonGridSizeDisplay, KinkyDungeonGridSizeDisplay, undefined, {
+									zIndex: 22,
+								});
 						} else if (!bb && enemy.aware && KDHostile(enemy) && enemy.vp >= 0.5 && KDEnemyHasFlag(enemy, "targ_player") && enemy.Enemy && !enemy.Enemy.noAlert && enemy.Enemy.movePoints < 90 && !KDAmbushAI(enemy)) {
 							KDDraw(kdenemystatusboard, kdpixisprites, enemy.id + "_aw", KinkyDungeonRootDirectory + "Conditions/Aware.png",
 								canvasOffsetX + (xx - CamX)*KinkyDungeonGridSizeDisplay, canvasOffsetY + (yy - CamY)*KinkyDungeonGridSizeDisplay - KinkyDungeonGridSizeDisplay/2 + yboost,
@@ -3775,7 +3781,7 @@ function KDBlockDodgeStat(Stat: number): number {
  * @param [cheb] - use chebyshev distance
  * @param [nonhostileEnemy] - Select enemies not hostile to this one
  */
-function KDNearbyEnemies(x: number, y: number, dist: number, hostileEnemy?: entity, cheb?: boolean, nonhostileEnemy?: entity): entity[] {
+function KDNearbyEnemies(x: number, y: number, dist: number, hostileEnemy?: entity, cheb?: boolean, nonhostileEnemy?: entity, hostileNotAggressive?: boolean): entity[] {
 	let cache = KDGetEnemyCache();
 	let list = [];
 	// We may end up just checking more...
@@ -3783,14 +3789,18 @@ function KDNearbyEnemies(x: number, y: number, dist: number, hostileEnemy?: enti
 		if (cheb) {
 			for (let e of KDMapData.Entities) {
 				if (KDistChebyshev(x - e.x, y - e.y) <= dist
-					&& (!hostileEnemy || KDHostile(e, hostileEnemy))
-					&& (!nonhostileEnemy || !KDHostile(e, nonhostileEnemy))) list.push(e);
+					&& (!hostileEnemy ||
+						(hostileNotAggressive ? KDHostile(e, hostileEnemy) : KinkyDungeonAggressive(hostileEnemy, e)))
+					&& (!nonhostileEnemy ||
+						!(hostileNotAggressive ? KDHostile(e, nonhostileEnemy) : KinkyDungeonAggressive(nonhostileEnemy, e)))) list.push(e);
 			}
 		} else {
 			for (let e of KDMapData.Entities) {
 				if (KDistEuclideanSquared(x - e.x, y - e.y) <= dist*dist
-					&& (!hostileEnemy || KDHostile(e, hostileEnemy))
-					&& (!nonhostileEnemy || !KDHostile(e, nonhostileEnemy))) list.push(e);
+					&& (!hostileEnemy ||
+						(hostileNotAggressive ? KDHostile(e, hostileEnemy) : KinkyDungeonAggressive(hostileEnemy, e)))
+					&& (!nonhostileEnemy || 
+						!(hostileNotAggressive ? KDHostile(e, nonhostileEnemy) : KinkyDungeonAggressive(nonhostileEnemy, e)))) list.push(e);
 			}
 		}
 
@@ -4316,7 +4326,7 @@ function KinkyDungeonHasStatus(enemy: entity): boolean {
 			|| enemy.stun > 0
 			|| enemy.freeze > 0
 			|| enemy.silence > 0
-			|| KinkyDungeonIsSlowed(enemy)
+			|| KinkyDungeonIsSlowed(enemy, false)
 			|| KDBoundEffects(enemy) > 0);
 }
 
@@ -4338,8 +4348,12 @@ function KinkyDungeonIsDisabled(enemy: entity): boolean {
 /**
  * @param enemy
  */
-function KinkyDungeonIsSlowed(enemy: entity): boolean {
-	return enemy && ((KDBoundEffects(enemy) > 0 && KDBoundEffects(enemy) < 4) || enemy.slow > 0 || enemy.bind > 0 || KinkyDungeonGetBuffedStat(enemy.buffs, "MoveSpeed") < 0);
+function KinkyDungeonIsSlowed(enemy: entity, allowImmobile: boolean = true): boolean {
+	return enemy &&  ((allowImmobile && KDIsImmobile(enemy))
+		|| (KDBoundEffects(enemy) > 0 && KDBoundEffects(enemy) < 4)
+		|| enemy.slow > 0
+		|| enemy.bind > 0
+		|| KinkyDungeonGetBuffedStat(enemy.buffs, "MoveSpeed") < 0);
 }
 
 
@@ -8983,7 +8997,7 @@ function KDPullResistance(enemy: entity): number {
  */
 function KDPushModifier(power: number, enemy: entity, allowNeg: boolean = false): number {
 	let pushPower = power;
-	if (KinkyDungeonIsSlowed(enemy) || enemy.bind > 0) pushPower += 1;
+	if (KinkyDungeonIsSlowed(enemy) || enemy.bind > 0, false) pushPower += 1;
 	if (KDEntityHasBuff(enemy, "Chilled")) pushPower += 1;
 	if (enemy.freeze) pushPower += 3;
 	if (KDEntityBuffedStat(enemy, "Knockback")) pushPower += KDEntityBuffedStat(enemy, "Knockback");
@@ -9397,11 +9411,19 @@ function KDGetAwareTooltip(enemy: entity): {suff: string, color: string} {
 				suff: "AwareIgnore",
 				color: "#ffff55",
 			};
+			if (enemy.playWithPlayer > 0 && !KinkyDungeonAggressive(enemy, KinkyDungeonPlayerEntity)) return {
+				suff: "AwarePlay",
+				color: KDBasePink,
+			};
 			return {
 				suff: "Aware",
 				color: KDBaseRed,
 			};
-		} else return {
+		} else if (enemy.playWithPlayer > 0 && !KDAllied(enemy)) return {
+			suff: "AwarePlay",
+			color: KDBasePink,
+		};
+		else return {
 			suff:  "AwareFriendly",
 			color: KDBaseWhite,
 		};
@@ -11936,7 +11958,7 @@ function KDGetCapturingNPC(enemy: entity, dist: number = 1.5) {
 	let maxDist = Math.max(0.5, Math.min(
 		KDistChebyshev(enemy.x - KDPlayer().x, enemy.y - KDPlayer().y) - 1, dist));
 	let nearbyNPCs = KDNearbyEnemies(enemy.x, enemy.y, maxDist, enemy).filter( (en) => {
-		return !KDHelpless(enemy) && !KinkyDungeonIsDisabled(en);
+		return !KDHelpless(en) && !KinkyDungeonIsDisabled(en);
 	});
 	if (nearbyNPCs.length == 0) return null;
 
@@ -12073,6 +12095,7 @@ function KDGetCoordFromMapData(mapData: KDMapDataType): WorldCoord {
 }
 
 function KDIsJailbreakProtected(entity: entity) {
+	//if (KDPlayerMistressActive(entity)) return true;
 	if (entity?.player) {
 		return (KinkyDungeonFlags.get("remove_incidental") || KinkyDungeonFlags.get("nojailbreak"));
 	}
@@ -12409,4 +12432,11 @@ function KDGetAllyOrderAnchor(enemy: entity, player: entity): KDOrderAnchor | nu
 		&& (KDEnemyDoesFollow(enemy) || KDEnemyHasFlag(enemy, "FollowMe")))
 		return {x: player.x, y: player.y, radius: KDAggressiveRadius};
 	return null;
+}
+
+function KDPlayerMistressActive(player: entity): boolean {
+	if (player?.id != KDPlayer()?.id) return false;
+	if (!KDGameData.MistressID) return false;
+	let mistress = KinkyDungeonFindID(KDGameData.MistressID);
+	return !!mistress && !KDIsImprisoned(mistress);
 }

@@ -421,8 +421,12 @@ KDPrisonTypes.DollShoppe = {
 	states: {
 		Intro: {name: "Intro",
 			init: (params) => {
-				if (KDGameData.PrisonerState == "parole")
+				if (KDGameData.PrisonerState == "parole" && !KDPlayerMistressActive(KDPlayer()))
 					KDGameData.PrisonerState = "jail";
+				else if (KDGameData.PrisonerState != "jail" && KDPlayerMistressActive(KDPlayer())) {
+					if (!KDGameData.HostileFactions?.includes(KDMapData.MapFaction))
+						KDGameData.PrisonerState = "parole";
+				}
 				if (KDMapData.Labels && KDMapData.Labels.Deploy) {
 					for (let l of KDMapData.Labels.Deploy) {
 						let tag = "dressmaker";
@@ -469,7 +473,6 @@ KDPrisonTypes.DollShoppe = {
 				let player = KinkyDungeonPlayerEntity;
 				KDPrisonCommonGuard(player);
 
-
 				let lostTrack = KDLostJailTrack(player);
 				if (KDNoInteractResults.includes(lostTrack)) {
 					return KDSetPrisonState(player, "Jail");
@@ -506,6 +509,12 @@ KDPrisonTypes.DollShoppe = {
 			updateStack: (delta) => {
 				KinkyDungeonSetFlag("noPlay", 10);
 
+				if (KDGameData.PrisonerState == "parole" && !KDPlayerMistressActive(KDPlayer()))
+					KDGameData.PrisonerState = "jail";
+				else if (KDGameData.PrisonerState != "jail" && KDPlayerMistressActive(KDPlayer())) {
+					if (!KDGameData.HostileFactions?.includes(KDMapData.MapFaction))
+						KDGameData.PrisonerState = "parole";
+				}
 			},
 		},
 		FurnitureTravel: {name: "FurnitureTravel",

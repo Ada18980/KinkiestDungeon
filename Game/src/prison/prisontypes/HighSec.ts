@@ -631,4 +631,4 @@ KDPrisonTypes.HighSec = {
 	},
 };
 
-let KDNoInteractResults = ["Unaware", "NotJailed"];
+let KDNoInteractResults = ["Unaware", "NotJailed", "Parole"];
