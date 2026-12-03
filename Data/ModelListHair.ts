@@ -7,8 +7,9 @@
 
 AddModel({
 	Name: "HairBow",
+	TopLevel: false,
+	Parent: "HairBows",
 	Folder: "Hair",
-	TopLevel: true,
 	Protected: true,
 	Categories: ["Hairstyles", "Accessories", "Hairbands"],
 	Layers: ToLayerMap([
@@ -21,6 +22,7 @@ AddModel({
 AddModel({
 	Name: "HairBowFrilly",
 	Parent: "Maid",
+	Parent2: ["HairBows"],
 	Folder: "Hair",
 	TopLevel: false,
 	Protected: true,
@@ -38,8 +40,10 @@ AddModel({
 	Name: "Hairband",
 	Folder: "Hair",
 	TopLevel: true,
+	WardrobeTabs: ["Hairstyles", "Head"],
 	Protected: true,
-	Categories: ["Hairstyles", "Accessories", "Hairbands"],
+	Group: "Hairband",
+	Categories: ["Hairstyles", "Accessories", "Hairbands", "Head"],
 	Layers: ToLayerMap([
 		{ Name: "Hairband", Layer: "HairFront", Pri: 20,
 			NoOverride: true,
@@ -51,6 +55,7 @@ AddModel({
 	Folder: "GagLeather",
 	Parent: "Hairband",
 	Protected: true,
+	Group: "Hairband",
 	Categories: ["Hairstyles", "Accessories", "Hairbands"],
 	Layers: ToLayerMap([
 		{ Name: "Hairband", Layer: "HairFront", Pri: 20,
@@ -69,6 +74,7 @@ AddModel({
 	Folder: "Hair",
 	TopLevel: false,
 	Protected: true,
+	Group: "Hairband",
 	Categories: ["Hairstyles", "Accessories", "Hairbands"],
 	Layers: ToLayerMap([
 		{ Name: "Hairband", Layer: "HairFront", Pri: 20,
@@ -86,7 +92,9 @@ AddModel({
 	Name: "FrillyHeadband",
 	Parent: "Hairband",
 	Folder: "Hat",
+	Parent2: ["HairBows"],
 	Protected: true,
+	Group: "Hairband",
 	Categories: ["Hairstyles", "Accessories", "Hairbands"],
 	Layers: ToLayerMap([
 		{ Name: "Headband", Layer: "HairFront", Pri: 70,
@@ -109,8 +117,10 @@ AddModel({
 AddModel({
 	Name: "BowHeadband",
 	Parent: "Hairband",
+	Parent2: ["HairBows"],
 	Folder: "Hat",
 	Protected: true,
+	Group: "Hairband",
 	Categories: ["Hairstyles", "Accessories", "Hairbands"],
 	Layers: ToLayerMap([
 		{ Name: "BowHeadband", Layer: "HairFront", Pri: 65,
@@ -618,9 +628,9 @@ AddModel({
 
 AddModel({
 	Name: "RoundHat",
+	TopLevel: false,
+	Parent: "HatsMisc",
 	Folder: "Hat",
-	Parent: "RoundHat",
-	TopLevel: true,
 	Categories: ["Hats"],
 	Layers: ToLayerMap([
 		{ Name: "Hat", Layer: "Hat", Pri: 35,
@@ -650,9 +660,9 @@ AddModel({
 
 AddModel({
 	Name: "TopHatSmall",
+	TopLevel: false,
+	Parent: "HatsMisc",
 	Folder: "Hat",
-	Parent: "TopHatSmall",
-	TopLevel: true,
 	Categories: ["Hats"],
 	Layers: ToLayerMap([
 		{ Name: "TopHatSmall", Layer: "Hat", Pri: 5,

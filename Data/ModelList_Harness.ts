@@ -222,9 +222,9 @@ AddModel({
 
 AddModel({
 	Name: "FestiveHarness",
-	Folder: "Festive",
 	TopLevel: true,
-	Parent: "SantaHat",
+	Parent: "Festive",
+	Folder: "Festive",
 	Restraint: true,
 	Categories: ["Restraints", "Harness", "Leather"],
 	AddPose: ["CrotchStrap"],
@@ -274,7 +274,7 @@ AddModel({
 AddModel(GetModelFashionVersion("FestiveHarnessTop", true));
 AddModel(GetModelFashionVersion("FestiveHarnessMid", true));
 AddModel(GetModelFashionVersion("FestiveHarnessStrap", true));
-AddModel(GetModelFashionVersion("FestiveHarness", true));
+AddModel(GetModelFashionVersion("FestiveHarness", true, true, {Parent2: ["Festive"], WardrobeTabs: ["FashionRestraints"]}));
 
 
 AddModel({
@@ -415,4 +415,4 @@ AddModel({
 AddModel(GetModelFashionVersion("FutureHarnessLower", true));
 AddModel(GetModelFashionVersion("FutureHarnessMid", true));
 AddModel(GetModelFashionVersion("FutureHarnessChest", true));
-AddModel(GetModelFashionVersion("FutureHarness", true));
+AddModel(GetModelFashionVersion("FutureHarness", true, true, {Parent2: ["CyberDoll"]}));

@@ -326,12 +326,20 @@ function GetModelWithDifferentLayers(NewModel: string, BaseModel: string, Layers
 	return null;
 }
 
+function KDModel_StripWardrobeFields(model: Model) {
+	delete model.WardrobeHidden;
+	delete model.WardrobeTabs;
+	delete model.WardrobePriority;
+	delete model.WardrobeItemPriority;
+}
+
 function GetModelRestraintVersion(BaseModel: string, Parent: boolean,
 	extraAddPoses?: string[],
 	removeRemovePoses?: string[]): Model {
 	if (ModelDefs[BaseModel]) {
 		let model: Model = JSON.parse(JSON.stringify(ModelDefs[BaseModel]));
 		model.Name = model.Name + "Restraint";
+		KDModel_StripWardrobeFields(model);
 		if (Parent) {
 			model.Parent = model.Parent + "Restraint";
 		}
@@ -356,15 +364,28 @@ function GetModelRestraintVersion(BaseModel: string, Parent: boolean,
  * 
  * @param BaseModel 
  * @param Parent Add "Fashion" to the parent model prefix
- * @param removeOptionSwap 
- * @returns 
+ * @param removeOptionSwap
+ * @param ExtraProperties Properties set on the copy
+ * @returns
  */
-function GetModelFashionVersion(BaseModel: string, Parent: boolean, removeOptionSwap: boolean = true): Model {
+function GetModelFashionVersion(BaseModel: string, Parent: boolean, removeOptionSwap: boolean = true, ExtraProperties?: Partial<Model>): Model {
 	if (ModelDefs[BaseModel]) {
 		let model: Model = JSON.parse(JSON.stringify(ModelDefs[BaseModel]));
 		model.Name = "Fashion" + model.Name;
+		KDModel_StripWardrobeFields(model);
+		
 		if (Parent) {
 			model.Parent = "Fashion" + model.Parent;
+			if (model.Parent2) model.Parent2 = model.Parent2.map((p) => "Fashion" + p);
+		} else {
+			if (model.Parent && ModelDefs[model.Parent]?.FolderOnly) {
+				model.TopLevel = true;
+				model.Parent = model.Parent2?.find((p) => !ModelDefs[p]?.FolderOnly);
+			}
+			if (model.Parent2) {
+				model.Parent2 = model.Parent2.filter((p) => p != model.Parent && !ModelDefs[p]?.FolderOnly);
+				if (!model.Parent2.length) delete model.Parent2;
+			}
 		}
 		if (!model.Categories) model.Categories = [];
 		model.Categories.push("FashionRestraints");
@@ -379,6 +400,7 @@ function GetModelFashionVersion(BaseModel: string, Parent: boolean, removeOption
 				}
 			}
 		delete model.Group;
+		if (ExtraProperties) Object.assign(model, ExtraProperties);
 		return model;
 	}
 	return null;

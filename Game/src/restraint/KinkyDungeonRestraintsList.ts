@@ -4313,7 +4313,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		Group: "ItemFeet",
 		power: 8,
 		weight: 0,
-		Model: "WolfCuffsAnkles",
+		Model: "WolfCuffsAnklesRestraint",
 		sfxGroup: "Handcuffs",
 		linkCategory: "AnkleCuffs",
 		linkSize: 0.51,
@@ -14807,7 +14807,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		Group: "ItemArms",
 		debris: "Vines",
 		affinity: {Remove: ["Hook"],},
-		Model: "PumpkinVineArms",
+		Model: "PumpkinVineArmsRestraint",
 		struggleBreak: true,
 		Filters: {
 			Rope: {"gamma":1,"saturation":1,"contrast":1.85,"brightness":1,"red":1,"green":2.8833333333333333,"blue":1.6833333333333333,"alpha":1},
@@ -14829,7 +14829,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		accessible: true,
 		Group: "ItemFeet",
 		debris: "Vines",
-		Model: "PumpkinVineFeet",
+		Model: "PumpkinVineFeetRestraint",
 		struggleBreak: true,
 		Filters: {
 			Rope: {"gamma":1,"saturation":1,"contrast":1.85,"brightness":1,"red":1,"green":2.8833333333333333,"blue":1.6833333333333333,"alpha":1},
@@ -14854,7 +14854,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		accessible: true,
 		Group: "ItemLegs",
 		debris: "Vines",
-		Model: "PumpkinVineLegs",
+		Model: "PumpkinVineLegsRestraint",
 		struggleBreak: true,
 		Filters: {
 			Rope: {"gamma":1,"saturation":1,"contrast":1.85,"brightness":1,"red":1,"green":2.8833333333333333,"blue":1.6833333333333333,"alpha":1},
@@ -14880,7 +14880,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		Type: "Diamond",
 		Group: "ItemTorso",
 		debris: "Vines",
-		Model: "PumpkinVineHarness",
+		Model: "PumpkinVineHarnessRestraint",
 		struggleBreak: true,
 		restriction: 4,
 		Filters: {

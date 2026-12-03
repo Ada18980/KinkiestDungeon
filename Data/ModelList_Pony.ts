@@ -9,9 +9,9 @@
 
 AddModel({
 	Name: "QuakeCollar",
+	TopLevel: false,
+	Parent: "Collars",
 	Folder: "Pony",
-	Parent: "QuakeCollar",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Collar", Layer: "Collar", Pri: 100,

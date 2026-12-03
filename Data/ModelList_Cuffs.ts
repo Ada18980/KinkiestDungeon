@@ -401,25 +401,25 @@ AddModel({
 
 
 
-AddModel(GetModelFashionVersion("SpiritbondCollar", true));
-AddModel(GetModelFashionVersion("IronCollar", true));
-AddModel(GetModelFashionVersion("IronCollarClip", true));
-AddModel(GetModelFashionVersion("IronBelt", true));
+AddModel(GetModelFashionVersion("SpiritbondCollar", true, true, {Parent2: ["Collars"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("IronCollar", true, true, {Parent2: ["Collars"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("IronCollarClip", true, true, {Parent2: ["Collars"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("IronBelt", true, true, {Parent2: ["BeltsBands"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("SteelCollarRunes", true));
-AddModel(GetModelFashionVersion("SteelCollar", true));
+AddModel(GetModelFashionVersion("SteelCollar", true, true, {Parent2: ["Collars"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("ShacklesWristLeft", true));
 AddModel(GetModelFashionVersion("ShacklesWristRight", true));
-AddModel(GetModelFashionVersion("ShacklesWrists", true));
+AddModel(GetModelFashionVersion("ShacklesWrists", true, true, {Parent2: ["WristCuffsFolder"]}));
 AddModel(GetModelFashionVersion("ShacklesElbowLeft", true));
 AddModel(GetModelFashionVersion("ShacklesElbowRight", true));
-AddModel(GetModelFashionVersion("ShacklesElbows", true));
-AddModel(GetModelFashionVersion("ShacklesArms", true));
+AddModel(GetModelFashionVersion("ShacklesElbows", true, true, {Parent2: ["ElbowCuffsFolder"]}));
+AddModel(GetModelFashionVersion("ShacklesArms", true, true, {Parent2: ["WristCuffsFolder", "ElbowCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("ShacklesAnklesLeft", true));
 AddModel(GetModelFashionVersion("ShacklesAnklesRight", true));
-AddModel(GetModelFashionVersion("ShacklesAnkles", true));
+AddModel(GetModelFashionVersion("ShacklesAnkles", true, true, {Parent2: ["AnkleCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("ShacklesThighLeft", true));
 AddModel(GetModelFashionVersion("ShacklesThighRight", true));
-AddModel(GetModelFashionVersion("ShacklesThigh", true));
+AddModel(GetModelFashionVersion("ShacklesThigh", true, true, {Parent2: ["ThighCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("ThighLink", true));
 AddModel(GetModelFashionVersion("AnkleLink", true));
 

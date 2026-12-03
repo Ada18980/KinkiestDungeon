@@ -75,9 +75,9 @@ AddModel({
 
 AddModel({
 	Name: "KittyLatexEar",
-	Folder: "KittyLatex",
-	Parent: "KittyLatex",
 	TopLevel: false,
+	Parent: "KittyPetPaws",
+	Folder: "KittyLatex",
 	Protected: true,
 	Categories: ["Ears", "Kitty", "Face", "Cosplay"],
 	AddPose: ["AnimalEars", "Kitty", "Cosplay"],
@@ -120,9 +120,9 @@ AddModel({
 
 AddModel({
 	Name: "KittyLatexTail",
-	Folder: "KittyLatex",
-	Parent: "KittyLatex",
 	TopLevel: false,
+	Parent: "KittyPetPaws",
+	Folder: "KittyLatex",
 	Protected: true,
 	Categories: ["Tails", "Kitty", "Cosplay"],
 	AddPose: ["Tails", "Kitty"],
@@ -143,9 +143,9 @@ AddModel({
 
 AddModel({
 	Name: "KittyLatexTail2",
-	Folder: "KittyLatex",
-	Parent: "KittyLatex",
 	TopLevel: false,
+	Parent: "KittyPetPaws",
+	Folder: "KittyLatex",
 	Protected: true,
 	Categories: ["Tails", "Kitty", "Cosplay"],
 	AddPose: ["Tails", "Kitty"],
@@ -177,8 +177,9 @@ AddModel({
 
 AddModel({
 	Name: "KittyLatex",
+	TopLevel: false,
+	Parent: "KittyPetPaws",
 	Folder: "KittyLatex",
-	TopLevel: true,
 	Protected: true,
 	Categories: ["Cosplay"],
 	Layers: ToLayerMap([
@@ -294,9 +295,9 @@ AddModel({
 });
 AddModel({
 	Name: "SuccubusFeet",
-	Folder: "Succubus",
+	TopLevel: false,
 	Parent: "Succubus",
-	TopLevel: true,
+	Folder: "Succubus",
 	Categories: ["Cosplay"],
 	Protected: true,
 	Layers: ToLayerMap([

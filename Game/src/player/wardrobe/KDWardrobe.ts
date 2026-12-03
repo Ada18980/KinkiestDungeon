@@ -197,11 +197,11 @@ let KDWardrobeCategories = [
 	"Worn",
 	"Uniforms",
 	"Hairstyles",
+	"Head",
 	"Face",
 	"Eyes",
 	"Mouth",
 	"Cosplay",
-	"Suits",
 	"Armor",
 	"Bodysuits",
 	"Bras",
@@ -215,14 +215,11 @@ let KDWardrobeCategories = [
 	"Skirts",
 	"Pants",
 	"Accessories",
-	"Hats",
 	"FashionRestraints",
 	"Toys",
 	"Body",
 	"Weapon",
 ];
-
-if (TestMode) KDWardrobeCategories.push("Restraints");
 
 let KDSelectedModel: Model = null;
 let KDColorSliders: LayerFilter = {
@@ -1138,6 +1135,19 @@ function KDDrawPoseButtons(C: Character, X: number = 960, Y: number = 750, allow
 	}
 }
 
+function KDModelWardrobeTabs(m: Model): string[] {
+	return m.WardrobeTabs || m.Categories || [];
+}
+
+function KDWardrobeIsNonRestraint_OrDebug(m: Model): boolean {
+	return !m.Restraint || (TestMode && !!KDModelListFilter);
+}
+
+/** no WardrobeHidden OR is currently worn */
+function KDWardrobeIsItemVisible(C: Character, m: Model): boolean {
+	return !m.WardrobeHidden || !!KDCurrentModels.get(C)?.Models?.has(m.Name);
+}
+
 /**
  * Updates the mopel list, only altering a level if the specified altered level is that low
  * @param level
@@ -1161,12 +1171,14 @@ function KDUpdateModelList(level: number = 0, C?: Character): void {
 		for (let model of Object.entries(ModelDefs)) {
 			if ((model[1].TopLevel || KDCategoryFilterSpecial[category]) && (KDModelListFilter ||
 				(KDCategoryFilterSpecial[category] ? KDCategoryFilterSpecial[category](C, model[1], level, 1)
-				: model[1].Categories?.includes(category))) && (TestMode || !model[1].Restraint)) {
+				: KDModelWardrobeTabs(model[1]).includes(category)))
+				&& KDWardrobeIsNonRestraint_OrDebug(model[1])) {
 				if (!KDModelListFilter
 					|| TextGet(model[0])?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
 					KDModelList_Toplevel.push(model[0]);
 			}
 		}
+		KDModelList_Toplevel.sort((a, b) => (ModelDefs[b]?.WardrobePriority || 0) - (ModelDefs[a]?.WardrobePriority || 0));
 
 	}
 	let toplevel: string = KDModelList_Toplevel[KDModelList_Toplevel_index];
@@ -1181,7 +1193,7 @@ function KDUpdateModelList(level: number = 0, C?: Character): void {
 			if (KDCategoryFilterSpecial[category]) {
 				for (let model of Object.entries(ModelDefs)) {
 					if (already[model[0]]) continue;
-					if (
+					if (KDWardrobeIsNonRestraint_OrDebug(model[1]) &&
 						KDCategoryFilterSpecial[category](C, model[1], level, 2))
 							{already[model[0]] = true; KDModelList_Sublevel.push(model[0]);}
 				}
@@ -1193,7 +1205,7 @@ function KDUpdateModelList(level: number = 0, C?: Character): void {
 							return toplevel == p;
 						}))
 					)
-						 && model[0] == toplevel && (TestMode || !model[1].Restraint)) {
+						 && model[0] == toplevel && KDWardrobeIsNonRestraint_OrDebug(model[1]) && KDWardrobeIsItemVisible(C, model[1])) {
 						if (!KDModelListFilter || TextGet(model[1].Parent)?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
 							{already[model[0]] = true; KDModelList_Sublevel.push(model[0]);}
 					}
@@ -1203,11 +1215,12 @@ function KDUpdateModelList(level: number = 0, C?: Character): void {
 					if (((model[1].Parent == toplevel
 						|| (model[1].Parent2 && model[1].Parent2.some((p) => {
 							return toplevel == p;
-						}))) || KDModelListFilter) && (TestMode || !model[1].Restraint)) {
+						}))) || KDModelListFilter) && KDWardrobeIsNonRestraint_OrDebug(model[1]) && KDWardrobeIsItemVisible(C, model[1])) {
 						if (!KDModelListFilter || TextGet(model[1].Name)?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
 							{already[model[0]] = true; KDModelList_Sublevel.push(model[0]);}
 					}
 				}
+				KDModelList_Sublevel.sort((a, b) => (ModelDefs[b]?.WardrobeItemPriority || 0) - (ModelDefs[a]?.WardrobeItemPriority || 0));
 			}
 
 
@@ -1370,8 +1383,14 @@ function KDDrawModelList(X: number, C: Character) {
 				hasCategories[cat] = true;
 			}
 		}
-		if (m.Parent) {
-			hasTopLevel[m.Parent] = true;
+		for (let folder of [m.Parent, ...(m.Parent2 || [])]) {
+			if (!folder) continue;
+			hasTopLevel[folder] = true;
+			if (ModelDefs[folder]?.TopLevel) {
+				for (let cat of KDModelWardrobeTabs(ModelDefs[folder])) {
+					hasCategories[cat] = true;
+				}
+			}
 		}
 	}
 

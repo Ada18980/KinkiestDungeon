@@ -9,9 +9,10 @@
 
 AddModel({
 	Name: "SlayerCollar",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["SlayerCape"],
 	Folder: "Slayer",
-	Parent: "SlayerCape",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "CapeCollar", Layer: "Collar", Pri: 54,
@@ -32,8 +33,9 @@ AddModel({
 });
 AddModel({
 	Name: "SlayerCape",
+	TopLevel: false,
+	Parent: "Capes",
 	Folder: "Slayer",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		...GetModelLayers("SlayerCollar"),

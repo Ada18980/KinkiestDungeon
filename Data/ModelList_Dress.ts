@@ -43,9 +43,10 @@ AddModel({
 });
 AddModel({
 	Name: "LaceBra",
+	TopLevel: false,
+	Parent: "GothicBra",
+	Parent2: ["LaceCorset"],
 	Folder: "Dress",
-	TopLevel: true,
-	Parent: "LaceCorset",
 	Categories: ["Bras"],
 	Layers: ToLayerMap([
 		{ Name: "LaceChest", Layer: "BraChest", Pri: 10.1,
@@ -72,9 +73,10 @@ AddModel({
 });
 AddModel({
 	Name: "LaceBustier",
+	TopLevel: false,
+	Parent: "BustiersCropTops",
+	Parent2: ["LaceCorset"],
 	Folder: "Dress",
-	TopLevel: true,
-	Parent: "LaceCorset",
 	Categories: ["Bras", "Tops"],
 	Layers: ToLayerMap([
 		{ Name: "LaceChest", Layer: "BustierChest", Pri: 10.1,
@@ -101,9 +103,10 @@ AddModel({
 });
 AddModel({
 	Name: "LaceDeco",
+	TopLevel: false,
+	Parent: "BowsRibbons",
+	Parent2: ["Dress"],
 	Folder: "Dress",
-	Parent: "Dress",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "LaceChestDeco", Layer: "ChestDeco", Pri: -20,
@@ -144,9 +147,10 @@ AddModel(GetModelRestraintVersion("LaceBraDeco", true));
 
 AddModel({
 	Name: "BowCorsetBow",
+	TopLevel: false,
+	Parent: "BowsRibbons",
+	Parent2: ["BowCorset"],
 	Folder: "Dress",
-	TopLevel: true,
-	Parent: "BowCorset",
 	Categories: ["Accessories"],
 	AddPose: ["Corset"],
 	Layers: ToLayerMap([
@@ -377,9 +381,10 @@ AddModel({
 });
 AddModel({
 	Name: "LatexBustier",
+	TopLevel: false,
+	Parent: "LatexTops",
+	Parent2: ["LatexCorset"],
 	Folder: "Corsets",
-	TopLevel: true,
-	Parent: "LatexCorset",
 	Categories: ["Tops", "Bras"],
 	Layers: ToLayerMap([
 		{ Name: "ChestHeavyCorset", Layer: "BustierChest", Pri: 17.1,
@@ -490,9 +495,10 @@ AddModel(GetModelRestraintVersion("LatexCorsetFullCross", true));
 
 AddModel({
 	Name: "LacePanties",
+	TopLevel: false,
+	Parent: "Panties",
+	Parent2: ["Dress"],
 	Folder: "Dress",
-	Parent: "Dress",
-	TopLevel: true,
 	Categories: ["Underwear", "Panties"],
 	Layers: ToLayerMap([
 		{ Name: "LaceCrotchPanel", Layer: "Panties", Pri: 30,
@@ -523,9 +529,9 @@ AddModel({
 
 AddModel({
 	Name: "LaceCrotchPanel",
-	Folder: "Dress",
-	Parent: "LacePanties",
 	TopLevel: false,
+	Parent: "Panties",
+	Folder: "Dress",
 	Categories: ["Underwear", "Panties"],
 	Layers: ToLayerMap([
 		{ Name: "LaceCrotchPanel", Layer: "CrotchPanelMid", Pri: 30,
@@ -563,9 +569,10 @@ AddModel({
 
 AddModel({
 	Name: "DressSkirt",
+	TopLevel: false,
+	Parent: "SkirtsLong",
+	Parent2: ["Dress", "SkirtsPlain"],
 	Folder: "Dress",
-	Parent: "Dress",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -596,9 +603,10 @@ AddModel({
 
 AddModel({
 	Name: "DressSkirtSplitNoBelt",
-	Folder: "Dress",
-	Parent: "DressSkirtSplit",
 	TopLevel: false,
+	Parent: "SkirtsLong",
+	Parent2: ["Dress", "SkirtsSplit"],
+	Folder: "Dress",
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -640,9 +648,10 @@ AddModel({
 
 AddModel({
 	Name: "DressSkirtSplit",
+	TopLevel: false,
+	Parent: "SkirtsLong",
+	Parent2: ["Dress", "SkirtsSplit"],
 	Folder: "Dress",
-	Parent: "Dress",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -661,9 +670,10 @@ AddModel({
 
 AddModel({
 	Name: "BlouseCollar",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["DressBlouse"],
 	Folder: "Dress",
-	Parent: "DressBlouse",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	//RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -681,9 +691,10 @@ AddModel({
 
 AddModel({
 	Name: "BlouseSkirt",
+	TopLevel: false,
+	Parent: "SkirtsShort",
+	Parent2: ["DressBlouse", "SkirtsFrilly"],
 	Folder: "Dress",
-	Parent: "DressBlouse",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	//RemovePoses: ["EncaseTorsoLower"],
 	Layers: ToLayerMap([
@@ -814,10 +825,10 @@ AddModel({
 
 AddModel({
 	Name: "DressBlouseSleeveLeft",
-	Folder: "Dress",
+	TopLevel: false,
 	Parent: "DressBlouseSleeves",
+	Folder: "Dress",
 	Categories: ["Sleeves"],
-	TopLevel: true,
 	Layers: ToLayerMap([
 		{ Name: "BlouseArmLeft", Layer: "SleeveLeft", Pri: 40,
 			Poses: ToMap([...ARMPOSES]),
@@ -898,9 +909,10 @@ AddModel({
 
 AddModel({
 	Name: "Glasses",
+	TopLevel: false,
+	Parent: "Eyewear",
+	Parent2: ["Dress"],
 	Folder: "Dress",
-	Parent: "Dress",
-	TopLevel: true,
 	Categories: ["Accessories", "Face"],
 	Layers: ToLayerMap([
 		{ Name: "Glasses", Layer: "Glasses", Pri: 20,
@@ -919,9 +931,9 @@ AddModel({
 
 AddModel({
 	Name: "Sunglasses",
+	TopLevel: false,
+	Parent: "Eyewear",
 	Folder: "Shades",
-	Parent: "Suit",
-	TopLevel: true,
 	Categories: ["Accessories", "Face"],
 	Layers: ToLayerMap([
 		{ Name: "Glasses", Layer: "Glasses", Pri: 15,
@@ -940,9 +952,9 @@ AddModel({
 
 AddModel({
 	Name: "MonocleLeft",
-	Folder: "Dress",
-	Parent: "Glasses",
 	TopLevel: false,
+	Parent: "Eyewear",
+	Folder: "Dress",
 	Categories: ["Accessories", "Face"],
 	Layers: ToLayerMap([
 		{ Name: "MonocleLeft", Layer: "Glasses", Pri: 25,
@@ -959,9 +971,9 @@ AddModel({
 });
 AddModel({
 	Name: "MonocleRight",
-	Folder: "Dress",
-	Parent: "Glasses",
 	TopLevel: false,
+	Parent: "Eyewear",
+	Folder: "Dress",
 	Categories: ["Accessories", "Face"],
 	Layers: ToLayerMap([
 		{ Name: "MonocleRight", Layer: "Glasses", Pri: 25,
@@ -980,9 +992,10 @@ AddModel({
 
 AddModel({
 	Name: "DressShoes",
+	TopLevel: false,
+	Parent: "ShoesMisc",
+	Parent2: ["Dress"],
 	Folder: "Dress",
-	Parent: "Dress",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		...GetModelLayers("MaidShoes", undefined, undefined, undefined, -1),
@@ -992,8 +1005,9 @@ AddModel({
 
 AddModel({
 	Name: "Dress",
-	Folder: "Dress",
 	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Dress",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("DressSkirt"),
@@ -1007,9 +1021,10 @@ AddModel({
 
 AddModel({
 	Name: "MageSkirt",
+	TopLevel: false,
+	Parent: "SkirtsShort",
+	Parent2: ["Mage", "SkirtsFrilly"],
 	Folder: "Dress",
-	Parent: "Mage",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -1052,9 +1067,10 @@ AddModel({
 
 AddModel({
 	Name: "MageCorset",
+	TopLevel: false,
+	Parent: "CorsetsMisc",
+	Parent2: ["MageTop"],
 	Folder: "Dress",
-	Parent: "MageTop",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	AddPose: ["Corset"],
 	Layers: ToLayerMap([
@@ -1077,9 +1093,10 @@ AddModel({
 
 AddModel({
 	Name: "MageBra",
+	TopLevel: false,
+	Parent: "BrasMisc",
+	Parent2: ["MageTop"],
 	Folder: "Dress",
-	TopLevel: true,
-	Parent: "MageTop",
 	Categories: ["Bras"],
 	Layers: ToLayerMap([
 		{ Name: "MageBra", Layer: "BraChest", Pri: 7.1,
@@ -1136,9 +1153,10 @@ AddModel({
 
 AddModel({
 	Name: "MageCollar",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["MageTop"],
 	Folder: "Dress",
-	Parent: "MageTop",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "MageCollar", Layer: "NecklaceCharm", Pri: 20.1,
@@ -1161,10 +1179,10 @@ AddModel({
 });
 AddModel({
 	Name: "MageCollar2",
-	Folder: "Dress",
-	Parent: "MageCollar",
-	Parent2: ["MageTop"],
 	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["MageTop"],
+	Folder: "Dress",
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		...GetModelLayers("MageCollar"),
@@ -1182,8 +1200,9 @@ AddModel({
 
 AddModel({
 	Name: "Mage",
-	Folder: "Dress",
 	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Dress",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("MageTop"),
@@ -1254,9 +1273,10 @@ AddModel({
 
 AddModel({
 	Name: "ChineseBra",
+	TopLevel: false,
+	Parent: "BrasMisc",
+	Parent2: ["ChineseDress"],
 	Folder: "China",
-	Parent: "ChineseDress",
-	TopLevel: true,
 	Categories: ["Bras"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -1318,6 +1338,7 @@ AddModel({
 	Folder: "Dress",
 	Parent: "Dress",
 	TopLevel: true,
+	Restraint: true,
 	Categories: ["Restraints"],
 	//AddPose: ["CrotchStrap"],
 	Layers: ToLayerMap([

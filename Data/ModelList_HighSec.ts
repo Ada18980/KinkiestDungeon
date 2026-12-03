@@ -9,6 +9,7 @@ AddModel({
 	Name: "HighSecBlindfold",
 	Folder: "HighSec",
 	TopLevel: true,
+	Restraint: true,
 	Categories: ["Restraints", "Blindfolds"],
 	AddPose: ["Blindfolds"],
 	Layers: ToLayerMap([
@@ -66,12 +67,14 @@ AddModel({
 
 
 AddModel(GetModelRestraintVersion("HighSecBlindfold", true));
+AddModel(GetModelFashionVersion("HighSecBlindfold", true));
 
 
 AddModel({
 	Name: "HighSecCollar",
+	TopLevel: false,
+	Parent: "Collars",
 	Folder: "HighSec",
-	TopLevel: true,
 	Categories: ["Accessories", "Collars"],
 	Layers: ToLayerMap([
 		{ Name: "Collar", Layer: "NeckCorsetOver", Pri: -25,
@@ -124,8 +127,9 @@ AddModel(GetModelRestraintVersion("HighSecCollar", true));
 
 AddModel({
 	Name: "HighSecCorset",
+	TopLevel: false,
+	Parent: "CorsetsMisc",
 	Folder: "HighSec",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	AddPose: ["Corset", "CrotchStrap", "HiSecGarter"],
 	Layers: ToLayerMap([
@@ -244,8 +248,9 @@ AddModel(GetModelRestraintVersion("HighSecCorset", true));
 
 AddModel({
 	Name: "HighSecCorsetNoCrotch",
+	TopLevel: false,
+	Parent: "CorsetsMisc",
 	Folder: "HighSec",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	AddPose: ["Corset", "HiSecGarter"],
 	Layers: ToLayerMap([
@@ -577,8 +582,10 @@ AddModel({
 
 AddModel({
 	Name: "HighSecBalletHeels",
+	TopLevel: false,
+	Parent: "HeelsLong",
+	Parent2: ["BalletHeels"],
 	Folder: "HighSecBallet",
-	TopLevel: true,
 	Restraint: false,
 	Categories: ["Shoes"],
 	AddPose: ["Heels", "FeetCovered", "HiSecGarterHeelLeft", "HiSecGarterHeelRight"],
@@ -810,6 +817,7 @@ AddModel({
 	Name: "HighSecGloves",
 	Folder: "HighSecGloves",
 	Parent: "HighSecGloves",
+	Parent2: ["GlovesLong"],
 	TopLevel: true,
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([

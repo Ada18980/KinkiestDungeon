@@ -102,8 +102,9 @@ AddModel({
 
 AddModel({
 	Name: "BunnyEars1",
+	Parent: "ElfEars",
+	Parent2: ["Bunny"],
 	Folder: "BunnyEars",
-	Parent: "BunnyEars",
 	Protected: true,
 	Group: "Ears",
 	Categories: ["Ears", "Bunny", "Face", "Cosplay"],
@@ -138,8 +139,9 @@ AddModel({
 });
 AddModel({
 	Name: "BunnyEars2",
+	Parent: "ElfEars",
+	Parent2: ["Bunny"],
 	Folder: "BunnyEars",
-	Parent: "BunnyEars",
 	Group: "Ears",
 	Protected: true,
 	Categories: ["Ears", "Bunny", "Face", "Cosplay"],
@@ -174,8 +176,10 @@ AddModel({
 });
 AddModel({
 	Name: "BunnyEars3",
+	TopLevel: false,
+	Parent: "ElfEars",
+	Parent2: ["Bunny"],
 	Folder: "BunnyEars",
-	TopLevel: false, Parent: "ElfEars",
 	Protected: true,
 	Categories: ["Ears", "Bunny", "Face", "Cosplay"],
 	AddPose: ["AnimalEars", "Bunny", "Cosplay"],
@@ -207,6 +211,33 @@ AddModel({
 		},
 	])
 });
+
+function KDAddBunnyHeadband(Name: string, Ears: string) {
+	AddModel({
+		Name: Name,
+		Folder: ModelDefs[Ears].Folder,
+		TopLevel: false,
+		Parent: "Bunnysuits",
+		Parent2: ["Headbands", "Bunny"],
+		Humiliating: true,
+		Categories: ["Hats", "Hairbands", "Bunny"],
+		AddPose: ["AnimalEars", "Bunny"],
+		RemovePoses: ["FullHood"],
+		Group: "Hairband",
+		Layers: ToLayerMap([
+			...GetModelLayers(Ears, undefined, undefined, undefined, undefined, undefined, ModelDefs[Ears].Folder),
+			{ Name: "Headband", Layer: "HairFront", Pri: 20,
+				Folder: "Hair",
+				Sprite: "Hairband",
+				NoOverride: true,
+			},
+		])
+	});
+}
+KDAddBunnyHeadband("BunnyHeadband", "BunnyEars");
+KDAddBunnyHeadband("BunnyHeadband1", "BunnyEars1");
+KDAddBunnyHeadband("BunnyHeadband2", "BunnyEars2");
+KDAddBunnyHeadband("BunnyHeadband3", "BunnyEars3");
 
 AddModel({
 	Name: "MouseEars",
@@ -268,8 +299,10 @@ AddModel({
 
 AddModel({
 	Name: "KittyEars",
+	TopLevel: false,
+	Parent: "ElfEars",
+	Parent2: ["KittyTail"],
 	Folder: "Ears",
-	TopLevel: false, Parent: "KittyEars",
 	Group: "Ears",
 	Protected: true,
 	Categories: ["Ears", "Kitty", "Face", "Cosplay"],
@@ -291,8 +324,10 @@ AddModel({
 
 AddModel({
 	Name: "Kitty_Ears",
+	TopLevel: false,
+	Parent: "ElfEars",
+	Parent2: ["KittyTail"],
 	Folder: "Ears",
-	TopLevel: false, Parent: "ElfEars",
 	Group: "Ears",
 	Protected: true,
 	Categories: ["Ears", "Kitty", "Face", "Cosplay"],
@@ -324,8 +359,9 @@ AddModel({
 
 AddModel({
 	Name: "WolfEars",
+	TopLevel: false,
+	Parent: "ElfEars",
 	Folder: "Ears",
-	TopLevel: false, Parent: "WolfEars",
 	Group: "Ears",
 	Protected: true,
 	Categories: ["Ears", "Wolf", "Face", "Cosplay"],
@@ -381,8 +417,8 @@ AddModel({
 
 AddModel({
 	Name: "WolfEars2",
+	Parent: "ElfEars",
 	Folder: "Wolfgirl",
-	Parent: "WolfEars",
 	Protected: true,
 	Group: "Ears",
 	Categories: ["Ears", "Wolf", "Face", "Cosplay"],
@@ -406,10 +442,10 @@ AddModel({
 
 AddModel({
 	Name: "HairclipDual",
+	TopLevel: false,
+	Parent: "HairAccessories",
 	Folder: "Wolfgirl",
-	TopLevel: true,
 	Protected: true,
-	Parent: "HairclipDual",
 	Categories: ["Hairstyles", "Accessories", "Hairpins"],
 	Layers: ToLayerMap([
 		{ Name: "HairclipLower", Layer: "HairFront", Pri: 25,
@@ -427,8 +463,10 @@ AddModel({
 
 AddModel({
 	Name: "FoxEars",
+	TopLevel: false,
+	Parent: "ElfEars",
+	Parent2: ["FoxTail"],
 	Folder: "Ears",
-	TopLevel: false, Parent: "FoxEars",
 	Protected: true,
 	Group: "Ears",
 	Categories: ["Ears", "Fox", "Face", "Cosplay"],
@@ -451,8 +489,10 @@ AddModel({
 
 AddModel({
 	Name: "Fox_Ears",
+	TopLevel: false,
+	Parent: "ElfEars",
+	Parent2: ["FoxTail"],
 	Folder: "Ears",
-	TopLevel: false, Parent: "ElfEars",
 	Protected: true,
 	Group: "Ears",
 	Categories: ["Ears", "Fox", "Face", "Cosplay"],

@@ -53,9 +53,10 @@ AddModel(GetModelRestraintVersion("Swimsuit", true));
 
 AddModel({
 	Name: "StrappyBra",
+	TopLevel: false,
+	Parent: "BustiersCropTops",
+	Parent2: ["StrappySwimsuit"],
 	Folder: "Swimsuit",
-	Parent: "StrappySwimsuit",
-	TopLevel: true,
 	Categories: ["Bras"],
 	Layers: ToLayerMap([
 		{ Name: "ChestStrappy", Layer: "SuitChest", Pri: 40,
@@ -67,9 +68,10 @@ AddModel({
 
 AddModel({
 	Name: "VBikini",
+	TopLevel: false,
+	Parent: "SwimBottoms",
+	Parent2: ["StrappySwimsuit"],
 	Folder: "Swimsuit",
-	Parent: "StrappySwimsuit",
-	TopLevel: true,
 	Categories: ["Underwear", "Panties"],
 	Layers: ToLayerMap([
 		{ Name: "VBikini", Layer: "Panties", Pri: 39,
@@ -82,9 +84,10 @@ AddModel({
 
 AddModel({
 	Name: "StrappyBikini",
+	TopLevel: false,
+	Parent: "SwimBottoms",
+	Parent2: ["StrappySwimsuit"],
 	Folder: "Swimsuit",
-	Parent: "StrappySwimsuit",
-	TopLevel: true,
 	Categories: ["Underwear", "Panties"],
 	Layers: ToLayerMap([
 		{ Name: "StrappyLower", Layer: "Panties", Pri: 40,
@@ -97,9 +100,10 @@ AddModel({
 
 AddModel({
 	Name: "StrappyHarness",
+	TopLevel: false,
+	Parent: "BeltsSashes",
+	Parent2: ["StrappySwimsuit"],
 	Folder: "Swimsuit",
-	Parent: "StrappySwimsuit",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	Layers: ToLayerMap([
 		{ Name: "Strappy", Layer: "Bodysuit", Pri: 40,
@@ -238,9 +242,10 @@ AddModel({
 
 AddModel({
 	Name: "BunnyGloves",
+	TopLevel: false,
+	Parent: "GlovesLong",
+	Parent2: ["Bunny"],
 	Folder: "Bunny",
-	Parent: "Bunny",
-	TopLevel: true,
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("BunnyGloveLeft"),
@@ -270,9 +275,9 @@ AddModel({
 });
 AddModel({
 	Name: "BunnyLeotardHighUnder",
-	Folder: "Bunny",
-	Parent: "BunnyLeotard",
 	TopLevel: false,
+	Parent: "Bunnysuits",
+	Folder: "Bunny",
 	Categories: ["Bodysuits"],
 	Layers: ToLayerMap([
 		{ Name: "HighLeotard", Layer: "Bodysuit", Pri: -0.9,
@@ -290,9 +295,10 @@ AddModel({
 
 AddModel({
 	Name: "BunnyLeotard",
+	TopLevel: false,
+	Parent: "Bunnysuits",
+	Parent2: ["Bunny"],
 	Folder: "Bunny",
-	Parent: "Bunny",
-	TopLevel: true,
 	Categories: ["Bodysuits"],
 	Layers: ToLayerMap([
 		{ Name: "Leotard", Layer: "BodysuitOver", Pri: -1,
@@ -308,9 +314,9 @@ AddModel({
 });
 AddModel({
 	Name: "BunnyLeotardHigh",
-	Folder: "Bunny",
-	Parent: "BunnyLeotard",
 	TopLevel: false,
+	Parent: "Bunnysuits",
+	Folder: "Bunny",
 	Categories: ["Bodysuits"],
 	Layers: ToLayerMap([
 		{ Name: "HighLeotard", Layer: "BodysuitOver", Pri: -0.9,
@@ -327,8 +333,9 @@ AddModel({
 
 AddModel({
 	Name: "Bunny",
-	Folder: "Bunny",
 	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Bunny",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("BunnyLeotard"),
@@ -368,9 +375,10 @@ AddModel({
 });
 AddModel({
 	Name: "LeatherLeotardCorset",
+	TopLevel: false,
+	Parent: "CorsetsMisc",
+	Parent2: ["LeatherLeotard"],
 	Folder: "LeatherLeotard",
-	Parent: "LeatherLeotard",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	Layers: ToLayerMap([
 		{ Name: "LeotardCorset", Layer: "Bustier", Pri: -20,

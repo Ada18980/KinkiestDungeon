@@ -7,8 +7,9 @@
 
 AddModel({
 	Name: "Labcoat",
+	TopLevel: false,
+	Parent: "CoatsJackets",
 	Folder: "Labcoat",
-	TopLevel: true,
 	Categories: ["Tops", "Accessories"],
 	Layers: ToLayerMap([
 		// Duplicate yoked is to override Closed override
@@ -46,8 +47,9 @@ AddModel({
 
 AddModel({
 	Name: "Cape",
+	TopLevel: false,
+	Parent: "Capes",
 	Folder: "Cape",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		// Duplicate yoked is to override Closed override
@@ -153,9 +155,10 @@ AddModel({
 
 AddModel({
 	Name: "PlateBoots",
+	TopLevel: false,
+	Parent: "Boots",
+	Parent2: ["PlateArmor"],
 	Folder: "ArmorPlate",
-	Parent: "PlateArmor",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		{ Name: "BootLeft", Layer: "ShoeLeft", Pri: 25,
@@ -247,9 +250,10 @@ AddModel({
 
 AddModel({
 	Name: "Gauntlets",
+	TopLevel: false,
+	Parent: "GauntletsArmored",
+	Parent2: ["PlateArmor"],
 	Folder: "ArmorPlate",
-	Parent: "PlateArmor",
-	TopLevel: true,
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("GauntletRight"),
@@ -528,9 +532,10 @@ AddModel({
 
 AddModel({
 	Name: "BanditPouch",
+	TopLevel: false,
+	Parent: "BeltsSashes",
+	Parent2: ["Bandit"],
 	Folder: "Bandit",
-	Parent: "Bandit",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Pouch", Layer: "PantsAccRight", Pri: 14,
@@ -541,9 +546,10 @@ AddModel({
 
 AddModel({
 	Name: "BanditKnee",
+	TopLevel: false,
+	Parent: "Bands",
+	Parent2: ["Bandit"],
 	Folder: "Bandit",
-	Parent: "Bandit",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Knee", Layer: "KneeAccLeft", Pri: 15,
@@ -557,8 +563,9 @@ AddModel({
 
 AddModel({
 	Name: "BanditChoker",
+	TopLevel: false,
+	Parent: "Collars",
 	Folder: "Bandit",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Choker", Layer: "Collar", Pri: 3,
@@ -570,8 +577,8 @@ AddModel({
 
 AddModel({
 	Name: "BanditLeftWrist",
+	Parent: "Bands",
 	Folder: "Bandit",
-	Parent: "BanditWrist",
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "WristLeft", Layer: "WristLeft", Pri: 7,
@@ -582,8 +589,8 @@ AddModel({
 
 AddModel({
 	Name: "BanditRightWrist",
+	Parent: "Bands",
 	Folder: "Bandit",
-	Parent: "BanditWrist",
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "WristRight", Layer: "WristRight", Pri: 7,
@@ -594,9 +601,10 @@ AddModel({
 
 AddModel({
 	Name: "BanditWrist",
+	TopLevel: false,
+	Parent: "Bands",
+	Parent2: ["Bandit"],
 	Folder: "Bandit",
-	Parent: "Bandit",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		...GetModelLayers("BanditLeftWrist"),
@@ -608,9 +616,10 @@ AddModel({
 
 AddModel({
 	Name: "BanditBoots",
+	TopLevel: false,
+	Parent: "Boots",
+	Parent2: ["Bandit"],
 	Folder: "Bandit",
-	Parent: "Bandit",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		{ Name: "ShoeLeft", Layer: "ShoeLeft", Pri: 1,
@@ -663,8 +672,9 @@ AddModel({
 
 AddModel({
 	Name: "Bandit",
-	Folder: "Bandit",
 	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Bandit",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("BanditShorts"),
@@ -681,9 +691,10 @@ AddModel({
 
 AddModel({
 	Name: "MaidSkirt",
+	TopLevel: false,
+	Parent: "SkirtsShort",
+	Parent2: ["Maid", "SkirtsPlain"],
 	Folder: "Maid",
-	Parent: "Maid",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -732,9 +743,10 @@ AddModel({
 
 AddModel({
 	Name: "MaidApron",
+	TopLevel: false,
+	Parent: "Aprons",
+	Parent2: ["Maid"],
 	Folder: "Maid",
-	Parent: "Maid",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Apron", Layer: "BeltDeco", Pri: 30,
@@ -747,9 +759,10 @@ AddModel({
 });
 AddModel({
 	Name: "MaidBlouse",
+	TopLevel: false,
+	Parent: "BlousesShirts",
+	Parent2: ["Maid"],
 	Folder: "Maid",
-	Parent: "Maid",
-	TopLevel: true,
 	RemovePoses: ["EncaseTorsoUpper"],
 	Categories: ["Tops"],
 	Layers: ToLayerMap([
@@ -773,9 +786,10 @@ AddModel({
 });
 AddModel({
 	Name: "MaidBow",
+	TopLevel: false,
+	Parent: "HairAccessories",
+	Parent2: ["Maid"],
 	Folder: "Maid",
-	Parent: "Maid",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Collar", Layer: "Collar", Pri: -4,
@@ -795,9 +809,10 @@ AddModel({
 });
 AddModel({
 	Name: "MaidCorset",
+	TopLevel: false,
+	Parent: "CorsetsMisc",
+	Parent2: ["Maid"],
 	Folder: "Maid",
-	Parent: "Maid",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	Layers: ToLayerMap([
 		{ Name: "Corset", Layer: "Bustier", Pri: 25,
@@ -823,9 +838,10 @@ AddModel({
 });
 AddModel({
 	Name: "MaidCorsetFull",
+	TopLevel: false,
+	Parent: "CorsetsMisc",
+	Parent2: ["Maid"],
 	Folder: "Maid",
-	Parent: "Maid",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	Layers: ToLayerMap([
 		...GetModelLayers("MaidCorset"),
@@ -924,9 +940,10 @@ AddModel({
 
 AddModel({
 	Name: "MaidShoes",
+	TopLevel: false,
+	Parent: "ShoesMisc",
+	Parent2: ["Maid"],
 	Folder: "Maid",
-	Parent: "Maid",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		{ Name: "ShoeLeft", Layer: "ShoeLeft", Pri: 1,
@@ -979,8 +996,9 @@ AddModel({
 
 AddModel({
 	Name: "Maid",
-	Folder: "Maid",
 	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Maid",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("MaidSkirt"),
@@ -997,9 +1015,10 @@ AddModel({
 
 AddModel({
 	Name: "WitchBlouse",
+	TopLevel: false,
+	Parent: "BlousesShirts",
+	Parent2: ["Witch"],
 	Folder: "Witch",
-	Parent: "Witch",
-	TopLevel: true,
 	Categories: ["Tops"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -1037,9 +1056,10 @@ AddModel({
 
 AddModel({
 	Name: "WitchCorset",
+	TopLevel: false,
+	Parent: "CorsetsMisc",
+	Parent2: ["Witch"],
 	Folder: "Witch",
-	Parent: "Witch",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	Layers: ToLayerMap([
 		{ Name: "Corset", Layer: "Bustier", Pri: 1,
@@ -1058,9 +1078,10 @@ AddModel({
 
 AddModel({
 	Name: "SantaHat",
+	TopLevel: false,
+	Parent: "Festive",
+	Parent2: ["HatsMisc"],
 	Folder: "Festive",
-	Parent: "SantaHat",
-	TopLevel: true,
 	Categories: ["Hats"],
 	Layers: ToLayerMap([
 		{ Name: "Hat", Layer: "Hat", Pri: 85,
@@ -1091,9 +1112,10 @@ AddModel({
 
 AddModel({
 	Name: "WitchHat",
+	TopLevel: false,
+	Parent: "HatsMisc",
+	Parent2: ["Witch"],
 	Folder: "Witch",
-	Parent: "Witch",
-	TopLevel: true,
 	Categories: ["Hats"],
 	Layers: ToLayerMap([
 		{ Name: "WitchHat", Layer: "Hat", Pri: 70,
@@ -1108,9 +1130,10 @@ AddModel({
 });
 AddModel({
 	Name: "ApprenticeHat",
+	TopLevel: false,
+	Parent: "HatsMisc",
+	Parent2: ["Witch"],
 	Folder: "Witch",
-	Parent: "Witch",
-	TopLevel: true,
 	Categories: ["Hats"],
 	Layers: ToLayerMap([
 		{ Name: "ApprenticeHat", Layer: "Hat", Pri: 40,
@@ -1127,9 +1150,10 @@ AddModel({
 
 AddModel({
 	Name: "WitchShoes",
+	TopLevel: false,
+	Parent: "ShoesMisc",
+	Parent2: ["Witch"],
 	Folder: "Witch",
-	Parent: "Witch",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		{ Name: "ShoeLeft", Layer: "ShoeLeft", Pri: 1,
@@ -1159,9 +1183,10 @@ AddModel({
 
 AddModel({
 	Name: "WitchSkirt",
+	TopLevel: false,
+	Parent: "SkirtsLong",
+	Parent2: ["Witch", "SkirtsFrilly"],
 	Folder: "Witch",
-	Parent: "Witch",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt", "LongSkirt"]
@@ -1281,8 +1306,9 @@ AddModel({
 
 AddModel({
 	Name: "Witch",
-	Folder: "Witch",
 	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Witch",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WitchSkirt"),
@@ -1298,9 +1324,10 @@ AddModel({
 
 AddModel({
 	Name: "WarriorBoots",
+	TopLevel: false,
+	Parent: "Boots",
+	Parent2: ["Dragonheart"],
 	Folder: "Warrior",
-	Parent: "Dragonheart",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		{ Name: "ShoeLeft", Layer: "ShoeLeft", Pri: 1,
@@ -1338,9 +1365,9 @@ AddModel(GetModelRestraintVersion("WarriorBoots", true));
 
 AddModel({
 	Name: "DarkRubberBoots",
+	TopLevel: false,
+	Parent: "Boots",
 	Folder: "RubberBoots",
-	Parent: "Sleepsack",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		{ Name: "BootLeft", Layer: "ShoeLeft", Pri: 1,
@@ -1395,9 +1422,10 @@ AddModel(GetModelRestraintVersion("DarkRubberBoots", true));
 
 AddModel({
 	Name: "SportsBra",
+	TopLevel: false,
+	Parent: "Bra",
+	Parent2: ["Dragonheart"],
 	Folder: "Warrior",
-	Parent: "Dragonheart",
-	TopLevel: true,
 	Categories: ["Tops"],
 	Layers: ToLayerMap([
 		{ Name: "Bra", Layer: "BraChest", Pri: 5.5,
@@ -1414,9 +1442,10 @@ AddModel({
 
 AddModel({
 	Name: "WarriorBustier",
+	TopLevel: false,
+	Parent: "BustiersCropTops",
+	Parent2: ["Dragonheart"],
 	Folder: "Warrior",
-	Parent: "Dragonheart",
-	TopLevel: true,
 	Categories: ["Tops"],
 	Layers: ToLayerMap([
 		{ Name: "Bustier", Layer: "Bustier", Pri: 15,
@@ -1542,9 +1571,10 @@ AddModel({
 
 AddModel({
 	Name: "LeatherGloves",
+	TopLevel: false,
+	Parent: "GlovesShort",
+	Parent2: ["Dragonheart"],
 	Folder: "Warrior",
-	Parent: "Dragonheart",
-	TopLevel: true,
 	Categories: ["Gloves"],
 	Filters: {
 		"GloveLeft":{"gamma":1,"saturation":1,"contrast":1,"brightness":1,"red":2.3166666666666664,"green":1.3833333333333333,"blue":1,"alpha":1},
@@ -1563,9 +1593,10 @@ AddModel(GetModelRestraintVersion("LeatherGloves", true));
 
 AddModel({
 	Name: "WarriorBelt",
+	TopLevel: false,
+	Parent: "BeltsSashes",
+	Parent2: ["Dragonheart"],
 	Folder: "Warrior",
-	Parent: "Dragonheart",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	Layers: ToLayerMap([
 		{ Name: "Belt", Layer: "Belt", Pri: 15,
@@ -1602,9 +1633,9 @@ AddModel({
 
 AddModel({
 	Name: "RubyNecklace",
+	TopLevel: false,
+	Parent: "Necklaces",
 	Folder: "Necklace",
-	Parent: "RubyNecklace",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "RubyChain", Layer: "Necklace", Pri: 15,
@@ -1635,9 +1666,9 @@ AddModel({
 AddModel(GetModelRestraintVersion("RubyNecklace", true));
 AddModel({
 	Name: "SigilNecklace",
+	TopLevel: false,
+	Parent: "Necklaces",
 	Folder: "Necklace",
-	Parent: "SigilNecklace",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "SigilChain", Layer: "Necklace", Pri: 15,
@@ -1656,9 +1687,9 @@ AddModel({
 AddModel(GetModelRestraintVersion("SigilNecklace", true));
 AddModel({
 	Name: "MetalNecklace",
+	TopLevel: false,
+	Parent: "Necklaces",
 	Folder: "Necklace",
-	Parent: "MetalNecklace",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "MetalChain", Layer: "NecklaceCharm", Pri: -5,
@@ -1678,9 +1709,10 @@ AddModel(GetModelRestraintVersion("MetalNecklace", true));
 
 AddModel({
 	Name: "DragonNecklace",
+	TopLevel: false,
+	Parent: "Necklaces",
+	Parent2: ["Dragonheart"],
 	Folder: "Warrior",
-	Parent: "Dragonheart",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Necklace", Layer: "Necklace", Pri: 5,
@@ -1697,9 +1729,11 @@ AddModel({
 AddModel(GetModelRestraintVersion("DragonNecklace", true));
 AddModel({
 	Name: "DragonArmband",
+	TopLevel: false,
+	Parent: "Bands",
+	Parent2: ["Dragonheart", "ElbowCuffsFolder"],
+	WardrobeItemPriority: 1,
 	Folder: "Warrior",
-	Parent: "Dragonheart",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Armband", Layer: "SleeveRight", Pri: 3,
@@ -1712,9 +1746,10 @@ AddModel({
 });
 AddModel({
 	Name: "DragonCollar",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["Dragonheart"],
 	Folder: "Warrior",
-	Parent: "Dragonheart",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Collar", Layer: "Collar", Pri: 5,
@@ -1726,9 +1761,10 @@ AddModel({
 
 AddModel({
 	Name: "WarriorSkirt",
+	TopLevel: false,
+	Parent: "SkirtsShort",
+	Parent2: ["Dragonheart", "SkirtsFrilly"],
 	Folder: "Warrior",
-	Parent: "Dragonheart",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -1758,8 +1794,9 @@ AddModel({
 
 AddModel({
 	Name: "Dragonheart",
-	Folder: "Warrior",
 	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Warrior",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WarriorSkirt"),
@@ -1776,8 +1813,9 @@ AddModel({
 
 AddModel({
 	Name: "Dragonheart",
-	Folder: "Warrior",
 	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Warrior",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WarriorSkirt"),
@@ -1796,9 +1834,10 @@ AddModel({
 
 AddModel({
 	Name: "ZombieHat",
+	TopLevel: false,
+	Parent: "HatsMisc",
+	Parent2: ["Robes"],
 	Folder: "Robes",
-	Parent: "Robes",
-	TopLevel: true,
 	Categories: ["Hats"],
 	Layers: ToLayerMap([
 		{ Name: "ZombieHat", Layer: "Hat", Pri: 40,
@@ -1816,9 +1855,10 @@ AddModel({
 
 AddModel({
 	Name: "ZombieChestTalisman",
+	TopLevel: false,
+	Parent: "Talismans",
+	Parent2: ["Robes"],
 	Folder: "Robes",
-	Parent: "Robes",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "ZombieChestTalisman", Layer: "ChestDeco", Pri: 70,
@@ -1832,9 +1872,10 @@ AddModel({
 
 AddModel({
 	Name: "ZombieTalisman",
+	TopLevel: false,
+	Parent: "Talismans",
+	Parent2: ["Robes"],
 	Folder: "Robes",
-	Parent: "Robes",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "ZombieTalisman", Layer: "HatDeco", Pri: 90,
@@ -1845,9 +1886,10 @@ AddModel({
 });
 AddModel({
 	Name: "ZombieTalismanBent",
+	TopLevel: false,
+	Parent: "Talismans",
+	Parent2: ["Robes"],
 	Folder: "Robes",
-	Parent: "Robes",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "ZombieTalismanBent", Layer: "HeadbandDeco", Pri: 90,
@@ -1859,9 +1901,10 @@ AddModel({
 
 AddModel({
 	Name: "Sandals",
+	TopLevel: false,
+	Parent: "ShoesMisc",
+	Parent2: ["Elf"],
 	Folder: "Robes",
-	Parent: "Robes",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		{ Name: "ShoeLeft", Layer: "ShoeLeft", Pri: 1,
@@ -1891,9 +1934,10 @@ AddModel({
 
 AddModel({
 	Name: "RobeBra",
+	TopLevel: false,
+	Parent: "BrasMisc",
+	Parent2: ["Robes"],
 	Folder: "Robes",
-	Parent: "Robes",
-	TopLevel: true,
 	Categories: ["Tops"],
 	Layers: ToLayerMap([
 		{ Name: "Bra", Layer: "Bra", Pri: 50,
@@ -1939,10 +1983,10 @@ AddModel({
 
 AddModel({
 	Name: "RobeSleeveLeft",
-	Folder: "Robes",
+	TopLevel: false,
 	Parent: "RobeSleeves",
+	Folder: "Robes",
 	Categories: ["Sleeves"],
-	TopLevel: true,
 	Layers: ToLayerMap([
 		{ Name: "SleeveLeft", Layer: "SleeveLeft", Pri: 40,
 			Poses: ToMap([...ARMPOSES]),
@@ -2034,9 +2078,10 @@ AddModel({
 
 AddModel({
 	Name: "Ribbon",
+	TopLevel: false,
+	Parent: "BowsRibbons",
+	Parent2: ["Robes"],
 	Folder: "Robes",
-	Parent: "Robes",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "RibbonBelt", Layer: "BeltUnder", Pri: 30,
@@ -2067,9 +2112,10 @@ AddModel({
 
 AddModel({
 	Name: "RobeSkirt",
+	TopLevel: false,
+	Parent: "SkirtsShort",
+	Parent2: ["Robes", "SkirtsPlain"],
 	Folder: "Robes",
-	Parent: "Robes",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -2099,8 +2145,9 @@ AddModel({
 
 AddModel({
 	Name: "Robes",
-	Folder: "Robes",
 	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Robes",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("Sandals"),

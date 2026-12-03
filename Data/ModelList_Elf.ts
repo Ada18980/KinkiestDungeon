@@ -8,9 +8,10 @@
 
 AddModel({
 	Name: "ElfPanties",
+	TopLevel: false,
+	Parent: "Panties",
+	Parent2: ["Elf"],
 	Folder: "Elf",
-	Parent: "Elf",
-	TopLevel: true,
 	Categories: ["Underwear", "Panties"],
 	Layers: ToLayerMap([
 		{ Name: "Panties", Layer: "Panties", Pri: -30,
@@ -21,9 +22,10 @@ AddModel({
 });
 AddModel({
 	Name: "ElfTop",
+	TopLevel: false,
+	Parent: "BustiersCropTops",
+	Parent2: ["Elf"],
 	Folder: "Elf",
-	Parent: "Elf",
-	TopLevel: true,
 	Categories: ["Underwear", "Panties", "Tops"],
 	Layers: ToLayerMap([
 		{ Name: "Chest", Layer: "ShirtChest", Pri: 30,
@@ -43,9 +45,10 @@ AddModel({
 });
 AddModel({
 	Name: "ElfBra",
-	Folder: "Elf",
-	Parent: "ElfTop",
 	TopLevel: false,
+	Parent: "BrasMisc",
+	Parent2: ["Elf"],
+	Folder: "Elf",
 	Categories: ["Underwear", "Panties"],
 	Layers: ToLayerMap([
 		{ Name: "Chest", Layer: "BraChest", Pri: 30,
@@ -66,9 +69,10 @@ AddModel({
 
 AddModel({
 	Name: "ElfCollar",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["Elf"],
 	Folder: "Elf",
-	Parent: "Elf",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Collar", Layer: "Collar", Pri: 15,
@@ -112,9 +116,10 @@ AddModel({
 
 AddModel({
 	Name: "ElfCirclet",
+	TopLevel: false,
+	Parent: "HairAccessories",
+	Parent2: ["Elf"],
 	Folder: "Elf",
-	Parent: "Elf",
-	TopLevel: true,
 	Categories: ["Accessories", "Hairstyles"],
 	Layers: ToLayerMap([
 		{ Name: "Circlet", Layer: "Circlet", Pri: 20,
@@ -133,9 +138,10 @@ AddModel({
 
 AddModel({
 	Name: "ElfSkirtBack",
-	Folder: "Elf",
-	Parent: "ElfSkirt",
 	TopLevel: false,
+	Parent: "SkirtsShort",
+	Parent2: ["SkirtsSplit"],
+	Folder: "Elf",
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -151,9 +157,10 @@ AddModel({
 
 AddModel({
 	Name: "ElfSkirt",
+	TopLevel: false,
+	Parent: "SkirtsShort",
+	Parent2: ["Elf", "SkirtsSplit", "SkirtsPlain"],
 	Folder: "Elf",
-	Parent: "Elf",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -186,9 +193,10 @@ AddModel({
 
 AddModel({
 	Name: "Sandals",
+	TopLevel: false,
+	Parent: "ShoesMisc",
+	Parent2: ["Elf"],
 	Folder: "Elf",
-	Parent: "Elf",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		...GetModelLayers("MaidShoes", undefined, undefined, undefined, -7),
@@ -197,9 +205,9 @@ AddModel({
 
 AddModel({
 	Name: "ElfShoes",
-	Folder: "Elf",
-	Parent: "Sandals",
 	TopLevel: false,
+	Parent: "ShoesMisc",
+	Folder: "Elf",
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		...GetModelLayers("Sandals", undefined, undefined, undefined, -7),
@@ -218,9 +226,11 @@ AddModel({
 
 AddModel({
 	Name: "ElfBandLeft",
-	Folder: "Elf",
 	TopLevel: false,
-	Parent: "ShacklesArms",
+	Parent: "Bands",
+	Parent2: ["ShacklesArms", "ElbowCuffsFolder"],
+	WardrobeItemPriority: 1,
+	Folder: "Elf",
 	Categories: ["Accessories"],
 	AddPose: ["ElbowLeft"],
 	Layers: ToLayerMap([
@@ -235,9 +245,11 @@ AddModel({
 });
 AddModel({
 	Name: "ElfBandRight",
-	Folder: "Elf",
 	TopLevel: false,
-	Parent: "ShacklesArms",
+	Parent: "Bands",
+	Parent2: ["ShacklesArms", "ElbowCuffsFolder"],
+	WardrobeItemPriority: 1,
+	Folder: "Elf",
 	Categories: ["Accessories"],
 	AddPose: ["ElbowRight"],
 	Layers: ToLayerMap([
@@ -254,9 +266,11 @@ AddModel({
 
 AddModel({
 	Name: "ElfBands",
+	TopLevel: false,
+	Parent: "Bands",
+	Parent2: ["Elf", "ElbowCuffsFolder"],
+	WardrobeItemPriority: 1,
 	Folder: "Elf",
-	TopLevel: true,
-	Parent: "Elf",
 	Categories: ["Accessories"],
 	AddPose: ["ElbowLeft", "ElbowRight"],
 	Layers: ToLayerMap([
@@ -269,8 +283,9 @@ AddModel({
 
 AddModel({
 	Name: "Elf",
-	Folder: "Elf",
 	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Elf",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("ElfSkirt"),

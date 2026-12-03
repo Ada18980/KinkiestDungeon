@@ -7,9 +7,10 @@
 
 AddModel({
 	Name: "ClothCollar",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["Ninja"],
 	Folder: "Ninja",
-	Parent: "Ninja",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Collar", Layer: "Collar", Pri: 10,
@@ -19,9 +20,9 @@ AddModel({
 });
 AddModel({
 	Name: "ClothCollarTag",
-	Folder: "Ninja",
-	Parent: "ClothCollar",
 	TopLevel: false,
+	Parent: "Collars",
+	Folder: "Ninja",
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		...GetModelLayers("ClothCollar"),
@@ -35,9 +36,10 @@ AddModel({
 
 AddModel({
 	Name: "ClothBelt",
+	TopLevel: false,
+	Parent: "BeltsSashes",
+	Parent2: ["Ninja"],
 	Folder: "Ninja",
-	Parent: "Ninja",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	Layers: ToLayerMap([
 		{ Name: "Belt", Layer: "Bustier", Pri: 1,
@@ -54,9 +56,10 @@ AddModel({
 
 AddModel({
 	Name: "ClothBeltLines",
+	TopLevel: false,
+	Parent: "BeltsSashes",
+	Parent2: ["Ninja"],
 	Folder: "Ninja",
-	Parent: "Ninja",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	Layers: ToLayerMap([
 		...GetModelLayers("ClothBelt"),
@@ -104,9 +107,10 @@ AddModel({
 });
 AddModel({
 	Name: "ClothBra",
+	TopLevel: false,
+	Parent: "Bra",
+	Parent2: ["ClothTop"],
 	Folder: "Ninja",
-	Parent: "ClothTop",
-	TopLevel: true,
 	Categories: ["Bras"],
 	Layers: ToLayerMap([
 		{ Name: "TopChest", Layer: "BraChest", Pri:40,
@@ -164,9 +168,9 @@ AddModel({
 });
 AddModel({
 	Name: "ClothBraBand",
-	Folder: "Ninja",
-	Parent: "ClothBra",
 	TopLevel: false,
+	Parent: "Bra",
+	Folder: "Ninja",
 	Categories: ["Bras"],
 	Layers: ToLayerMap([
 		...GetModelLayers("ClothBra"),
@@ -205,9 +209,10 @@ AddModel({
 
 AddModel({
 	Name: "NinjaSkirt",
+	TopLevel: false,
+	Parent: "SkirtsShort",
+	Parent2: ["Ninja", "SkirtsPlain"],
 	Folder: "Ninja",
-	Parent: "Ninja",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -396,9 +401,10 @@ AddModel({
 
 AddModel({
 	Name: "NinjaShoes",
+	TopLevel: false,
+	Parent: "ShoesMisc",
+	Parent2: ["Ninja"],
 	Folder: "Ninja",
-	Parent: "Ninja",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		...GetModelLayers("MaidShoes", undefined, undefined, undefined, -1),
@@ -408,8 +414,9 @@ AddModel({
 
 AddModel({
 	Name: "Ninja",
-	Folder: "Ninja",
 	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Ninja",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("ClothTopBand"),

@@ -9,9 +9,9 @@
 
 AddModel({
 	Name: "LatexTop",
+	TopLevel: false,
+	Parent: "LatexTops",
 	Folder: "Chastity",
-	Parent: "LatexTop",
-	TopLevel: true,
 	Categories: ["Bras"],
 	Layers: ToLayerMap([
 		{ Name: "BraProtoLining", Layer: "BraChest", Pri:-40.1,
@@ -45,9 +45,9 @@ AddModel({
 
 AddModel({
 	Name: "LatexTopZip",
-	Folder: "Chastity",
-	Parent: "LatexTop",
 	TopLevel: false,
+	Parent: "LatexTops",
+	Folder: "Chastity",
 	Categories: ["Bras"],
 	Layers: ToLayerMap([
 		{ Name: "BraProtoLiningZip", Layer: "BraChest", Pri: -40.1,
@@ -132,7 +132,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("BraProto", true));
+AddModel(GetModelFashionVersion("BraProto", true, true, {Parent2: ["ChastityBras", "CyberDoll"]}));
 
 AddModel({
 	Name: "BraCyber",
@@ -175,7 +175,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("BraCyber", true));
+AddModel(GetModelFashionVersion("BraCyber", true, true, {Parent2: ["ChastityBras", "CyberDoll"]}));
 
 AddModel({
 	Name: "ChastityBra",
@@ -214,7 +214,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("ChastityBra", true));
+AddModel(GetModelFashionVersion("ChastityBra", true, true, {Parent2: ["ChastityBras"]}));
 
 
 AddModel({
@@ -275,7 +275,7 @@ AddModel({
 	])
 });
 
-AddModel(GetModelFashionVersion("HeartBelt", true));
+AddModel(GetModelFashionVersion("HeartBelt", true, true, {Parent2: ["ChastityBelts"]}));
 
 
 AddModel({
@@ -339,14 +339,15 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("CyberBelt", true));
+AddModel(GetModelFashionVersion("CyberBelt", true, true, {Parent2: ["ChastityBelts", "CyberDoll"]}));
 
 
 AddModel({
 	Name: "CyberPanties",
+	TopLevel: false,
+	Parent: "Panties",
+	Parent2: ["CyberBelt", "CyberDoll"],
 	Folder: "Chastity",
-	Parent: "CyberBelt",
-	TopLevel: true,
 	Categories: ["Underwear", "Panties", "Metal", "SciFi"],
 	Layers: ToLayerMap([
 		{ Name: "CyberPanties", Layer: "Panties", Pri: -10,
@@ -427,7 +428,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("ProtoBelt", true));
+AddModel(GetModelFashionVersion("ProtoBelt", true, true, {Parent2: ["ChastityBelts", "CyberDoll"]}));
 
 
 
@@ -526,7 +527,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("DivineBelt", true));
+AddModel(GetModelFashionVersion("DivineBelt", true, true, {Parent2: ["ChastityBelts"]}));
 
 
 AddModel({
@@ -624,7 +625,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("DivineBeltRunic", true));
+AddModel(GetModelFashionVersion("DivineBeltRunic", true, true, {Parent2: ["ChastityBelts"]}));
 
 AddModel({
 	Name: "DivineBra",
@@ -716,7 +717,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("DivineBra", true));
+AddModel(GetModelFashionVersion("DivineBra", true, true, {Parent2: ["ChastityBras"]}));
 
 
 AddModel({
@@ -808,7 +809,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("DivineBraRunic", true));
+AddModel(GetModelFashionVersion("DivineBraRunic", true, true, {Parent2: ["ChastityBras"]}));
 
 
 
@@ -913,9 +914,9 @@ AddModel({
 	])
 });
 
-AddModel(GetModelFashionVersion("SteelChastityBelt_Padlock", true));
-AddModel(GetModelFashionVersion("SteelChastityBelt_Radial", true));
-AddModel(GetModelFashionVersion("SteelChastityBelt_Segu", true));
+AddModel(GetModelFashionVersion("SteelChastityBelt_Padlock", true, true, {Parent2: ["ChastityBelts"]}));
+AddModel(GetModelFashionVersion("SteelChastityBelt_Radial", true, true, {Parent2: ["ChastityBelts"]}));
+AddModel(GetModelFashionVersion("SteelChastityBelt_Segu", true, true, {Parent2: ["ChastityBelts"]}));
 
 
 
@@ -999,6 +1000,6 @@ AddModel({
 	])
 });
 
-AddModel(GetModelFashionVersion("SteelChastityBra_Padlock", true));
-AddModel(GetModelFashionVersion("SteelChastityBra_Radial", true));
-AddModel(GetModelFashionVersion("SteelChastityBra_Segu", true));
+AddModel(GetModelFashionVersion("SteelChastityBra_Padlock", true, true, {Parent2: ["ChastityBras"]}));
+AddModel(GetModelFashionVersion("SteelChastityBra_Radial", true, true, {Parent2: ["ChastityBras"]}));
+AddModel(GetModelFashionVersion("SteelChastityBra_Segu", true, true, {Parent2: ["ChastityBras"]}));

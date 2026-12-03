@@ -82,9 +82,10 @@ AddModel({
 
 AddModel({
 	Name: "FutureCollar",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["CyberDoll"],
 	Folder: "Collars",
-	Parent: "CyberDoll",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Filters: {
 		Display: {"gamma":1,"saturation":1,"contrast":1.6500000000000001,"brightness":0.8,"red":1,"green":1,"blue":1,"alpha":1},

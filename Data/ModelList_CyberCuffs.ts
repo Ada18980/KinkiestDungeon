@@ -346,25 +346,25 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("CyberThighLink", true));
-AddModel(GetModelFashionVersion("CyberAnkleLink", true));
+AddModel(GetModelFashionVersion("CyberThighLink", true, true, {Parent2: ["CyberDoll"]}));
+AddModel(GetModelFashionVersion("CyberAnkleLink", true, true, {Parent2: ["CyberDoll"]}));
 
 
 
 
-AddModel(GetModelFashionVersion("NeoCyberCollar", true));
-AddModel(GetModelFashionVersion("CyberLinkCollar", true));
-AddModel(GetModelFashionVersion("NeoCyberBelt", true));
+AddModel(GetModelFashionVersion("NeoCyberCollar", true, true, {Parent2: ["Collars", "CyberDoll"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("CyberLinkCollar", true, true, {Parent2: ["Collars", "CyberDoll"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("NeoCyberBelt", true, true, {Parent2: ["BeltsBands", "CyberDoll"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("CyberCuffsWristLeft", true));
 AddModel(GetModelFashionVersion("CyberCuffsWristRight", true));
-AddModel(GetModelFashionVersion("CyberCuffsWrists", true));
+AddModel(GetModelFashionVersion("CyberCuffsWrists", true, true, {Parent2: ["WristCuffsFolder"]}));
 AddModel(GetModelFashionVersion("CyberCuffsElbowLeft", true));
 AddModel(GetModelFashionVersion("CyberCuffsElbowRight", true));
-AddModel(GetModelFashionVersion("CyberCuffsElbows", true));
-AddModel(GetModelFashionVersion("CyberCuffsArms", true));
+AddModel(GetModelFashionVersion("CyberCuffsElbows", true, true, {Parent2: ["ElbowCuffsFolder"]}));
+AddModel(GetModelFashionVersion("CyberCuffsArms", true, true, {Parent2: ["WristCuffsFolder", "ElbowCuffsFolder", "CyberDoll"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("CyberCuffsAnklesLeft", true));
 AddModel(GetModelFashionVersion("CyberCuffsAnklesRight", true));
-AddModel(GetModelFashionVersion("CyberCuffsAnkles", true));
+AddModel(GetModelFashionVersion("CyberCuffsAnkles", true, true, {Parent2: ["AnkleCuffsFolder", "CyberDoll"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("CyberCuffsThighLeft", true));
 AddModel(GetModelFashionVersion("CyberCuffsThighRight", true));
-AddModel(GetModelFashionVersion("CyberCuffsThigh", true));
+AddModel(GetModelFashionVersion("CyberCuffsThigh", true, true, {Parent2: ["ThighCuffsFolder", "CyberDoll"], WardrobeTabs: ["FashionRestraints"]}));

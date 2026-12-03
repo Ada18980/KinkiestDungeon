@@ -8,9 +8,10 @@
 
 AddModel({
 	Name: "SailorCollar",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["Sailor"],
 	Folder: "Sailor",
-	Parent: "Sailor",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -36,9 +37,9 @@ AddModel({
 
 AddModel({
 	Name: "SailorCollarFull",
-	Folder: "Sailor",
-	Parent: "SailorCollar",
 	TopLevel: false,
+	Parent: "Collars",
+	Folder: "Sailor",
 	Categories: ["Accessories"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -66,9 +67,10 @@ AddModel({
 
 AddModel({
 	Name: "SailorBow",
+	TopLevel: false,
+	Parent: "BowsRibbons",
+	Parent2: ["Sailor"],
 	Folder: "Sailor",
-	Parent: "Sailor",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -116,10 +118,10 @@ AddModel({
 
 AddModel({
 	Name: "SailorSleeveLeft",
-	Folder: "Sailor",
+	TopLevel: false,
 	Parent: "SailorSleeves",
+	Folder: "Sailor",
 	Categories: ["Sleeves"],
-	TopLevel: true,
 	Layers: ToLayerMap([
 		{ Name: "SleeveLeft", Layer: "SleeveLeft", Pri: -5,
 			Poses: ToMap([...ARMPOSES]),
@@ -183,9 +185,10 @@ AddModel({
 
 AddModel({
 	Name: "SailorShirt",
+	TopLevel: false,
+	Parent: "BlousesShirts",
+	Parent2: ["Sailor"],
 	Folder: "Sailor",
-	Parent: "Sailor",
-	TopLevel: true,
 	Categories: ["Tops"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -196,9 +199,10 @@ AddModel({
 
 AddModel({
 	Name: "Sailor",
-	Folder: "Sailor",
-	Parent: "Sailor",
 	TopLevel: true,
+	Parent: "Sailor",
+	WardrobeHidden: true,
+	Folder: "Sailor",
 	Categories: ["Uniforms"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([

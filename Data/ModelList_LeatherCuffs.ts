@@ -258,20 +258,20 @@ AddModel({
 
 
 
-AddModel(GetModelFashionVersion("LeatherCollar", true));
-AddModel(GetModelFashionVersion("LeatherBelt", true));
+AddModel(GetModelFashionVersion("LeatherCollar", true, true, {Parent2: ["Collars"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("LeatherBelt", true, true, {Parent2: ["BeltsBands"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("LeatherCollarBell", true));
 AddModel(GetModelFashionVersion("LeatherCollarBow", true));
 AddModel(GetModelFashionVersion("CuffsWristLeft", true));
 AddModel(GetModelFashionVersion("CuffsWristRight", true));
-AddModel(GetModelFashionVersion("CuffsWrists", true));
+AddModel(GetModelFashionVersion("CuffsWrists", true, true, {Parent2: ["WristCuffsFolder"]}));
 AddModel(GetModelFashionVersion("CuffsElbowLeft", true));
 AddModel(GetModelFashionVersion("CuffsElbowRight", true));
-AddModel(GetModelFashionVersion("CuffsElbows", true));
-AddModel(GetModelFashionVersion("CuffsArms", true));
+AddModel(GetModelFashionVersion("CuffsElbows", true, true, {Parent2: ["ElbowCuffsFolder"]}));
+AddModel(GetModelFashionVersion("CuffsArms", true, true, {Parent2: ["WristCuffsFolder", "ElbowCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("CuffsAnklesLeft", true));
 AddModel(GetModelFashionVersion("CuffsAnklesRight", true));
-AddModel(GetModelFashionVersion("CuffsAnkles", true));
+AddModel(GetModelFashionVersion("CuffsAnkles", true, true, {Parent2: ["AnkleCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("CuffsThighLeft", true));
 AddModel(GetModelFashionVersion("CuffsThighRight", true));
-AddModel(GetModelFashionVersion("CuffsThigh", true));
+AddModel(GetModelFashionVersion("CuffsThigh", true, true, {Parent2: ["ThighCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));

@@ -1145,6 +1145,8 @@ AddModel({
 
 AddModel({
 	Name: "CyberArms",
+	Parent2: ["CyberDoll"],
+	WardrobeTabs: ["Sleeves"],
 	Folder: "CyberArms",
 	TopLevel: true,
 	Categories: ["Gloves", "Sleeves"],
@@ -1228,19 +1230,19 @@ AddModel({
 
 //AddModel(GetModelFashionVersion("LeatherMittenRight", true));
 //AddModel(GetModelFashionVersion("LeatherMittenLeft", true));
-AddModel(GetModelFashionVersion("LeatherMittens", true));
+AddModel(GetModelFashionVersion("LeatherMittens", true, true, {Parent2: ["FashionMittens"], WardrobeTabs: ["FashionRestraints"]}));
 //AddModel(GetModelFashionVersion("LeatherPawMittenRight", true));
 //AddModel(GetModelFashionVersion("LeatherPawMittenLeft", true));
-AddModel(GetModelFashionVersion("LeatherPawMittens", true));
+AddModel(GetModelFashionVersion("LeatherPawMittens", true, true, {Parent2: ["FashionMittens"]}));
 //AddModel(GetModelFashionVersion("LatexMittenRight", true));
 //AddModel(GetModelFashionVersion("LatexMittenLeft", true));
-AddModel(GetModelFashionVersion("LatexMittens", true));
-AddModel(GetModelFashionVersion("LatexDollMitts", true));
+AddModel(GetModelFashionVersion("LatexMittens", true, true, {Parent2: ["FashionMittens"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("LatexDollMitts", true, true, {Parent2: ["FashionMittens"], WardrobeTabs: ["FashionRestraints"]}));
 //AddModel(GetModelFashionVersion("LongMittenRight", true));
 //AddModel(GetModelFashionVersion("LongMittenLeft", true));
-AddModel(GetModelFashionVersion("LongMittens", true));
-AddModel(GetModelFashionVersion("CyberLongMittens", true));
-AddModel(GetModelFashionVersion("CyberMittens", true));
+AddModel(GetModelFashionVersion("LongMittens", true, true, {Parent2: ["FashionMittens"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("CyberLongMittens", true, true, {Parent2: ["FashionMittens", "CyberDoll"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("CyberMittens", true, true, {Parent2: ["FashionMittens", "CyberDoll"], WardrobeTabs: ["FashionRestraints"]}));
 
 
 

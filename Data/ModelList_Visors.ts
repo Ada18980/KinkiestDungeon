@@ -11,9 +11,9 @@
 
 AddModel({
 	Name: "Goggles",
+	TopLevel: false,
+	Parent: "Eyewear",
 	Folder: "Visors",
-	Parent: "Goggles",
-	TopLevel: true,
 	Categories: ["Accessories", "Face"],
 	Layers: ToLayerMap([
 		{ Name: "Dollmaker", Layer: "Goggles", Pri: 14,
@@ -27,9 +27,10 @@ AddModel(GetModelRestraintVersion("Goggles", true));
 
 AddModel({
 	Name: "FullVisor",
-	Folder: "Visors",
-	Parent: "Goggles",
 	TopLevel: false,
+	Parent: "Eyewear",
+	Parent2: ["Masks", "CyberDoll"],
+	Folder: "Visors",
 	Categories: ["Accessories", "Face"],
 	Layers: ToLayerMap([
 		{ Name: "DollmakerFull", Layer: "MaskOver", Pri: 50,
@@ -42,9 +43,10 @@ AddModel({
 });
 AddModel({
 	Name: "FullVisorRim",
-	Folder: "Visors",
-	Parent: "Goggles",
 	TopLevel: false,
+	Parent: "Eyewear",
+	Parent2: ["CyberDoll"],
+	Folder: "Visors",
 	Categories: ["Accessories", "Face"],
 	Layers: ToLayerMap([
 		{ Name: "DollmakerFull", Layer: "MaskOver", Pri: 50,
@@ -67,9 +69,9 @@ AddModel(GetModelRestraintVersion("FullVisorRim", true));
 
 AddModel({
 	Name: "GasMask",
+	TopLevel: false,
+	Parent: "Masks",
 	Folder: "Gasmask",
-	Parent: "GasMask",
-	TopLevel: true,
 	Categories: ["Accessories", "Face"],
 	Layers: ToLayerMap([
 		{ Name: "Mask", Layer: "GagMuzzle", Pri: 10,

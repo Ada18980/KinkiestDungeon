@@ -59,7 +59,7 @@ AddModel({
 });
 
 
-AddModel(GetModelFashionVersion("KiguMask", true));
+AddModel(GetModelFashionVersion("KiguMask", true, true, {Parent2: ["KiguMasks"], WardrobeTabs: ["FashionRestraints"]}));
 
 
 
@@ -119,7 +119,7 @@ AddModel({
 });
 
 
-AddModel(GetModelFashionVersion("KiguMaskSmile", true));
+AddModel(GetModelFashionVersion("KiguMaskSmile", true, true, {Parent2: ["KiguMasks"], WardrobeTabs: ["FashionRestraints"]}));
 
 
 
@@ -183,4 +183,4 @@ AddModel({
 });
 
 
-AddModel(GetModelFashionVersion("KiguMaskEmbarrassed", true));
+AddModel(GetModelFashionVersion("KiguMaskEmbarrassed", true, true, {Parent2: ["KiguMasks"], WardrobeTabs: ["FashionRestraints"]}));

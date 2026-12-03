@@ -165,6 +165,7 @@ AddModel({
 	Folder: "Bubble",
 	TopLevel: false,
 	Parent: "BubbleHead",
+	Restraint: true,
 	Categories: ["Restraints", "Latex"],
 	Filters: {
 		Bubble: {"gamma":1,"saturation":1,"contrast":1,"brightness":1,"red":1,"green":1,"blue":1,"alpha":0.5},

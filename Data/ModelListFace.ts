@@ -281,8 +281,9 @@ AddModel({
 
 AddModel({
 	Name: "Fear",
-	Folder: "Expressions",
 	TopLevel: true,
+	WardrobePriority: -1,
+	Folder: "Expressions",
 	Protected: true,
 	Group: "Fear",
 	Categories: ["Face"],

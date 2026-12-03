@@ -8,9 +8,9 @@
 
 AddModel({
 	Name: "BuckleCorset",
+	TopLevel: false,
+	Parent: "CorsetsMisc",
 	Folder: "Corsets",
-	Parent: "BuckleCorset",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	AddPose: ["Corset"],
 	Layers: ToLayerMap([

@@ -8,9 +8,10 @@
 
 AddModel({
 	Name: "CyberBalletHeels",
+	TopLevel: false,
+	Parent: "HeelsShort",
+	Parent2: ["BalletHeels", "CyberDoll"],
 	Folder: "CyberHeels",
-	TopLevel: true,
-	Parent: "BalletHeels",
 	Categories: ["Shoes", "Heels"],
 	AddPose: ["Ballet"],
 	RemovePoses: ["TapeBoots"],

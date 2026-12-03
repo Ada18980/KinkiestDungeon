@@ -7,10 +7,11 @@
 
 AddModel({
 	Name: "Headphones",
-	Folder: "Headphones",
 	TopLevel: true,
+	WardrobeTabs: ["Head"],
+	Folder: "Headphones",
 	Group: "Headphones",
-	Categories: ["Headphones"],
+	Categories: ["Headphones", "Head"],
 	AddPose: ["Headband"],
 	Layers: ToLayerMap([
 		{ Name: "Band", Layer: "Headband", Pri: 10,

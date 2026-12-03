@@ -256,14 +256,14 @@ AddModel({
 
 AddModel(GetModelFashionVersion("KittyPawCuffsWristLeft", true));
 AddModel(GetModelFashionVersion("KittyPawCuffsWristRight", true));
-AddModel(GetModelFashionVersion("KittyPawCuffsWrists", true));
+AddModel(GetModelFashionVersion("KittyPawCuffsWrists", true, true, {Parent2: ["WristCuffsFolder"]}));
 AddModel(GetModelFashionVersion("KittyPawCuffsElbowLeft", true));
 AddModel(GetModelFashionVersion("KittyPawCuffsElbowRight", true));
-AddModel(GetModelFashionVersion("KittyPawCuffsElbows", true));
-AddModel(GetModelFashionVersion("KittyPawCuffsArms", true));
+AddModel(GetModelFashionVersion("KittyPawCuffsElbows", true, true, {Parent2: ["ElbowCuffsFolder"]}));
+AddModel(GetModelFashionVersion("KittyPawCuffsArms", true, true, {Parent2: ["WristCuffsFolder", "ElbowCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("KittyPawCuffsAnklesLeft", true));
 AddModel(GetModelFashionVersion("KittyPawCuffsAnklesRight", true));
-AddModel(GetModelFashionVersion("KittyPawCuffsAnkles", true));
+AddModel(GetModelFashionVersion("KittyPawCuffsAnkles", true, true, {Parent2: ["AnkleCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("KittyPawCuffsThighLeft", true));
 AddModel(GetModelFashionVersion("KittyPawCuffsThighRight", true));
-AddModel(GetModelFashionVersion("KittyPawCuffsThigh", true));
+AddModel(GetModelFashionVersion("KittyPawCuffsThigh", true, true, {Parent2: ["ThighCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));

@@ -4,7 +4,7 @@ let KDDialogueData = {
 	CurrentDialogueIndex: 0,
 };
 
-let KDBuyPrisonerThreshold = 25;
+let KDBuyPrisonerThreshold = 10;
 
 /**
  * Milliseconds during which clicks are ignored to avoid inadverdent clicking
@@ -722,7 +722,7 @@ function KDAllyDialogue(name: string, requireTags: string[], requireSingleTag: s
 				if (KDGameData.PrisonerState != "jail" && KDGameData.PrisonerState != "parole") return true;
 				let opinion = KDGetModifiedOpinionID(enemy.id);
 				
-				let enemyFactionRep = 50 * KDFactionRelation(KDGetFaction(enemy), KDGetMainFaction());
+				let enemyFactionRep = 40 * KDFactionRelation(KDGetFaction(enemy), KDGetMainFaction());
 				return opinion >= enemyFactionRep + KDBuyPrisonerThreshold;
 			}
 			return false;

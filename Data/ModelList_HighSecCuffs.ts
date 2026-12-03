@@ -213,10 +213,10 @@ AddModel({
 
 AddModel(GetModelFashionVersion("HighSecCuffsWristLeft", true));
 AddModel(GetModelFashionVersion("HighSecCuffsWristRight", true));
-AddModel(GetModelFashionVersion("HighSecCuffsWrists", true));
+AddModel(GetModelFashionVersion("HighSecCuffsWrists", true, true, {Parent2: ["WristCuffsFolder"]}));
 AddModel(GetModelFashionVersion("HighSecCuffsAnklesLeft", true));
 AddModel(GetModelFashionVersion("HighSecCuffsAnklesRight", true));
-AddModel(GetModelFashionVersion("HighSecCuffsAnkles", true));
+AddModel(GetModelFashionVersion("HighSecCuffsAnkles", true, true, {Parent2: ["AnkleCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("HighSecCuffsThighLeft", true));
 AddModel(GetModelFashionVersion("HighSecCuffsThighRight", true));
-AddModel(GetModelFashionVersion("HighSecCuffsThigh", true));
+AddModel(GetModelFashionVersion("HighSecCuffsThigh", true, true, {Parent2: ["ThighCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));

@@ -559,20 +559,20 @@ AddModel({
 
 
 
-AddModel(GetModelFashionVersion("NeoSteelCollar", true));
-AddModel(GetModelFashionVersion("NeoSteelBelt", true));
-AddModel(GetModelFashionVersion("NeoSteelBeltSegu", true));
-AddModel(GetModelFashionVersion("NeoSteelBeltRadial", true));
+AddModel(GetModelFashionVersion("NeoSteelCollar", true, true, {Parent2: ["Collars"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("NeoSteelBelt", true, true, {Parent2: ["BeltsBands"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("NeoSteelBeltSegu", true, true, {Parent2: ["BeltsBands"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("NeoSteelBeltRadial", true, true, {Parent2: ["BeltsBands"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("SteelCuffsWristLeft", true));
 AddModel(GetModelFashionVersion("SteelCuffsWristRight", true));
-AddModel(GetModelFashionVersion("SteelCuffsWrists", true));
+AddModel(GetModelFashionVersion("SteelCuffsWrists", true, true, {Parent2: ["WristCuffsFolder"]}));
 AddModel(GetModelFashionVersion("SteelCuffsElbowLeft", true));
 AddModel(GetModelFashionVersion("SteelCuffsElbowRight", true));
-AddModel(GetModelFashionVersion("SteelCuffsElbows", true));
-AddModel(GetModelFashionVersion("SteelCuffsArms", true));
+AddModel(GetModelFashionVersion("SteelCuffsElbows", true, true, {Parent2: ["ElbowCuffsFolder"]}));
+AddModel(GetModelFashionVersion("SteelCuffsArms", true, true, {Parent2: ["WristCuffsFolder", "ElbowCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("SteelCuffsAnklesLeft", true));
 AddModel(GetModelFashionVersion("SteelCuffsAnklesRight", true));
-AddModel(GetModelFashionVersion("SteelCuffsAnkles", true));
+AddModel(GetModelFashionVersion("SteelCuffsAnkles", true, true, {Parent2: ["AnkleCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("SteelCuffsThighLeft", true));
 AddModel(GetModelFashionVersion("SteelCuffsThighRight", true));
-AddModel(GetModelFashionVersion("SteelCuffsThigh", true));
+AddModel(GetModelFashionVersion("SteelCuffsThigh", true, true, {Parent2: ["ThighCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));

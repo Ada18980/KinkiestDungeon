@@ -10,6 +10,7 @@ AddModel({
 	Name: "CrystalCuffsWristLeft",
 	Folder: "CrystalCuffs",
 	TopLevel: false,
+	Restraint: true,
 	Parent: "CuffsArms",
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["WristLeft"],
@@ -21,6 +22,7 @@ AddModel({
 	Name: "CrystalCuffsWristRight",
 	Folder: "CrystalCuffs",
 	TopLevel: false,
+	Restraint: true,
 	Parent: "CuffsArms",
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["WristRight"],
@@ -33,6 +35,7 @@ AddModel({
 	Name: "CrystalCuffsWrists",
 	Folder: "CrystalCuffs",
 	TopLevel: false,
+	Restraint: true,
 	Parent: "CuffsArms",
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["WristLeft", "WristRight"],
@@ -48,6 +51,7 @@ AddModel({
 	Name: "CrystalCuffsElbowLeft",
 	Folder: "CrystalCuffs",
 	TopLevel: false,
+	Restraint: true,
 	Parent: "CuffsArms",
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["ElbowLeft"],
@@ -59,6 +63,7 @@ AddModel({
 	Name: "CrystalCuffsElbowRight",
 	Folder: "CrystalCuffs",
 	TopLevel: false,
+	Restraint: true,
 	Parent: "CuffsArms",
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["ElbowRight"],
@@ -71,6 +76,7 @@ AddModel({
 	Name: "CrystalCuffsElbows",
 	Folder: "CrystalCuffs",
 	TopLevel: false,
+	Restraint: true,
 	Parent: "CuffsArms",
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["ElbowLeft", "ElbowRight"],
@@ -84,6 +90,7 @@ AddModel({
 	Name: "CrystalCuffsArms",
 	Folder: "CrystalCuffs",
 	TopLevel: true,
+	Restraint: true,
 	Parent: "Cuffs",
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["ElbowLeft", "ElbowRight", "WristLeft", "WristRight"],
@@ -97,6 +104,7 @@ AddModel({
 	Name: "CrystalCuffsAnklesLeft",
 	Folder: "CrystalCuffs",
 	TopLevel: false,
+	Restraint: true,
 	Parent: "CuffsAnkles",
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["AnkleLeft"],
@@ -109,6 +117,7 @@ AddModel({
 	Name: "CrystalCuffsAnklesRight",
 	Folder: "CrystalCuffs",
 	TopLevel: false,
+	Restraint: true,
 	Parent: "CuffsAnkles",
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["AnkleRight"],
@@ -122,6 +131,7 @@ AddModel({
 	Name: "CrystalCuffsAnkles",
 	Folder: "CrystalCuffs",
 	TopLevel: true,
+	Restraint: true,
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["AnkleRight", "AnkleLeft"],
 	Layers: ToLayerMap([
@@ -136,6 +146,7 @@ AddModel({
 	Name: "CrystalCuffsThighLeft",
 	Folder: "CrystalCuffs",
 	TopLevel: false,
+	Restraint: true,
 	Parent: "CuffsThigh",
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["ThighLeft"],
@@ -148,6 +159,7 @@ AddModel({
 	Name: "CrystalCuffsThighRight",
 	Folder: "CrystalCuffs",
 	TopLevel: false,
+	Restraint: true,
 	Parent: "CuffsThigh",
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["ThighRight"],
@@ -161,6 +173,7 @@ AddModel({
 	Name: "CrystalCuffsThigh",
 	Folder: "CrystalCuffs",
 	TopLevel: true,
+	Restraint: true,
 	Categories: ["Restraints","Cuffs"],
 	AddPose: ["ThighRight", "ThighLeft"],
 	Layers: ToLayerMap([
@@ -195,18 +208,18 @@ AddModel({
 
 
 
-AddModel(GetModelFashionVersion("CrystalCollar", true));
-AddModel(GetModelFashionVersion("CrystalBelt", true));
+AddModel(GetModelFashionVersion("CrystalCollar", true, true, {Parent2: ["Collars"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("CrystalBelt", true, true, {Parent2: ["BeltsBands"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("CrystalCuffsWristLeft", true));
 AddModel(GetModelFashionVersion("CrystalCuffsWristRight", true));
-AddModel(GetModelFashionVersion("CrystalCuffsWrists", true));
+AddModel(GetModelFashionVersion("CrystalCuffsWrists", true, true, {Parent2: ["WristCuffsFolder"]}));
 AddModel(GetModelFashionVersion("CrystalCuffsElbowLeft", true));
 AddModel(GetModelFashionVersion("CrystalCuffsElbowRight", true));
-AddModel(GetModelFashionVersion("CrystalCuffsElbows", true));
-AddModel(GetModelFashionVersion("CrystalCuffsArms", true));
+AddModel(GetModelFashionVersion("CrystalCuffsElbows", true, true, {Parent2: ["ElbowCuffsFolder"]}));
+AddModel(GetModelFashionVersion("CrystalCuffsArms", true, true, {Parent2: ["WristCuffsFolder", "ElbowCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("CrystalCuffsAnklesLeft", true));
 AddModel(GetModelFashionVersion("CrystalCuffsAnklesRight", true));
-AddModel(GetModelFashionVersion("CrystalCuffsAnkles", true));
+AddModel(GetModelFashionVersion("CrystalCuffsAnkles", true, true, {Parent2: ["AnkleCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("CrystalCuffsThighLeft", true));
 AddModel(GetModelFashionVersion("CrystalCuffsThighRight", true));
-AddModel(GetModelFashionVersion("CrystalCuffsThigh", true));
+AddModel(GetModelFashionVersion("CrystalCuffsThigh", true, true, {Parent2: ["ThighCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));

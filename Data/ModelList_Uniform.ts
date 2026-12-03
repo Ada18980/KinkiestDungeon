@@ -8,9 +8,10 @@
 
 AddModel({
 	Name: "MilitaryJacket_Sleeveless",
-	Folder: "Uniform",
-	Parent: "MilitaryJacket",
 	TopLevel: false,
+	Parent: "CoatsJackets",
+	Parent2: ["MilitaryJacket"],
+	Folder: "Uniform",
 	Categories: ["Tops", "Jackets"],
 	//RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -49,9 +50,9 @@ AddModel({
 
 AddModel({
 	Name: "MilitaryUniform_SleeveLeft",
-	Folder: "Uniform",
-	Parent: "MilitaryJacket",
 	TopLevel: false,
+	Parent: "MilitaryJacket",
+	Folder: "Uniform",
 	Categories: ["Sleeves"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -84,9 +85,9 @@ AddModel({
 
 AddModel({
 	Name: "MilitaryUniform_SleeveRight",
-	Folder: "Uniform",
-	Parent: "MilitaryJacket",
 	TopLevel: false,
+	Parent: "MilitaryJacket",
+	Folder: "Uniform",
 	Categories: ["Sleeves"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -125,9 +126,9 @@ AddModel({
 
 AddModel({
 	Name: "MilitaryUniform_Sleeves",
-	Folder: "Uniform",
-	Parent: "MilitaryJacket",
 	TopLevel: false,
+	Parent: "MilitaryJacket",
+	Folder: "Uniform",
 	Categories: ["Sleeves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("MilitaryUniform_SleeveLeft"),
@@ -138,9 +139,11 @@ AddModel({
 
 AddModel({
 	Name: "MilitaryJacket",
-	Folder: "Uniform",
-	Parent: "MilitaryUniform",
 	TopLevel: true,
+	Parent: "CoatsJackets",
+	Parent2: ["MilitaryUniform"],
+	WardrobeTabs: ["Sleeves"],
+	Folder: "Uniform",
 	Categories: ["Tops", "Jackets", "Sleeves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("MilitaryUniform_Sleeves"),
@@ -153,8 +156,8 @@ AddModel({
 
 AddModel({
 	Name: "WhiteGloveLeft",
+	Parent: "GlovesShort",
 	Folder: "UniformShirt",
-	Parent: "WhiteGloves",
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([
 		{ Name: "GloveLeft", Layer: "GloveLeft", Pri: 3,
@@ -172,8 +175,8 @@ AddModel({
 
 AddModel({
 	Name: "WhiteGloveRight",
+	Parent: "GlovesShort",
 	Folder: "UniformShirt",
-	Parent: "WhiteGloves",
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([
 		{ Name: "GloveRight", Layer: "GloveRight", Pri: 3,
@@ -192,9 +195,10 @@ AddModel({
 
 AddModel({
 	Name: "WhiteGloves",
+	TopLevel: false,
+	Parent: "GlovesShort",
+	Parent2: ["MilitaryUniform"],
 	Folder: "UniformShirt",
-	Parent: "MilitaryUniform",
-	TopLevel: true,
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WhiteGloveLeft"),
@@ -308,9 +312,10 @@ AddModel({
 
 AddModel({
 	Name: "UniformShirt",
-	Folder: "UniformShirt",
-	Parent: "MilitaryUniform",
 	TopLevel: true,
+	Parent: "MilitaryUniform",
+	WardrobeTabs: ["Tops"],
+	Folder: "UniformShirt",
 	Categories: ["Tops", "Shirts", "Sleeves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("UniformShirt_Sleeves"),
@@ -320,9 +325,10 @@ AddModel({
 
 AddModel({
 	Name: "MilitaryUniform_Hat",
+	TopLevel: false,
+	Parent: "HatsMisc",
+	Parent2: ["MilitaryUniform"],
 	Folder: "Uniform",
-	Parent: "MilitaryUniform",
-	TopLevel: true,
 	Categories: ["Hats"],
 	Layers: ToLayerMap([
 		{ Name: "Hat", Layer: "Hat", Pri: 30,
@@ -364,9 +370,10 @@ AddModel({
 
 AddModel({
 	Name: "MilitaryUniform_Skirt",
+	TopLevel: false,
+	Parent: "SkirtsShort",
+	Parent2: ["MilitaryUniform", "SkirtsPlain"],
 	Folder: "Uniform",
-	Parent: "MilitaryUniform",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -399,9 +406,10 @@ AddModel({
 
 AddModel({
 	Name: "MilitaryUniform_Shoes",
+	TopLevel: false,
+	Parent: "ShoesMisc",
+	Parent2: ["MilitaryUniform"],
 	Folder: "Uniform",
-	Parent: "MilitaryUniform",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		{ Name: "ShoeLeft", Layer: "ShoeLeft", Pri: 17,
@@ -519,9 +527,10 @@ AddModel({
 
 AddModel({
 	Name: "MilitaryUniform",
-	Folder: "Uniform",
-	Parent: "MilitaryUniform",
 	TopLevel: true,
+	Parent: "MilitaryUniform",
+	WardrobeHidden: true,
+	Folder: "Uniform",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("MilitaryJacket"),

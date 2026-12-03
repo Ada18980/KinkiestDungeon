@@ -248,18 +248,18 @@ AddModel({
 
 
 
-AddModel(GetModelFashionVersion("DivineCollarClean", true));
-AddModel(GetModelFashionVersion("DivineBeltClean", true));
+AddModel(GetModelFashionVersion("DivineCollarClean", true, true, {Parent2: ["Collars"], WardrobeTabs: ["FashionRestraints"]}));
+AddModel(GetModelFashionVersion("DivineBeltClean", true, true, {Parent2: ["BeltsBands"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("DivineCuffsCleanWristLeft", true));
 AddModel(GetModelFashionVersion("DivineCuffsCleanWristRight", true));
-AddModel(GetModelFashionVersion("DivineCuffsCleanWrists", true));
+AddModel(GetModelFashionVersion("DivineCuffsCleanWrists", true, true, {Parent2: ["WristCuffsFolder"]}));
 AddModel(GetModelFashionVersion("DivineCuffsCleanElbowLeft", true));
 AddModel(GetModelFashionVersion("DivineCuffsCleanElbowRight", true));
-AddModel(GetModelFashionVersion("DivineCuffsCleanElbows", true));
-AddModel(GetModelFashionVersion("DivineCuffsCleanArms", true));
+AddModel(GetModelFashionVersion("DivineCuffsCleanElbows", true, true, {Parent2: ["ElbowCuffsFolder"]}));
+AddModel(GetModelFashionVersion("DivineCuffsCleanArms", true, true, {Parent2: ["WristCuffsFolder", "ElbowCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("DivineCuffsCleanAnklesLeft", true));
 AddModel(GetModelFashionVersion("DivineCuffsCleanAnklesRight", true));
-AddModel(GetModelFashionVersion("DivineCuffsCleanAnkles", true));
+AddModel(GetModelFashionVersion("DivineCuffsCleanAnkles", true, true, {Parent2: ["AnkleCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("DivineCuffsCleanThighLeft", true));
 AddModel(GetModelFashionVersion("DivineCuffsCleanThighRight", true));
-AddModel(GetModelFashionVersion("DivineCuffsCleanThigh", true));
+AddModel(GetModelFashionVersion("DivineCuffsCleanThigh", true, true, {Parent2: ["ThighCuffsFolder"], WardrobeTabs: ["FashionRestraints"]}));

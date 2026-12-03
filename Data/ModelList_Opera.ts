@@ -48,6 +48,7 @@ AddModel({
 	Name: "OperaGloves",
 	Folder: "OperaGloves",
 	Parent: "OperaGloves",
+	Parent2: ["GlovesLong"],
 	TopLevel: true,
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([

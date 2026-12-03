@@ -214,9 +214,10 @@ AddModel({
 
 AddModel({
 	Name: "PumpkinBra",
+	TopLevel: false,
+	Parent: "BrasMisc",
+	Parent2: ["PumpkinVines"],
 	Folder: "Pumpkin",
-	Parent: "PumpkinVines",
-	TopLevel: true,
 	Categories: ["Bras"],
 	Layers: ToLayerMap([
 		{ Name: "Bra", Layer: "BraChest", Pri: 35,
@@ -258,10 +259,11 @@ AddModel(GetModelRestraintVersion("PumpkinBra", false));
 
 AddModel({
 	Name: "PumpkinVineHarness",
+	TopLevel: false,
+	Parent: "Harnesses",
+	Parent2: ["PumpkinVines"],
 	Folder: "Pumpkin",
-	Parent: "PumpkinVines",
-	TopLevel: true,
-	Categories: ["Restraints", "Accessories"],
+	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 
 		{ Name: "VineHarnessUnderbust", Layer: "StrapsUnderbust", Pri: 70,
@@ -336,12 +338,17 @@ AddModel({
 	])
 });
 AddModel(GetModelFashionVersion("PumpkinVineHarness", true));
+AddModel(GetModelRestraintVersion("PumpkinVineArms", false));
+AddModel(GetModelRestraintVersion("PumpkinVineLegs", false));
+AddModel(GetModelRestraintVersion("PumpkinVineFeet", false));
+AddModel(GetModelRestraintVersion("PumpkinVineHarness", false));
 
 AddModel({
 	Name: "PumpkinPanties",
+	TopLevel: false,
+	Parent: "Panties",
+	Parent2: ["PumpkinVines"],
 	Folder: "Pumpkin",
-	Parent: "PumpkinVines",
-	TopLevel: true,
 	Categories: ["Underwear", "Panties"],
 	Layers: ToLayerMap([
 		{ Name: "LeafPanties", Layer: "Panties", Pri: 25,
@@ -364,9 +371,10 @@ AddModel(GetModelRestraintVersion("PumpkinPanties", false));
 
 AddModel({
 	Name: "PumpkinFlower",
+	TopLevel: false,
+	Parent: "BowsRibbons",
+	Parent2: ["PumpkinVines"],
 	Folder: "Pumpkin",
-	Parent: "PumpkinVines",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "HeadFlower", Layer: "Hat", Pri: 5,
@@ -379,9 +387,10 @@ AddModel({
 });
 AddModel({
 	Name: "PumpkinNecklace",
+	TopLevel: false,
+	Parent: "Necklaces",
+	Parent2: ["PumpkinVines"],
 	Folder: "Pumpkin",
-	Parent: "PumpkinVines",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "LeafCollar", Layer: "Collar", Pri: -20,

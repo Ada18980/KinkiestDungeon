@@ -8,8 +8,9 @@
 
 AddModel({
 	Name: "BalletHeels",
-	Folder: "Heels",
 	TopLevel: true,
+	Parent: "HeelsShort",
+	Folder: "Heels",
 	Restraint: false,
 	Categories: ["Shoes", "Heels"],
 	AddPose: ["Ballet"],
@@ -88,9 +89,10 @@ AddModel({
 
 AddModel({
 	Name: "FlatBalletHeels",
-	Folder: "Heels",
 	TopLevel: false,
-	Parent: "BalletHeels",
+	Parent: "HeelsShort",
+	Parent2: ["BalletHeels"],
+	Folder: "Heels",
 	Restraint: false,
 	Categories: ["Shoes", "Heels"],
 	AddPose: ["Ballet"],
@@ -148,9 +150,10 @@ AddModel({
 });
 AddModel({
 	Name: "ShinyBalletHeels",
-	Folder: "Heels",
 	TopLevel: false,
-	Parent: "BalletHeels",
+	Parent: "HeelsShort",
+	Parent2: ["BalletHeels"],
+	Folder: "Heels",
 	Restraint: false,
 	Categories: ["Shoes", "Heels"],
 	AddPose: ["Ballet"],
@@ -224,8 +227,9 @@ AddModel(GetModelRestraintVersion("ShinyBalletHeels", true,
 
 AddModel({
 	Name: "LeatherHeels",
+	TopLevel: false,
+	Parent: "HeelsLong",
 	Folder: "Heels",
-	TopLevel: true,
 	Restraint: false,
 	Categories: ["Shoes"],
 	AddPose: ["Heels"],
@@ -273,8 +277,9 @@ AddModel({
 
 AddModel({
 	Name: "SmoothHeels",
+	TopLevel: false,
+	Parent: "HeelsLong",
 	Folder: "SmoothHeels",
-	TopLevel: true,
 	Restraint: false,
 	Categories: ["Shoes"],
 	AddPose: ["Heels"],
@@ -323,8 +328,9 @@ AddModel({
 
 AddModel({
 	Name: "TallHeels",
+	TopLevel: false,
+	Parent: "HeelsLong",
 	Folder: "Heels",
-	TopLevel: true,
 	Restraint: false,
 	Categories: ["Shoes"],
 	AddPose: ["Heels"],
@@ -385,8 +391,9 @@ AddModel({
 
 AddModel({
 	Name: "TallSmoothHeels",
+	TopLevel: false,
+	Parent: "HeelsLong",
 	Folder: "TallSmoothHeels",
-	TopLevel: true,
 	Restraint: false,
 	Categories: ["Shoes"],
 	AddPose: ["Heels"],
@@ -447,8 +454,10 @@ AddModel({
 
 AddModel({
 	Name: "TallBalletHeels",
+	TopLevel: false,
+	Parent: "HeelsLong",
+	Parent2: ["BalletHeels"],
 	Folder: "TallBallet",
-	TopLevel: true,
 	Restraint: false,
 	Categories: ["Shoes"],
 	AddPose: ["Heels", "FeetCovered"],

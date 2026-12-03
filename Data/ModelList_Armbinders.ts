@@ -9,10 +9,10 @@
 
 AddModel({
 	Name: "FestiveArmbinder",
+	TopLevel: true,
+	Parent: "Festive",
 	Folder: "Festive",
 	Restraint: true,
-	TopLevel: true,
-	Parent: "SantaHat",
 	AddPose: ["HideHands"],
 	Categories: ["Restraints", "Latex", "Binders"],
 	HideLayers: ["BindElbowLeft"],

@@ -8,9 +8,10 @@
 
 AddModel({
 	Name: "LightMaidKnight_Dress",
+	TopLevel: false,
+	Parent: "Dresses",
+	Parent2: ["LightMaidKnight", "SkirtsShort", "SkirtsPlain"],
 	Folder: "MaidKnightLight",
-	Parent: "LightMaidKnight",
-	TopLevel: true,
 	Categories: ["Tops", "Dresses", "Skirts"],
 	//RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -68,9 +69,10 @@ AddModel({
 
 AddModel({
 	Name: "LightMaidKnight_Apron",
+	TopLevel: false,
+	Parent: "Aprons",
+	Parent2: ["LightMaidKnight"],
 	Folder: "MaidKnightLight",
-	Parent: "LightMaidKnight",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "ApronChest", Layer: "ChestDeco", Pri: -30,
@@ -102,9 +104,10 @@ AddModel({
 });
 AddModel({
 	Name: "LightMaidKnight_Flower",
+	TopLevel: false,
+	Parent: "BowsRibbons",
+	Parent2: ["LightMaidKnight"],
 	Folder: "MaidKnightLight",
-	Parent: "LightMaidKnight",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Flower", Layer: "BeltCharmSide", Pri: 25,
@@ -124,9 +127,10 @@ AddModel({
 
 AddModel({
 	Name: "MaidApron",
+	TopLevel: false,
+	Parent: "Aprons",
+	Parent2: ["Maid"],
 	Folder: "Maid",
-	Parent: "Maid",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Apron", Layer: "Apron", Pri: 30,
@@ -140,9 +144,10 @@ AddModel({
 
 AddModel({
 	Name: "LightMaidKnight_Bra",
+	TopLevel: false,
+	Parent: "GothicBra",
+	Parent2: ["LightMaidKnight"],
 	Folder: "MaidKnightLight",
-	Parent: "LightMaidKnight",
-	TopLevel: true,
 	Categories: ["Bras"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -161,9 +166,10 @@ AddModel({
 
 AddModel({
 	Name: "LightMaidKnight_Top",
+	TopLevel: false,
+	Parent: "BustiersCropTops",
+	Parent2: ["LightMaidKnight"],
 	Folder: "MaidKnightLight",
-	Parent: "LightMaidKnight",
-	TopLevel: true,
 	Categories: ["Tops"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -248,9 +254,10 @@ AddModel({
 
 AddModel({
 	Name: "LightMaidKnight_Sleeves",
+	TopLevel: false,
+	Parent: "SleevesMisc",
+	Parent2: ["LightMaidKnight"],
 	Folder: "MaidKnightLight",
-	Parent: "LightMaidKnight",
-	TopLevel: true,
 	Categories: ["Sleeves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("LightMaidKnight_SleeveLeft"),
@@ -310,9 +317,10 @@ AddModel({
 
 AddModel({
 	Name: "LightMaidKnight_Socks",
+	TopLevel: false,
+	Parent: "Stockings",
+	Parent2: ["LightMaidKnight"],
 	Folder: "MaidKnightLight",
-	Parent: "LightMaidKnight",
-	TopLevel: true,
 	Categories: ["Socks"],
 	Layers: ToLayerMap([
 		...GetModelLayers("LightMaidKnight_SockLeft"),
@@ -354,9 +362,10 @@ AddModel({
 
 AddModel({
 	Name: "LightMaidKnight_Gloves",
+	TopLevel: false,
+	Parent: "GlovesShort",
+	Parent2: ["LightMaidKnight"],
 	Folder: "MaidKnightLight",
-	Parent: "LightMaidKnight",
-	TopLevel: true,
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("LightMaidKnight_GloveLeft"),
@@ -446,9 +455,10 @@ AddModel({
 
 AddModel({
 	Name: "LightMaidKnight_Guards",
+	TopLevel: false,
+	Parent: "Bands",
+	Parent2: ["LightMaidKnight"],
 	Folder: "MaidKnightLight",
-	Parent: "LightMaidKnight",
-	TopLevel: true,
 	Categories: ["Accessories", "Armor"],
 	Layers: ToLayerMap([
 		...GetModelLayers("LightMaidKnight_GuardLeft"),
@@ -461,9 +471,10 @@ AddModel({
 
 AddModel({
 	Name: "LightMaidKnight_Boots",
+	TopLevel: false,
+	Parent: "Boots",
+	Parent2: ["LightMaidKnight"],
 	Folder: "MaidKnightLight",
-	Parent: "LightMaidKnight",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		{ Name: "BootLeft", Layer: "ShoeLeft", Pri: 8,
@@ -569,9 +580,10 @@ AddModel({
 
 AddModel({
 	Name: "LightMaidKnight",
-	Folder: "MaidKnightLight",
-	Parent: "LightMaidKnight",
 	TopLevel: true,
+	Parent: "LightMaidKnight",
+	WardrobeHidden: true,
+	Folder: "MaidKnightLight",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("LightMaidKnight_Dress"),

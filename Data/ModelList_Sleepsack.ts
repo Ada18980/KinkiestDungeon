@@ -273,7 +273,7 @@ AddModel({
 	])
 });
 
-AddModel(GetModelFashionVersion("SleepsackLegbinder", true));
+AddModel(GetModelFashionVersion("SleepsackLegbinder", true, true, {WardrobeTabs: ["FashionRestraints"]}));
 AddModel(GetModelFashionVersion("SleepsackLegbinderFull", true));
 
 
@@ -579,7 +579,7 @@ AddModel({
 	])
 });
 
-AddModel(GetModelFashionVersion("PlasmaMuzzle", true));
+AddModel(GetModelFashionVersion("PlasmaMuzzle", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 
 

@@ -69,9 +69,10 @@ AddModel(GetModelRestraintVersion("KittyPetLeotard", true));
 
 AddModel({
 	Name: "KittyPetUniformCollar",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["KittyPetLeotard"],
 	Folder: "KittyPet",
-	Parent: "KittyPetLeotard",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "LeotardChestCollar", Layer: "BustierCollar", Pri: 25,
@@ -138,9 +139,9 @@ AddModel({
 
 AddModel({
 	Name: "KittyPetTailThin",
-	Folder: "KittyPet",
-	Parent: "KittyPetTail",
 	TopLevel: false,
+	Parent: "KittyTail",
+	Folder: "KittyPet",
 	Protected: true,
 	Categories: ["Tails", "Kitty", "Cosplay"],
 	AddPose: ["Tails", "Kitty", "Cosplay"],
@@ -161,9 +162,9 @@ AddModel({
 
 AddModel({
 	Name: "KittyPetTail",
+	TopLevel: false,
+	Parent: "KittyTail",
 	Folder: "KittyPet",
-	Parent: "KittyPet",
-	TopLevel: true,
 	Protected: true,
 	Categories: ["Tails", "Kitty", ],
 	AddPose: ["Tails", "Kitty", "Cosplay"],
@@ -413,10 +414,11 @@ AddModel(GetModelFashionVersion("KittyPetHarnessBlindfold", true));
 
 AddModel({
 	Name: "KittyPetSteelCollar",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["KittyPetLeotard"],
 	Folder: "KittyPet",
-	Parent: "KittyPetLeotard",
-	TopLevel: true,
-	Categories: ["Restraints", "Collars", "Accessories"],
+	Categories: ["Collars", "Accessories"],
 	Filters: {
 		Stripe: {"gamma":1,"saturation":0,"contrast":1.59,"brightness":1,"red":1.2352941176470589,"green":0.7058823529411765,"blue":1.1176470588235294,"alpha":1},
 	},
@@ -440,6 +442,7 @@ AddModel({
 	Name: "KittyPetMittenLeft",
 	Folder: "KittyPetPaws",
 	Parent: "KittyPetPaws",
+	Restraint: true,
 	Categories: ["Mittens", "Restraints"],
 	Layers: ToLayerMap([
 		{ Name: "GloveLeft", Layer: "MittenLeft", Pri: -1,
@@ -482,6 +485,7 @@ AddModel({
 	Name: "KittyPetMittenRight",
 	Folder: "KittyPetPaws",
 	Parent: "KittyPetPaws",
+	Restraint: true,
 	Categories: ["Mittens", "Restraints"],
 	Layers: ToLayerMap([
 		{ Name: "GloveRight", Layer: "MittenRight", Pri: -1,
@@ -526,6 +530,7 @@ AddModel({
 	Folder: "KittyPetPaws",
 	Parent: "KittyPetLeotard",
 	TopLevel: true,
+	Restraint: true,
 	Categories: ["Mittens", "Restraints"],
 	Layers: ToLayerMap([
 		...GetModelLayers("KittyPetMittenLeft"),
@@ -533,9 +538,9 @@ AddModel({
 	])
 });
 
-AddModel(GetModelFashionVersion("KittyPetMittenLeft", true));
-AddModel(GetModelFashionVersion("KittyPetMittenRight", true));
-AddModel(GetModelFashionVersion("KittyPetMittens", true));
+AddModel(GetModelFashionVersion("KittyPetMittenLeft", false));
+AddModel(GetModelFashionVersion("KittyPetMittenRight", false));
+AddModel(GetModelFashionVersion("KittyPetMittens", false, true, {Parent2: ["FashionMittens"]}));
 
 
 
@@ -631,7 +636,8 @@ AddModel({
 	Folder: "KittyPet",
 	Parent: "KittyPetEarmuffs",
 	TopLevel: true,
-	Categories: ["Accessories"],
+	WardrobeTabs: ["Head"],
+	Categories: ["Accessories", "Head"],
 	Layers: ToLayerMap([
 		{ Name: "Band", Layer: "Circlet", Pri: 35,
 			HideWhenOverridden: true,
@@ -860,11 +866,11 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("KittyPetGag", true));
-AddModel(GetModelFashionVersion("KittyPetGagSeamless", true));
-AddModel(GetModelFashionVersion("KittyPetGagMouth", true));
-AddModel(GetModelFashionVersion("KittyPetGagMouthSeamless", true));
-AddModel(GetModelFashionVersion("KittyPetHarnessGag", true));
-AddModel(GetModelFashionVersion("KittyPetHarnessGagSeamless", true));
-AddModel(GetModelFashionVersion("KittyPetHarnessGagMouth", true));
-AddModel(GetModelFashionVersion("KittyPetHarnessGagMouthSeamless", true));
+AddModel(GetModelFashionVersion("KittyPetGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("KittyPetGagSeamless", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("KittyPetGagMouth", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("KittyPetGagMouthSeamless", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("KittyPetHarnessGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("KittyPetHarnessGagSeamless", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("KittyPetHarnessGagMouth", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("KittyPetHarnessGagMouthSeamless", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));

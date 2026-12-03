@@ -7,9 +7,10 @@
 
 AddModel({
 	Name: "StripedSkirt",
+	TopLevel: false,
+	Parent: "SkirtsShort",
+	Parent2: ["SkirtsFrilly"],
 	Folder: "Skirts",
-	Parent: "StripedSkirt",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]
@@ -63,9 +64,10 @@ AddModel({
 
 AddModel({
 	Name: "ApronSkirt",
+	TopLevel: false,
+	Parent: "SkirtsShort",
+	Parent2: ["Maid", "SkirtsFrilly"],
 	Folder: "Skirts",
-	Parent: "MaidSkirt",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPoseConditional: {
 		EncaseTorsoLower: ["Skirt"]

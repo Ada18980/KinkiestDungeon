@@ -14869,6 +14869,7 @@ cat_Pants,"Pants"
 cat_Accessories,"Accessories"
 cat_FashionRestraints,"Fashion Restraints"
 cat_Hats,"Hats"
+cat_Head,"Head"
 cat_Toys,"Toys and Piercings"
 cat_Hairstyles,"Hairstyles"
 cat_Face,"Face"
@@ -15213,7 +15214,7 @@ c_KjusBrows,Eyebrows
 m_KjusBrows,Kjus Brows
 l_KjusBrows_Brows,"Right Brow"
 l_KjusBrows_Brows2,"Left Brow"
-c_KjusMouth,Mouth
+c_KjusMouth,Mouths
 m_KjusMouth,Kjus Mouth
 l_KjusMouth_Mouth,Mouth
 m_KjusBlush,Kjus Blush
@@ -15264,9 +15265,90 @@ l_Fox_Ears_InnerEars,FoxInner
 m_FoxEars,Foxgirl Ears (Same Color)
 l_FoxEars_Ears,Ears
 l_FoxEars_InnerEars,Inner
-c_WolfTail,Tail
-c_FoxTail,Fox Tails
-c_KittyTail,Cat Tails
+c_WolfTail,Tails
+c_FoxTail,Fox
+c_KittyTail,Cat
+c_KittyPetPaws,Kitty Costumes
+c_KittyPetLeotard,Kitty Pet
+c_Mascara,Makeup
+c_Scar,Scars
+c_LatexTops,Latex Tops
+c_BlousesShirts,Blouses/Shirts
+c_BustiersCropTops,Bustiers/Croptops
+c_Dresses,Dresses
+c_CoatsJackets,Coats/Jackets
+c_BrasMisc,Themed
+c_Bra,Simple
+c_GothicBra,Frilly
+c_LatexBottoms,Latex Bottoms
+c_SwimBottoms,Bikini Bottoms
+c_Bunnysuits,Bunnysuits
+c_Headbands,Bunny Headbands
+c_Boots,Boots
+c_HeelsLong,Long Heels
+c_HeelsShort,Short Heels
+c_BalletHeels,Ballet Heels
+c_ShoesMisc,Shoes
+c_GlovesShort,Short Gloves
+c_GlovesLong,Long Gloves
+c_FashionMittens,Fashion Mittens
+c_GauntletsArmored,Gauntlets
+c_CorsetsMisc,Corsets
+c_BeltsSashes,Belts/Sashes
+c_SkirtsShort,Short Skirts
+c_SkirtsLong,Long Skirts
+c_SkirtsSplit,Split Skirts
+c_SkirtsFrilly,Frilly Skirts
+c_SkirtsPlain,Plain Skirts
+c_SleevesMisc,Sleeves
+c_HatsMisc,Hats
+c_HairBows,Hair Bows
+c_HairAccessories,Hair Accessories
+c_Collars,Collars/Chokers
+c_WristCuffsFolder,Wrist Cuffs
+c_ElbowCuffsFolder,Elbow Cuffs
+c_ThighCuffsFolder,Thigh Cuffs
+c_AnkleCuffsFolder,Ankle Cuffs
+c_BeltsBands,Belts/Bands
+c_ChastityBelts,Chastity
+c_ChastityBras,Chastity
+c_KiguMasks,Kigurumi Masks
+c_Festive,Festive
+c_Necklaces,Necklaces
+c_Capes,Capes
+c_Aprons,Aprons
+c_Harnesses,Harnesses
+c_Bands,Arm/Leg Bands
+c_Talismans,Talismans
+c_BowsRibbons,Bows/Ribbons
+c_Eyewear,Eyewear
+c_Masks,Masks
+c_CyberDoll,Cyber Doll
+c_Hairband,Hairbands
+c_Braid,Braids
+c_Ponytail,Ponytails
+c_Catsuit,Catsuits
+c_LeatherCatsuit,Leather Catsuits
+c_LeatherCatsuitLeotard,Catsuit Leotards
+c_Swimsuit,Swimsuits
+c_StrappySwimsuit,Strappy Swimsuits
+c_LeatherLeotard,Leather Leotards
+c_LatexBra,Latex Bras
+c_DressBlouse,Dress Blouses
+c_MageTop,Mage Tops
+c_ClothTop,Cloth Tops
+c_UniformShirt,Uniform Shirts
+c_MilitaryJacket,Military Jackets
+c_LaceCorset,Lace Corsets
+c_BowCorset,Bow Corsets
+c_LatexCorset,Latex Corsets
+c_BanditBreastplate,Bandit Breastplates
+c_NightWhip,Night Whips
+c_LatexWhip,Latex Whips
+m_BunnyHeadband,Bunny Headband
+m_BunnyHeadband1,Bunny Headband (Upright)
+m_BunnyHeadband2,Bunny Headband (Half-Flop)
+m_BunnyHeadband3,Bunny Headband (Floppy)
 m_WolfTail,Wolf Tail
 l_WolfTail_Tail,Wolf
 m_KittyTail,Cat Tail

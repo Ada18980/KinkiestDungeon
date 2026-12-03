@@ -49,7 +49,7 @@ AddModel({
 	])
 });
 AddModel(GetModelFashionVersion("PostureCollarBasic", true))
-AddModel(GetModelFashionVersion("PostureCollar", true))
+AddModel(GetModelFashionVersion("PostureCollar", true, true, {Parent2: ["Collars"], WardrobeTabs: ["FashionRestraints"]}))
 
 
 AddModel({

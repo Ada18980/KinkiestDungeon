@@ -117,6 +117,19 @@ interface Model extends Namable {
 	RestraintStack?: string,
 	/** 0 for top layer, +1 for each level under */
 	RestraintDepth?: number,
+
+	/** Doesnt appear in wardrobe, e.g. restraints */
+	WardrobeHidden?: boolean,
+
+	/** Used for fashion version generation */
+	FolderOnly?: boolean,
+	/** Overrides Categories for tab purposes */
+	WardrobeTabs?: string[],
+	WardrobePriority?: number,
+	/** Item sort order within a wardrobe folder, higher first. Default 0 */
+	WardrobeItemPriority?: number,
+	/** In the future, strip mechanics will ignore this one because it's cute */
+	Humiliating?: boolean,
 }
 
 interface ModelLayer extends Namable {

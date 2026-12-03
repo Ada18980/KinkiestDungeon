@@ -127,7 +127,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("DivineMuzzle", true));
+AddModel(GetModelFashionVersion("DivineMuzzle", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 
 AddModel({
@@ -168,4 +168,4 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("DivineMuzzleClean", false));
+AddModel(GetModelFashionVersion("DivineMuzzleClean", false, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));

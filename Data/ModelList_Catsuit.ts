@@ -99,10 +99,11 @@ AddModel({
 });
 AddModel({
 	Name: "CatsuitLowerLeotard",
-	TopLevel: true,
+	TopLevel: false,
+	Parent: "LatexBottoms",
+	Parent2: ["Catsuit"],
 	Categories: ["Suits", "Underwear", "Panties"],
 	Folder: "LatexCatsuit",
-	Parent: "Catsuit",
 	Layers: ToLayerMap([
 		{ Name: "TorsoLowerLeotard", Layer: "Bodysuit", Pri: -20,
 			InheritColor: "Latex",
@@ -218,8 +219,9 @@ AddModel({
 
 AddModel({
 	Name: "CatsuitTop",
-	TopLevel: true,
-	Parent: "Catsuit",
+	TopLevel: false,
+	Parent: "LatexTops",
+	Parent2: ["Catsuit"],
 	Categories: ["Suits", "Tops", "Bras"],
 	Folder: "LatexCatsuit",
 	Layers: ToLayerMap([
@@ -234,8 +236,9 @@ AddModel({
 });
 AddModel({
 	Name: "CatsuitTopV",
-	TopLevel: true,
-	Parent: "Catsuit",
+	TopLevel: false,
+	Parent: "LatexTops",
+	Parent2: ["Catsuit"],
 	Categories: ["Suits", "Tops", "Bras"],
 	Folder: "LatexCatsuit",
 	Layers: ToLayerMap([
@@ -338,7 +341,9 @@ AddModel({
 
 AddModel({
 	Name: "Catsuit",
+	Parent2: ["CyberDoll"],
 	TopLevel: true,
+	WardrobeTabs: ["Bodysuits"],
 	Categories: ["Suits"],
 	Folder: "LatexCatsuit",
 	Group: "Catsuit",
@@ -352,7 +357,8 @@ AddModel({
 AddModel({
 	Name: "CatsuitRestraint",
 	TopLevel: true,
-	Categories: ["Suits"],
+	Restraint: true,
+	Categories: ["Suits", "Restraints"],
 	Folder: "LatexCatsuit",
 	Group: "Catsuit",
 	AddPose: ["HideNipples"],
@@ -368,7 +374,7 @@ AddModel({
 AddModel({
 	Name: "TransparentCatsuitUpper",
 	TopLevel: false,
-	Parent: "TransparentCatsuit",
+	Parent: "Catsuit",
 	Categories: ["Suits"],
 	Folder: "LatexCatsuit",
 	Filters: {
@@ -386,7 +392,7 @@ AddModel({
 AddModel({
 	Name: "TransparentCatsuitUpperCropped",
 	TopLevel: false,
-	Parent: "TransparentCatsuit",
+	Parent: "Catsuit",
 	Categories: ["Suits"],
 	Folder: "LatexCatsuit",
 	Filters: {
@@ -405,7 +411,7 @@ AddModel({
 AddModel({
 	Name: "TransparentCatsuitLower",
 	TopLevel: false,
-	Parent: "TransparentCatsuit",
+	Parent: "Catsuit",
 	Categories: ["Suits"],
 	Folder: "LatexCatsuit",
 	Filters: {
@@ -420,10 +426,11 @@ AddModel({
 
 AddModel({
 	Name: "TransparentCatsuitLowerLeotard",
-	TopLevel: true,
+	TopLevel: false,
+	Parent: "LatexBottoms",
+	Parent2: ["Catsuit"],
 	Categories: ["Suits", "Underwear", "Panties"],
 	Folder: "LatexCatsuit",
-	Parent: "Catsuit",
 	Filters: {
 		TorsoUpper: {"gamma":1,"saturation":1,"contrast":1,"brightness":1,"red":1,"green":1,"blue":1,"alpha":0.5333333333333333},
 		TorsoLower: {"gamma":1,"saturation":1,"contrast":1,"brightness":1,"red":1,"green":1,"blue":1,"alpha":0.5333333333333333},
@@ -439,7 +446,7 @@ AddModel({
 AddModel({
 	Name: "TransparentCatsuitLowerLowRise",
 	TopLevel: false,
-	Parent: "TransparentCatsuit",
+	Parent: "Catsuit",
 	Categories: ["Suits"],
 	Folder: "LatexCatsuit",
 	Filters: {
@@ -453,7 +460,8 @@ AddModel({
 
 AddModel({
 	Name: "TransparentCatsuit",
-	TopLevel: true,
+	TopLevel: false,
+	Parent: "Catsuit",
 	Categories: ["Suits"],
 	Folder: "LatexCatsuit",
 	Group: "Catsuit",
@@ -647,6 +655,7 @@ AddModel({
 AddModel({
 	Name: "LeatherCatsuit",
 	TopLevel: true,
+	WardrobeTabs: ["Bodysuits"],
 	Categories: ["Suits"],
 	Folder: "LeatherCatsuit",
 	Group: "LeatherCatsuit",
@@ -782,6 +791,7 @@ AddModel({
 AddModel({
 	Name: "TransparentLeatherCatsuit",
 	TopLevel: false,
+	Parent: "LeatherCatsuit",
 	Categories: ["Suits"],
 	Folder: "LeatherCatsuit",
 	Group: "LeatherCatsuit",
@@ -803,7 +813,8 @@ AddModel({
 AddModel({
 	Name: "LeatherCatsuitRestraint",
 	TopLevel: true,
-	Categories: ["Suits"],
+	Restraint: true,
+	Categories: ["Suits", "Restraints"],
 	Folder: "LeatherCatsuit",
 	Group: "LeatherCatsuit",
 	AddPose: ["HideNipples"],
@@ -815,8 +826,10 @@ AddModel({
 
 AddModel({
 	Name: "LeatherCatsuitLeotard",
-	TopLevel: true,
-	Categories: ["Suits"],
+	TopLevel: false,
+	Parent2: ["LeatherLeotard"],
+	WardrobeTabs: ["Bodysuits"],
+	Categories: ["Suits", "Bodysuits"],
 	Folder: "LeatherCatsuit",
 	Group: "LeatherCatsuit",
 	AddPose: ["HideNipples"],
@@ -856,7 +869,8 @@ AddModel({
 AddModel({
 	Name: "TransparentLeatherCatsuitLeotard",
 	TopLevel: false,
-	Parent: "LeatherCatsuitLeotard",
+	Parent: "LeatherLeotard",
+	Parent2: ["LeatherCatsuit"],
 	Categories: ["Suits"],
 	Folder: "LeatherCatsuit",
 	Group: "LeatherCatsuit",

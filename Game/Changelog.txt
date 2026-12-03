@@ -80,6 +80,7 @@ Must do
 - Added an outfit for the warden
 - Tugging a leash snares the leasher
 - Can now remove Doll Mirror curse using a Heavenly Crunch
+- Reorganized the entire wardrobe lists
 - Bugfix: Gag strength display changed
 - fixed enemy distribution in mapgen
 - fix various crashes

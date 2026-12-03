@@ -223,9 +223,9 @@ AddModel({
 
 AddModel({
 	Name: "RibbonHarness",
-	Folder: "Ribbon",
-	Parent: "Ribbon",
 	TopLevel: true,
+	Parent: "BowsRibbons",
+	Folder: "Ribbon",
 	Restraint: true,
 	Categories: ["Restraints", "Ribbon"],
 	AddPose: ["CrotchStrap"],

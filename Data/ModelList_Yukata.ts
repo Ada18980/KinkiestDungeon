@@ -9,9 +9,10 @@
 
 AddModel({
 	Name: "YukataWaist",
+	TopLevel: false,
+	Parent: "BeltsSashes",
+	Parent2: ["Yukata"],
 	Folder: "Yukata",
-	Parent: "Yukata",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	Layers: ToLayerMap([
 		{ Name: "Waist", Layer: "Bustier", Pri: -1,
@@ -32,9 +33,10 @@ AddModel({
 
 AddModel({
 	Name: "YukataWaistPattern",
+	TopLevel: false,
+	Parent: "BeltsSashes",
+	Parent2: ["Yukata"],
 	Folder: "Yukata",
-	Parent: "Yukata",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	Layers: ToLayerMap([
 		{ Name: "WaistPattern", Layer: "Bustier", Pri: -1,
@@ -58,9 +60,9 @@ AddModel({
 
 AddModel({
 	Name: "YukataTop",
-	Folder: "Yukata",
-	Parent: "YukataShirt",
 	TopLevel: false,
+	Parent: "BlousesShirts",
+	Folder: "Yukata",
 	Categories: ["Tops"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -125,6 +127,7 @@ AddModel({
 	Name: "YukataSleeves",
 	Folder: "Yukata",
 	Parent: "Yukata",
+	Parent2: ["SleevesMisc"],
 	TopLevel: true,
 	Categories: ["Sleeves"],
 	Layers: ToLayerMap([
@@ -135,9 +138,10 @@ AddModel({
 
 AddModel({
 	Name: "YukataShirt",
+	TopLevel: false,
+	Parent: "BlousesShirts",
+	Parent2: ["Yukata"],
 	Folder: "Yukata",
-	Parent: "Yukata",
-	TopLevel: true,
 	Categories: ["Tops"],
 	RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -149,9 +153,10 @@ AddModel({
 
 AddModel({
 	Name: "YukataSkirt",
+	TopLevel: false,
+	Parent: "SkirtsLong",
+	Parent2: ["Yukata", "SkirtsPlain"],
 	Folder: "Yukata",
-	Parent: "Yukata",
-	TopLevel: true,
 	Categories: ["Skirts"],
 	AddPose: ["LongSkirt"],
 	AddPoseConditional: {
@@ -183,9 +188,10 @@ AddModel({
 
 AddModel({
 	Name: "Yukata",
-	Folder: "Yukata",
-	Parent: "Yukata",
 	TopLevel: true,
+	Parent: "Yukata",
+	WardrobeHidden: true,
+	Folder: "Yukata",
 	AddPose: ["LongSkirt"],
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
@@ -199,9 +205,10 @@ AddModel({
 
 AddModel({
 	Name: "YukataPattern",
-	Folder: "Yukata",
+	TopLevel: false,
 	Parent: "Yukata",
-	TopLevel: true,
+	WardrobeHidden: true,
+	Folder: "Yukata",
 	AddPose: ["LongSkirt"],
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([

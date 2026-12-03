@@ -50,7 +50,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("MaidGag", true));
+AddModel(GetModelFashionVersion("MaidGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 AddModel({
 	Name: "DusterGag",
@@ -100,7 +100,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("DusterGag", true));
+AddModel(GetModelFashionVersion("DusterGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 AddModel({
 	Name: "BallGag",
@@ -326,9 +326,9 @@ AddModel(GetModelWithExtraLayers("PanelGagHarnessSecure", "PanelGagHarness", [
 		Invariant: true,
 	},
 ], "PanelGag", false));
-AddModel(GetModelFashionVersion("PanelGag", true));
-AddModel(GetModelFashionVersion("PanelGagHarness", true));
-AddModel(GetModelFashionVersion("PanelGagHarnessSecure", true));
+AddModel(GetModelFashionVersion("PanelGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("PanelGagHarness", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("PanelGagHarnessSecure", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 
 AddModel({
@@ -372,9 +372,9 @@ AddModel(GetModelWithExtraLayers("MuzzleGagHarnessSecure", "MuzzleGagHarness", [
 		Invariant: true,
 	},
 ], "MuzzleGag", false));
-AddModel(GetModelFashionVersion("MuzzleGag", true));
-AddModel(GetModelFashionVersion("MuzzleGagHarness", true));
-AddModel(GetModelFashionVersion("MuzzleGagHarnessSecure", true));
+AddModel(GetModelFashionVersion("MuzzleGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("MuzzleGagHarness", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("MuzzleGagHarnessSecure", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 
 
@@ -417,12 +417,12 @@ AddModel(GetModelWithExtraLayers("PlugPanelGagHarnessSecure", "PanelGagHarnessSe
 	...GetModelLayers("PlugGagPlug"),
 ], "PanelGag", false));
 
-AddModel(GetModelFashionVersion("PlugMuzzleGag", true));
-AddModel(GetModelFashionVersion("PlugMuzzleGagHarness", true));
-AddModel(GetModelFashionVersion("PlugMuzzleGagHarnessSecure", true));
-AddModel(GetModelFashionVersion("PlugPanelGag", true));
-AddModel(GetModelFashionVersion("PlugPanelGagHarness", true));
-AddModel(GetModelFashionVersion("PlugPanelGagHarnessSecure", true));
+AddModel(GetModelFashionVersion("PlugMuzzleGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("PlugMuzzleGagHarness", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("PlugMuzzleGagHarnessSecure", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("PlugPanelGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("PlugPanelGagHarness", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("PlugPanelGagHarnessSecure", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 
 
@@ -663,8 +663,8 @@ AddModel({
 AddModel(GetModelFashionVersion("ClothKnot", true));
 AddModel(GetModelFashionVersion("ClothCleaveThick", true));
 AddModel(GetModelFashionVersion("ClothCleave", true));
-AddModel(GetModelFashionVersion("ClothOTN", true));
-AddModel(GetModelFashionVersion("ClothOTM", true));
+AddModel(GetModelFashionVersion("ClothOTN", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("ClothOTM", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 AddModel({
 	Name: "GagLatex",
@@ -789,13 +789,13 @@ AddModel(GetModelWithExtraLayers("GagLatexMuteHarnessSecure", "GagLatexMuteHarne
 	},
 ], "GagLatex", false));
 
-AddModel(GetModelFashionVersion("GagLatex", true));
-AddModel(GetModelFashionVersion("GagLatexFlat", true));
-AddModel(GetModelFashionVersion("GagLatexFlatHarness", true));
-AddModel(GetModelFashionVersion("GagLatexFlatHarnessSecure", true));
-AddModel(GetModelFashionVersion("GagLatexMute", true));
-AddModel(GetModelFashionVersion("GagLatexMuteHarness", true));
-AddModel(GetModelFashionVersion("GagLatexMuteHarnessSecure", true));
+AddModel(GetModelFashionVersion("GagLatex", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("GagLatexFlat", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("GagLatexFlatHarness", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("GagLatexFlatHarnessSecure", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("GagLatexMute", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("GagLatexMuteHarness", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("GagLatexMuteHarnessSecure", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 AddModel({
 	Name: "GagLatexPlug",
@@ -839,14 +839,15 @@ AddModel(GetModelWithExtraLayers("GagLatexPlugHarnessSecure", "GagLatexPlugHarne
 	},
 ], "GagLatex", false));
 
-AddModel(GetModelFashionVersion("GagLatexPlug", true));
-AddModel(GetModelFashionVersion("GagLatexPlugHarness", true));
-AddModel(GetModelFashionVersion("GagLatexPlugHarnessSecure", true));
+AddModel(GetModelFashionVersion("GagLatexPlug", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("GagLatexPlugHarness", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("GagLatexPlugHarnessSecure", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 AddModel({
 	Name: "LatexNeckCorset",
+	TopLevel: false,
+	Parent: "Collars",
 	Folder: "GagLatex",
-	TopLevel: true,
 	Categories: ["Accessories", "Latex"],
 	Layers: ToLayerMap([
 		{ Name: "NeckCorset", Layer: "NeckCorset", Pri: -40,
@@ -865,9 +866,10 @@ AddModel({
 
 AddModel({
 	Name: "LatexNeckCorsetGag",
-	Folder: "GagLatex",
-	Parent: "LatexNeckCorset",
 	TopLevel: false,
+	Parent: "Masks",
+	Parent2: ["Collars"],
+	Folder: "GagLatex",
 	Categories: ["Accessories","Gags","Latex"],
 	AddPose: ["FaceCoverGag"],
 	Layers: ToLayerMap([
@@ -890,8 +892,9 @@ AddModel(GetModelRestraintVersion("LatexNeckCorsetGag", true));
 
 AddModel({
 	Name: "NeckCorset",
+	TopLevel: false,
+	Parent: "Collars",
 	Folder: "GagLatex",
-	TopLevel: true,
 	Categories: ["Accessories", "Latex"],
 	Layers: ToLayerMap([
 		{ Name: "NeckCorset2", Layer: "NeckCorset", Pri: -35,
@@ -909,9 +912,9 @@ AddModel({
 });
 AddModel({
 	Name: "ShinyLatexMuzzle",
-	Folder: "GagLatex",
-	Parent: "NeckCorset",
 	TopLevel: false,
+	Parent: "Masks",
+	Folder: "GagLatex",
 	Categories: ["Accessories","Gags","Latex"],
 	AddPose: ["FaceCoverGag"],
 	Layers: ToLayerMap([
@@ -933,9 +936,10 @@ AddModel({
 
 AddModel({
 	Name: "NeckCorsetGag",
-	Folder: "GagLatex",
-	Parent: "NeckCorset",
 	TopLevel: false,
+	Parent: "Masks",
+	Parent2: ["Collars"],
+	Folder: "GagLatex",
 	Categories: ["Accessories","Gags","Latex"],
 	AddPose: ["FaceCoverGag"],
 	Layers: ToLayerMap([
@@ -975,7 +979,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("LatexNeckCorsetPlugGag", true));
+AddModel(GetModelFashionVersion("LatexNeckCorsetPlugGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 
 AddModel({
@@ -1017,8 +1021,8 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("GagFabric", true));
-AddModel(GetModelFashionVersion("GagMetal", true));
+AddModel(GetModelFashionVersion("GagFabric", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("GagMetal", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 
 AddModel({
@@ -1076,8 +1080,8 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("KittyMuzzle", true));
-AddModel(GetModelFashionVersion("KittyHarnessPanelGag", true));
+AddModel(GetModelFashionVersion("KittyMuzzle", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("KittyHarnessPanelGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 
 AddModel({
@@ -1127,7 +1131,7 @@ AddModel({
 	])
 });
 
-AddModel(GetModelFashionVersion("GagMetalRiveted", true));
+AddModel(GetModelFashionVersion("GagMetalRiveted", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 
 AddModel({
@@ -1162,7 +1166,7 @@ AddModel({
 	])
 });
 
-AddModel(GetModelFashionVersion("GagMetalRivetedStrap", true));
+AddModel(GetModelFashionVersion("GagMetalRivetedStrap", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 
 AddModel({
@@ -1511,12 +1515,12 @@ AddModel(GetModelWithExtraLayers("UltimateSciFiPanelGag2", "AdvancedSciFiPanelGa
 	AddPose: ["StuffMouth", "FaceCoverGag"],
 }));
 
-AddModel(GetModelFashionVersion("SegmentedLargePanelGag", true));
-AddModel(GetModelFashionVersion("SegmentedLargePanelGagHarness", true));
-AddModel(GetModelFashionVersion("SciFiPanelGag", true));
-AddModel(GetModelFashionVersion("AdvancedSciFiPanelGag", true));
-AddModel(GetModelFashionVersion("UltimateSciFiPanelGag", true));
-AddModel(GetModelFashionVersion("UltimateSciFiPanelGag2", true));
+AddModel(GetModelFashionVersion("SegmentedLargePanelGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("SegmentedLargePanelGagHarness", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("SciFiPanelGag", true, true, {Parent2: ["Masks", "CyberDoll"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("AdvancedSciFiPanelGag", true, true, {Parent2: ["Masks", "CyberDoll"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("UltimateSciFiPanelGag", true, true, {Parent2: ["Masks", "CyberDoll"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("UltimateSciFiPanelGag2", true, true, {Parent2: ["Masks", "CyberDoll"], WardrobeItemPriority: -1}));
 
 
 
@@ -1569,7 +1573,7 @@ AddModel({
 	])
 });
 
-AddModel(GetModelFashionVersion("SegmentedPlugGag", true));
+AddModel(GetModelFashionVersion("SegmentedPlugGag", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
 
 AddModel(GetModelWithExtraLayers("SegmentedPlugGagHarness", "SegmentedPlugGag", [
 	{ Name: "Harness", Layer: "GagFlatStraps", Pri: 16,
@@ -1691,7 +1695,7 @@ AddModel({
 		},
 	])
 });
-AddModel(GetModelFashionVersion("SimpleSciFiMuzzle", true));
+AddModel(GetModelFashionVersion("SimpleSciFiMuzzle", true, true, {Parent2: ["Masks", "CyberDoll"], WardrobeItemPriority: -1}));
 
 AddModel(GetModelWithExtraLayers("AdvancedSciFiMuzzle", "SimpleSciFiMuzzle", [
 	{ Name: "Mask", Layer: "GagMuzzleStraps", Pri: 19,
@@ -1702,7 +1706,7 @@ AddModel(GetModelWithExtraLayers("AdvancedSciFiMuzzle", "SimpleSciFiMuzzle", [
 	},
 ], "SimpleSciFiMuzzle", false));
 
-AddModel(GetModelFashionVersion("AdvancedSciFiMuzzle", true));
+AddModel(GetModelFashionVersion("AdvancedSciFiMuzzle", true, true, {Parent2: ["Masks", "CyberDoll"], WardrobeItemPriority: -1}));
 
 AddModel(GetModelWithExtraLayers("SciFiPlugMuzzle", "SimpleSciFiMuzzle", [
 	{ Name: "Plug", Layer: "GagMuzzleStraps", Pri: 110.1,
@@ -1725,8 +1729,8 @@ AddModel(GetModelWithExtraLayers("AdvancedSciFiPlugMuzzle", "AdvancedSciFiMuzzle
 	},
 ], "SimpleSciFiMuzzle", false));
 
-AddModel(GetModelFashionVersion("SciFiPlugMuzzle", true));
-AddModel(GetModelFashionVersion("AdvancedSciFiPlugMuzzle", true));
+AddModel(GetModelFashionVersion("SciFiPlugMuzzle", true, true, {Parent2: ["Masks", "CyberDoll"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("AdvancedSciFiPlugMuzzle", true, true, {Parent2: ["Masks", "CyberDoll"], WardrobeItemPriority: -1}));
 
 // Transparent
 AddModel({
@@ -1775,8 +1779,8 @@ AddModel(GetModelWithExtraLayers("AdvancedSciFiMuzzle2", "SimpleSciFiMuzzle", [
 	},
 ], "SimpleSciFiMuzzle", false));
 
-AddModel(GetModelFashionVersion("SimpleSciFiMuzzle", true));
-AddModel(GetModelFashionVersion("AdvancedSciFiMuzzle2", true));
+AddModel(GetModelFashionVersion("SimpleSciFiMuzzle2", true, true, {Parent2: ["Masks"], WardrobeItemPriority: -1}));
+AddModel(GetModelFashionVersion("AdvancedSciFiMuzzle2", true, true, {Parent2: ["Masks", "CyberDoll"], WardrobeItemPriority: -1}));
 
 
 
@@ -1803,7 +1807,7 @@ AddModel({
 	])
 });
 
-AddModel(GetModelFashionVersion("GagNecklace", true));
+AddModel(GetModelFashionVersion("GagNecklace", true, true, {Parent2: ["Necklaces"], WardrobeTabs: ["FashionRestraints"]}));
 
 
 AddModel({
@@ -1827,4 +1831,4 @@ AddModel({
 	])
 });
 
-AddModel(GetModelFashionVersion("CrystalGagNecklace", true));
+AddModel(GetModelFashionVersion("CrystalGagNecklace", true, true, {Parent2: ["Necklaces"], WardrobeTabs: ["FashionRestraints"]}));

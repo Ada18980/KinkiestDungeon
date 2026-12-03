@@ -9,8 +9,9 @@
 
 AddModel({
 	Name: "MiniCape",
+	TopLevel: false,
+	Parent: "Capes",
 	Folder: "RobeOfChastity",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Cape", Layer: "Cape", Pri: 35,
@@ -24,8 +25,9 @@ AddModel({
 
 AddModel({
 	Name: "Epaulettes",
+	TopLevel: false,
+	Parent: "Capes",
 	Folder: "RobeOfChastity",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Pauldrons", Layer: "Shoulders", Pri: 8,

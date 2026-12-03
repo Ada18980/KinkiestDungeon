@@ -8,9 +8,10 @@
 
 AddModel({
 	Name: "HeavyMaidKnight_Dress",
+	TopLevel: false,
+	Parent: "Dresses",
+	Parent2: ["HeavyMaidKnight", "SkirtsShort", "SkirtsFrilly"],
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight",
-	TopLevel: true,
 	Categories: ["Tops", "Dresses", "Skirts"],
 	//RemovePoses: ["EncaseTorsoUpper"],
 	Layers: ToLayerMap([
@@ -232,9 +233,10 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_Gloves",
+	TopLevel: false,
+	Parent: "GlovesShort",
+	Parent2: ["HeavyMaidKnight"],
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight",
-	TopLevel: true,
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("HeavyMaidKnight_GloveLeft"),
@@ -247,8 +249,8 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_GauntletLeft",
+	Parent: "GauntletsArmored",
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight_Gauntlets",
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([
 		{ Name: "GauntletLeft", Layer: "GloveLeft", Pri: 35,
@@ -266,8 +268,8 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_GauntletRight",
+	Parent: "GauntletsArmored",
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight_Gauntlets",
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([
 		{ Name: "GauntletRight", Layer: "GloveRight", Pri: 35,
@@ -284,9 +286,10 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_Gauntlets",
+	TopLevel: false,
+	Parent: "GauntletsArmored",
+	Parent2: ["HeavyMaidKnight"],
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight",
-	TopLevel: true,
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("HeavyMaidKnight_GauntletLeft"),
@@ -406,9 +409,10 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_Corset",
+	TopLevel: false,
+	Parent: "CorsetsMisc",
+	Parent2: ["HeavyMaidKnight"],
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight",
-	TopLevel: true,
 	Categories: ["Corsets"],
 	AddPose: ["Corset"],
 	Layers: ToLayerMap([
@@ -429,9 +433,10 @@ AddModel(GetModelRestraintVersion("HeavyMaidKnight_Corset", true));
 
 AddModel({
 	Name: "HeavyMaidKnight_Sleeves",
+	TopLevel: false,
+	Parent: "SleevesMisc",
+	Parent2: ["HeavyMaidKnight"],
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight",
-	TopLevel: true,
 	Categories: ["Sleeves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("HeavyMaidKnight_SleeveLeft"),
@@ -443,9 +448,9 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_ApronBottom",
-	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight_Apron",
 	TopLevel: false,
+	Parent: "Aprons",
+	Folder: "MaidKnightHeavy",
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Apron", Layer: "Apron", Pri: 15,
@@ -502,9 +507,9 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_ApronTop",
-	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight_Apron",
 	TopLevel: false,
+	Parent: "Aprons",
+	Folder: "MaidKnightHeavy",
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "ApronChest", Layer: "ChestDeco", Pri: -30,
@@ -549,9 +554,10 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_Apron",
+	TopLevel: false,
+	Parent: "Aprons",
+	Parent2: ["HeavyMaidKnight"],
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		...GetModelLayers("HeavyMaidKnight_ApronTop"),
@@ -564,9 +570,9 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_WaistBelts",
-	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight_Waist",
 	TopLevel: false,
+	Parent: "BeltsSashes",
+	Folder: "MaidKnightHeavy",
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Belts", Layer: "Belt", Pri: 25,
@@ -584,9 +590,9 @@ AddModel({
 });
 AddModel({
 	Name: "HeavyMaidKnight_WaistPouches",
-	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight_Waist",
 	TopLevel: false,
+	Parent: "BeltsSashes",
+	Folder: "MaidKnightHeavy",
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Pouches", Layer: "BeltDeco", Pri: 35,
@@ -599,9 +605,10 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_Waist",
+	TopLevel: false,
+	Parent: "BeltsSashes",
+	Parent2: ["HeavyMaidKnight"],
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		...GetModelLayers("HeavyMaidKnight_WaistPouches"),
@@ -614,9 +621,10 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_Boots",
+	TopLevel: false,
+	Parent: "Boots",
+	Parent2: ["HeavyMaidKnight"],
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		{ Name: "BootLeft", Layer: "ShoeLeft", Pri: 131,
@@ -724,10 +732,11 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_PantyhoseShorts",
+	TopLevel: false,
+	Parent: "Tights",
+	Parent2: ["HeavyMaidKnight"],
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight_Pantyhose",
 	Categories: ["Panties"],
-	TopLevel: true,
 	Layers: ToLayerMap([
 		{ Name: "Pantyhose", Layer: "BodysuitLower", Pri: -40,
 			Poses: ToMap([...LEGPOSES]),
@@ -739,10 +748,11 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight_SockLeft",
-	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight_Pantyhose",
-	Categories: ["Socks"],
 	TopLevel: false,
+	Parent: "Tights",
+	Parent2: ["HeavyMaidKnight"],
+	Folder: "MaidKnightHeavy",
+	Categories: ["Socks"],
 	Layers: ToLayerMap([
 		{ Name: "SockLeft", Layer: "StockingLeft", Pri: -40,
 			Poses: ToMap([...LEGPOSES]),
@@ -761,10 +771,11 @@ AddModel({
 });
 AddModel({
 	Name: "HeavyMaidKnight_SockRight",
-	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight_Pantyhose",
-	Categories: ["Socks"],
 	TopLevel: false,
+	Parent: "Tights",
+	Parent2: ["HeavyMaidKnight"],
+	Folder: "MaidKnightHeavy",
+	Categories: ["Socks"],
 	Layers: ToLayerMap([
 		{ Name: "SockRight", Layer: "StockingRight", Pri: -40,
 			Poses: ToMap([...LEGPOSES]),
@@ -788,10 +799,11 @@ AddModel({
 
 AddModel({
 	Name: "Pantyhose",
+	TopLevel: false,
+	Parent: "Tights",
+	Parent2: ["HeavyMaidKnight"],
 	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight",
 	Categories: ["Socks", "Panties"],
-	TopLevel: true,
 	Layers: ToLayerMap([
 		...GetModelLayers("HeavyMaidKnight_PantyhoseShorts"),
 		...GetModelLayers("HeavyMaidKnight_SockLeft"),
@@ -801,9 +813,10 @@ AddModel({
 
 AddModel({
 	Name: "HeavyMaidKnight",
-	Folder: "MaidKnightHeavy",
-	Parent: "HeavyMaidKnight",
 	TopLevel: true,
+	Parent: "HeavyMaidKnight",
+	WardrobeHidden: true,
+	Folder: "MaidKnightHeavy",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("HeavyMaidKnight_Dress"),

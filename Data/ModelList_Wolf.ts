@@ -8,9 +8,10 @@
 
 AddModel({
 	Name: "WolfPanties",
+	TopLevel: false,
+	Parent: "Panties",
+	Parent2: ["Wolf"],
 	Folder: "Wolf",
-	Parent: "Wolf",
-	TopLevel: true,
 	Categories: ["Underwear", "Panties"],
 	Layers: ToLayerMap([
 		{ Name: "Panties", Layer: "Panties", Pri: 10,
@@ -23,9 +24,10 @@ AddModel({
 
 AddModel({
 	Name: "WolfCollar",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["Wolf"],
 	Folder: "Wolf",
-	Parent: "Wolf",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "Collar", Layer: "Collar", Pri: 50,
@@ -42,9 +44,10 @@ AddModel({
 });
 AddModel({
 	Name: "WolfCollarTag",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["Wolf"],
 	Folder: "Wolf",
-	Parent: "Wolf",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WolfCollar"),
@@ -66,9 +69,10 @@ AddModel({
 });
 AddModel({
 	Name: "WolfCollarSmall",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["Wolf"],
 	Folder: "Wolf",
-	Parent: "Wolf",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "FCollar", Layer: "Collar", Pri: 35,
@@ -85,9 +89,10 @@ AddModel({
 });
 AddModel({
 	Name: "WolfCollarSmallTag",
+	TopLevel: false,
+	Parent: "Collars",
+	Parent2: ["Wolf"],
 	Folder: "Wolf",
-	Parent: "Wolf",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WolfCollarSmall"),
@@ -110,9 +115,9 @@ AddModel({
 
 AddModel({
 	Name: "WolfHarnessUpper",
-	Folder: "Wolf",
-	Parent: "WolfHarness",
 	TopLevel: false,
+	Parent: "Harnesses",
+	Folder: "Wolf",
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		{ Name: "HarnessUpper", Layer: "BindChest", Pri: 35,
@@ -130,9 +135,9 @@ AddModel({
 
 AddModel({
 	Name: "WolfHarnessBelt",
-	Folder: "Wolf",
-	Parent: "WolfHarness",
 	TopLevel: false,
+	Parent: "Harnesses",
+	Folder: "Wolf",
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WolfHarnessBelt"),
@@ -157,9 +162,9 @@ AddModel({
 
 AddModel({
 	Name: "WolfHarnessLower",
-	Folder: "Wolf",
-	Parent: "WolfHarness",
 	TopLevel: false,
+	Parent: "Harnesses",
+	Folder: "Wolf",
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WolfHarnessBelt"),
@@ -202,9 +207,10 @@ AddModel({
 
 AddModel({
 	Name: "WolfHarness",
+	TopLevel: false,
+	Parent: "Harnesses",
+	Parent2: ["Wolf"],
 	Folder: "Wolf",
-	Parent: "Wolf",
-	TopLevel: true,
 	Categories: ["Accessories"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WolfHarnessBelt"),
@@ -219,8 +225,8 @@ AddModel({
 	Name: "WolfCuffsAnklesLeft",
 	Folder: "Wolf",
 	TopLevel: false,
-	Parent: "WolfCuffsAnkles",
-	Categories: ["Restraints","Cuffs"],
+	Parent: "Wolf",
+	Categories: ["Accessories","Cuffs"],
 	AddPose: ["AnkleLeft"],
 	Layers: ToLayerMap([
 		...GetModelLayers("ShacklesAnklesLeft", "", "", "Cuff", 4.5),
@@ -232,8 +238,8 @@ AddModel({
 	Name: "WolfCuffsAnklesRight",
 	Folder: "Wolf",
 	TopLevel: false,
-	Parent: "WolfCuffsAnkles",
-	Categories: ["Restraints","Cuffs"],
+	Parent: "Wolf",
+	Categories: ["Accessories","Cuffs"],
 	AddPose: ["AnkleRight"],
 	Layers: ToLayerMap([
 		...GetModelLayers("ShacklesAnklesRight", "", "", "Cuff", 4.5),
@@ -245,8 +251,10 @@ AddModel({
 AddModel({
 	Name: "WolfCuffsAnkles",
 	Folder: "Wolf",
-	TopLevel: true,
-	Categories: ["Restraints","Cuffs"],
+	TopLevel: false,
+	Parent: "AnkleCuffsFolder",
+	Parent2: ["Wolf"],
+	Categories: ["Accessories","Cuffs"],
 	AddPose: ["AnkleRight", "AnkleLeft"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WolfCuffsAnklesRight"),
@@ -358,9 +366,10 @@ AddModel({
 
 AddModel({
 	Name: "WolfGloves",
+	TopLevel: false,
+	Parent: "GlovesLong",
+	Parent2: ["Wolf"],
 	Folder: "WolfCatsuit",
-	Parent: "Wolf",
-	TopLevel: true,
 	Categories: ["Gloves"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WolfGloveLeft"),
@@ -493,9 +502,10 @@ AddModel({
 
 AddModel({
 	Name: "WolfTorsoUpper",
+	TopLevel: false,
+	Parent: "BustiersCropTops",
+	Parent2: ["Wolf"],
 	Folder: "WolfCatsuit",
-	Parent: "Wolf",
-	TopLevel: true,
 	Categories: ["Underwear", "Panties", "Tops"],
 	Layers: ToLayerMap([
 		{ Name: "Chest", Layer: "SuitChest", Pri: 30,
@@ -551,9 +561,10 @@ AddModel({
 
 AddModel({
 	Name: "WolfHeels",
+	TopLevel: false,
+	Parent: "HeelsShort",
+	Parent2: ["Wolf"],
 	Folder: "WolfCatsuit",
-	Parent: "Wolf",
-	TopLevel: true,
 	Categories: ["Shoes"],
 	Layers: ToLayerMap([
 		...GetModelLayers("MaidShoes", undefined, undefined, undefined, 8),
@@ -562,9 +573,10 @@ AddModel({
 
 AddModel({
 	Name: "Wolf",
-	Folder: "WolfCatsuit",
-	Parent: "Wolf",
 	TopLevel: true,
+	Parent: "Wolf",
+	WardrobeHidden: true,
+	Folder: "WolfCatsuit",
 	Categories: ["Uniforms"],
 	Layers: ToLayerMap([
 		...GetModelLayers("WolfSocks"),

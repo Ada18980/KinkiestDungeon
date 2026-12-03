@@ -204,8 +204,10 @@ AddModel({
 AddModel({
 	Name: "Belt",
 	Folder: "Belts",
-	TopLevel: true,
-	Categories: ["Restraints", "Leather"],
+	TopLevel: false,
+	Parent: "BeltsBands",
+	Parent2: ["BeltsSashes"],
+	Categories: ["Accessories", "Leather"],
 	Layers: ToLayerMap([
 		{ Name: "Belt", Layer: "HarnessMid", Pri: 50,
 			Invariant: true,
