@@ -1156,7 +1156,7 @@ Sub
 - Savour the Taste
 细细品味
 - Drinking a potion and eating food takes 2 turns
-喝一瓶药水需要 2 回合。
+饮用药水或进食均需耗费 2 个回合。
 
 - Magic Hands
 魔法之手
@@ -1180,6 +1180,8 @@ Sub
 从传送带顶部开始，被封闭在设施内。
 - Cyber Doll
 赛博玩偶
+# :: KinkyDungeonStatStartCyberDoll
+# :: c_CyberDoll
 - Start in full Cyber restraints.
 开局时穿戴全套赛博拘束具。
 - Fuuka's Pet
@@ -1850,7 +1852,7 @@ Sub
 - Copy (clipboard)
 复制 ( 到剪贴板 )
 - Import (clipboard)
-粘贴 ( 从剪贴板 )
+导入（从剪贴板）
 
 
 - DAMAGEDEALT electric damage conducts to you!!!
@@ -3057,7 +3059,7 @@ ${You}还没有找到本层的钥匙。
 - Floor FLOORNUMBER: DUNGEONNAME
 第 FLOORNUMBER 层 : DUNGEONNAME
 - Lockpicks: 
-撬锁工具：
+开锁器：
 - Keys: 
 钥匙
 - Magic Keys: 
@@ -3190,7 +3192,7 @@ ${You}还没有找到本层的钥匙。
 - You find some gold coins in a corner (+XXX gold)
 你在角落里发现了一些金币（ +XXX 金币 ）
 - You find a lockpick in a crack between the tiles
-你在地块之间的裂缝中发现了一个撬锁工具
+你在地块之间的裂缝中发现了一个开锁器
 - You find a rusty knife among the rocks
 你在岩石中发现一把生锈的刀
 - You find an ordinary key
@@ -3345,7 +3347,7 @@ ${You}还没有找到本层的钥匙。
 - way of the fist
 拳法之道
 - Lockpick
-撬锁工具
+开锁器
 # :: KinkyDungeonInventoryItemPick
 # :: KinkyDungeonInventoryItemLockpick
 # :: KinkyDungeonInventoryItemPick
@@ -3635,7 +3637,7 @@ ${You}还没有找到本层的钥匙。
 # :: KinkyDungeonNoWeaponKnife
 # :: KinkyDungeonSpellKnife
 - A tool used to pick locks.
-用来撬锁的工具。
+一种用于开锁的工具。
 # :: KinkyDungeonInventoryItemLockpickDesc
 # :: KinkyDungeonInventoryItemPickDesc
 - Doesn't last forever, but can help in a pinch.
@@ -3643,9 +3645,9 @@ ${You}还没有找到本层的钥匙。
 # :: KinkyDungeonInventoryItemLockpickDesc2
 # :: KinkyDungeonInventoryItemPickDesc2
 - lockpick x2
-撬锁工具 x2
+开锁器 x2
 - lockpicks x4
-撬锁工具 x4
+开锁器 x4
 - Bola x3
 流星索 x3
 - Bomb x3
@@ -3685,7 +3687,7 @@ ${You}还没有找到本层的钥匙。
 - A sweet potion, brimming with determination.
 充满坚定意志的甜蜜药水
 - Restores 25% willpower instantly. Can be used while gagged.\n\nCan be used on others.
-立刻回复 25% 意志力，可以在佩戴口塞的情况下使用。
+立刻回复 25% 意志力，可以在被堵嘴时使用。\n\n可对他人使用。
 - Frigid Potion
 冰心药水
 - You chug the concoction and your senses numb, helping you concentrate.
@@ -3763,7 +3765,7 @@ ${You}还没有找到本层的钥匙。
 - You chug the concoction and see your body fading away.
 你大口喝下药水，看着你的身体逐渐消失。
 - You feel liquid inside, but you can't see anything...
-你感觉里面有液体，但你看不到它！
+你感觉里面有液体，但你什么也看不见……
 - Casts Vanish on yourself or another. Does not need to be drunk to gain its effects.
 对自己施放隐身术。
 - Ectoplasm
@@ -7078,9 +7080,9 @@ AttackName 击中 TargetEnemy 造成了 DamageDealt 点 DamageType 伤害, 伤�
 # :: KinkyDungeonStrugglePickFail3
 # :: KinkyDungeonAttemptPickFail3
 - You try to pick open the TargetRestraint but break your lockpick.
-你尝试撬开 TargetRestraint 但损坏了撬锁工具。
+你尝试撬开 TargetRestraint，却弄断了你的开锁工具。
 - You break your lockpick trying to open the TargetRestraint.
-你在试图撬开 TargetRestraint 的锁时损坏了你的撬锁工具。
+你在试图撬开 TargetRestraint 的锁时弄断了开锁器。
 - You try to remove the TargetRestraint...
 你尝试解开 TargetRestraint ...
 - You shakily try to remove the TargetRestraint...
@@ -7301,7 +7303,7 @@ TargetRestraint 上没有可见的锁扣装置可撬。
 - You can't pick the TargetRestraint by yourself, you'll need help.
 你自己撬不开 TargetRestraint 的锁，你需要帮助。
 - You can't maneuver the lockpick well enough to unlock the TargetRestraint.
-你无法很好地操纵撬锁器来解锁 TargetRestraint。
+你无法灵活操作开锁器来解锁 TargetRestraint。
 - You let out a frustrated sigh as your quivering pick makes no progress on the TargetRestraint.
 你颤抖的撬锁工具在TargetRestraint上毫无建树，你不禁发出了煎熬的叹息。
 - You try to start picking, but the lock on the TargetRestraint is secured by something else.
@@ -7712,6 +7714,7 @@ TargetRestraint 太结实了，不会破……
 简单
 # :: KinkyWhiteLockType
 # :: KinkyWhiteLockType
+# :: c_Bra
 # :: KDColorPickerSimple
 - Standard
 标准
@@ -10160,6 +10163,8 @@ RestraintName 上的诅咒解除了！
 你感觉到能量从你身上流出！当它耗尽 100 点法力时，它会变成一个普通的口塞并膨胀。
 - Ballet Heels
 芭蕾高跟鞋
+# :: RestraintTrapBoots
+# :: c_BalletHeels
 - A pair of shoes with heels so tall it forces you on your toes.
 一双高跟鞋，鞋跟非常高，必须踮起脚尖走路。
 - These will take some getting used to.
@@ -12088,6 +12093,7 @@ RestraintName 上的诅咒解除了！
 - Head
 头
 # :: KinkyDungeonGroupItemHood
+# :: cat_Head
 # :: l_Body_Head
 # :: m_Body_l_Head
 # :: m_Body_l_Head
@@ -12111,7 +12117,6 @@ RestraintName 上的诅咒解除了！
 # :: cat_Mouth
 # :: l_KoiMouth_Mouth
 # :: m_KoiMouth_l_Mouth
-# :: c_KjusMouth
 # :: l_KjusMouth_Mouth
 # :: m_KiguMask_l_Mouth
 # :: m_ShadowHandsMouth_l_Mouth
@@ -12594,7 +12599,7 @@ RestraintName 上的诅咒解除了！
 # :: ItemPickupEnchKnife
 # :: ItemPickupMagicKnife
 - You pick up a lockpick.
-你拿起了一把撬锁工具。
+你捡起了一根开锁器。
 - You pick up a normal key.
 你拿起了一把普通钥匙。
 - You pick up a green key.
@@ -14848,6 +14853,8 @@ Ars烟火
 - Chastity
 贞洁
 # :: KinkyDungeonSpellChastity
+# :: c_ChastityBelts
+# :: c_ChastityBras
 # :: KDFilterFiltersChastity
 - Target must be disabled, submissive, or in your party.
 目标必须是无法抵抗的，顺从的，或在你的队伍中。
@@ -17221,6 +17228,7 @@ AMNT% 的概率命中你
 发现你了！
 - Pursuing you!
 正在追击你！
+# - Playing with you!
 - Ignoring you!
 无视你！
 - Investigating!
@@ -25607,7 +25615,7 @@ SPEAKER 愤怒地皱起眉头 ) |听着，我们都知道你有多喜欢被束�
 - (Ask for a knife) (7 rep)
 ( 要 1 把刀 )( 7 点声望 )
 - (Ask for 3 lockpicks) (7 rep)
-( 要 3 个撬锁工具 )( 7 点声望 )
+( 要 3 个开锁器 )( 7 点声望 )
 - (Ask for a magic key) (9 rep)
 ( 要 1 把魔法钥匙 )( 9 点声望 )
 - Please, I'm cursed! (20 rep)
@@ -26957,7 +26965,7 @@ Mmmph? (行为混乱)
 # :: rPrisonerLatexCut
 # :: rPrisonerJailOwnPick
 - (You don't have any lockpicks)
-( 您没有任何撬锁器。 )
+( 你没有任何开锁器。 )
 # :: rPrisonerJailNoPick
 # :: rPrisonerJailOwnNoPick
 - (You try to pick the lock...)|(Click! A safety shield locks securely into place!)|(Looks like the SPEAKER will be staying here for a while...)
@@ -27828,11 +27836,14 @@ ENEMYNAME 将附近的玩偶变成了${Ptheir}臣民！
 袜子
 - Shoes
 鞋
+# :: cat_Shoes
+# :: c_ShoesMisc
 - Tops
 上衣
 - Sleeves
 袖子
 # :: cat_Sleeves
+# :: c_SleevesMisc
 # :: m_SailorSleeveLeft_l_Sleeves
 # :: m_SailorSleeveRight_l_Sleeves
 # :: m_SailorSleeves_l_Sleeves
@@ -27844,6 +27855,7 @@ ENEMYNAME 将附近的玩偶变成了${Ptheir}臣民！
 - Corsets
 束腰
 # :: cat_Corsets
+# :: c_CorsetsMisc
 # :: KDFilterFiltersCorsets
 - Skirts
 裙子
@@ -27855,6 +27867,8 @@ ENEMYNAME 将附近的玩偶变成了${Ptheir}臣民！
 装饰性束缚
 - Hats
 帽子
+# :: cat_Hats
+# :: c_HatsMisc
 - Toys and Piercings
 玩具和穿孔
 - Hairstyles
@@ -28123,6 +28137,7 @@ ENEMYNAME 将附近的玩偶变成了${Ptheir}臣民！
 - Gauntlets
 金属手套
 # :: m_Gauntlets
+# :: c_GauntletsArmored
 # :: RestraintGauntlets
 # :: RestraintGauntletsCommon
 - GauntletLeft
@@ -30075,6 +30090,8 @@ Kjus眼
 眉毛
 - Kjus Brows
 Kjus眉
+- Mouths
+嘴
 - Kjus Mouth
 Kjus嘴
 - Kjus Blush
@@ -30188,6 +30205,7 @@ Dask眼
 - Fox
 狐
 # :: l_Fox_Ears_Ears
+# :: c_FoxTail
 # :: l_FoxTail_Tail
 # :: l_Fox2Tail_Tail1
 # :: m_FoxEars_l_Fox
@@ -30199,36 +30217,97 @@ Dask眼
 # :: m_FoxEars_l_FoxInner
 - Foxgirl Ears (Same Color)
 狐耳
-- Tail
+- Tails
 尾巴
-# :: c_WolfTail
-# :: m_PointyTail_l_Tail
-# :: m_KittyPetTail_l_Tail
-# :: m_KittyPetTailThin_l_Tail
-# :: m_AuraBang_Left_l_Tail
-# :: m_AuraBang_Right_l_Tail
-# :: m_AuraBang_Left_Back_l_Tail
-# :: m_AuraBang_Right_Back_l_Tail
-# :: m_Hair4_TailLeft_l_Tail
-# :: m_Hair4_TailRight_l_Tail
-# :: m_Hair5_TailLeft_l_Tail
-# :: m_Hair5_TailRight_l_Tail
-# :: m_Hair6_TailLeft_l_Tail
-# :: m_Hair6_TailRight_l_Tail
-# :: m_WolfTail_l_Tail
-# :: m_KittyTail_l_Tail
-# :: m_FoxTail_l_Tail
-# :: m_Fox3Tail_l_Tail
-# :: m_Fox4Tail_l_Tail
-# :: m_Fox5Tail_l_Tail
-# :: m_Fox6Tail_l_Tail
-# :: m_Fox7Tail_l_Tail
-# :: m_MouseTail_l_Tail
-# :: m_MouseTail_l_Tail
-- Fox Tails
-狐尾
-- Cat Tails
+- Cat
 猫尾
+# - Kitty Costumes
+# - Kitty Pet
+# - Makeup
+# - Scars
+# - Latex Tops
+# - Blouses/Shirts
+# - Bustiers/Croptops
+- Dresses
+裙子
+# :: c_Dresses
+# :: KDFilterFiltersBindingDress
+# - Coats/Jackets
+# - Themed
+# - Frilly
+# - Latex Bottoms
+# - Bikini Bottoms
+# - Bunnysuits
+# - Bunny Headbands
+- Boots
+鞋靴
+# :: c_Boots
+# :: KDFilterFiltersBoots
+# :: KDFilterFiltersBoots
+# - Long Heels
+# - Short Heels
+# - Short Gloves
+# - Long Gloves
+# - Fashion Mittens
+# - Belts/Sashes
+# - Short Skirts
+# - Long Skirts
+# - Split Skirts
+# - Frilly Skirts
+# - Plain Skirts
+# - Hair Bows
+# - Hair Accessories
+# - Collars/Chokers
+# - Wrist Cuffs
+# - Elbow Cuffs
+- Thigh Cuffs
+大腿镣铐
+# :: c_ThighCuffsFolder
+# :: KDBindNPCSlot_ThighCuffs
+# - Ankle Cuffs
+# - Belts/Bands
+- Kigurumi Masks
+Kigurumi头壳
+# :: c_KiguMasks
+# :: KDConsentItem_Kigu
+# - Festive
+# - Necklaces
+# - Capes
+# - Aprons
+- Harnesses
+绳束衣
+# :: c_Harnesses
+# :: KDFilterFiltersHarnesses
+# - Arm/Leg Bands
+# - Talismans
+# - Bows/Ribbons
+# - Eyewear
+# - Masks
+# - Hairbands
+# - Braids
+# - Ponytails
+# - Catsuits
+# - Leather Catsuits
+# - Catsuit Leotards
+# - Swimsuits
+# - Strappy Swimsuits
+# - Leather Leotards
+# - Latex Bras
+# - Dress Blouses
+# - Mage Tops
+# - Cloth Tops
+# - Uniform Shirts
+# - Military Jackets
+# - Lace Corsets
+# - Bow Corsets
+# - Latex Corsets
+# - Bandit Breastplates
+# - Night Whips
+# - Latex Whips
+# - Bunny Headband
+# - Bunny Headband (Upright)
+# - Bunny Headband (Half-Flop)
+# - Bunny Headband (Floppy)
 - Wolf Tail
 狼尾
 - Cat Tail
@@ -41818,6 +41897,31 @@ Vents发型
 # - HornR
 - PointyTail
 尖尾巴
+- Tail
+尾巴
+# :: m_PointyTail_l_Tail
+# :: m_KittyPetTail_l_Tail
+# :: m_KittyPetTailThin_l_Tail
+# :: m_AuraBang_Left_l_Tail
+# :: m_AuraBang_Right_l_Tail
+# :: m_AuraBang_Left_Back_l_Tail
+# :: m_AuraBang_Right_Back_l_Tail
+# :: m_Hair4_TailLeft_l_Tail
+# :: m_Hair4_TailRight_l_Tail
+# :: m_Hair5_TailLeft_l_Tail
+# :: m_Hair5_TailRight_l_Tail
+# :: m_Hair6_TailLeft_l_Tail
+# :: m_Hair6_TailRight_l_Tail
+# :: m_WolfTail_l_Tail
+# :: m_KittyTail_l_Tail
+# :: m_FoxTail_l_Tail
+# :: m_Fox3Tail_l_Tail
+# :: m_Fox4Tail_l_Tail
+# :: m_Fox5Tail_l_Tail
+# :: m_Fox6Tail_l_Tail
+# :: m_Fox7Tail_l_Tail
+# :: m_MouseTail_l_Tail
+# :: m_MouseTail_l_Tail
 - WolfEars2
 狼娘耳朵2
 # - EarLeft
@@ -45702,8 +45806,6 @@ ${PHonor}，该散步了。
 项圈
 - Jackets
 拘束衣
-- Dresses
-裙子
 - Ties
 捆缚
 - Gags
@@ -45716,16 +45818,10 @@ ${PHonor}，该散步了。
 # :: KDConsentItem_Blindfolds
 - Sensory
 感官
-- Harnesses
-绳束衣
 - Mittens
 束手套
 # :: KDFilterFiltersMittens
 # :: KDBindNPCSlot_InnerHands
-- Boots
-鞋靴
-# :: KDFilterFiltersBoots
-# :: KDFilterFiltersBoots
 - C. Belts
 贞操带
 - C. Bras
@@ -46635,7 +46731,7 @@ ${Item} 瞄准
 束缚术
 # :: KinkyDungeonSpellBondage
 :: KDDebug_Bind
-强制捆绑
+强制束缚
 - Choose target to bind
 选择要捆绑的目标
 - Target Acquired!
@@ -48120,8 +48216,6 @@ RestraintName 失效了！
 警察
 - Nurses/Doctors
 护士/医生
-- Kigurumi Masks
-Kigurumi头壳
 # - Toe Ties
 :: KDConsentItem_ToeTies
 脚趾束缚
@@ -51971,8 +52065,6 @@ ${PHonor}，你挡住我了……
 震动棒
 - Chastity Belt
 贞操带
-- Thigh Cuffs
-大腿镣铐
 - Leg Bondage
 腿部束缚
 - Shins
@@ -55663,7 +55755,7 @@ Kinky Dungeon 上次运行时加载模组失败。
 加载模组时出错
 
 - Tile Editor
-地块编辑器
+地图编辑器
 - Debug Mode
 调试模式
 - Verbose Console
@@ -55673,9 +55765,9 @@ Kinky Dungeon 上次运行时加载模组失败。
 - Unlimited Gold
 无限金币
 - Forcibly add restraints from inv
-强制从背包添加拘束具
+强制装备背包中的拘束具
 - Link Under
-强制链接
+增加内部拘束
 - Enemy
 敌人
 - Ally
@@ -55692,15 +55784,15 @@ Kinky Dungeon 上次运行时加载模组失败。
 :: KDDebug_Defeat
 强制击杀
 - Add keys and lockpicks
-添加钥匙和开锁工具
+添加钥匙和开锁器
 - Toggle OmniVision™
 切换OmniVision™
 - Add 10 spell points
-增加10个技能点
+增加 10 个技能点
 - Clear loose restraints
-清除松动的拘束具
+清空背包拘束具
 - Clear worn restraints
-清除磨损的拘束具
+解除身上拘束具
 - Open Storage
 打开存储
 - Add all restraints
@@ -55708,45 +55800,45 @@ Kinky Dungeon 上次运行时加载模组失败。
 - Increment Floor
 增加楼层
 - Rest SP
-重置 SP
+回满体力
 - +Max SP
-+最大 SP
+体力上限 +10
 - Rest MP
-重置 MP
+回满法力
 - +Max MP
-+最大 MP
+法力上限 +10
 - Rest WP
-重置 WP
+回满意志
 - +Max WP
-+最大 WP
+意志上限 +10
 - Rest DP
-重置 DP
+清空性奋
 - +Max DP
-+最大 DP
+性奋上限 +10
 - Tile Tags
 地块标签
 - Require Tags
-显示标签
+需要标签
 - Forbid Tags
 禁止标签
 - Existing Tag
 现有标签
 - Mult
-多
+倍率
 - Bonus
-奖励
+加成
 - Max
-最大
+上限
 - NOT
 非
 - Name of Tile
 地块名称
 - Tileset
-地块集
+图块集
 - Skin
 皮肤
 - Category
-分类
+类别
 - Weight
 权重
 - Edit Tile Tags
@@ -55756,11 +55848,11 @@ Kinky Dungeon 上次运行时加载模组失败。
 - Tile Index
 地块索引
 - Flex
-灵活
+弹性
 - OpenBorder
 开放边界
 - Test Access
-测试访问
+测试可达性
 - Tile List
 地块列表
 - Double click to LOAD
@@ -55771,18 +55863,20 @@ Kinky Dungeon 上次运行时加载模组失败。
 保存地块
 - Back to menu
 返回菜单
+:: KDTileEditor_BackToMenu
+返回主菜单
 - New (Open)
-新建（打开）
+新建（开放）
 - New (Empty)
 新建（空白）
 - New (Closed)
-新建（关闭）
+新建（封闭）
 - New (Closed+Empty)
-新建（关闭+空）
+新建（封闭+空白）
 - Test Tile
 测试地块
 - Copy database to clipboard
-将数据库复制到剪贴板
+复制数据库到剪贴板
 - Merge from clipboard
 从剪贴板合并
 - Reset tile database
@@ -55798,15 +55892,15 @@ Kinky Dungeon 上次运行时加载模组失败。
 - Paste here to merge database
 在此粘贴以合并数据库
 - Nothing new to add
-没有新内容可添加
+没有新内容
 - Success
 成功
 - Some entrances are inaccessible. This tile will occur more rarely in worldgen
-一些入口无法进入，该地块在世界生成中出现的频率会更低
+部分入口不可达，该地块在世界生成中出现概率会降低
 - This is a DESTRUCTIVE operation. Click the button again to do it. Save a tile to commit fully.
-这是破坏性操作，再次点击按钮以执行，保存地块以完全提交。
+这是破坏性操作，再次点击按钮以执行，保存任意地块来完全提交。
 - This will temporarily make the game use your editor's tiles. You are responsible for any crashes.
-这将暂时使游戏使用你编辑器中的地块，任何崩溃由你自行负责。
+这会临时让游戏使用编辑器中的地块。由此引发的任何崩溃需自行负责。
 - Submesh Editor
 子网格编辑器
 - Flip lyrbonus
