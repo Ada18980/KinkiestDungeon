@@ -48,8 +48,7 @@ let KinkyDungeonDefaultDefaultDress: KinkyDungeonDress = [
 let KinkyDungeonCheckClothesLoss = false;
 
 function KDGetDressList() {
-	if (StandalonePatched) return KDModelDresses;
-	return KinkyDungeonDresses;
+	return KDModelDresses;
 }
 
 // Return all dresses so theres no longer any Lost items
