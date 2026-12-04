@@ -1624,8 +1624,10 @@ Sub
 黑暗恐惧症
 - Your vision in dark areas is reduced.
 你在黑暗区域的视力将会降低。
-# - Adaptive Optics
-# - Your vision is always fully adjusted to darkness, and does not get blinded when exposed to sudden light.
+- Adaptive Optics
+自适应光学
+- Your vision is always fully adjusted to darkness, and does not get blinded when exposed to sudden light.
+你的眼睛始终能完全适应黑暗，并且在突然暴露于强光下时不会被致盲。
 
 - Mutually Assured Darkness
 与暗同行
@@ -6718,6 +6720,7 @@ EnemyName 在你的 OldRestraintName 上束缚了 NewRestraintName
 EnemyName 移除了你身上的 OldRestraintName
 - The EnemyName restrains you with a NewRestraintName
 EnemyName 用 NewRestraintName 拘束你
+# - The EnemyName adds a NewRestraintName
 
 
 - Master Conjurer
@@ -8408,6 +8411,11 @@ SHRINETYPE石碑
 - Favorable: 
 友好势力：
 
+- The Doll Shoppe
+玩偶商店
+- Elemental Slavers
+元素精灵奴隶主
+# - Yourself
 - None
 无
 # :: KinkyDungeonFaction
@@ -12640,6 +12648,7 @@ RestraintName 上的诅咒解除了！
 你拿起了一个神奇的冰块。
 - You find some treated hemp rope.
 你找到了一些经过处理的麻绳。
+# - You pick up a ${Item}
 
 - Feather
 羽毛
@@ -16696,7 +16705,8 @@ EnemyName 远程使您的玩具嗡嗡作响！！！
 
 - You run up against the TETHER pulling you back.
 你逃跑的同时 TETHER 在把你拉回来。
-# - You tug on the leash, slowing down your leasher!
+- You tug on the leash, slowing down your leasher!
+你用力拉扯牵引绳，拖慢了牵绳者的脚步！
 - You are yanked back by the TETHER!
 你被 TETHER 拉了回来！
 - We will be going for a walk. Follow me.
@@ -17228,7 +17238,8 @@ AMNT% 的概率命中你
 发现你了！
 - Pursuing you!
 正在追击你！
-# - Playing with you!
+- Playing with you!
+与你玩耍！
 - Ignoring you!
 无视你！
 - Investigating!
@@ -46867,7 +46878,7 @@ RSTNME 在被锁打开后移除。
 - Magical Weapon
 魔法武器
 
-- Your Submissiveness determines how easily your character can resist the temptations of bondage.
+- Your Submissiveness determines how easily your character falls for the temptations of bondage.
 你的顺从等级决定了你的角色抵御束缚诱惑的难易程度。
 - Your Security Level is based on your history, and reputation with the MNFCTN.
 你的警戒等级基于你的所作所为，和在 MNFCTN 的声誉。
@@ -46974,11 +46985,16 @@ Oblivion, 秘密的守护者
 净化并解锁一件被诅咒的物品 和/或 选择你当前佩戴的一件物品，移除其所有诅咒。
 
 
-# - You find an incredibly bitter cookie.
-# - Worldly Snickerdoodle
-# - The cookie's distinctive tang snaps you back to reality.
-# - An incredibly tangy baked good with a rare ingredient used as an antidote to mind-altering effects.
-# - Reduces all forms of hypnosis and conditioning by 50. Cannot consume if fully gagged.
+- You find an incredibly bitter cookie.
+你发现了一块极其辛酸的饼干。
+- Worldly Snickerdoodle
+醒世肉桂糖饼
+- The cookie's distinctive tang snaps you back to reality.
+饼干独特的酸爽滋味让你瞬间清醒过来。
+- An incredibly tangy baked good with a rare ingredient used as an antidote to mind-altering effects.
+一种味道极其酸爽浓烈的烘焙点心，其中含有的稀有成分可作为解除精神影响效果的解药。
+- Reduces all forms of hypnosis and conditioning by 50. Cannot consume if fully gagged.
+使所有形式的催眠与调教效果降低 50，嘴部被完全堵住时无法使用。
 
 
 - Congratulations! Your continued patronage has earned you|one (1) round trip to the nearest affiliated shop!|Simply step into the portal to continue...|(the Goddess is not responsible for any mishaps or fraud pertaining to the use of this portal)
@@ -48657,6 +48673,7 @@ ENMY表现出惊人的抵抗力，将伤害减少了 PCNT%。
 无伤
 # :: KDNoDamage
 # :: KDNoDamage
+# :: KDNoDamage
 
 
 - Spend 90 stamina to shield yourself from damage equal to your Block. Lasts 10 turns or until you attack.
@@ -48980,10 +48997,7 @@ Mmmph! ( 塞住嘴时不能大声喊叫 )
 
 - A local business is missing one of their models, and will stop at nothing to find her.
 当地一家企业失去了一名模特，并且会不惜一切代价寻找她。
-- The Doll Shoppe
-玩偶商店
-- Elemental Slavers
-元素精灵奴隶主
+
 
 - Your duty as a maid is to keep the place clear of dirt and other hazards.
 作为女仆，你的职责是保持这个地方没有污垢和其他危险。
@@ -49643,6 +49657,7 @@ ENMY 高潮了，${Ethem}受到 AMNT 伤害！
 不顺从
 - Feral
 野性
+# - Voyeur
 
 - Status
 状态
@@ -54117,20 +54132,25 @@ NME 由于不够显要，被自动释放
 
 - ${Target} refuses to take the potion.
 ${Target} 拒绝使用药水。
-# - ${Target} refuses to consume that!
-# - Confirm to dump potion on floor!
-# - There is nobody there to eat it.
+- ${Target} refuses to consume that!
+${Target}拒绝服下这个！
+- Confirm to dump potion on floor!
+确认将药水倒在地上！
+- There is nobody there to eat it.
+那里没有人能吃它。
 
 - Target must have muscles.
 目标必须有肌肉。
 - Target must be a doll.
 目标必须是一个玩偶。
 - Target must not be gagged.
-目标不能处于被堵嘴状态。
+目标的嘴不能被堵住。
 - You must not be gagged.
-你不能处于堵嘴状态
-# - Target must not be fully gagged.
-# - You must not be fully gagged.
+你的嘴不能被堵住。
+- Target must not be fully gagged.
+目标的嘴不能被完全堵住。
+- You must not be fully gagged.
+你的嘴不能被完全堵住。
 - ${Target} gains immense physical strength!
 ${Target} 获得了强大的力量！
 - ${Target} becomes flesh-and-blood!
@@ -54141,9 +54161,10 @@ ${Target}化为了血肉之躯！
 药水的作用使你的身体变得温暖且充满活力！
 - You dump the potion on the ground and nothing happens.
 你把药水倒到地上，什么也没有发生。
-# - ${Target} fades from view!
+- ${Target} fades from view!
+${Target}从视野中消失了！
 - You can't make the ground invisible.
-这种药水不能对地面使用！
+你无法让地面隐形。
 # :: KDUseTile_Invisibility
 # :: KDUseTile_Humanity
 - You are strong!
@@ -55913,3 +55934,4 @@ Kinky Dungeon 上次运行时加载模组失败。
 加载存档出错！请复制存档代码并发布错误报告。
 
 # - Return to Tile Editor
+
