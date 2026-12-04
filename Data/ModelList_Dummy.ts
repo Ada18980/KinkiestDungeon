@@ -1,5 +1,5 @@
 /** used for organizational purposes*/
-function AddDummyModel(Name: string, Tabs: string[]) {
+function AddDummyModel(Name: string, Tabs: string[], WardrobePriority?: number) {
 	AddModel({
 		Name: Name,
 		Folder: "",
@@ -7,12 +7,13 @@ function AddDummyModel(Name: string, Tabs: string[]) {
 		FolderOnly: true,
 		WardrobeHidden: true,
 		WardrobeTabs: Tabs,
+		WardrobePriority: WardrobePriority,
 		Categories: [...Tabs],
 		Layers: {},
 	});
 }
 
-AddDummyModel("CyberDoll", ["Uniforms"]);
+AddDummyModel("CyberDoll", ["Uniforms"], -1);
 AddDummyModel("LatexTops", ["Tops", "Bras"]);
 AddDummyModel("BlousesShirts", ["Tops"]);
 AddDummyModel("BustiersCropTops", ["Tops", "Bras"]);

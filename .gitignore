@@ -30,6 +30,7 @@
 !/jsconfig.json
 !/tsconfig.json
 !/README.md
+!/CONTRIBUTING.md
 !/style.css
 !/tools/*
 /tools/*.cache
