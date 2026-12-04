@@ -305,6 +305,9 @@ function KDAddCollection(enemy: entity, type?: string, status?: string, servantc
 
 	if (!KDCapturable(enemy)) return;
 
+	if (!enemy.personality)
+		enemy.personality = KDGetPersonality(enemy);// set a personality if missing
+
 	if (!KDGameData.Collection["" + enemy.id]) {
 		// Add her
 		let entry: KDCollectionEntry = {
@@ -685,7 +688,8 @@ function KDDrawSelectedCollectionMember(value: KDCollectionEntry, x: number, y: 
 			let opinion = Math.max(-3, Math.min(3, Math.round(KDGetModifiedOpinionID(value.id)/KDOpinionThreshold)));
 			let str = TextGet("KDNPCOpinion") + TextGet("KDTooltipOpinion"+opinion) + ` (${Math.round(KDGetModifiedOpinionID(value.id))})`;
 			DrawTextFitKD(str, x + 20, y + 500 + 20*II++, 500, KDBaseWhite, KDTextGray05, 18, "left");
-			DrawTextFitKD(TextGet("KDCollectionInfo_Personality") + TextGet("KDPersonality" + value.personality), x + 20, y + 500 + 20*II++, 500, KDBaseWhite, KDTextGray05, 18, "left");
+			DrawTextFitKD(TextGet("KDCollectionInfo_Personality")
+				+ TextGet("KDPersonality" + value.personality), x + 20, y + 500 + 20*II++, 500, KDBaseWhite, KDTextGray05, 18, "left");
 
 			if (KDIsNPCPersistent(value.id)) {
 				if (KDGetPersistentNPC(value.id)?.captured) {

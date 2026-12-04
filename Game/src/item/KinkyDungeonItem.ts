@@ -260,7 +260,11 @@ function KinkyDungeonItemEvent(Item: any, nomsg?: boolean) {
 	}
 	if (KDSoundEnabled()) KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/" + sfx + ".ogg");
 	if (!nomsg) {
-		KinkyDungeonSendActionMessage(priority, TextGet("ItemPickup" + name).replace("XXX", Item.amount).replace("ReplaceValue", replace), color, 1, false, false, undefined, "Items");
+		KinkyDungeonSendActionMessage(priority, 
+			(HasText("ItemPickup" + name) ?
+			TextGet("ItemPickup" + name) : TextGet("ItemPickupGeneric", {
+				Item: TextGet("KinkyDungeonInventoryItem" + name)
+			})).replace("XXX", Item.amount).replace("ReplaceValue", replace), color, 1, false, false, undefined, "Items");
 		if (!KDCanSeeDroppedItem(Item))
 			KinkyDungeonSendActionMessage(priority + 1, TextGet("ItemFoundHidden").replace("XXX", Item.amount).replace("ReplaceValue", replace), color, 1, false, false, undefined, "Items");
 

@@ -795,7 +795,8 @@ let KDPlayerEffects: Record<string, (target: any, damage: string, playerEffect: 
 			if (!dmg.happened) return{sfx: "Shield", effect: false};
 			KDPlayerEffectRestrain(spell, playerEffect.count, ["celestialRopes"], "Angel", false, false, false, false);
 
-			KinkyDungeonSendTextMessage(4, TextGet("KinkyDungeonCelestialBolt").KDReplaceOrAddDmg( dmg.string), "yellow", playerEffect.time);
+			KinkyDungeonSendTextMessage(4, TextGet("KinkyDungeonCelestialBolt")
+				.KDReplaceOrAddDmg( dmg.string), "yellow", playerEffect.time);
 
 		}
 		return {sfx: "Evil", effect: true};

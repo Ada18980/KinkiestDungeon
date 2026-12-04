@@ -925,6 +925,10 @@ function KinkyDungeonDealDamage(Damage: damageInfoMinor, bullet?: KDBullet, noAl
 
 	KinkyDungeonSendEvent("afterPlayerDamage", data);
 
+	if (!str) {
+		str = TextGet("KDNoDamage");
+	}
+
 	return {happened: data.dmg, string: str};
 }
 

@@ -2047,7 +2047,11 @@ function KinkyDungeonPickAttempt(): boolean {
 		KinkyDungeonTargetTile.pickProgress += escapeChance;
 		if (KDSoundEnabled()) KinkyDungeonPlaySound_SingleFrame(KinkyDungeonRootDirectory + "Audio/Pick.ogg");
 	}
-	KinkyDungeonSendActionMessage(2, TextGet("KinkyDungeonAttemptPick" + Pass).replace("TargetRestraint", TextGet("KinkyDungeonObject" + (KinkyDungeonTargetTile.Type || "Lock"))), (Pass == "Success") ? KDBaseLightGreen : KDBaseRed, 1);
+	KinkyDungeonSendActionMessage(2, TextGet("KinkyDungeonAttemptPick" + Pass).replace(
+		"TargetRestraint", TextGet("KDTileTooltip" + KinkyDungeonMapGet(
+		parseInt(KinkyDungeonTargetTileLocation.split(',')[0] || 0),
+		parseInt(KinkyDungeonTargetTileLocation.split(',')[1]
+	)))), (Pass == "Success") ? KDBaseLightGreen : KDBaseRed, 1);
 	if (chargecosts) {
 		KDChangeStamina("player", "pick", KinkyDungeonTargetTileLocation, cost, true);
 		KDChangeWill("player", "pick", KinkyDungeonTargetTileLocation, wcost);
@@ -2076,7 +2080,11 @@ function KinkyDungeonUnlockAttempt(lock: string): boolean {
 	if (KinkyDungeonStatsChoice.get("Psychic")) escapeChance = Math.max(escapeChance, 0.33);
 	if (KDRandom() < escapeChance)
 		Pass = "Success";
-	KinkyDungeonSendActionMessage(2, TextGet("KinkyDungeonStruggleUnlock" + Pass).replace("TargetRestraint", TextGet("KinkyDungeonObject")), (Pass == "Success") ? KDBaseLightGreen : KDBaseRed, 1);
+	KinkyDungeonSendActionMessage(2, TextGet("KinkyDungeonStruggleUnlock" + Pass).replace("TargetRestraint", 
+		TextGet("KDTileTooltip" + KinkyDungeonMapGet(
+		parseInt(KinkyDungeonTargetTileLocation.split(',')[0] || 0),
+		parseInt(KinkyDungeonTargetTileLocation.split(',')[1])))), 
+		(Pass == "Success") ? KDBaseLightGreen : KDBaseRed, 1);
 	if (Pass == "Success") {
 		KinkyDungeonRemoveKeysUnlock(lock);
 		if (KDLocks[lock] && KDLocks[lock].loot_special && KinkyDungeonTargetTile && KinkyDungeonTargetTile.Loot == "normal") KinkyDungeonSpecialLoot = true;

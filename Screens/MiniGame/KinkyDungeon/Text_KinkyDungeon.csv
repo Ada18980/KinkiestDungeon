@@ -3365,6 +3365,7 @@ AttackGuardHeavyStun,"The guard shocks you with ${Etheir} taser!!!"
 KinkyDungeonChangeRestraints,"The EnemyName applies a NewRestraintName over your OldRestraintName"
 KinkyDungeonRemoveRestraints,"The EnemyName removes your OldRestraintName"
 KinkyDungeonAddRestraints,"The EnemyName restrains you with a NewRestraintName"
+KinkyDungeonAddRestraints2,"The EnemyName adds a NewRestraintName"
 
 
 NameConjurer,Master Conjurer
@@ -4083,6 +4084,9 @@ KDAlliedWith,"Allies: "
 KDHostileWith,"Enemies: "
 KDFriendsWith,"Favorable: "
 
+KinkyDungeonFactionDollShoppe,The Doll Shoppe
+KinkyDungeonFactionOwners,Elemental Slavers
+KinkyDungeonFactionPlayer,Yourself
 KinkyDungeonFaction,None
 KinkyDungeonFactionNevermere,Nevermere Trainers
 KinkyDungeonFactionDressmaker,DressUp Co.
@@ -6257,6 +6261,7 @@ ItemPickupEscortDrone,"You recover your escort drone."
 ItemPickupVibeWand,"You pick up a 'magic' wand..."
 ItemPickupIceCube,"You pick up a magical ice cube."
 ItemPickupRope,"You find some treated hemp rope."
+ItemPickupGeneric,"You pick up a ${Item}"
 
 KinkyDungeonInventoryItemFeather,Feather
 KinkyDungeonInventoryItemFeatherDesc,"A feather taken from some large fluffy being."
@@ -29655,7 +29660,7 @@ KDJourneyMap,Journey
 
 KDMagicWeapon,Magical Weapon
 
-KDRepDescriptionGhost,"Your Submissiveness determines how easily your character can resist the temptations of bondage."
+KDRepDescriptionGhost,"Your Submissiveness determines how easily your character falls for the temptations of bondage."
 KDRepDescriptionPrisoner,"Your Security Level is based on your history, and reputation with the MNFCTN."
 KDRepDescriptionPassion,"Your Passion determines how likely you are to lose control of yourself involuntarily."
 KDRepDescriptionFrustration,"Your Frustration affects how quickly your Passion grows. More Frustration = More Passion"
@@ -30908,8 +30913,7 @@ KDKick,"Because your hands are unavailable, you kick the target instead."
 KDQuest_ElementalSlave,"Your former owners are looking for you across the seven planes."
 
 KDQuest_LatexDoll,"A local business is missing one of their models, and will stop at nothing to find her."
-KinkyDungeonFactionDollShoppe,The Doll Shoppe
-KinkyDungeonFactionOwners,Elemental Slavers
+
 
 KDQuest_MaidSweeper,"Your duty as a maid is to keep the place clear of dirt and other hazards."
 NameDirtPile,Dirt Pile
@@ -31309,6 +31313,7 @@ KDPersonalityBrat,Bratty
 KDPersonalityRobot,Drone
 KDPersonalityCorrupt,Corrupted
 KDPersonalityFeral,Feral
+KDPersonalityVoyeur,Voyeur
 
 KDPrisonerStat_Status,Status
 KDPrisonerStatus,Prisoner
@@ -35238,3 +35243,5 @@ KDDebug_Bind,Bind
 KDLoadError,Error loading save! Please copy save code and post a bug report.
 
 KDRestartTestState_TileEditor,Return to Tile Editor
+
+KDNoDamage,no damage

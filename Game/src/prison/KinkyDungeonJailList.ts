@@ -417,7 +417,11 @@ let KDGuardActions: Record<string, guardActionEntry> = {
 							true, undefined, undefined, undefined, undefined, KDGetFaction(KinkyDungeonJailGuard()),
 							KinkyDungeonStatsChoice.has("MagicHands") ? true : undefined, undefined, KinkyDungeonJailGuard(), false, undefined, undefined, undefined, (jrest.variant && KDApplyVariants[jrest.variant]) ? KDApplyVariants[jrest.variant] : undefined);
 						if (added) {
-							let restraintModification = oldRestraintItem ? "ChangeRestraints" : "AddRestraints";
+							let restraintModification = oldRestraintItem ? (
+								oldRestraintItem != KinkyDungeonGetRestraintItem(guard.CurrentRestraintSwapGroup) ?
+									"ChangeRestraints"
+									: "AddRestraints2"
+							) : "AddRestraints";
 							let msg = TextGet("KinkyDungeon" + restraintModification).replace("EnemyName", TextGet("Name" + guard.Enemy.name));
 							if (oldRestraintItem) msg = msg.replace("OldRestraintName", TextGet("Restraint"+oldRestraintItem.name));
 							msg = msg.replace("NewRestraintName", TextGet("Restraint"+newRestraint.name));
