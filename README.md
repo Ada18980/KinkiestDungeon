@@ -70,3 +70,9 @@ After building, copy files from the `out` folder to `<your KD game directory>/re
 Check out tutorials: https://itch.io/board/3693437/tutorials
 
 See example mods in `Mods` folder
+
+## AI Use
+
+Please see CONTRIBUTING.md for guidelines on AI use in contributions to the project.
+
+AI coding assistance, bugfixing, refactoring, etc, is acceptable. Generating mostly AI PRs and assets is not.
