@@ -1300,6 +1300,14 @@ let LayerGroups = {
 	]),
 	"TightChastityBelt": ToMap([
 		"CorsetLiner",
+		"Shirt",
+		"ShirtOver",
+		"Bustier",
+		"Corset",
+		"OverCorset",
+		"SuitChest",
+		"SuitChestOver",
+		"BodysuitOver",
 		// Skirts that dont follow shilhouette and are puffy
 		"SkirtOverDeco",
 		"SkirtOver",
