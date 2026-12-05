@@ -1724,8 +1724,6 @@ KinkyDungeonInventoryItemMistressKeyDesc2,"An ancient key plated in gold. It doe
 ItemPickupMistressKey,"You pick up a shining golden key."
 ItemPickupUniversalSolvent,"You pick up a bottle of Universal Solvent."
 
-ItemPickupGeneric,"You pick up a ReplaceValue."
-
 KinkyDungeonInventoryItemAncientPowerSource,Power Crystal
 KinkyDungeonInventoryItemAncientPowerSourceUse,"You hold the crystal and the power flows into you."
 KinkyDungeonInventoryItemAncientPowerSourceDesc,"You're not sure how they charged these..."
