@@ -3559,7 +3559,7 @@ function KinkyDungeonEnemyCheckHP(enemy: entity, E: number, mapData: KDMapDataTy
 				}
 
 			} else if (!enemy.summoned && !KDIsImmobile(enemy) && !enemy.Enemy.tags.temporary
-				&& !KDGetPersistentNPC(enemy.id)) {
+				&& !KDIsNPCPersistent(enemy.id)) {
 				if (!KDMapData.RespawnQueue) KDMapData.RespawnQueue = [];
 				KDMapData.RespawnQueue.push({enemy: enemy.Enemy.name, faction: KDGetFaction(enemy)});
 			}
@@ -11067,6 +11067,8 @@ function KDRemoveEntity(enemy: entity, kill?: boolean, capture?: boolean, noEven
 	if (data.cancel) return false;
 	if (data.kill || data.capture) {
 		KDDropStolenItems(enemy, data.mapData);
+		if (!KDIsNPCPersistent(enemy.id) && !KDGameData.Collection[enemy.id + ""])
+			KDDropNPCRestraints(enemy, data.mapData);
 		enemy.items = [];
 		enemy.playerdmg = undefined;
 		KDResetAggro(enemy, undefined);

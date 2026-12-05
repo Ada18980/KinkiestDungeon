@@ -925,6 +925,31 @@ function KDFreeNPCRestraints(id: number, player: number) {
 	}
 }
 
+function KDDropNPCRestraints(enemy: entity, mapData: KDMapDataType = KDMapData) {
+	let restraints = KDGetNPCRestraints(enemy.id);
+	if (!restraints) return;
+
+	let dupes: Record<number, boolean> = {};
+
+	for (let r of Object.values(restraints)) {
+		if (!r || r.conjured || dupes[r.id]) continue;
+
+		dupes[r.id] = true;
+		mapData.GroundItems.push({
+			x: enemy.x,
+			y: enemy.y,
+			name: r.inventoryVariant || KDRestraint(r)?.inventoryAs || r.name,
+		});
+	}
+
+	// clear out
+	delete KDGameData.NPCRestraints[enemy.id + ""];
+	KDEntityRestraintMetadata.delete(enemy.id);
+	let npcSprite = KDNPCChar.get(enemy.id);
+	if (npcSprite) {
+		NPCTags.set(npcSprite, KinkyDungeonUpdateRestraints(npcSprite, enemy.id, 0));
+	}
+}
 
 function KDInputSetNPCRestraint(data: SetNPCRestraintData, container?: Record<string, item>, bypass: boolean = true): boolean {
 	let row = KDGetEncaseGroupRow(data.slot);
