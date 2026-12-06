@@ -3539,9 +3539,6 @@ ${You}还没有找到本层的钥匙。
 - You pick up a bottle of Universal Solvent.
 你捡起了一瓶乳胶溶剂。
 
-- You pick up a ReplaceValue.
-你拿起了ReplaceValue。
-
 - Power Crystal
 能量水晶
 - You hold the crystal and the power flows into you.
@@ -12648,7 +12645,8 @@ RestraintName 上的诅咒解除了！
 你拿起了一个神奇的冰块。
 - You find some treated hemp rope.
 你找到了一些经过处理的麻绳。
-# - You pick up a ${Item}
+- You pick up a ${Item}
+你拿起了ReplaceValue。
 
 - Feather
 羽毛
