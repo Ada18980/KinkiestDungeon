@@ -3363,7 +3363,7 @@ function KinkyDungeonStruggle(struggleGroup: string, StruggleType: string, index
 					KinkyDungeonStatsChoice.get("FranticStruggle") ? 1 :
 					Math.max(1,
 						KDStruggleTime
-						- KinkyDungeonGetBuffedStat(KinkyDungeonPlayerEntity, "FastStruggle"));
+						- KinkyDungeonGetBuffedStat(KinkyDungeonPlayerBuffs, "FastStruggle"));
 				if (KinkyDungeonStatsChoice.get("FranticStruggle")) data.cost *= 1.5;
 
 				if (maxLimit >= 1 && ((StruggleType == "Cut" && progress >= 1 - data.escapeChance/Math.max(1, data.struggleTime))
