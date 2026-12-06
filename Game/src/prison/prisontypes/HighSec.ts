@@ -514,7 +514,6 @@ KDPrisonTypes.HighSec = {
 						? "leashFurniture" : "leashFurnitureAggressive";
 						
 					
-					if (!nearestfurniture) 
 					if (guard.IntentAction != action)
 						KDIntentEvents[action].trigger(guard, {});
 					if (lostTrack) {
