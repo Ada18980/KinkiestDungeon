@@ -80,8 +80,8 @@ async def paratran_update(configuration, file_id, file_path):
         print(f"Uploaded file {file_id} successfully.")
 
 
-async def paratran_download_lines(configuration, file_id, key_map=None):
-    """Download translations for one ParaTranz file and return formatted text lines."""
+async def paratran_download_items(configuration, file_id, key_map=None):
+    """Download translations for one ParaTranz file and return deduplicable entries."""
     async with paratranz_client.ApiClient(configuration) as api_client:
         api_instance = paratranz_client.FilesApi(api_client)
         data_raw = await api_instance.get_file_translation_with_http_info(PROJECT_ID, file_id)
@@ -90,7 +90,7 @@ async def paratran_download_lines(configuration, file_id, key_map=None):
             raise RuntimeError(f"Downloaded empty payload for file {file_id}.")
 
         json_object.sort(key=lambda x: x['id'])
-        lines = []
+        items = []
 
         for item in json_object:
             translation = item.get('translation') or ''
@@ -100,39 +100,46 @@ async def paratran_download_lines(configuration, file_id, key_map=None):
             if translation.startswith(":: "):
                 raw_key = item['key']
                 real_key = key_map.get(raw_key, raw_key) if key_map else raw_key
-                lines.append(':: ' + real_key)
-                lines.append(translation.removeprefix(":: "))
+                items.append((('tag', real_key), ':: ' + real_key, translation.removeprefix(":: ")))
             elif translation:
-                lines.append('- ' + original)
-                lines.append(translation)
+                items.append((('text', original.lstrip()), '- ' + original, translation))
 
-        if not lines:
+        if not items:
             raise RuntimeError(f"No valid translation lines generated for file {file_id}.")
 
-        print(f"Downloaded and processed translations for file {file_id} successfully ({len(lines) // 2} entries)")
-        return lines
+        print(f"Downloaded and processed translations for file {file_id} successfully ({len(items)} entries)")
+        return items
 
 
 async def paratran_pull(configuration, output_txt, key_map=None):
-    """Pull translations from ParaTranz and atomically overwrite output_txt."""
+    """Pull translations from ParaTranz, deduplicate entries, and atomically overwrite output_txt."""
     output_content = [
         '#Go to https://paratranz.cn/projects/12190 to participate in KD localization',
         '#前往 https://paratranz.cn/projects/12190 参加KD汉化',
         '',
     ]
-    main_lines, ml_lines = await asyncio.gather(
-        paratran_download_lines(configuration, FILE_ID_MAIN, key_map=key_map),
-        paratran_download_lines(configuration, FILE_ID_ML, key_map=key_map),
+    main_items, ml_items = await asyncio.gather(
+        paratran_download_items(configuration, FILE_ID_MAIN, key_map=key_map),
+        paratran_download_items(configuration, FILE_ID_ML, key_map=key_map),
     )
-    output_content.extend(main_lines)
-    output_content.extend(ml_lines)
+
+    # Deduplicate both `- original` and `:: key` entries using last-wins semantics
+    # matching Scripts/Text.ts Map.set behavior.
+    deduped = {}
+    for dedup_key, header_line, trans_line in (*main_items, *ml_items):
+        deduped.pop(dedup_key, None)
+        deduped[dedup_key] = (header_line, trans_line)
+
+    for header_line, trans_line in deduped.values():
+        output_content.append(header_line)
+        output_content.append(trans_line)
 
     tmp_txt = f"{output_txt}.tmp"
     with open(tmp_txt, 'w', encoding='utf-8', newline='\n') as file:
         for line in output_content:
             file.write(line + '\n')
     os.replace(tmp_txt, output_txt)
-    print(f"Pulled and wrote translations to {output_txt} successfully")
+    print(f"Pulled and wrote {len(deduped)} unique translations to {output_txt} successfully")
 
 
 async def async_main(args):
