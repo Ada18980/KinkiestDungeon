@@ -3498,6 +3498,58 @@ function RetDrawTextFitKDgetHeight(
 	})[1];//return the height
 }
 
+type KDTooltipDescData = {
+	extraLines: string[],
+	extraLineColor: string[],
+	extraLineColorBG: string[],
+	extraLinesPre: string[],
+	extraLineColorPre: string[],
+	extraLineColorBGPre: string[],
+};
+
+/**
+ * Draws stacked wrapped tooltip description sections (`extraLinesPre`, `desc2`, `extraLines`)
+ * and returns the next Y coordinate below the rendered stack.
+ */
+function KDDrawTooltipDescStack(
+	x: number,
+	startY: number,
+	width: number,
+	fontSize: number,
+	lineHeight: number,
+	zIndex: number,
+	textColor: string,
+	backColor: string,
+	data: KDTooltipDescData,
+	desc2: string,
+	showExtraLines: boolean = true,
+): number {
+	const segments: { text: string, color: string, bg: string }[] = [];
+	for (let i = 0; i < data.extraLinesPre.length; i++) {
+		segments.push({ text: data.extraLinesPre[i], color: data.extraLineColorPre[i], bg: data.extraLineColorBGPre[i] });
+	}
+	if (desc2) {
+		segments.push({ text: desc2, color: textColor, bg: backColor });
+	}
+	if (showExtraLines) {
+		for (let i = 0; i < data.extraLines.length; i++) {
+			segments.push({ text: data.extraLines[i], color: data.extraLineColor[i], bg: data.extraLineColorBG[i] });
+		}
+	}
+	let curY = startY;
+	for (const seg of segments) {
+		if (!seg.text) continue;
+		const h = DrawTextFitKDgetHeight(
+			seg.text, x, curY, width, seg.color, seg.bg,
+			fontSize, undefined, zIndex, 1.0, undefined, undefined, undefined, true, "top", lineHeight
+		);
+		if (h > 0) {
+			curY += Math.max(lineHeight, h);
+		}
+	}
+	return curY;
+}
+
 type TextParamsType = {
 	Text:      string,
 	X:         number,
@@ -3779,6 +3831,161 @@ function RetDrawTextKD (
 
 let KDAllowText = true;
 
+let kdWrapMeasureCanvas: HTMLCanvasElement = null;
+const kdWrapOpenPunctRe = /^[(\[{（【《「『“‘｢]$/;
+const kdWrapClosePunctRe = /^[),.\]}!?:;%~，。、；：？！）】》」』”’…～·｡｣､ｰﾞﾟーぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶｧｨｩｪｫｯｬｭｮ]$/;
+const kdWrapCJKCharRe = /[\u3001-\u30ff\u3190-\u9fff\uff01-\uff9d]/;
+const kdWrapHangulRe = /[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af\uffa0-\uffdc]/;
+const kdWrapAsciiRunJoinerRe = /[.:/\-]/;
+const isWrapSpace = (ch: string): boolean => ch === " " || ch === "\t" || ch === "\u3000";
+
+/**
+ * Tokenizes text for CJK-friendly wrapping: CJK ideographs and kana break individually,
+ * Korean/ASCII words and numbers stay intact, opening punctuation binds forward, and closing punctuation/dakuten bind backward.
+ */
+function KDTokenizeForCJKWrap(paragraph: string): { text: string, isSpace: boolean }[] {
+	const base: { text: string, kind: "space" | "open" | "close" | "unit" }[] = [];
+	let i = 0;
+	while (i < paragraph.length) {
+		const ch = paragraph[i];
+		if (isWrapSpace(ch)) {
+			base.push({ text: ch, kind: "space" });
+			i++;
+		} else if (kdWrapOpenPunctRe.test(ch)) {
+			base.push({ text: ch, kind: "open" });
+			i++;
+		} else if (kdWrapClosePunctRe.test(ch)) {
+			base.push({ text: ch, kind: "close" });
+			i++;
+		} else if (kdWrapCJKCharRe.test(ch)) {
+			base.push({ text: ch, kind: "unit" });
+			i++;
+		} else {
+			let run = ch;
+			i++;
+			while (i < paragraph.length) {
+				const next = paragraph[i];
+				if (isWrapSpace(next) || kdWrapOpenPunctRe.test(next) || kdWrapCJKCharRe.test(next)) {
+					break;
+				}
+				if (kdWrapClosePunctRe.test(next)) {
+					const after = paragraph[i + 1];
+					if (kdWrapAsciiRunJoinerRe.test(next) && after && !isWrapSpace(after)
+						&& !kdWrapOpenPunctRe.test(after) && !kdWrapClosePunctRe.test(after) && !kdWrapCJKCharRe.test(after)) {
+						run += next;
+						i++;
+						continue;
+					}
+					break;
+				}
+				run += next;
+				i++;
+			}
+			base.push({ text: run, kind: "unit" });
+		}
+	}
+
+	const merged: { text: string, isSpace: boolean }[] = [];
+	let pendingOpen = "";
+	for (const tok of base) {
+		if (tok.kind === "space") {
+			if (pendingOpen) {
+				merged.push({ text: pendingOpen, isSpace: false });
+				pendingOpen = "";
+			}
+			merged.push({ text: tok.text, isSpace: true });
+		} else if (tok.kind === "open") {
+			pendingOpen += tok.text;
+		} else if (tok.kind === "close") {
+			if (pendingOpen) {
+				pendingOpen += tok.text;
+			} else if (merged.length > 0 && !merged[merged.length - 1].isSpace) {
+				merged[merged.length - 1].text += tok.text;
+			} else {
+				merged.push({ text: tok.text, isSpace: false });
+			}
+		} else {
+			merged.push({ text: pendingOpen + tok.text, isSpace: false });
+			pendingOpen = "";
+		}
+	}
+	if (pendingOpen) {
+		merged.push({ text: pendingOpen, isSpace: false });
+	}
+	return merged;
+}
+
+/**
+ * Wraps CJK / mixed-language text to `style.wordWrapWidth` using Canvas text metrics
+ * without breaking prematurely at spaces before long CJK segments, while keeping Hangul words intact unless oversized.
+ */
+function KDWrapCJKText(text: string, style: import('pixi.js').TextStyle): string {
+	const maxWidth = style.wordWrapWidth;
+	if (!maxWidth || maxWidth <= 0 || !text) return text;
+	if (!kdWrapMeasureCanvas) {
+		kdWrapMeasureCanvas = document.createElement("canvas");
+	}
+	const ctx = kdWrapMeasureCanvas.getContext("2d");
+	if (!ctx) return text;
+
+	ctx.font = style.toFontString();
+	const strokeThickness = style.strokeThickness || 0;
+	const letterSpacing = style.letterSpacing || 0;
+	const measureLine = (s: string): number => {
+		if (!s) return strokeThickness;
+		let w = ctx.measureText(s).width;
+		if (letterSpacing && s.length > 1) {
+			w += (s.length - 1) * letterSpacing;
+		}
+		return w + strokeThickness;
+	};
+
+	const paragraphs = text.split(/(?:\r\n|\r|\n)/);
+	const outLines: string[] = [];
+	for (const paragraph of paragraphs) {
+		if (!paragraph) {
+			outLines.push("");
+			continue;
+		}
+		const tokens = KDTokenizeForCJKWrap(paragraph);
+		let cur = "";
+		for (const tok of tokens) {
+			if (tok.isSpace) {
+				if (cur.length > 0) {
+					cur += tok.text;
+				}
+				continue;
+			}
+			const candidate = cur + tok.text;
+			if (cur.length === 0 && measureLine(tok.text) <= maxWidth) {
+				cur = tok.text;
+			} else if (cur.length > 0 && measureLine(candidate) <= maxWidth) {
+				cur = candidate;
+			} else {
+				if (cur.length > 0) {
+					outLines.push(cur.replace(/[ \t\u3000]+$/, ""));
+					cur = "";
+				}
+				if (measureLine(tok.text) > maxWidth && kdWrapHangulRe.test(tok.text)) {
+					// Break oversized unspaced Hangul token by syllable so it does not shrink the whole block
+					for (const ch of tok.text) {
+						if (cur.length === 0 || measureLine(cur + ch) <= maxWidth || kdWrapClosePunctRe.test(ch)) {
+							cur += ch;
+						} else {
+							outLines.push(cur);
+							cur = ch;
+						}
+					}
+				} else {
+					cur = tok.text;
+				}
+			}
+		}
+		outLines.push(cur.replace(/[ \t\u3000]+$/, ""));
+	}
+	return outLines.join("\n");
+}
+
 /**
  * @returns  True if it worked
  */
@@ -3811,30 +4018,34 @@ function DrawTextVisKD (Container: PIXIContainer, Map: Map<string, any>, id: str
 			sprite.destroy(true);
 		}
 		let wrap = Params.wordwrap || Params.Text.includes('|') || Params.Text.includes('\\n');
-		// Make the prim
-		sprite = new PIXI.Text(wrap ?
+		let renderText = wrap ?
 			//@ts-ignore
 			Params.Text.replaceAll('|', "\n").replaceAll('\\n', "\n")
-			: Params.Text,
-			{
-				fontFamily : Params.font || KDSelectedFont || KDFontName,
-				fontSize: fontsize,
-				fill : string2hex(Params.Color),
-				stroke : Params.BackColor != "none" ? (Params.BackColor ? string2hex(Params.BackColor) : "#333333") : 0x010203,
-				strokeThickness: Params.border != undefined ? Params.border
-					: (Params.BackColor != "none" ?
-						(Params.FontSize ? Math.ceil(Params.FontSize / 8) : 2)
-						: 1),
-				miterLimit: 2,
-				padding: 5,
-				wordWrap: Params.wordwrap,
-				wordWrapWidth: Params.Width,
-				breakWords: Params.wordwrap && CharacterCheckerHasCJK(Params.Text), // Ensure that CJK characters can wrap word.
-				lineHeight: Params.lineHeight,
-				//@ts-ignore
-				align: Params?.align
-			}
-		);
+			: Params.Text;
+		const useCJKWrap = !!(Params.wordwrap && Params.Width && CharacterCheckerHasCJK(renderText));
+		const textStyle = new PIXI.TextStyle({
+			fontFamily : Params.font || KDSelectedFont || KDFontName,
+			fontSize: fontsize,
+			fill : string2hex(Params.Color),
+			stroke : Params.BackColor != "none" ? (Params.BackColor ? string2hex(Params.BackColor) : "#333333") : 0x010203,
+			strokeThickness: Params.border != undefined ? Params.border
+				: (Params.BackColor != "none" ?
+					(Params.FontSize ? Math.ceil(Params.FontSize / 8) : 2)
+					: 1),
+			miterLimit: 2,
+			padding: 5,
+			wordWrap: Params.wordwrap && !useCJKWrap,
+			wordWrapWidth: Params.Width,
+			breakWords: false,
+			lineHeight: Params.lineHeight,
+			//@ts-ignore
+			align: Params?.align
+		});
+		if (useCJKWrap) {
+			renderText = KDWrapCJKText(renderText, textStyle);
+		}
+		// Make the prim
+		sprite = new PIXI.Text(renderText, textStyle);
 
 		//console.log(Params)
 		if (Params.Width) {

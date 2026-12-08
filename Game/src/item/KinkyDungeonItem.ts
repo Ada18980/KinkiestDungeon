@@ -475,14 +475,29 @@ function KDDrawItemsTooltip(items: any[], offset: number): number {
 	for (let item of items) {
 		str = str + (str ? ", " : "") + KDGetItemNameString(item.name);
 	}
-	let mult = KDGetFontMult();
-	let strSplit = KinkyDungeonWordWrap(str, 12*mult, 28*mult).split('\n');
+	const hasCJK = CharacterCheckerHasCJK(str);
+	const style = new PIXI.TextStyle({
+		fontFamily: KDSelectedFont || KDFontName,
+		fontSize: 18,
+		strokeThickness: Math.ceil(18 / 8),
+		miterLimit: 2,
+		padding: 5,
+		wordWrap: !hasCJK,
+		wordWrapWidth: 280,
+		breakWords: false,
+	});
+	const strSplit = str
+		? (hasCJK ? KDWrapCJKText(str, style).split('\n') : PIXI.TextMetrics.measureText(str, style, true).lines)
+		: [];
 
 	let i = 1;
 	const imax = 5;
+	const truncated = strSplit.length > imax;
 	for (let line of strSplit) {
 		TooltipList.push({
-			str: (i == imax ? line.substring(0, line.length - 1) + "..." : line),
+			str: (truncated && i == imax)
+				? (line.length > 1 ? line.substring(0, line.length - 1) + "..." : "...")
+				: line,
 			fg: "#dddddd",
 			bg: KDBaseBlack,
 			size: 18,

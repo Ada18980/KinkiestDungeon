@@ -3084,11 +3084,15 @@ function KDDrawSpellInfo(showbg: boolean, xOffset: number, yOffset: number, spel
 		canvasOffsetX_ui + xOffset + 640*KinkyDungeonBookScale/column1Mult, 
 		canvasOffsetY_ui + yOffset + 483*KinkyDungeonBookScale*0.6 + 160, 
 		KDBookText, KDTextTan, 24, undefined, zIndexOffset + 130);
-		let mult = KDGetFontMult();
-		let textSplit = KinkyDungeonWordWrap(TextGet("KinkyDungeonSpellDescription"+ spell.name).replace(/[|]+/g, "\n").replace("DamageDealt", "" + (spell.power * 10)).replace("Duration", spell.time + "").replace("LifeTime", spell.lifetime + "").replace("DelayTime", spell.delay + "").replace("BlockAmount", "" + (10 * spell.block)),
-			12*mult, 28*mult).split('\n');
-		let textSplitDesc = KinkyDungeonWordWrap(TextGet("KinkyDungeonSpellDescription2"+ spell.name).replace(/[|]+/g, "\n").replace("DamageDealt", "" + (spell.power * 10)).replace("Duration", spell.time + "").replace("LifeTime", spell.lifetime + "").replace("DelayTime", spell.delay + "").replace("BlockAmount", "" + (10 * spell.block)),
-			12*mult, 28*mult).split('\n');
+		const descKey = (KinkyDungeonDisplayLore && showExtra)
+			? "KinkyDungeonSpellDescription2" + spell.name
+			: "KinkyDungeonSpellDescription" + spell.name;
+		const descText = TextGet(descKey)
+			.replace("DamageDealt", "" + (spell.power * 10))
+			.replace("Duration", spell.time + "")
+			.replace("LifeTime", spell.lifetime + "")
+			.replace("DelayTime", spell.delay + "")
+			.replace("BlockAmount", "" + (10 * spell.block));
 
 		if (HasText("KinkyDungeonSpellDescription2" + spell.name) && showExtra) {
 			DrawButtonKDEx("KinkyDungeonDisplayLoreButton", (_bdata) => {
@@ -3103,24 +3107,16 @@ function KDDrawSpellInfo(showbg: boolean, xOffset: number, yOffset: number, spel
 				zIndex: zIndexOffset + 130});
 		}
 
+		DrawTextFitKDgetHeight(
+			descText,
+			canvasOffsetX_ui + xOffset + 640*KinkyDungeonBookScale*(1-1/3.35),
+			canvasOffsetY_ui + yOffset + 483*KinkyDungeonBookScale/5 - 16,
+			640*KinkyDungeonBookScale/2.5,
+			KDBookText, KDTextTan, 20, undefined, zIndexOffset + 130,
+			1.0, undefined, undefined, undefined, true, "top", 32
+		);
+
 		let i = 0;
-
-		if (KinkyDungeonDisplayLore && showExtra) {
-			for (let N = 0; N < textSplitDesc.length; N++) {
-				DrawTextFitKD(textSplitDesc[N],
-					canvasOffsetX_ui + xOffset + 640*KinkyDungeonBookScale*(1-1/3.35), 
-					canvasOffsetY_ui + yOffset + 483*KinkyDungeonBookScale/5 + i * 32, 640*KinkyDungeonBookScale/2.5, 
-					KDBookText, KDTextTan, 20, undefined, zIndexOffset + 130); i++;}
-		}
-		else {
-			for (let N = 0; N < textSplit.length; N++) {
-				DrawTextFitKD(textSplit[N],
-					canvasOffsetX_ui + xOffset + 640*KinkyDungeonBookScale*(1-1/3.35), 
-					canvasOffsetY_ui + yOffset + 483*KinkyDungeonBookScale/5 + i * 32, 640*KinkyDungeonBookScale/2.5, 
-					KDBookText, KDTextTan, 20, undefined, zIndexOffset + 130); i++;}
-		}
-
-		i = 0;
 		if (spell.components?.length > 0) {
 
 			for (let comp of spell.components) {

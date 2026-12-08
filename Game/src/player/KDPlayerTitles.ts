@@ -143,14 +143,9 @@ function KinkyDungeonDrawTitles() {
             alpha: 0.9
         });
     }
-    let loreName = ((KDTitleTabCurrentTitle != "None") && (KDTitleTabCurrentTitle != "???")) ? TextGet(`KDPlayerTitle_${KDTitleTabCurrentTitleSelected}`) : "Unknown"
-    let loreOrig = ((KDTitleTabCurrentDesc != "None") ? TextGet(`KDPlayerTitleDesc_${KDTitleTabCurrentTitleSelected}`) : "").split(/\||\\n|\n/)
-    let lore = [];
-    let mult = KDGetFontMult();
-    for (let str of loreOrig) {
-        lore.push(...(KinkyDungeonWordWrap(str, 26 * mult, 60 * mult).split('\n')));
-    }
-    let i = 0; 
+    let loreName = ((KDTitleTabCurrentTitle != "None") && (KDTitleTabCurrentTitle != "???")) ? TextGet(`KDPlayerTitle_${KDTitleTabCurrentTitleSelected}`) : "Unknown";
+    let titleDesc = (KDTitleTabCurrentDesc != "None") ? TextGet(`KDPlayerTitleDesc_${KDTitleTabCurrentTitleSelected}`) : "";
+    let i = 0;
     DrawTextFitKD(loreName, 0.75 * 640 * KinkyDungeonLoreScale * 0.525
         + canvasOffsetX_ui - 100 + 640 * KinkyDungeonLoreScale / 8, canvasOffsetY_ui - 100 + 483 * KinkyDungeonLoreScale / 6 + i * 40, 0.75 * 640 * KinkyDungeonLoreScale, KDBookText, KDTextTan, 36, "center");
     if (KDLoreImg[KinkyDungeonCurrentLore]) {
@@ -163,10 +158,14 @@ function KinkyDungeonDrawTitles() {
         }
     }
     i = 2;
-    for (let N = 0; N < lore.length; N++) {
-        DrawTextFitKD(lore[N], canvasOffsetX_ui - 100 + 640 * KinkyDungeonLoreScale / 8, canvasOffsetY_ui - 100 + 483 * KinkyDungeonLoreScale / 6 + i * 40, 0.75 * 640 * KinkyDungeonLoreScale, KDBookText, KDTextTan, 20, "left");
-        i++;
-    }
+    DrawTextFitKDgetHeight(
+        titleDesc,
+        canvasOffsetX_ui - 100 + 640 * KinkyDungeonLoreScale / 8,
+        canvasOffsetY_ui - 100 + 483 * KinkyDungeonLoreScale / 6 + i * 40 - 20,
+        0.75 * 640 * KinkyDungeonLoreScale,
+        KDBookText, KDTextTan, 20, "left",
+        110, 1.0, undefined, undefined, undefined, true, "top", 40
+    );
     let taboffset = 0;
     Object.keys(KDPlayerTitleCategories).forEach((category) => {
         // This checks if we've unlocked any title in that category.
