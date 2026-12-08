@@ -263,7 +263,7 @@ function KinkyDungeonItemEvent(Item: any, nomsg?: boolean) {
 		KinkyDungeonSendActionMessage(priority, 
 			((HasText("ItemPickup" + name) && name != "Generic") ?
 			TextGet("ItemPickup" + name) : TextGet("ItemPickupGeneric", {
-				Item: TextGet("KinkyDungeonInventoryItem" + name)
+				Item: TextGet((KDRestraint(Item) ? "Restraint" : "KinkyDungeonInventoryItem") + Item.name)
 			})).replace("XXX", Item.amount)
 			.replace("ReplaceValue", replace), color, 1, false, false, undefined, "Items");
 		if (!KDCanSeeDroppedItem(Item))
