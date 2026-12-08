@@ -8492,7 +8492,7 @@ function KinkyDungeonEnemyTryMove (
 			&& (enemy.Enemy.tags.closedoors
 			|| (enemy.Enemy.tags.opendoors && KinkyDungeonTilesGet(enemy.x + ',' + enemy.y)?.OGLock))
 			&& !((KDGameData.KinkyDungeonLeashedPlayer > 0 && !KinkyDungeonTilesGet(enemy.x + ',' + enemy.y)?.Jail) || KinkyDungeonFlags.has("noclosedoors"))
-			&& ((dist > 5 || KinkyDungeonTilesGet(enemy.x + "," + enemy.y).Jail) ||
+			&& ((dist > 5 || KinkyDungeonTilesGet(enemy.x + "," + enemy.y)?.Jail) ||
 				(KinkyDungeonTilesGet(enemy.x + "," + enemy.y) && !KDAllied(enemy) && (KinkyDungeonTilesGet(enemy.x + "," + enemy.y).Jail || KinkyDungeonTilesGet(enemy.x + "," + enemy.y).ReLock) && (!KDIsJailbreakProtected(KDPlayer())
 				|| KDGameData.KinkyDungeonLeashedPlayer <= 0)))) {
 			KinkyDungeonMapSet(enemy.x, enemy.y, 'D');
