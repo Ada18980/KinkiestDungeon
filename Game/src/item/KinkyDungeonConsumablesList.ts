@@ -128,7 +128,7 @@ let KinkyDungneonBasic = {
 	"Bast" : {name: "Bast", outfit: "Bast", rarity: 2, shop: true, ignoreInventory: "Bast", uniqueTags: ["outfit"]},
 	"Bountyhunter" : {name: "Bountyhunter", outfit: "Bountyhunter", rarity: 2, shop: true, ignoreInventory: "Bountyhunter", uniqueTags: ["outfit"]},
 	"Dragon" : {name: "Dragon", outfit: "Dragon", rarity: 2, shop: true, ignoreInventory: "Dragon", uniqueTags: ["outfit"]},
-	"BlueSuit" : {name: "BlueSuit", outfit: "BlueSuit", rarity: 2, shop: true, ignoreInventory: "Maid", uniqueTags: ["outfit"]},
+	"BlueSuit" : {name: "BlueSuit", outfit: "BlueSuit", rarity: 2, shop: true, ignoreInventory: "BlueSuit", uniqueTags: ["outfit"]},
 	"Elven" : {name: "Elven", outfit: "Elven", rarity: 2, shop: true, ignoreInventory: "Elven", uniqueTags: ["outfit"]},
 	"ElementalDress" : {name: "ElementalDress", outfit: "ElementalDress", rarity: 2, shop: true, ignoreInventory: "ElementalDress", uniqueTags: ["outfit"]},
 	//"PotionCollar" : {name: "PotionCollar", rarity: 2, shop: true},
