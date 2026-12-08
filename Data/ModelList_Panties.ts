@@ -222,6 +222,7 @@ AddModel({
 			NoOverride: true,
 			InheritColor: "Lace",
 			TieToLayer: "Under/Panties",
+			HideWhenOverridden: true,
 			MorphPoses: {Closed: "Closed",Hogtie: "Closed", Kneel: "Kneel", KneelClosed: "Kneel"},
 		},
 		{ Name: "Under/PantiesBowCenter", Layer: "Panties", Pri: -12.8,
@@ -260,6 +261,7 @@ AddModel({
 	Layers: ToLayerMap([
 		{ Name: "Under/Panties", Layer: "Panties", Pri: -13,
 			Invariant: true,
+			HideWhenOverridden: true,
 			MorphPoses: {Kneel: "Kneel", KneelClosed: "Kneel"},
 		},
 		{ Name: "Under/PantiesSideLace", Layer: "Panties", Pri: -12.9,
@@ -273,6 +275,7 @@ AddModel({
 			NoOverride: true,
 			InheritColor: "Frills",
 			TieToLayer: "Under/Panties",
+			HideWhenOverridden: true,
 			MorphPoses: {Kneel: "Kneel", KneelClosed: "Kneel"},
 		},
 		{ Name: "Under/PantiesBowCenter", Layer: "Panties", Pri: -12.8,
