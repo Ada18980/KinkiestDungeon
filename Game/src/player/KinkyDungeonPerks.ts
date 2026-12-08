@@ -1501,7 +1501,7 @@ function KDGetPerkShrineBondage(perks: string[]): string[] {
 			for (let i = 0; i < 11; i++) {
 				if (restraints.length == 0) {
 					if (i > 0)
-						randTheme();
+						theme = randTheme();
 					restraints = KDGetRestraintsEligible({tags: [theme, theme+"Heavy", theme+"Chastity"]}, KDGetEffLevel(), KDCurrIndex(),
 						true, "GoldPlus");
 					restraints = restraints.filter((r) => {

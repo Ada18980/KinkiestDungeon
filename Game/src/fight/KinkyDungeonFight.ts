@@ -385,8 +385,8 @@ function KinkyDungeonGetCrit(accuracy?: number, Damage?: damageInfo, Enemy?: ent
 		accuracy: accuracy,
 		enemy: Enemy,
 		basecrit: Damage?.crit || KDDefaultCrit,
-		critmult: 1.0 + KinkyDungeonGetBuffedStat(KinkyDungeonPlayerEntity, "CritMult"),
-		critboost: 0.0 + KinkyDungeonGetBuffedStat(KinkyDungeonPlayerEntity, "CritBoost"),
+		critmult: 1.0 + KinkyDungeonGetBuffedStat(KinkyDungeonPlayerBuffs, "CritMult"),
+		critboost: 0.0 + KinkyDungeonGetBuffedStat(KinkyDungeonPlayerBuffs, "CritBoost"),
 	};
 	KinkyDungeonSendEvent("calcCrit", data);
 
@@ -3700,15 +3700,15 @@ function KinkyDungeonSendBulletEvent(Event: string, b: KDBullet, data: any) {
 
 function KDHealRepChange(enemy: entity, amount: number) {
 	// De-aggro an enemy if you heal them to full
-	if (enemy.hostile && amount > 0) {
+	if (enemy.hostile > 0 && amount > 0) {
 		if (enemy.hp >= enemy.Enemy.maxhp - 0.5) {
 			KDResetAggro(enemy);
 		}
 	} else if ((!enemy.allied || enemy.allied <= 400) && amount > 0) {
 		// Befriend enemies if you save them
-		if (enemy.hp <= 0.25 * enemy.Enemy.maxhp && enemy.allied <= 400) {
+		if (enemy.hp <= 0.25 * enemy.Enemy.maxhp && (!enemy.allied || enemy.allied <= 400)) {
 			enemy.allied = 400;
-		} else if (enemy.allied < 15) enemy.allied = 15;
+		} else if (!enemy.allied || enemy.allied < 15) enemy.allied = 15;
 	}
 	// Raise rep based on amount
 	let amountRep = amount * 0.001;
