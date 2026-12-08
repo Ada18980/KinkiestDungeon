@@ -33,22 +33,10 @@ jobs:
           PARATRANZ_TOKEN: ${{ secrets.PARATRANZ_TOKEN }}
         run: python .github/scripts/synchronous-translation-script.py
 
-      - name: 📂 Merge translations
-        run: |
-          PATH_PARATRANZ="Screens/MiniGame/KinkyDungeon/Text_KinkyDungeon_CN_paratranz.txt"
-          PATH_ORIGIN="Screens/MiniGame/KinkyDungeon/Text_KinkyDungeon_CN.txt"
-          PATH_TEMP=$(mktemp)
-          
-          cat "$PATH_ORIGIN" > "$PATH_TEMP"
-          printf "\n\n" >> "$PATH_TEMP"
-          cat "$PATH_PARATRANZ" >> "$PATH_TEMP"
-          mv "$PATH_TEMP" "$PATH_ORIGIN" 
-          
-          python .github/scripts/format-translation-script.py --translation_files Screens/MiniGame/KinkyDungeon/Text_KinkyDungeon_CN.txt
-
       - name: 📝 Commit changes
         id: check_changes
         run: |
+          test -s "Screens/MiniGame/KinkyDungeon/Text_KinkyDungeon_CN.txt"
           git config --local user.email "action@github.com"
           git config --local user.name "synchronous-translation-action"
           git add "Screens/MiniGame/KinkyDungeon/Text_KinkyDungeon_CN.txt"
