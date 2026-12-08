@@ -6966,11 +6966,21 @@ let KDOndeath: Record<string, (enemy: entity, o: any, mapData: KDMapDataType) =>
 	},
 	"MasterGear": (enemy, o, mapData) => {
 		if (mapData == KDMapData) {
+			let agnostic = KDRandom() > 0.25 && !KinkyDungeonFlags.get("killedMWRecent");
 			let masterWorkItems = KDGetRestraintsEligible(
 				{tags: ['masterworkRestraints']}, KDGetEffLevel(), KDCurrIndex(),
 				true, undefined, undefined, undefined,
-				undefined, undefined, true
+				undefined, undefined, 
+				agnostic
 			);
+			if (!masterWorkItems && !agnostic) {
+				KDGetRestraintsEligible(
+					{tags: ['masterworkRestraints']}, KDGetEffLevel(), KDCurrIndex(),
+					true, undefined, undefined, undefined,
+					undefined, undefined, 
+					true
+				);
+			}
 			masterWorkItems = masterWorkItems.filter((m) => {
 				return !KinkyDungeonPlayerTags.get(m.restraint.name + "Worn");
 			})
@@ -6980,6 +6990,7 @@ let KDOndeath: Record<string, (enemy: entity, o: any, mapData: KDMapDataType) =>
 					mapData.GroundItems.push({x:enemy.x, y:enemy.y, name: chosen.restraint.name});
 				}
 			}
+			KinkyDungeonSetFlag("killedMWRecent", 1000, -1);
 		}
 	},
 	"removeQuest": (_enemy, o) => {
