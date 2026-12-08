@@ -385,8 +385,8 @@ function KinkyDungeonGetCrit(accuracy?: number, Damage?: damageInfo, Enemy?: ent
 		accuracy: accuracy,
 		enemy: Enemy,
 		basecrit: Damage?.crit || KDDefaultCrit,
-		critmult: 1.0 + KinkyDungeonGetBuffedStat(KinkyDungeonPlayerEntity, "CritMult"),
-		critboost: 0.0 + KinkyDungeonGetBuffedStat(KinkyDungeonPlayerEntity, "CritBoost"),
+		critmult: 1.0 + KinkyDungeonGetBuffedStat(KinkyDungeonPlayerBuffs, "CritMult"),
+		critboost: 0.0 + KinkyDungeonGetBuffedStat(KinkyDungeonPlayerBuffs, "CritBoost"),
 	};
 	KinkyDungeonSendEvent("calcCrit", data);
 
