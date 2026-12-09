@@ -7395,6 +7395,8 @@ RestraintName上的诅咒解除了！
 塑地术（弧形）
 - Create a 5-wide arc of Earthen Monoliths. They have 50 hitpoints and 25 armor.
 制造一道 5 格宽的弧形泥土巨石阵。每块巨石拥有 50 点生命值和 25 点护甲。
+:: KinkyDungeonInventoryItemRock
+石块
 - Channel 1 turn to launch a rock that deals DamageDealt impact damage and slows for 4 turns. Blocks up to 80 damage.
 引导 1 回合投出一块岩石，造成 DamageDealt 点钝击伤害并减速 4 回合。可抵挡最多 80 点伤害。
 - You raise a stone from the ground and kick it forward!
@@ -21737,7 +21739,9 @@ TargetRestraint闪烁着魔法微光，女神的诅咒抵消了你的努力！
 你轻点脚尖，一堵乳胶墙沿着走廊延展开来。
 - You stomp your foot and monoliths emerge from the ground!
 你用力跺脚，巨石纷纷从地面升起！
-- Rock
+:: KinkyDungeonSpellBoulderLaunch
+飞岩术
+:: KinkyDungeonSpellBoulder
 飞岩术
 - Choose line direction
 选择直线方向
