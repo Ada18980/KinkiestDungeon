@@ -96,6 +96,11 @@ interface KDUserData {
 	file?: Uint8Array,
 }
 
+interface KDUserDataOpRet {
+	ok: boolean,
+	error?: string,
+}
+
 async function KDGetUserData(): Promise<KDUserData[]> {
 	try {
 		//@ts-ignore
@@ -108,6 +113,50 @@ async function KDGetUserData(): Promise<KDUserData[]> {
 		console.error(err);
 	}
 	return [];
+}
+
+async function KDWriteUserDataFile(relativePath: string,
+	data: string | ArrayBuffer | ArrayBufferView): Promise<KDUserDataOpRet> {
+	try {
+		//@ts-ignore
+		let API = window.kdAPI;
+		if (API) {
+			KDOffline = true;
+			return await API.writeUserDataFile(relativePath, data);
+		}
+		return {ok: false, error: "No API- offline only feature"};
+	} catch (err) {
+		console.error(err);
+		return {ok: false, error: String(err?.message || err)};
+	}
+}
+async function KDDeleteUserDataFile(relativePath: string): Promise<KDUserDataOpRet> {
+	try {
+		//@ts-ignore
+		let API = window.kdAPI;
+		if (API) {
+			KDOffline = true;
+			return await API.deleteUserDataFile(relativePath);
+		}
+		return {ok: false, error: "No API- offline only feature"};
+	} catch (err) {
+		console.error(err);
+		return {ok: false, error: String(err?.message || err)};
+	}
+}
+async function KDMoveUserDataFile(from: string, to: string): Promise<KDUserDataOpRet> {
+	try {
+		//@ts-ignore
+		let API = window.kdAPI;
+		if (API) {
+			KDOffline = true;
+			return await API.moveUserDataFile(from, to);
+		}
+		return {ok: false, error: "No API- offline only feature"};
+	} catch (err) {
+		console.error(err);
+		return {ok: false, error: String(err?.message || err)};
+	}
 }
 
 async function KDGetModsLoad(execute) {
