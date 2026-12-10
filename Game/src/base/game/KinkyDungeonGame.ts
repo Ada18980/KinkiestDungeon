@@ -1972,7 +1972,7 @@ let canvasOffsetY = 0;
 const canvasOffsetX_ui = 500;
 const canvasOffsetY_ui = 164;
 
-interface MoveDirection {
+interface MoveDirection extends KDPoint {
 	x: number,
 	y: number,
 	delta: number,

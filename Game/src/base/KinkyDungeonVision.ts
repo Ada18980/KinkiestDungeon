@@ -67,6 +67,122 @@ function KinkyDungeonCheckPathCount(x1: number, y1: number, x2: number, y2: numb
 function KinkyDungeonCheckPath(x1: number, y1: number, x2: number, y2: number, allowBars: boolean = false, blockEnemies: boolean = false, maxFails: number = 1, blockOnlyLOSBlock?: boolean): boolean {
 	return KinkyDungeonCheckPathCount(x1, y1, x2, y2, allowBars, blockEnemies, maxFails, blockOnlyLOSBlock) < maxFails;
 }
+/**
+ * Function to replicate targeting function in KinkyDungeonDraw.ts
+ */
+function KDCheckMagicPath(x1: number, y1: number, x2: number, y2: number, spell: spell,
+	hitcallback?: (xx, yy, visible, hit, collision) => void, allowedTiles = KinkyDungeonOpenObjects,
+	alwaysVisible = true, endAtP2 = true, retEnemyAlways = false): boolean | entity {
+
+	
+	let retEnemy: entity = null;
+	let getPath = KDGetMagicPath(x1, y1, x2, y2, spell, 
+		false, allowedTiles, 
+		alwaysVisible, endAtP2);
+	let collision = false;
+
+	for (let p of getPath) {
+		if (p.collision)
+			collision = true;
+
+		if (p.visible) {
+			if ((p.dx != 0 || p.dy != 0)
+				&& KinkyDungeonEntityAt(p.x, p.y)) {
+					retEnemy = KinkyDungeonEntityAt(p.x, p.y);
+			}
+		}
+			
+		if (hitcallback) {
+			hitcallback(p.dx, p.dy, p.visible, p.hit, p.collision)
+		}
+		if (p.end) {
+			break;
+		}
+	}
+
+	return (collision && !retEnemyAlways) ? true : (retEnemy || !collision);
+}
+
+
+interface KDMagicPathRet {end: boolean, x: number, y: number, dx: number, dy: number, hit: boolean, visible: boolean, collision: boolean, entity: entity}
+/**
+ * Function to replicate targeting function in KinkyDungeonDraw.ts
+ */
+function KDGetMagicPath(x1: number, y1: number, x2: number, y2: number, spell: spell, getEntities = false,
+	allowedTiles = KinkyDungeonOpenObjects, alwaysVisible = true, endAtP2 = true): KDMagicPathRet[] {
+
+	let spellRange = KDGetSpellRange(spell) * KinkyDungeonMultiplicativeStat(-KinkyDungeonGetBuffedStat(KinkyDungeonPlayerBuffs, "spellRange"));
+	let range = spell.castRange;
+	if (!range || spellRange > range) range = spellRange;
+	let retEnemy: entity = null;
+
+	//let dist = Math.sqrt((KinkyDungeonTargetX - KinkyDungeonPlayerEntity.x)*(KinkyDungeonTargetX - KinkyDungeonPlayerEntity.x)
+	//	+ (KinkyDungeonTargetY - KinkyDungeonPlayerEntity.y)*(KinkyDungeonTargetY - KinkyDungeonPlayerEntity.y));
+	let collision = false;
+	let dt = 1/Math.sqrt(Math.max(1, Math.max(0.1, spell.speed || 0)));
+	
+	let BulletPoint: KDPoint = !((spell.projectileTargeting && !spell.noDirectionOffset) || spell.meleeOrigin) ? {x: 0, y: 0} : KinkyDungeonMoveDirection;
+	let bxx = BulletPoint.x;
+	let byy = BulletPoint.y;
+	let dd = KDistEuclidean(x2 - x1, y2 - y1);
+
+	let pushTo: KDMagicPathRet[] = [];
+	if (dd > 0) {
+		for (let R = 0; R <= Math.max(1, range - 1); R+= dt) {
+			let xx = KDBulletRound(bxx);
+			let yy = KDBulletRound(byy);
+			bxx += (x2 - x1)/dd * dt;
+			byy += (y2 - y1)/dd * dt;
+
+			let visible = alwaysVisible || KinkyDungeonVisionGet(
+				xx + x1, 
+				yy + y1) > 0
+				|| KinkyDungeonFogGet(
+				xx + x1, 
+				yy + y1) > 0;
+
+			let hit = false;
+			let end = endAtP2 && xx + x1 == x2 && yy + y1 == y2;
+			if (visible) {
+				if ((xx != 0 || yy != 0)
+					&& KinkyDungeonEntityAt(xx + x1, yy + y1)) {
+						retEnemy = KinkyDungeonEntityAt(xx + x1, yy + y1);
+				}
+				if (!collision 
+					&& !end
+					&& !spell.passthrough
+					&& !spell.piercing
+					&& !allowedTiles.includes(
+						KinkyDungeonMapGet(
+							xx + x1, 
+							yy + y1))) {
+						collision = true;
+						hit = true;
+					}
+			}
+			
+			pushTo.push({
+				x: xx + x1,
+				y: yy + y1,
+				dx: xx,
+				dy: yy,
+				hit: hit,
+				collision: collision,
+				entity: KinkyDungeonEntityAt(xx + x1, yy + y1),
+				visible: visible,
+				end: end,
+
+			});
+			if (end) {
+				break;
+			}
+		}
+	}
+		
+	return pushTo;
+}
+
+
 
 let KDPlayerLight = 0;
 let KDMapBrightnessMult = 0.2;

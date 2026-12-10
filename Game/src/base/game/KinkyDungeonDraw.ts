@@ -1519,56 +1519,26 @@ function KinkyDungeonDrawGame() {
 						}
 
 						if (KinkyDungeonSpellValid)
-							if (KinkyDungeonTargetingSpell.projectileTargeting === true) {
-								let range = KinkyDungeonTargetingSpell.castRange;
-								if (!range || spellRange > range) range = spellRange;
-								let dist = Math.sqrt((KinkyDungeonTargetX - KinkyDungeonPlayerEntity.x)*(KinkyDungeonTargetX - KinkyDungeonPlayerEntity.x)
-									+ (KinkyDungeonTargetY - KinkyDungeonPlayerEntity.y)*(KinkyDungeonTargetY - KinkyDungeonPlayerEntity.y));
-								let collision = false;
-								let dt = 1/Math.sqrt(Math.max(1, Math.max(0.1, KinkyDungeonTargetingSpell.speed || 0)));
-								
-								let bxx = KinkyDungeonMoveDirection.x;
-								let byy = KinkyDungeonMoveDirection.y;
-								let dd = KDistEuclidean(KinkyDungeonTargetX - KinkyDungeonPlayerEntity.x, KinkyDungeonTargetY - KinkyDungeonPlayerEntity.y);
-								if (dd > 0) {
-									for (let R = 0; R <= Math.max(1, range - 1); R+= dt) {
-										let xx = KDBulletRound(bxx);
-										let yy = KDBulletRound(byy);
-										bxx += (KinkyDungeonTargetX - KinkyDungeonPlayerEntity.x)/dd * dt;
-										byy += (KinkyDungeonTargetY - KinkyDungeonPlayerEntity.y)/dd * dt;
-										let visible = KinkyDungeonVisionGet(
-											xx + KinkyDungeonPlayerEntity.x, 
-											yy + KinkyDungeonPlayerEntity.y) > 0
-											|| KinkyDungeonFogGet(
-											xx + KinkyDungeonPlayerEntity.x, 
-											yy + KinkyDungeonPlayerEntity.y) > 0;
-										if (!KinkyDungeonForceRender) {
-											let hit = false;
-											if (visible) {
-												if (!collision 
-													&& !KinkyDungeonTargetingSpell.passthrough
-													&& !KinkyDungeonTargetingSpell.piercing
-													&& !KinkyDungeonOpenObjects.includes(
-														KinkyDungeonMapGet(
-															xx + KinkyDungeonPlayerEntity.x, 
-															yy + KinkyDungeonPlayerEntity.y))) {
-														collision = true;
-														hit = true;
-													}
-											}
-											
-											KDDraw(kdstatusboard, kdpixisprites, xx + "," + yy + "_target" + hit, KinkyDungeonRootDirectory + (collision ? ((!hit && collision) ? "TargetHit2.png" : "TargetHit.png") : (
-												visible ? "Target.png" : "TargetUnknown.png"
-											)),
-												(xx + KinkyDungeonPlayerEntity.x - CamX)*KinkyDungeonGridSizeDisplay, (yy + KinkyDungeonPlayerEntity.y - CamY)*KinkyDungeonGridSizeDisplay,
-												KinkyDungeonGridSizeDisplay, KinkyDungeonGridSizeDisplay, undefined, {
-													zIndex: (!hit && collision) ? 98 : 99,
-													alpha: (!hit && collision) ? 0.37 : 1
-												});
-											}
-									}
-								}
-								
+							if (KinkyDungeonTargetingSpell.projectileTargeting === true
+								|| KinkyDungeonTargetingSpell.drawProjectileTargeting
+							) {
+								KDCheckMagicPath(KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y,
+									KinkyDungeonTargetX, KinkyDungeonTargetY,
+									KinkyDungeonTargetingSpell, (xx, yy, visible, hit, collision) => {
+									if (!KinkyDungeonForceRender)
+										KDDraw(kdstatusboard, kdpixisprites, 
+											xx + "," + yy + "_target" + hit, 
+											KinkyDungeonRootDirectory + (collision ? ((!hit && collision) ? "TargetHit2.png" : "TargetHit.png") : (
+													visible ? "Target.png" : "TargetUnknown.png"
+												)),
+													(xx + KinkyDungeonPlayerEntity.x - CamX)*KinkyDungeonGridSizeDisplay, 
+													(yy + KinkyDungeonPlayerEntity.y - CamY)*KinkyDungeonGridSizeDisplay,
+													KinkyDungeonGridSizeDisplay, KinkyDungeonGridSizeDisplay, 
+													undefined, {
+														zIndex: (!hit && collision) ? 98 : 99,
+														alpha: (!hit && collision) ? 0.37 : 1
+													});
+									}, undefined, false, false);
 							}
 							else if (!KinkyDungeonForceRender) {
 								let rad = KinkyDungeonTargetingSpell.aoe ? KinkyDungeonTargetingSpell.aoe : 0.5;

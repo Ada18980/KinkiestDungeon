@@ -1063,41 +1063,80 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 		} else return "Fail";
 	},
 	"ElasticGrip": (spell, _data, targetX, targetY, tX, tY, entity, _enemy, _moveDirection, _bullet, _miscast, _faction, _cast, _selfCast) => {
-		if (!KinkyDungeonCheckPath(entity.x, entity.y, tX, tY, true, false)) {
+		
+		let en = KinkyDungeonEntityAt(targetX, targetY);
+		let rett = KDCheckMagicPath(entity.x, entity.y, tX, tY, spell);
+		if (typeof rett == "boolean") {
 			KinkyDungeonSendActionMessage(8, TextGet("KinkyDungeonSpellCastFail"+spell.name), KDBaseRed, 1);
 			return "Fail";
+		} else if (rett) {
+			en = rett;
 		}
-		let en = KinkyDungeonEntityAt(targetX, targetY);
 		if (en && !en.player) {
 			if (!KDIsImmobile(en)) {
 				if (_miscast) return "Miscast";
 				if (!en.player)
 					KinkyDungeonSendActionMessage(3, TextGet("KinkyDungeonSpellCast"+spell.name, KDGetGenericDialogueParams(entity, en)), "#88AAFF", 2 + (spell.channel ? spell.channel - 1 : 0));
-				let dist = Math.min(KDistEuclidean(en.x - entity.x, en.y - entity.y),
-					Math.max(1, KDPushModifier(4, en))) + 0.01;
-				let pullToX = entity.x;
-				let pullToY = entity.y;
-				KDCreateParticle(tX, tY, "ElasticGripHit");
+				
+				let path = KDGetMagicPath(entity.x, entity.y, tX, tY, spell, true);
+				if (path.length <= 1) return "Fail";
+				let pathIndex = Math.max(1, path.findIndex((p) => {
+					return p.entity == en;
+				}));
+				let pathIndexEnd = Math.max(1, pathIndex - Math.round(Math.max(1, KDPushModifier(4, en))));
+				
 				let lastx = en.x;
 				let lasty = en.y;
+				let pullToX = entity.x;
+				let pullToY = entity.y;
 
-				for (let i = dist; i > 0; i -= 0.2499) {
+				let ii = 0;
+				for (let index = pathIndex; index >= pathIndexEnd; index -= 1) {
 					if (KDistChebyshev(pullToX - en.x, pullToY - en.y) > 1.5) {
-						let newX = pullToX + Math.round((en.x - pullToX) * i / dist);
-						let newY = pullToY + Math.round((en.y - pullToY) * i / dist);
-						if (KinkyDungeonMovableTilesEnemy.includes(KinkyDungeonMapGet(newX, newY)) && KinkyDungeonNoEnemy(newX, newY, true)
-						&& (KinkyDungeonCheckProjectileClearance(en.x, en.y, newX, newY))) {
-							KDMoveEntity(en, newX, newY, false, true, KDHostile(en));
+						let newX = path[index].x;
+						let newY = path[index].y;
+
+						if (KinkyDungeonMovableTilesEnemy.includes(
+							KinkyDungeonMapGet(newX, newY))
+							&& KinkyDungeonNoEnemy(newX, newY, true)) {
+							let px = lastx;
+							let py = lasty;
+							KDMoveEntity(en, newX, newY, 
+								false, true, KDHostile(en));
 							if (en.x != lastx || en.y != lasty) {
 								lastx = en.x;
 								lasty = en.y;
-								KDCreateParticle(en.x, en.y, "ElasticGripHit");
+								for (let ang = -0.25; ang <= 0.26; ang += 0.1) {
+									let v = Math.random() * .12 + .02;
+									let angle = Math.atan2(en.y - py, en.x - px) + ang;
+									KDAddParticle(
+									(px - KinkyDungeonCamX + 0.25 + 0.5 * Math.random()) * KinkyDungeonGridSizeDisplay,
+									(py - KinkyDungeonCamY + 0.25 + 0.5 * Math.random()) * KinkyDungeonGridSizeDisplay,
+									KinkyDungeonRootDirectory + `Particles/SlimeBall.png`,
+									undefined, {
+										time: 50 + -75 * ii,
+										lifetime: (550 + 600 * Math.random()) * (0.5 + 0.5 * KDAnimSpeed),
+										vx: Math.cos(angle) * v,
+										vy: Math.sin(angle) * v,
+										zIndex: -1,
+										sin_x: 0.04,
+										sin_x_spread: .01,
+										sin_y: .04,
+										sin_y_spread: .01,
+										sin_period: 0.4,
+										phase: 6 * Math.random(),
+										fadeEase: "invcos",
+									});
+								}
+								
+								//KDCreateParticle(px, py, "ElasticGripHit");
 							}
 							KinkyDungeonSetEnemyFlag(en, "takeFF", 2);
 
 							KinkyDungeonRemoveBuffsWithTag(en, ["displaceend"]);
 						}
 					} else break;
+					ii++;
 				}
 
 
@@ -1116,7 +1155,9 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 		} else return "Fail";
 	},
 	"RecoverObject": (spell, _data, targetX, targetY, tX, tY, entity, _enemy, _moveDirection, _bullet, _miscast, _faction, _cast, _selfCast) => {
-		if (!spell.aoe && !KinkyDungeonCheckPath(entity.x, entity.y, tX, tY, true, false)) {
+		if (!spell.aoe && !KDCheckMagicPath(entity.x, entity.y, tX, tY, 
+			spell, undefined, undefined, undefined, undefined,
+			false)) {
 			KinkyDungeonSendActionMessage(8, TextGet("KinkyDungeonSpellCastFailObstacle"+spell.name), KDBaseRed, 1);
 			return "Fail";
 		}
@@ -1320,7 +1361,9 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 
 
 	"Swap": (spell, _data, targetX, targetY, tX, tY, entity, _enemy, _moveDirection, _bullet, _miscast, _faction, _cast, _selfCast) => {
-		if (!KinkyDungeonCheckPath(entity.x, entity.y, tX, tY, true, false, 1, true)) {
+		if (!KDCheckMagicPath(entity.x, entity.y, tX, tY, spell,
+			undefined, undefined, undefined, undefined,
+			false)) {
 			KinkyDungeonSendActionMessage(8, TextGet("KinkyDungeonSpellCastFail"+spell.name), KDBaseRed, 1);
 			return "Fail";
 		}
