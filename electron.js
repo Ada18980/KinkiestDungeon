@@ -290,7 +290,7 @@ const MOD_PERMISSION_PROMPTS = {
 	ModClearClipboard: 'Stop clearing the clipboard when mods load? Make sure you dont have any passwords in your clipboard.',
 };
 let modPermissions = {...MOD_PERMISSION_DEFAULTS};
-let lastModPermissionPrompt = 0;
+let modPermissionPromptTimes = [];
 
 function modPermissionsFile() {
 	return path.join(app.getPath('userData'), 'modPermissions.json');
@@ -364,7 +364,8 @@ function setupPermissions() {
 		
 		if (key == 'ModClearClipboard' ? !value : value) {
 			// Stops a mod from spamming dialogs until the player clicks the wrong button
-			if (Date.now() - lastModPermissionPrompt < 3000) return {...modPermissions};
+			modPermissionPromptTimes = modPermissionPromptTimes.filter((t) => Date.now() - t < 30000);
+			if (modPermissionPromptTimes.length >= 3) return {...modPermissions};
 			let choice = dialog.showMessageBoxSync(BrowserWindow.fromWebContents(event.sender), {
 				type: 'warning',
 				title: 'Kinky Dungeon',
@@ -376,7 +377,7 @@ function setupPermissions() {
 				cancelId: 0,
 				noLink: true,
 			});
-			lastModPermissionPrompt = Date.now();
+			modPermissionPromptTimes.push(Date.now());
 			if (choice != 1) return {...modPermissions};
 		}
 		modPermissions[key] = value;
