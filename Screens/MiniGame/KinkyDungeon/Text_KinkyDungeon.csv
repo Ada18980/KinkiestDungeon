@@ -35148,6 +35148,7 @@ KDErrorModalCopy,Copy to clipboard
 KDErrorModalCopied,Awoo!
 KDErrorModalCopyFailed,Failed
 KDErrorModalClose,Close
+KDErrorModalCloseForever,Don't Show Again
 KDErrorModalOccurred,"An error has occurred whilst Kinky Dungeon was running. "
 KDErrorModalContinue,"You may be able to continue playing, but Kinky Dungeon might not function correctly."
 KDErrorModalReport,Please report this error in the Kinky Dungeon Discord so that we can dispatch our team of highly-trained wolfgirls to fix it.
@@ -35158,6 +35159,11 @@ KDModCrashCause,"The mod that caused the crash on loading was "
 KDModCrashRemoved,and has been removed from automatically loading. Please refresh the game (F5)!
 KDErrorModalHeading,Kinky Dungeon Crash Handler
 KDModCrashHeading,Error Loading Mods
+KDItchWebsocketHeading,Connection Failed
+KDItchWebsocketPermissions,"Hi! It looks like you are on itch.io and the websocket connection failed. If you haven't tried already, please add 'https://html-classic.itch.zone' and 'https://ada18980.itch.io:443' to your browser's permissions for 'Devices and Apps' and 'Local Network'."
+KDItchWebsocketChromium,This should work in firefox. In Chromium you may simply need to use the following link:
+KDItchWebsocketBackup,"I can make no guarantees the link will not change/become invalidated by itch.io, so keep your saves backed up somewhere. You can make a full backup using the button in the bottom right of the main settings tab."
+KDItchWebsocketBackupLink,"https://html-classic.itch.zone/html/9244018-2329806/index.html?v=1794128027"
 
 KDTileEditorOpen,Tile Editor
 KDDebug_DebugMode,Debug Mode
@@ -35234,6 +35240,7 @@ KDTileEditor_CommitWarning,This will temporarily make the game use your editor's
 KDWardrobeDebug_SubmeshEditor,Submesh Editor
 KDWardrobeDebug_FlipLyrbonus,Flip lyrbonus
 KDWardrobeDebug_PrintSMToConsole,Print SM to console
+KDWardrobeDebug_ResetSMLayer,Reset SM layer
 KDDebug_Shop,Shop
 KDDebug_Bind,Bind
 

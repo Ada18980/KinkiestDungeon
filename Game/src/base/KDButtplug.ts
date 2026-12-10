@@ -61,22 +61,15 @@ function KDUpdateButtplug() {
 
 
 async function KDButtplugScan() {
-    
-    return new Promise(async (resolve, reject) => {
-        if (KDButtplugClient.connected) {
-            await KDButtplugClient.stopScanning();
-            await KDButtplugClient.stopAll();
-            await KDButtplugClient.disconnect();
-        }
-        await KDButtplugClient.connect();
-        await KDButtplugClient.requestDeviceList();
-        await KDButtplugClient.startScanning().then(() => {
-            KDSendMusicToast(TextGet("KDButtplugConnected"));
-            resolve(null);
-        }, () => {
-            reject();
-        });
-    })
+    if (KDButtplugClient.connected) {
+        await KDButtplugClient.stopScanning();
+        await KDButtplugClient.stopAll();
+        await KDButtplugClient.disconnect();
+    }
+    await KDButtplugClient.connect();
+    await KDButtplugClient.requestDeviceList();
+    await KDButtplugClient.startScanning();
+    KDSendMusicToast(TextGet("KDButtplugConnected"));
 }
 
 function KDStartButtplug(scan?: boolean) {
@@ -140,18 +133,136 @@ function KDStartButtplug(scan?: boolean) {
         });
 
         if (scan) {
-            KDButtplugScan().then(() => {
+            return KDButtplugScan().then(() => {
                 localStorage.setItem("ButtplugConnected", KDButtplugServer);
             });
         }
 
 	} else if (!KDButtplugClient.connected) {
         if (scan) {
-            KDButtplugScan().then(() => {
+            return KDButtplugScan().then(() => {
                 localStorage.setItem("ButtplugConnected", KDButtplugServer);
             });
         }
     }
+    return undefined;
+}
+
+let KDItchErrorDismissed = false;
+
+function KDIsItchHost(): boolean {
+    let host = window.location.hostname;
+    return /(^|\.)itch\.(io|zone)$/.test(host);
+}
+
+function KDShowItchWebsocketPopup() {
+	const id = "kinky-dungeon-itch-websocket";
+	if (document.querySelector(`#${id}`)) {
+		return;
+	}
+	const link = TextGet("KDItchWebsocketBackupLink");
+
+	const backdrop = document.createElement("div");
+	backdrop.id = id;
+	Object.assign(backdrop.style, {
+		position: "fixed",
+		inset: 0,
+		backgroundColor: "#000000a0",
+		fontFamily: "'Arial', sans-serif",
+		fontSize: "1.8vmin",
+		lineHeight: 1.6,
+		zIndex: 1000,
+	});
+
+	const modal = document.createElement("div");
+	Object.assign(modal.style, {
+		position: "absolute",
+		display: "flex",
+		flexFlow: "column nowrap",
+		width: "90vw",
+		maxWidth: "1000px",
+		maxHeight: "90vh",
+		overflowY: "auto",
+		backgroundColor: "#282828",
+		color: "#fafafa",
+		left: "50%",
+		top: "50%",
+		transform: "translate(-50%, -50%)",
+		padding: "1rem",
+		borderRadius: "2px",
+		boxShadow: "1px 1px 40px -8px #ffffff80",
+	});
+	backdrop.appendChild(modal);
+
+	const heading = document.createElement("h1");
+	heading.style.textAlign = "center";
+	heading.textContent = TextGetFallback("KDItchWebsocketHeading", "Connection Failed");
+	modal.appendChild(heading);
+
+	const hr = document.createElement("hr");
+	Object.assign(hr.style, {
+		border: `1px solid ${KDBorderColor}`,
+		margin: "0 0 1.5em",
+	});
+	modal.appendChild(hr);
+
+	const paragraph = (text: string) => {
+		const p = document.createElement("p");
+		Object.assign(p.style, {
+			margin: "0 0 0.75em",
+			fontSize: "1.25em",
+		});
+		p.textContent = text;
+		modal.appendChild(p);
+		return p;
+	};
+
+	paragraph(TextGetFallback("KDItchWebsocketPermissions", 
+        "Hi! It looks like you are on itch.io and the websocket connection failed. If you haven't tried already, please add 'https://html-classic.itch.zone' and 'https://ada18980.itch.io:443' to your browser's permissions for 'Devices and Apps' and 'Local Network'."));
+	paragraph(TextGetFallback("KDItchWebsocketChromium", 
+        "This should work in firefox. In Chromium you may simply need to use the following link:"));
+
+	const linkP = paragraph("");
+	const a = document.createElement("a");
+	a.href = link;
+	a.target = "_blank";
+	a.rel = "noopener";
+	a.textContent = link;
+	Object.assign(a.style, {
+		color: KDBorderColor,
+		overflowWrap: "anywhere",
+		userSelect: "all",
+	});
+	linkP.appendChild(a);
+
+	paragraph(TextGetFallback("KDItchWebsocketBackup", 
+        "I can make no guarantees the link will not change/become invalidated by itch.io, so keep your saves backed up somewhere. You can make a full backup using the button in the bottom right of the main settings tab."));
+
+	const buttons = document.createElement("div");
+	Object.assign(buttons.style, {
+		display: "flex",
+		flexFlow: "row wrap",
+		justifyContent: "flex-end",
+		gap: "1em",
+	});
+	modal.appendChild(buttons);
+
+	const closeButton = KinkyDungeonErrorModalButton(TextGetFallback("KDErrorModalClose", "Close"));
+	closeButton.addEventListener("click", () => {
+		backdrop.remove();
+	});
+
+	const closeForeverButton = KinkyDungeonErrorModalButton(TextGetFallback("KDErrorModalCloseForever", "Close"));
+	closeForeverButton.addEventListener("click", () => {
+		backdrop.remove();
+        KDItchErrorDismissed = true;
+	});
+	buttons.appendChild(closeForeverButton);
+	buttons.appendChild(closeButton);
+
+    
+
+	document.body.appendChild(backdrop);
 }
 
 let KDUpdateButtplugList = false;
@@ -265,7 +376,10 @@ function KDDrawButtplugTab(centerX?: number) {
 
     DrawButtonKDEx("KDBPConnect", async (bdata) => {
         if (!KDButtplugClient?.connected && KDButtplugClient) {
-            KDStartButtplug(true);
+            KDStartButtplug(true)?.catch((err) => {
+                console.error(err);
+                if (!KDItchErrorDismissed && KDIsItchHost()) KDShowItchWebsocketPopup();
+            });
         }
         return true;
     }, true, 

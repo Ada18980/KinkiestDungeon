@@ -1576,42 +1576,13 @@ let KDDefaultWardrobePalettes: Record<string, Record<string, LayerFilter>> = {
 
 let KDWardrobePreviewRestraints = "";
 
-function KDDrawSubmeshEditor() {
-	let CF = KDTextField("KDSubmesh", 10, 60, 480, 30, 
-		undefined, undefined, "300");
-	if (CF.Created) {
-		SubmeshEditorBuffer = null;
-		SubmeshEditorBufferOrig = null;
-		ElementValue("KDSubmesh", KDSubmeshChosen);
-		CF.Element.oninput = (_event: any) => {
-			let value = ElementValue("KDSubmesh");
-			try {
-				if (value && value != KDSubmeshChosen) {
-					KDSubmeshChosen = value;
-					SubmeshEditorBuffer = null;
-		SubmeshEditorBufferOrig = null;
-				}
-			} catch (err) {
-				console.log("Invalid filter");
-			}
-
-		};
-	}
-}
-
 function KDDrawWardrobe(_screen: string, Character: Character) {
 	if (KDOutfitInfo.length == 0) KDRefreshOutfitInfo();
 
 	let C = Character || KinkyDungeonPlayer;
 
 	if (KDDebugMode) {
-		DrawButtonKDEx("togglewireframeeditor", 
-			() => {
-				KDSubmeshEditor = !KDSubmeshEditor;
-				SubmeshEditorBuffer = null;
-				SubmeshEditorBufferOrig = null;
-				return true;
-			}, true, 510, 5, 100, 40, TextGet("KDWardrobeDebug_SubmeshEditor"), KDBaseWhite);
+		KDDrawSubmeshEditorDebug();
 		let II = 0;
 		let debugspacing = 110;
 		if (KDShowCharacterPalette) DrawButtonKDEx("fliplayerbonus", 
@@ -1635,21 +1606,6 @@ function KDDrawWardrobe(_screen: string, Character: Character) {
 			}
 			return true;
 		}, true, 510 + debugspacing * ++II, 5, 100, 40, TextGet("KDWardrobeDebug_FlipLyrbonus"), KDBaseWhite);
-		if (KDSubmeshEditor) {
-			KDDrawSubmeshEditor();
-		}
-		if (SubmeshEditorBufferOrig && SubmeshEditorBuffer)
-			DrawButtonKDEx("exportwireframediff", 
-				() => {
-					let data = [...SubmeshEditorBuffer].map((a, index) => {
-						return a - KDTemplateEmptyMesh[index];
-					});
-					console.log(data);
-					return true;
-				}, true, 605, 5, 100, 40, TextGet("KDWardrobeDebug_PrintSMToConsole"), KDBaseWhite);
-		if (KDSubmeshEditor) {
-			KDDrawSubmeshEditor();
-		}
 	}
 
 	if (KDBGColor) {

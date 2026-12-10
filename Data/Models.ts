@@ -15,8 +15,6 @@ let KDCulling = true;
 let KDLoadTimeStaggerIndexTime = 25; // ms, quadratic scaling
 
 
-let KDSubmeshEditor = false;
-let KDSubmeshChosen = "PantLeft";
 
 /**
  * Returns a table with the priorities for each layer based on order of the array
@@ -415,6 +413,15 @@ function GetOverCorset(BaseModel: string): Model {
 		return model;
 	}
 	return null;
+}
+
+function KDUpdateAllModels() {
+	for (let MC of KDCurrentModels.values()) {
+		for (let containerID of MC.Containers.keys()) {
+			MC.Refresh.add(containerID);
+			MC.Update.delete(containerID);
+		}
+	}
 }
 
 function KDClearModel(C: Character) {
@@ -823,66 +830,14 @@ function DrawCharacter(C: Character, X: number, Y: number, Zoom: number,
 				let buffer = mesh.geometry.getBuffer('aVertexPosition');
 				let matrix = submesh.matrix;
 
-				if (KDSubmeshEditor && KDSubmeshChosen == entry[0] && !SubmeshEditorBuffer) {
-					//@ts-ignore
-					if (!SubmeshEditorBufferOrig) SubmeshEditorBufferOrig = [...buffer.data];
-				}
-				if (KDSubmeshEditor && KDSubmeshChosen == entry[0] && SubmeshEditorBuffer) {
-					//@ts-ignore
-					buffer.data = SubmeshEditorBuffer;
-				} 
+				let edited = KDSubmeshEditorApply(entry[0], buffer);
 
-				let drawDots = KDSubmeshEditor ? (x: number, width: number, y: number, height: number, i: number) => {
-					if (KDSubmeshEditor && KDSubmeshChosen == entry[0] && Zoom == 1 && x >= width*.25 && x <= width*.75 && y >= height*.25 && y <= height*.75) {
-						let color = y % 2 == 0 ? 0x00ff00 : 0xff0000;
-						let xxx = -50 + (buffer.data[i]*2 + -( MODELWIDTH*0.25 - MODEL_XOFFSET * 0.5))*.5;
-						let yyy = -50 + (buffer.data[i+1]*2 + -(MODELHEIGHT*0.25))*.5;
-						
-						let mx_eff = MouseX;
-						let my_eff = MouseY;
-
-						if (KDistEuclidean(mx_eff-xxx, my_eff-yyy) < 50) {
-
-							if (i == SubmeshEditorClosest) {
-								SubmeshEditorClosestDist = KDistEuclidean(mx_eff-xxx, my_eff-yyy);
-
-								color = 0xffffff;
-								if (mouseDown) {
-									MouseClicked = false;
-									DisableButtonsOneFrame = true;
-
-									lastGlobalRefresh = CommonTime() - GlobalRefreshInterval + 10;
-									// x
-									buffer.data[i] = buffer.data[i] + (mx_eff - xxx)*MODEL_SCALE;
-									// y
-									buffer.data[i+1] = buffer.data[i+1] + (my_eff - yyy)*MODEL_SCALE;
-									//@ts-ignore
-									SubmeshEditorBuffer = buffer.data;
-								}
-
-							} else if (KDistEuclidean(mx_eff-xxx, my_eff-yyy) < SubmeshEditorClosestDist) {
-								SubmeshEditorClosestDist = KDistEuclidean(mx_eff-xxx, my_eff-yyy);
-								SubmeshEditorClosest = i;
-							}
-
-							
-
-							
-						}
-
-						KDDraw(kdcanvas, kdpixisprites, "buffer" + i, KinkyDungeonRootDirectory + "ShrineAura.png",
-						xxx-40, yyy-40,
-						80, 80,
-						undefined, {
-							zIndex: 10000,
-							tint: color,
-						});
-					}
-				} : null;
+				let drawDots = (x: number, width: number, y: number, height: number, i: number) =>
+					KDSubmeshEditorDrawVertex(entry[0], buffer, Zoom, x, width, y, height, i);
 
 				// Assign locations
 				let MaxWarp = ModelGetMaxMeshWarp(MC.Poses, entry[0], "pri_basic", "BasicMesh");
-				if (!SubmeshEditorBuffer && MaxWarp && MeshWarps[MaxWarp].BasicMesh) {
+				if (!edited && MaxWarp && MeshWarps[MaxWarp].BasicMesh) {
 					let BasicMesh = MeshWarps[MaxWarp].BasicMesh[MeshWarps[MaxWarp].LayerGroups[entry[0]]];
 					let x = 0;
 					let y = 0;
@@ -2155,7 +2110,7 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 								ContainerContainer.Submeshes.get(sg)?.mesh.destroy();
 							KDRTActive.delete(ContainerContainer.Submeshes.get(sg)?.mesh);
 						}
-						let Mesh = ModelGetMaxMeshWarp(MC.Poses, sg, "pri_basic", "BasicMesh") ?
+						let Mesh = (ModelGetMaxMeshWarp(MC.Poses, sg, "pri_basic", "BasicMesh") || KDSubmeshEditorWantsGrid(sg)) ?
 							new PIXI.SimplePlane(RT, 30, 30)
 							: new PIXI.SimplePlane(RT, 2, 2);
 
@@ -3549,10 +3504,6 @@ function KDGetStringHash(str: string): number {
 	return sum;
 }
 
-let SubmeshEditorClosest = -1;
-let SubmeshEditorClosestDist = 10000;
-let SubmeshEditorBuffer: number[] = null;
-let SubmeshEditorBufferOrig: number[] = null;
 
 function KDSpriteAlive(sprite: PIXISprite) {
 	return !sprite.destroyed && !!sprite.texture?.orig;
