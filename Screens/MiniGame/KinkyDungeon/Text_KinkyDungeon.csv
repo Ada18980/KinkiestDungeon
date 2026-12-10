@@ -35164,6 +35164,8 @@ KDItchWebsocketPermissions,"Hi! It looks like you are on itch.io and the websock
 KDItchWebsocketChromium,This should work in firefox. In Chromium you may simply need to use the following link:
 KDItchWebsocketBackup,"I can make no guarantees the link will not change/become invalidated by itch.io, so keep your saves backed up somewhere. You can make a full backup using the button in the bottom right of the main settings tab."
 KDItchWebsocketBackupLink,"https://html-classic.itch.zone/html/9244018-2329806/index.html?v=1794128027"
+KDUpdate,Update
+KDRefreshWarden,Re-Inspect Prisoners
 
 KDTileEditorOpen,Tile Editor
 KDDebug_DebugMode,Debug Mode

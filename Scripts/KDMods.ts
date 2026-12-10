@@ -84,6 +84,32 @@ function KDLoadModJSON(json: string): MODJSON {
 	return ret;
 }
 
+interface KDUserData {
+	/** directory + filename */
+	base: string,
+	/**  filename */
+	name: string,
+	/** directory */
+	directory: string,
+	/** is this a dir */
+	isDirectory?: true,
+	file?: Uint8Array,
+}
+
+async function KDGetUserData(): Promise<KDUserData[]> {
+	try {
+		//@ts-ignore
+		let API = window.kdAPI;
+		if (API) {
+			KDOffline = true;
+			return await API.getUserData();
+		}
+	} catch (err) {
+		console.error(err);
+	}
+	return [];
+}
+
 async function KDGetModsLoad(execute) {
 	let modsFromIndexedDB: File[]
 	try {
