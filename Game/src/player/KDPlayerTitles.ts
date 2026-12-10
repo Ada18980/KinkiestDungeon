@@ -153,15 +153,9 @@ function KinkyDungeonDrawTitles() {
     let i = 0; 
     DrawTextFitKD(loreName, 0.75 * 640 * KinkyDungeonLoreScale * 0.525
         + canvasOffsetX_ui - 100 + 640 * KinkyDungeonLoreScale / 8, canvasOffsetY_ui - 100 + 483 * KinkyDungeonLoreScale / 6 + i * 40, 0.75 * 640 * KinkyDungeonLoreScale, KDBookText, KDTextTan, 36, "center");
-    if (KDLoreImg[KinkyDungeonCurrentLore]) {
-        i += 0.7;
-        let imgwidth = 200;
-        let images = KDLoreImg[KinkyDungeonCurrentLore].split(/\||\\n|\n/);
-        for (let ii = 0; ii < images.length; ii++) {
-            KDDraw(kdcanvas, kdpixisprites, "kdlorimage" + ii, KinkyDungeonRootDirectory + images[ii], 0.75 * 640 * KinkyDungeonLoreScale * (0.525) + imgwidth * ii - (imgwidth / 2 * (images.length))
-                + canvasOffsetX_ui - 100 + 640 * KinkyDungeonLoreScale / 8, canvasOffsetY_ui - 100 + 483 * KinkyDungeonLoreScale / 6 + i * 40, imgwidth, imgwidth, 0, undefined, undefined, undefined, undefined, true);
-        }
-    }
+   
+        
+
     i = 2;
     for (let N = 0; N < lore.length; N++) {
         DrawTextFitKD(lore[N], canvasOffsetX_ui - 100 + 640 * KinkyDungeonLoreScale / 8, canvasOffsetY_ui - 100 + 483 * KinkyDungeonLoreScale / 6 + i * 40, 0.75 * 640 * KinkyDungeonLoreScale, KDBookText, KDTextTan, 20, "left");

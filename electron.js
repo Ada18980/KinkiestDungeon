@@ -364,8 +364,8 @@ function setupPermissions() {
 		
 		if (key == 'ModClearClipboard' ? !value : value) {
 			// Stops a mod from spamming dialogs until the player clicks the wrong button
-			modPermissionPromptTimes = modPermissionPromptTimes.filter((t) => Date.now() - t < 30000);
-			if (modPermissionPromptTimes.length >= 3) return {...modPermissions};
+			modPermissionPromptTimes = modPermissionPromptTimes.filter((t) => Date.now() - t < 20000);
+			if (modPermissionPromptTimes.length >= 5) return {...modPermissions};
 			let choice = dialog.showMessageBoxSync(BrowserWindow.fromWebContents(event.sender), {
 				type: 'warning',
 				title: 'Kinky Dungeon',
