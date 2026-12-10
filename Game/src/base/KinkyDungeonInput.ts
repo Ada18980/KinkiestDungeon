@@ -1516,6 +1516,10 @@ let KDInputTypes: Record<string, (data: any) => string> = {
 		// TODO
 		return "";
 	},
+	"wardenUpdate": (data) => {
+		KDUpdateWarden(data.delta || 1);
+		return "";
+	},
 	"tightenNPCRestraint": (data) => {
 		KDNPCRefreshBondage(data.npc, data.player, false, false);
 		return "";
