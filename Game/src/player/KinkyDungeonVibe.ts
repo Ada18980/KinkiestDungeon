@@ -343,8 +343,7 @@ let KDToggleCategories = {
 };
 
 function KDUpdateForcePreload() {
-	//@ts-ignore
-	if ((!window.kdAPI && !TestMode)) forcePreload = true;
+	if ((!KDGetAPI() && !TestMode)) forcePreload = true;
 	else forcePreload = false;
 
 	if (forcePreload) {

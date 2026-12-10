@@ -1294,8 +1294,7 @@ function KinkyDungeonLoad(): void {
 	KDInitInventory();
 
 	try {
-		//@ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API) {
 			KDExitButton = true;
 		}
@@ -1505,8 +1504,7 @@ let KDLogoEndTime2 = 800;
 
 function KDOpenFullscreen() {
 	try {
-		// @ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API?.setFullscreen) API.setFullscreen();
 	} catch (err) {
 		console.log(err);
@@ -1515,8 +1513,7 @@ function KDOpenFullscreen() {
 
 function KDCloseFullscreen() {
 	try {
-		// @ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API?.setWindowed) API.setWindowed();
 	} catch (err) {
 		console.log(err);
@@ -2231,8 +2228,7 @@ function KinkyDungeonRun() {
 			let ii = 680;
 			if (KDExitButton) {
 				DrawButtonKDEx("KDExitButton", () => {
-					//@ts-ignore
-					let API = window.kdAPI;
+					let API = KDGetAPI();
 					if (API?.close) API.close();
 					return true;
 				}, true, 1000-350/2, ii, 350, 64, TextGet("KDExit"), KDBaseWhite, "");

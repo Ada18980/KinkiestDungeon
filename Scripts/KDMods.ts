@@ -84,6 +84,13 @@ function KDLoadModJSON(json: string): MODJSON {
 	return ret;
 }
 
+function KDGetAPI() {
+	//@ts-ignore
+	let API = window.kdAPI;
+	if (API) {return API;}
+	return null;
+}
+
 interface KDUserData {
 	/** directory + filename */
 	base: string,
@@ -103,8 +110,7 @@ interface KDUserDataOpRet {
 
 async function KDGetUserData(): Promise<KDUserData[]> {
 	try {
-		//@ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API) {
 			KDOffline = true;
 			return await API.getUserData();
@@ -116,13 +122,13 @@ async function KDGetUserData(): Promise<KDUserData[]> {
 }
 
 async function KDWriteUserDataFile(relativePath: string,
-	data: string | ArrayBuffer | ArrayBufferView): Promise<KDUserDataOpRet> {
+	data: string | ArrayBuffer | ArrayBufferView,
+	folder?: boolean): Promise<KDUserDataOpRet> {
 	try {
-		//@ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API) {
 			KDOffline = true;
-			return await API.writeUserDataFile(relativePath, data);
+			return await API.writeUserDataFile(relativePath, folder ? null : data, !!folder);
 		}
 		return {ok: false, error: "No API- offline only feature"};
 	} catch (err) {
@@ -132,8 +138,7 @@ async function KDWriteUserDataFile(relativePath: string,
 }
 async function KDDeleteUserDataFile(relativePath: string): Promise<KDUserDataOpRet> {
 	try {
-		//@ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API) {
 			KDOffline = true;
 			return await API.deleteUserDataFile(relativePath);
@@ -144,10 +149,23 @@ async function KDDeleteUserDataFile(relativePath: string): Promise<KDUserDataOpR
 		return {ok: false, error: String(err?.message || err)};
 	}
 }
+/** Deletes a whole folder. Be careful!!!!!!!! */
+async function KDDeleteUserDataFolder(relativePath: string): Promise<KDUserDataOpRet> {
+	try {
+		let API = KDGetAPI();
+		if (API) {
+			KDOffline = true;
+			return await API.deleteUserDataFolder(relativePath);
+		}
+		return {ok: false, error: "No API- offline only feature"};
+	} catch (err) {
+		console.error(err);
+		return {ok: false, error: String(err?.message || err)};
+	}
+}
 async function KDMoveUserDataFile(from: string, to: string): Promise<KDUserDataOpRet> {
 	try {
-		//@ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API) {
 			KDOffline = true;
 			return await API.moveUserDataFile(from, to);
@@ -162,8 +180,7 @@ async function KDMoveUserDataFile(from: string, to: string): Promise<KDUserDataO
 async function KDGetModsLoad(execute) {
 	let modsFromIndexedDB: File[]
 	try {
-		//@ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API) {
 			KDOffline = true;
 			/*if (localStorage.getItem("KDMods") && JSON.parse(localStorage.getItem("KDMods"))) {
@@ -298,8 +315,7 @@ function getFileInputType(Type: string = undefined, callback?, ...callbackArgs) 
 		let files = Array.from(input.files);
 		if (callback) {callback(files,...callbackArgs);}
 		else {
-			// @ts-ignore
-			const api = window.kdAPI;
+			const api = KDGetAPI();
 			// [online] save mods to indexedDB
 			if (KDToggles.AutoLoadMods && !api) {
 				batchSaveMods(files);
