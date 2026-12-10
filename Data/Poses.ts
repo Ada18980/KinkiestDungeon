@@ -186,7 +186,7 @@ let PoseProperties: {[_: string]: PoseProperty} = {
 			{
 				Layer: "BG",
 				offset_x: 0,
-				offset_y: -.3*MODELHEIGHT,
+				offset_y: .15*MODELHEIGHT,
 			},
 		]
 	},

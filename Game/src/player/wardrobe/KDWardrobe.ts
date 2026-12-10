@@ -1174,7 +1174,8 @@ function KDUpdateModelList(level: number = 0, C?: Character): void {
 				: KDModelWardrobeTabs(model[1]).includes(category)))
 				&& KDWardrobeIsNonRestraint_OrDebug(model[1])) {
 				if (!KDModelListFilter
-					|| TextGet(model[0])?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
+					|| TextGet("m_" + model[0])?.toLowerCase().includes(KDModelListFilter.toLowerCase())
+					|| model[0]?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
 					KDModelList_Toplevel.push(model[0]);
 			}
 		}
@@ -1206,7 +1207,9 @@ function KDUpdateModelList(level: number = 0, C?: Character): void {
 						}))
 					)
 						 && model[0] == toplevel && KDWardrobeIsNonRestraint_OrDebug(model[1]) && KDWardrobeIsItemVisible(C, model[1])) {
-						if (!KDModelListFilter || TextGet(model[1].Parent)?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
+						if (!KDModelListFilter
+							|| TextGet("m_" + model[1].Parent)?.toLowerCase().includes(KDModelListFilter.toLowerCase())
+							|| model[1].Parent?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
 							{already[model[0]] = true; KDModelList_Sublevel.push(model[0]);}
 					}
 				}
@@ -1216,7 +1219,9 @@ function KDUpdateModelList(level: number = 0, C?: Character): void {
 						|| (model[1].Parent2 && model[1].Parent2.some((p) => {
 							return toplevel == p;
 						}))) || KDModelListFilter) && KDWardrobeIsNonRestraint_OrDebug(model[1]) && KDWardrobeIsItemVisible(C, model[1])) {
-						if (!KDModelListFilter || TextGet(model[1].Name)?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
+						if (!KDModelListFilter
+							|| TextGet("m_" + model[1].Name)?.toLowerCase().includes(KDModelListFilter.toLowerCase())
+							|| model[1].Name?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
 							{already[model[0]] = true; KDModelList_Sublevel.push(model[0]);}
 					}
 				}
@@ -1419,7 +1424,8 @@ function KDDrawModelList(X: number, C: Character) {
 					KDCategoryFilterSpecialTopClick[mainCat](C, toplevel, index_top, toplevel)
 					: clickToplevel(toplevel, index_top, sublevel)
 		, true, X+220, 100 + buttonSpacing * i, 190, buttonHeight,
-			!toplevel ? "" : (HasText("c_" + toplevel) ? TextGet("c_" + toplevel) : TextGet("m_" + toplevel)),
+			!toplevel ? "" : 
+			(HasText("c_" + toplevel) ? TextGet("c_" + toplevel) : TextGet("m_" + toplevel)),
 			(KDCurrentModels.get(C).Models.has(toplevel) || hasTopLevel[toplevel]) ? KDBaseWhite : faded, "",
 			undefined, undefined, 
 			KDCategoryFilterSpecialTopNoBorder[mainCat] ?
