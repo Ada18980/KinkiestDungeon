@@ -18,5 +18,8 @@ contextBridge.exposeInMainWorld('kdAPI', {
 	deleteUserDataFile: async (relPath) => await ipcRenderer.invoke('deleteUserDataFile', relPath),
 	deleteUserDataFolder: async (relPath) => await ipcRenderer.invoke('deleteUserDataFolder', relPath),
 	moveUserDataFile: async (fromPath, toPath) => await ipcRenderer.invoke('moveUserDataFile', fromPath, toPath),
+	getModPermissions: async () => await ipcRenderer.invoke('getModPermissions'),
+	setModPermission: async (key, value) => await ipcRenderer.invoke('setModPermission', key, value),
+	modsLoading: async () => await ipcRenderer.invoke('modsLoading'),
 	//getFile: async (filePath) => await ipcRenderer.invoke('getFile', filePath),
 })

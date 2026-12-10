@@ -177,6 +177,48 @@ async function KDMoveUserDataFile(from: string, to: string): Promise<KDUserDataO
 	}
 }
 
+/** Mod permission toggles. The Electron main process owns the real values, since mods can edit KDToggles */
+let KDModPermissionToggles = ["ModMicrophone", "ModWebcam", "ModNotifications", "ModDevices", "ModClearClipboard"];
+
+/** Copies the main process's mod permission settings into KDToggles */
+async function KDSyncModPermissions() {
+	try {
+		let API = KDGetAPI();
+		if (!API?.getModPermissions) return;
+		let perms = await API.getModPermissions();
+		for (let key of KDModPermissionToggles) {
+			if (perms && typeof perms[key] == "boolean") KDToggles[key] = perms[key];
+		}
+	} catch (err) {
+		console.error(err);
+	}
+}
+
+/** Asks the main process to change a mod permission. Loosening one asks the player in a native dialog */
+async function KDSetModPermission(key: string, value: boolean) {
+	try {
+		let API = KDGetAPI();
+		if (!API?.setModPermission) return;
+		let perms = await API.setModPermission(key, value);
+		if (perms && typeof perms[key] == "boolean") {
+			KDToggles[key] = perms[key];
+			KDSaveToggles();
+		}
+	} catch (err) {
+		console.error(err);
+	}
+}
+
+/** Runs right before any mod code executes */
+async function KDModsLoadingHook() {
+	try {
+		let API = KDGetAPI();
+		if (API?.modsLoading) await API.modsLoading();
+	} catch (err) {
+		console.error(err);
+	}
+}
+
 async function KDGetModsLoad(execute) {
 	let modsFromIndexedDB: File[]
 	try {
@@ -442,6 +484,7 @@ async function KDExecuteMods() {
 	if (KDExecuted || Object.keys(KDModLoadOrder).length == 0) return;
 	KDExecuted = true;
 	KDAwaitingModLoad = true;
+	await KDModsLoadingHook();
 	KDAllModFiles = [];
 	KDUpdatedSeenConsents = false;
 
@@ -719,13 +762,13 @@ function KinkyDungeonShowModLoadFailedModal(errormod: string) {
 	});
 	modal.appendChild(hr);
 
-	modal.appendChild(KinkyDungeonErrorPreamble([
+	const preamble = KinkyDungeonErrorPreamble([
 		TextGetFallback("KDModCrashFailed", "Kinky Dungeon failed to load mods last time it was running. "),
 		TextGetFallback("KDModCrashDisabled", "Automatic mod loading has been disabled for this session."),
-        TextGetFallback("KDModCrashCause", "The mod that caused the crash on loading was "),
-        errormod,
-        modtext
-	]));
+		TextGetFallback("KDModCrashCause", "The mod that caused the crash on loading was "),
+	]);
+	preamble.appendChild(document.createTextNode(" " + errormod + " " + modtext));
+	modal.appendChild(preamble);
 
     const buttons = document.createElement("div");
 	Object.assign(buttons.style, {

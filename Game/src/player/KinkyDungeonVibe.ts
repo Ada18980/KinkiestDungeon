@@ -171,7 +171,6 @@ let KDToggles = {
 	OverrideOutfit: false,
 	OverrideConsent: true,
 	SaveOutfit: true,
-	ModCompat: false,
 
 	ApplyPaletteRestraint: true,
 	//ApplyPaletteOutfit: true,
@@ -219,6 +218,15 @@ let KDToggles = {
 	StruggleScroll: !CommonIsMobile,
 	Buttplug: false,
 	NativeCompression: true,
+
+	
+	ModCompat: false,
+
+	ModMicrophone: false,
+	ModWebcam: false,
+	ModNotifications: false,
+	ModDevices: false,
+	ModClearClipboard: true,
 };
 
 let forcePreload = false;
@@ -341,6 +349,18 @@ let KDToggleCategories = {
 	SoundNotification: "UI",
 	ShowDefensiveStats: "UI",
 };
+
+if (!KDGetAPI()) {
+	for (let key of [
+		"ModMicrophone",
+		"ModWebcam",
+		"ModNotifications",
+		"ModDevices",
+		"ModClearClipboard",
+	]) {
+		delete KDToggles[key];
+	}
+}
 
 function KDUpdateForcePreload() {
 	if ((!KDGetAPI() && !TestMode)) forcePreload = true;

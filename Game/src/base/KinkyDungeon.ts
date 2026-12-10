@@ -1046,6 +1046,8 @@ function KDLoadToggles() {
 	KDUpdateForcePreload();
 
 	KDUpdateButtplug();
+
+	KDSyncModPermissions();
 }
 function KDSaveToggles() {
 	KDUpdateForcePreload();
@@ -8838,10 +8840,12 @@ let KDCustomOptionsFontSize = {
 	UI: 20,
 };
 let KDCustomOptionsSize = {
+	Main: 58,
 	UI: 50,
 	"ClothesToggles": 48,
 };
 let KDCustomOptionsSpacing = {
+	"Main": 68,
 	UI: 54,
 	"ClothesToggles": 52,
 };
@@ -8965,7 +8969,7 @@ function KDTogglesDraw() {
 
 		let XX = KDToggleTab == "Main" ? 940 : 540;
 		let YYstart = 60;
-		let YYmax = 800;
+		let YYmax = 810;
 		let YY = YYstart;
 
 		let YYd = KDCustomOptionsSpacing[KDToggleTab] || 74;
@@ -9454,5 +9458,10 @@ let KDCustomToggleIndiv: Record<string, (toggle) => boolean> = {
 	ModelMultisample: (toggle) => {
 		KDRefreshAllModels();
 		return true;
-	}
+	},
+	ModMicrophone: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+	ModWebcam: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+	ModNotifications: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+	ModDevices: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+	ModClearClipboard: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
 }

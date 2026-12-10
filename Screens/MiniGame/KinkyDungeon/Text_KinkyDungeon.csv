@@ -247,6 +247,16 @@ KDToggleShowOtherNPCSprites,Detailed prisoners/guests in collection
 KDToggleStruggleBars,Show Struggle Bars
 KDToggleAllowSusMods,Allow Suspicious Mods
 KDToggleAutoLoadMods,Auto Load Mods
+KDToggleModMicrophone,Allow mods to access microphone
+KDToggleModWebcam,Allow mods to access webcam
+KDToggleModNotifications,Allow mods to send desktop notifications
+KDToggleModDevices,Allow mods to make USB/Serial/HID requests
+KDToggleModClearClipboard,Clear clipboard when loading mods
+KDToggleDescModMicrophone,"Turning this on asks for confirmation in a system dialog, so mods can't turn it on themselves."
+KDToggleDescModWebcam,"Turning this on asks for confirmation in a system dialog, so mods can't turn it on themselves."
+KDToggleDescModNotifications,"Turning this on asks for confirmation in a system dialog, so mods can't turn it on themselves."
+KDToggleDescModDevices,"Turning this on asks for confirmation in a system dialog, so mods can't turn it on themselves."
+KDToggleDescModClearClipboard,"Mods can read the clipboard, so it is cleared before mods load in case you have a password copied."
 KDToggleSpellBook,Classic Inventory Background
 KDToggleSkipIntro,Skip Intro
 KDToggleNoForceGreet,No Forced Greetings
