@@ -35170,10 +35170,12 @@ KDModCrashRemoved,and has been removed from automatically loading. Please refres
 KDErrorModalHeading,Kinky Dungeon Crash Handler
 KDModCrashHeading,Error Loading Mods
 KDItchWebsocketHeading,Connection Failed
-KDItchWebsocketPermissions,"Hi! It looks like you are on itch.io and the websocket connection failed. If you haven't tried already, please add 'https://html-classic.itch.zone' and 'https://ada18980.itch.io:443' to your browser's permissions for 'Devices and Apps' and 'Local Network'."
-KDItchWebsocketChromium,This should work in firefox. In Chromium you may simply need to use the following link:
+KDItchWebsocketPermissions,"Hi! It looks like you are on itch.io and the websocket connection failed.\nIf you haven't tried already, please add 'https://html-classic.itch.zone' and 'https://ada18980.itch.io:443' to your browser's permissions for 'Devices and Apps' and 'Local Network'. This may not apply if you are in an incongnito/private tab."
+KDItchWebsocketChromium,"In Firefox this should be sufficient. In Chromium/Opera you may additionally need to type 'chrome://flags/#local-network-access-check' into your address bar and disable the check.\n\nIf neither of these work, you may have to play at the following link:"
 KDItchWebsocketBackup,"I can make no guarantees the link will not change/become invalidated by itch.io, so keep your saves backed up somewhere. You can make a full backup using the button in the bottom right of the main settings tab."
 KDItchWebsocketBackupLink,"https://html-classic.itch.zone/html/9244018-2329806/index.html?v=1794128027"
+KDItchWebsocketCopyHint,Click to copy
+KDItchWebsocketCopied,(copied to clipboard)
 KDUpdate,Update
 KDRefreshWarden,Re-Inspect Prisoners
 

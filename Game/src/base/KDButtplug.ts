@@ -217,9 +217,43 @@ function KDShowItchWebsocketPopup() {
 		return p;
 	};
 
-	paragraph(TextGetFallback("KDItchWebsocketPermissions", 
+	const linkStyle = {
+		color: KDBorderColor,
+		overflowWrap: "anywhere",
+	};
+    
+	const highlightParagraph = (text: string) => {
+		const p = paragraph("");
+		p.style.whiteSpace = "pre-line";
+
+		let lastIndex = 0;
+		for (let m of text.matchAll(/(?:https?|chrome):\/\/[^\s'"]+/g)) {
+			p.appendChild(document.createTextNode(text.slice(lastIndex, m.index)));
+			const url = m[0];
+			const span = document.createElement("span");
+			span.textContent = url;
+			Object.assign(span.style, linkStyle, {
+				cursor: "pointer",
+				textDecoration: "underline",
+			});
+			span.title = TextGetFallback("KDItchWebsocketCopyHint", "Click to copy");
+			span.addEventListener("click", () => {
+				navigator.clipboard.writeText(url).then(() => {
+					span.textContent = TextGetFallback("KDItchWebsocketCopied", "(copied to clipboard)");
+					setTimeout(() => {span.textContent = url;}, 1500);
+				}, (err) => console.error(err));
+			});
+			p.appendChild(span);
+			lastIndex = m.index + url.length;
+		}
+
+		p.appendChild(document.createTextNode(text.slice(lastIndex)));
+		return p;
+	};
+
+	highlightParagraph(TextGetFallback("KDItchWebsocketPermissions",
         "Hi! It looks like you are on itch.io and the websocket connection failed. If you haven't tried already, please add 'https://html-classic.itch.zone' and 'https://ada18980.itch.io:443' to your browser's permissions for 'Devices and Apps' and 'Local Network'."));
-	paragraph(TextGetFallback("KDItchWebsocketChromium", 
+	highlightParagraph(TextGetFallback("KDItchWebsocketChromium",
         "This should work in firefox. In Chromium you may simply need to use the following link:"));
 
 	const linkP = paragraph("");

@@ -6992,11 +6992,14 @@ function KDPlayerOffsetX() {
  */
 function KDHitModelFolderAtlas(folder: string, cb?: (value) => void, reject?: (value) => void): boolean {
 	let loaded = false;
+	if (KDAtlasRetryTime[folder] > CommonTime()) return false;
 	if (!KDModelAtlasHits[folder]) {
 		loaded = true;
 		let url = KDGetModelAtlasURL(folder);
 		KDAtlasesLoading[folder] = true;
-		PIXI.Assets.load(url).then((value) => {
+		KDLoadAssetRetry(url, 2).then((value) => {
+			delete KDAtlasFailCount[folder];
+			delete KDAtlasRetryTime[folder];
 			if (!KDModelTexturesToRemove[folder]) {
 				KDModelTexturesToRemove[folder] = [];
 			}
@@ -7015,8 +7018,13 @@ function KDHitModelFolderAtlas(folder: string, cb?: (value) => void, reject?: (v
 				delete KDAtlasesLoading[folder];
 			}, 20);
 		}, (value) => {
-			reject(value);
+			console.error(value);
 			delete KDAtlasesLoading[folder];
+			delete KDModelAtlasHits[folder];
+			let fails = (KDAtlasFailCount[folder] || 0) + 1;
+			KDAtlasFailCount[folder] = fails;
+			KDAtlasRetryTime[folder] = CommonTime() + 1000 * 2 ** Math.min(fails, KDAtlasMaxBackoff);
+			if (reject) reject(value);
 		});
 	}
 	KDModelAtlasHits[folder] = (KDModelAtlasHits[folder] || 0) + 1;
