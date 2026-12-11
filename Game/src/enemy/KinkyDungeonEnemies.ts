@@ -9585,7 +9585,7 @@ function KDClearItems(enemy: entity) {
  * @param item
  * @param quantity
  */
-function KDAddLostItemSingle(item: string, _quantity: number = 1): boolean {
+function KDAddLostItemSingle(item: string, quantity: number = 1): boolean {
 	if (KDWeapon({name: item})) {
 		KinkyDungeonAddLostItems([{name: item, type: Weapon, id: KinkyDungeonGetItemID()}], false);
 		return true;
@@ -9593,10 +9593,10 @@ function KDAddLostItemSingle(item: string, _quantity: number = 1): boolean {
 		KinkyDungeonRestraintVariants[item]
 		|| (KDRest(item).armor && !KDRest(item)?.noRecover)
 		|| KDRestraintSpecial({name: item}))) {
-		KinkyDungeonAddLostItems([{name: item, type: LooseRestraint, events: KDGetEventsForRestraint(item), quantity: 1, id: KinkyDungeonGetItemID()}], false);
+		KinkyDungeonAddLostItems([{name: item, type: LooseRestraint, events: KDGetEventsForRestraint(item), quantity: quantity, id: KinkyDungeonGetItemID()}], false);
 		return true;
 	} else if (KDConsumable({name: item})) {
-		KinkyDungeonAddLostItems([{name: item, type: Consumable, quantity: 1, id: KinkyDungeonGetItemID()}], false);
+		KinkyDungeonAddLostItems([{name: item, type: Consumable, quantity: quantity, id: KinkyDungeonGetItemID()}], false);
 		return true;
 	}
 	return false;
