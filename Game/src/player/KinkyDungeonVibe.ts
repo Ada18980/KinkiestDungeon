@@ -227,6 +227,7 @@ let KDToggles = {
 	ModNotifications: false,
 	ModDevices: false,
 	ModClearClipboard: true,
+	ModFileAccess: false,
 };
 
 let forcePreload = false;
@@ -357,6 +358,7 @@ if (!KDGetAPI()) {
 		"ModNotifications",
 		"ModDevices",
 		"ModClearClipboard",
+		"ModFileAccess",
 	]) {
 		delete KDToggles[key];
 	}

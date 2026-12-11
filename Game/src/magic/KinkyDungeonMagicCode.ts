@@ -1115,7 +1115,7 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 									KinkyDungeonRootDirectory + `Particles/SlimeBall.png`,
 									undefined, {
 										time: 50 + -75 * ii,
-										lifetime: (550 + 600 * Math.random()) * (0.5 + 0.5 * KDAnimSpeed),
+										lifetime: (600 + 400 * Math.random()) * (0.5 + 0.5 * KDAnimSpeed),
 										vx: Math.cos(angle) * v,
 										vy: Math.sin(angle) * v,
 										zIndex: -1,

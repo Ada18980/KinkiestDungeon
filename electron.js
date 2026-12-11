@@ -65,6 +65,7 @@ const createWindow = () => {
 	
 
 	ipcMain.handle('getUserData', async (event) => {
+		requireFileAccess();
 		let root = getUserDataRoot();
 		let fileList = [];
 		let recursiveWalk = (dir, rel) => {
@@ -95,6 +96,7 @@ const createWindow = () => {
 
 	ipcMain.handle('writeUserDataFile', async (event, relPath, data, folder) => {
 		try {
+			requireFileAccess();
 			let target = resolveUserDataPath(relPath);
 			if (folder) {
 				if (fs.existsSync(target)) {
@@ -132,6 +134,7 @@ const createWindow = () => {
 
 	ipcMain.handle('deleteUserDataFile', async (event, relPath) => {
 		try {
+			requireFileAccess();
 			let target = resolveUserDataPath(relPath);
 			let stat = fs.lstatSync(target);
 			if (stat.isSymbolicLink()) removeLinkOnly(target);
@@ -150,6 +153,7 @@ const createWindow = () => {
 		
 	ipcMain.handle('deleteUserDataFolder', async (event, relPath) => {
 		try {
+			requireFileAccess();
 			let target = resolveUserDataPath(relPath);
 			let stat = fs.lstatSync(target);
 			if (stat.isSymbolicLink()) removeLinkOnly(target);
@@ -169,6 +173,7 @@ const createWindow = () => {
 
 	ipcMain.handle('moveUserDataFile', async (event, fromPath, toPath) => {
 		try {
+			requireFileAccess();
 			let from = resolveUserDataPath(fromPath);
 			let to = resolveUserDataPath(toPath);
 			let stat = fs.lstatSync(from);
@@ -281,6 +286,7 @@ const MOD_PERMISSION_DEFAULTS = {
 	ModNotifications: false,
 	ModDevices: false,
 	ModClearClipboard: true,
+	ModFileAccess: false,
 };
 const MOD_PERMISSION_PROMPTS = {
 	ModMicrophone: 'Allow mods to access your microphone?',
@@ -288,9 +294,14 @@ const MOD_PERMISSION_PROMPTS = {
 	ModNotifications: 'Allow mods to send desktop notifications?',
 	ModDevices: 'Allow mods to make USB, serial and HID device requests?',
 	ModClearClipboard: 'Stop clearing the clipboard when mods load? Make sure you dont have any passwords in your clipboard.',
+	ModFileAccess: 'Allow mods to use the File Access API? Mods can do whatever they want within the UserData folder in the game directory.',
 };
 let modPermissions = {...MOD_PERMISSION_DEFAULTS};
 let modPermissionPromptTimes = [];
+
+function requireFileAccess() {
+	if (!modPermissions.ModFileAccess) throw new Error('File Access API is disabled in settings');
+}
 
 function modPermissionsFile() {
 	return path.join(app.getPath('userData'), 'modPermissions.json');

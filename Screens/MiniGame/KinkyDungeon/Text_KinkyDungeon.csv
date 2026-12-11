@@ -252,11 +252,13 @@ KDToggleModWebcam,Allow mods to access webcam
 KDToggleModNotifications,Allow mods to send desktop notifications
 KDToggleModDevices,Allow mods to make USB/Serial/HID requests
 KDToggleModClearClipboard,Clear clipboard when loading mods
+KDToggleModFileAccess,Allow mods to use File Access API
 KDToggleDescModMicrophone,"Turning this on asks for confirmation in a system dialog, so mods can't turn it on themselves."
 KDToggleDescModWebcam,"Turning this on asks for confirmation in a system dialog, so mods can't turn it on themselves."
 KDToggleDescModNotifications,"Turning this on asks for confirmation in a system dialog, so mods can't turn it on themselves."
 KDToggleDescModDevices,"Turning this on asks for confirmation in a system dialog, so mods can't turn it on themselves."
 KDToggleDescModClearClipboard,"Mods can read the clipboard, so it is cleared before mods load in case you have a password copied."
+KDToggleDescModFileAccess,This setting allows mods to use the UserData folder in the game directory. Mods can do whatever they want within that folder.
 KDToggleSpellBook,Classic Inventory Background
 KDToggleSkipIntro,Skip Intro
 KDToggleNoForceGreet,No Forced Greetings

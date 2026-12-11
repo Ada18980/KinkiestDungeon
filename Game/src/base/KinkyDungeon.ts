@@ -9464,4 +9464,5 @@ let KDCustomToggleIndiv: Record<string, (toggle) => boolean> = {
 	ModNotifications: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
 	ModDevices: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
 	ModClearClipboard: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+	ModFileAccess: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
 }

@@ -178,7 +178,7 @@ async function KDMoveUserDataFile(from: string, to: string): Promise<KDUserDataO
 }
 
 /** Mod permission toggles. The Electron main process owns the real values, since mods can edit KDToggles */
-let KDModPermissionToggles = ["ModMicrophone", "ModWebcam", "ModNotifications", "ModDevices", "ModClearClipboard"];
+let KDModPermissionToggles = ["ModMicrophone", "ModWebcam", "ModNotifications", "ModDevices", "ModClearClipboard", "ModFileAccess"];
 
 /** Copies the main process's mod permission settings into KDToggles */
 async function KDSyncModPermissions() {
