@@ -1333,14 +1333,12 @@ function KinkyDungeonDrawInventorySelected (
 		yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5, 300, 
 		KDBookText, KDTextTan, undefined, undefined, 
 		zIndexOffset + 129);
-	//let wrapAmount = KDBigLanguages.includes(TranslationLanguage) ? 9 : 22;
-	let mult = KDGetFontMult();
-	let textSplit = KinkyDungeonWordWrap((unidentified && prefix == "Restraint")
+	let descText = (unidentified && prefix == "Restraint")
 		? TextGet(`${prefix}${KDRestraint(item.item).name}Desc`)
-		: TextGet(prefix + name + "Desc"), 12*mult, 26*mult).split('\n');
-	let textSplit2 = KinkyDungeonWordWrap((unidentified && prefix == "Restraint")
+		: TextGet(prefix + name + "Desc");
+	let desc2Text = (unidentified && prefix == "Restraint")
 		? TextGet(`${prefix}${KDRestraint(item.item).name}Desc2`)
-		: TextGet(prefix + name + "Desc2"), 12*mult, 26*mult).split('\n');
+		: TextGet(prefix + name + "Desc2");
 
 	let data = {
 		extraLines: [],
@@ -1533,8 +1531,7 @@ function KinkyDungeonDrawInventorySelected (
 						yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + 46 - spritesize + 133,
 						spritesize, spritesize,
 					)) {
-						mult = KDGetFontMult();
-						textSplit = KinkyDungeonWordWrap(TextGet("KDWeaponTagD_damage"), 13*1.3*mult, 30*1.3*mult).split('\n');
+						descText = TextGet("KDWeaponTagD_damage");
 					}
 				} else {
 					// Draw the tag
@@ -1551,8 +1548,7 @@ function KinkyDungeonDrawInventorySelected (
 						yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + 46 - spritesize + 133,
 						spritesize, spritesize,
 					)) {
-						mult = KDGetFontMult();
-						textSplit = KinkyDungeonWordWrap(TextGet("KDWeaponTagD_" + tags[tagi]), 13*1.3*mult, 30*1.3*mult).split('\n');
+						descText = TextGet("KDWeaponTagD_" + tags[tagi]);
 					}
 				}
 			}
@@ -1614,44 +1610,32 @@ function KinkyDungeonDrawInventorySelected (
 		}
 
 
-		for (let N = 0; N < textSplit.length; N++) {
-			DrawTextFitKD(textSplit[N],
-				xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale/3.35, 
-				yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5  + 155 + i * 23, 330, 
-				KDBookText, KDTextTan, 20, undefined, 
-				zIndexOffset + 130); i++;}
+		DrawTextFitKDgetHeight(descText,
+			xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale/3.35,
+			yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + 155 + i * 23 - 11, 330,
+			KDBookText, KDTextTan, 20, undefined,
+			zIndexOffset + 130, 1.0, undefined, undefined, undefined, true, "top", 23);
 
 	} else {
-		for (let N = 0; N < textSplit.length; N++) {
-			DrawTextFitKD(textSplit[N],
-				xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale/3.35, 
-				yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + i * 25 + KDGetDescOffset(item), 
-				640*KinkyDungeonBookScale/2.5, KDBookText, KDTextTan, 
-				20, undefined, zIndexOffset + 130); i++;}
-	}
-	i = 0;
-	for (let N = 0; N < data.extraLinesPre.length; N++) {
-		DrawTextFitKD(data.extraLinesPre[N],
-			xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale*(1-1.0/3.35), 
-			yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + i * 32, 
-			640*KinkyDungeonBookScale/2.5, data.extraLineColorPre[N], data.extraLineColorBGPre[N], 
-			20, undefined, zIndexOffset + 130); i++;}
-	for (let N = 0; N < textSplit2.length; N++) {
-		DrawTextFitKD(textSplit2[N],
-			xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale*(1-1.0/3.35), 
-			yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + i * 32, 
+		DrawTextFitKDgetHeight(descText,
+			xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale/3.35,
+			yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + i * 25 + KDGetDescOffset(item) - 12,
 			640*KinkyDungeonBookScale/2.5, KDBookText, KDTextTan,
-			20, undefined, zIndexOffset + 130); i++;}
-	if ((unidentified && item.item.type == Restraint) || (!unidentified)) {
-		for (let N = 0; N < data.extraLines.length; N++) {
-			DrawTextFitKD(data.extraLines[N],
-				xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale*(1-1.0/3.35), 
-				yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + i * 32, 
-				640*KinkyDungeonBookScale/2.5, data.extraLineColor[N], 
-				data.extraLineColorBG[N], 20, undefined, 
-				zIndexOffset + 130); i++;}
+			20, undefined, zIndexOffset + 130, 1.0, undefined, undefined, undefined, true, "top", 25);
 	}
-	i = 0;
+	KDDrawTooltipDescStack(
+		xOffset + canvasOffsetX_ui + 640*KinkyDungeonBookScale*(1-1.0/3.35),
+		yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 - 16,
+		640*KinkyDungeonBookScale/2.5,
+		20,
+		32,
+		zIndexOffset + 130,
+		KDBookText,
+		KDTextTan,
+		data,
+		desc2Text,
+		(unidentified && item.item.type == Restraint) || (!unidentified),
+	);
 
 	return true;
 }
