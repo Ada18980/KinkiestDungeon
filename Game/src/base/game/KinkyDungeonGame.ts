@@ -2997,8 +2997,7 @@ function KDDoCapture(Enemy: entity, attackCost: number, noadvance: boolean, skip
 	KDSetToExpectedBondage(Enemy, 0);
 	KinkyDungeonSetEnemyFlag(Enemy, "cap", noadvance ? 1 : 2);
 	if (KDDoCollect(Enemy)) {
-		let val = KDAddCollection(Enemy);
-		if (val) KDApplyRecruitType(val);
+		KDAddCollection(Enemy);
 	}
 	else {
 		KDFreeNPCRestraints(Enemy.id, KDPlayer().id);
