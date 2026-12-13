@@ -155,12 +155,19 @@ function KDIsItchHost(): boolean {
     return /(^|\.)itch\.(io|zone)$/.test(host);
 }
 
+/** get the iframe url with hardcoded backup*/
+function KDGetItchDirectLink(): string {
+    if (window.top !== window.self && /(^|\.)itch\.zone$/.test(window.location.hostname))
+        return window.location.href;
+	return TextGet("KDItchWebsocketBackupLink");
+}
+
 function KDShowItchWebsocketPopup() {
 	const id = "kinky-dungeon-itch-websocket";
 	if (document.querySelector(`#${id}`)) {
 		return;
 	}
-	const link = TextGet("KDItchWebsocketBackupLink");
+	const link = KDGetItchDirectLink();
 
 	const backdrop = document.createElement("div");
 	backdrop.id = id;
