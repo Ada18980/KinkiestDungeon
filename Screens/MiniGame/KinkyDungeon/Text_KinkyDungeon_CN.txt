@@ -2780,13 +2780,13 @@ M.F. '女仆长'
 - The Animated Armor hugs your body with an iron grip! (DamageTaken)
 活化盔甲以铁钳般的力道紧紧抱住了你！（DamageTaken）
 - Mimic
-模仿者
+拟态怪
 - The mimic spills out its contents.
-模仿者吐出了腹中的宝物。
+拟态怪吐出了腹中的宝物。
 - The mimic spits out a restraint which latches onto you! (+RestraintAdded)
-模仿者吐出一件拘束具，死死扣在了你身上！（+RestraintAdded）
+拟态怪吐出一件拘束具，死死扣在了你身上！（+RestraintAdded）
 - The mimic tickles you with its tongue! (DamageTaken)
-模仿者用长舌头舔挠着你！（DamageTaken）
+拟态怪用长舌头舔挠着你！（DamageTaken）
 - Dragonheart Initiate
 龙心新兵
 - The Dragonheart Initiate retreats hurriedly.
@@ -7704,7 +7704,7 @@ RestraintName上的诅咒解除了！
 - The harness will appear next to you and fly toward the target point.
 束衣会在你身旁显现，并飞向目标位置。
 - Firecracker
-爆竹
+迸裂火花
 - A small delayed explosion that deals DamageDealt fire damage.
 一场小型的延迟爆炸，造成 DamageDealt 点火焰伤害。
 - You shout an incendiary retort!
@@ -16048,15 +16048,15 @@ EnemyName启动了机关，你的束具在两副手铐之间投射出了能量�
 - Uploading logs to database. Error... no connection.
 正在向数据库上传日志。错误……无连接。
 - Latex Mimic
-乳胶模仿者
+乳胶拟态怪
 - The latex mimic melts into a shiny puddle.
-乳胶模仿者融化成了一滩亮晶晶的胶水。
+乳胶拟态怪融化成了一滩亮晶晶的胶水。
 - The latex mimic spits out a glob of rubber at you! (+RestraintAdded)
-乳胶模仿者朝你吐出了一团橡胶！（+RestraintAdded）
+乳胶拟态怪朝你吐出了一团橡胶！（+RestraintAdded）
 - The latex mimic stretches out an appendage and pulls you toward it! (DamageTaken)
-乳胶模仿者伸出一条触肢，将你拉了过去！（DamageTaken）
+乳胶拟态怪伸出一条触肢，将你拉了过去！（DamageTaken）
 - The latex mimic engulfs you in sticky rubber! (DamageTaken)
-乳胶模仿者用黏稠的乳胶将你裹住！（DamageTaken）
+乳胶拟态怪用黏稠的乳胶将你裹住！（DamageTaken）
 - Item Stack:
 物品堆叠：
 :: KDWeaponTag_heavy
@@ -28880,7 +28880,7 @@ Kocaeli - 《元素神殿》
 - Adaptive Optics
 自适应光学
 - Your vision is always fully adjusted to darkness, and does not get blinded when exposed to sudden light.
-你的视野始终完全适应黑暗环境，且突然暴露于强光下时不会被致盲。
+你的眼睛始终能完全适应黑暗环境，并且在突然暴露于强光下时不会被致盲。
 - You tug on the leash, slowing down your leasher!
 你用力拉扯牵引绳，拖慢了牵绳者的脚步！
 - You find an incredibly bitter cookie.
@@ -29071,6 +29071,44 @@ EnemyName用NewRestraintName束缚了你
 瓦耶尔
 - no damage
 无伤害
+- Allow mods to access microphone
+允许模组访问麦克风
+- Allow mods to access webcam
+允许模组访问摄像头
+- Allow mods to send desktop notifications
+允许模组发送桌面通知
+- Allow mods to make USB/Serial/HID requests
+允许模组发起 USB/串口/HID 设备请求
+- Clear clipboard when loading mods
+加载模组时清空剪贴板
+- Turning this on asks for confirmation in a system dialog, so mods can't turn it on themselves.
+启用此项时会弹出系统确认弹窗，防止模组自行开启。
+- Mods can read the clipboard, so it is cleared before mods load in case you have a password copied.
+模组可以读取剪贴板，因此会在加载模组前将其清空，以防您之前复制了密码。
+- Don't Show Again
+不再显示
+- Connection Failed
+连接失败
+- Hi! It looks like you are on itch.io and the websocket connection failed.\nIf you haven't tried already, please add 'https://html-classic.itch.zone' and 'https://ada18980.itch.io:443' to your browser's permissions for 'Devices and Apps' and 'Local Network'. This may not apply if you are in an incongnito/private tab.
+你好！你似乎正在 itch.io 上游玩，且 WebSocket 连接失败了。\n如果你还没有试过，可以在浏览器内对 'https://html-classic.itch.zone' 和 'https://ada18980.itch.io:443' 启用“设备上的应用”和“本地网络”权限。但如果你处于无痕/隐私标签页中，此方法可能不适用。
+- In Firefox this should be sufficient. In Chromium/Opera you may additionally need to type 'chrome://flags/#local-network-access-check' into your address bar and disable the check.\n\nIf neither of these work, you may have to play at the following link:
+在 Firefox 中这样应该就可以了。而在 Chromium/Opera 中，你也许还要在地址栏输入 'chrome://flags/#local-network-access-check' 并禁用该检查。\n\n如果以上方法均无效，你可能需要通过以下链接游玩：
+- I can make no guarantees the link will not change/become invalidated by itch.io, so keep your saves backed up somewhere. You can make a full backup using the button in the bottom right of the main settings tab.
+我无法保证该链接不会变更或被 itch.io 设为失效，因此请务必将存档备份到别处。你可以使用主设置页面右下角的按钮进行完整备份。
+- Update
+更新
+- Re-Inspect Prisoners
+重新检查囚犯
+- Reset SM layer
+重置 SM 层
+- Allow mods to use File Access API
+允许模组使用文件访问 API
+- This setting allows mods to use the UserData folder in the game directory. Mods can do whatever they want within that folder.
+此设置允许模组访问游戏目录下的 UserData 文件夹，并可在该文件夹内进行任何操作。
+- Click to copy
+点击复制
+- (copied to clipboard)
+（已复制到剪贴板）
 - Cat Eyes
 猫眼
 - Simple Brows
