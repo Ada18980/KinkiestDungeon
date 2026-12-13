@@ -22,8 +22,33 @@ let KDModCompat = {
 	"KinkyDungeonCanPickStat(": "KDCanPickPerk(",
 };
 
-/** For mod compat */
+/** Mod compatibility stubs */
 function CharacterLoadCanvas() {}
+let KinkyDungeonDresses: Record<string, KinkyDungeonDress> = new Proxy({}, {
+	get: (_this, key) => KDModelDresses[key as string],
+	set: (_this, key, value) => {
+		KDModelDresses[key as string] = value;
+		return true;
+	},
+	has: (_this, key) => key in KDModelDresses,
+	deleteProperty: (_this, key) => delete KDModelDresses[key as string],
+	ownKeys: () => Reflect.ownKeys(KDModelDresses),
+	getOwnPropertyDescriptor: (_this, key) => {
+		let desc = Reflect.getOwnPropertyDescriptor(KDModelDresses, key);
+		if (desc) desc.configurable = true;
+		return desc;
+	},
+});
+let TextScreenCache = {
+	cache: new Proxy({} as Record<string, string>, {
+		get: (_this, key) => typeof key == "string" ? TextGet(key) : undefined,
+		set: (_this, key, value) => {
+			if (typeof key == "string") addTextKey(key, String(value));
+			return true;
+		},
+		has: (_this, key) => typeof key == "string" && HasText(key),
+	}),
+};
 
 let KDModToggleTab = "None";
 let KDModListPage = 0;
