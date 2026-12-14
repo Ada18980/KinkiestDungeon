@@ -304,6 +304,7 @@ let KDRestraintGenericTypes: Record<string, RestraintGenericType> = {
 			{count: 1, restraint: "AutoTapeLegs"},
 			{count: 1, restraint: "AutoTapeHead"},
 			{count: 1, restraint: "AutoTapeMouth"},
+			{count: 1, restraint: "AutoTapeMouthFull"},
 		],
 	},
 	"VinylTape": {
@@ -316,6 +317,7 @@ let KDRestraintGenericTypes: Record<string, RestraintGenericType> = {
 			{count: 1, restraint: "VinylTapeLegs"},
 			{count: 1, restraint: "VinylTapeHead"},
 			{count: 1, restraint: "VinylTapeMouth"},
+			{count: 1, restraint: "VinylTapeMouthFull"},
 			{count: 2, restraint: "VinylTapeHeadMummy"},
 			{count: 2, restraint: "VinylTapeArmsMummy"},
 			{count: 2, restraint: "VinylTapeLegsMummy"},

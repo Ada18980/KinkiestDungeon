@@ -9807,7 +9807,9 @@ function KDRunBondageResist (
 			for (let r of protectRestraints) {
 				if (count < multiPower) {
 					// @ts-ignore
-					if (KinkyDungeonDropItem({name: r.inventoryVariant || r.inventoryAs || r.name}, KinkyDungeonPlayerEntity, false, true, true)) {
+					if (KinkyDungeonDropItem({name: r.inventoryVariant || r.inventoryAs || r.name}, 
+						KinkyDungeonPlayerEntity, false, 
+						true, true)) {
 						KinkyDungeonRemoveRestraintSpecific(r, false,
 							undefined, undefined, undefined, undefined,
 							undefined, true);

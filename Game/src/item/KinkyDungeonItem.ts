@@ -80,7 +80,8 @@ function KinkyDungeonItemDrop(x: number, y: number, dropTable: any[], summoned: 
 	return false;
 }
 
-function KinkyDungeonDropItem(Item: any, Origin: any, PreferOrigin: boolean, noMsg?: boolean, allowEnemies?: boolean): boolean {
+function KinkyDungeonDropItem(Item: any, Origin: any, PreferOrigin: boolean, noMsg?: boolean,
+	allowEnemies?: boolean): boolean {
 	let slots = [];
 	for (let X = -Math.ceil(1); X <= Math.ceil(1); X++)
 		for (let Y = -Math.ceil(1); Y <= Math.ceil(1); Y++) {
@@ -93,11 +94,19 @@ function KinkyDungeonDropItem(Item: any, Origin: any, PreferOrigin: boolean, noM
 	// Old code used for enclosure in box--todo reimplement enclosure
 	//if (!(Origin == KinkyDungeonPlayerEntity && PreferOrigin && KinkyDungeonPlayer.IsEnclose())) {
 	if (!foundslot || !(KinkyDungeonMovableTilesEnemy.includes(KinkyDungeonMapGet(foundslot.x, foundslot.y))
-		&& (allowEnemies || KinkyDungeonNoEnemy(foundslot.x, foundslot.y, true))))
+		&& ((allowEnemies
+			&& (
+				KinkyDungeonNoEnemy(foundslot.x, foundslot.y, true)
+				|| !KDIsImmobile(KinkyDungeonEntityAt(foundslot.x, foundslot.y))
+			)) || KinkyDungeonNoEnemy(foundslot.x, foundslot.y, true))))
 		for (let C = 0; C < 100; C++) {
 			let slot = slots[Math.floor(KDRandom() * slots.length)];
 			if (KinkyDungeonMovableTilesEnemy.includes(KinkyDungeonMapGet(Origin.x+slot.x, Origin.y+slot.y))
-				&& (allowEnemies || KinkyDungeonNoEnemy(Origin.x+slot.x, Origin.y+slot.y, true))) {
+				&& ((allowEnemies
+			&& (
+				KinkyDungeonNoEnemy(Origin.x+slot.x, Origin.y+slot.y, true)
+				|| !KDIsImmobile(KinkyDungeonEntityAt(foundslot.x, foundslot.y))
+			)) || KinkyDungeonNoEnemy(Origin.x+slot.x, Origin.y+slot.y, true))) {
 				foundslot = {x: Origin.x+slot.x, y: Origin.y+slot.y};
 
 				C = 100;
