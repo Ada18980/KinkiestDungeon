@@ -1,7 +1,7 @@
 // preload.js
 
 // preload with contextIsolation enabled
-const { contextBridge, ipcRenderer, app } = require('electron')
+const { contextBridge, ipcRenderer } = require('electron')
 
 
 contextBridge.exposeInMainWorld('kdAPI', {

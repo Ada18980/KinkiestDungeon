@@ -34,15 +34,15 @@ const createWindow = () => {
 
 	// Open the DevTools.
 	//mainWindow.webContents.openDevTools()
+}
 
+function setupIPC() {
 	ipcMain.handle('setFullScreen', (event, isFullScreen) => {
-	  const currentWindow = BrowserWindow.getFocusedWindow();
-	  currentWindow.setFullScreen(isFullScreen);
+		BrowserWindow.fromWebContents(event.sender)?.setFullScreen(isFullScreen);
 	});
 
 	ipcMain.handle('quit', (event) => {
-	  const currentWindow = BrowserWindow.getFocusedWindow();
-	  currentWindow.close();
+		BrowserWindow.fromWebContents(event.sender)?.close();
 	});
 	
 	ipcMain.handle('getMods', async (event) => {
@@ -51,6 +51,7 @@ const createWindow = () => {
 		if (os?.platform() == 'darwin') {
 			ppath = path.join(app.getAppPath(), '../../../../KDMods/');
 		}
+		if (!fs.existsSync(ppath)) return fileList;
 		fs.readdirSync(ppath).forEach(file => {
 			let filePath = ppath + file;
 			if (filePath.includes('.zip'))
@@ -412,30 +413,16 @@ function restrictFileProtocol() {
 			return false;
 		}
 	};
-	if (protocol.handle) {
-		protocol.handle('file', (request) => {
-			let filePath;
-			try {
-				filePath = fileURLToPath(request.url);
-			} catch (err) {
-				return new Response('Bad request', {status: 400});
-			}
-			if (!fileAllowed(filePath)) return new Response('Forbidden', {status: 403});
-			return net.fetch(request, {bypassCustomProtocolHandlers: true});
-		});
-	} else {
-		// Electron versions before 25
-		protocol.interceptFileProtocol('file', (request, callback) => {
-			let filePath;
-			try {
-				filePath = fileURLToPath(request.url);
-			} catch (err) {
-				return callback({error: -10});
-			}
-			if (!fileAllowed(filePath)) return callback({error: -10}); // ACCESS_DENIED
-			callback({path: filePath});
-		});
-	}
+	protocol.handle('file', (request) => {
+		let filePath;
+		try {
+			filePath = fileURLToPath(request.url);
+		} catch (err) {
+			return new Response('Bad request', {status: 400});
+		}
+		if (!fileAllowed(filePath)) return new Response('Forbidden', {status: 403});
+		return net.fetch(request, {bypassCustomProtocolHandlers: true});
+	});
 }
 
 app.commandLine.appendSwitch('enable-features','SharedArrayBuffer')
@@ -445,6 +432,7 @@ app.enableSandbox()
 app.whenReady().then(() => {
 	loadModPermissions()
 	setupPermissions()
+	setupIPC()
 	restrictFileProtocol()
 	createWindow()
 
