@@ -11138,6 +11138,8 @@ function KDRemoveEntity(enemy: entity, kill?: boolean, capture?: boolean, noEven
 			}
 		}
 	}
+	if ((kill || data.capture) && KDGameData.Collection[enemy.id + ""])
+		KDApplyRecruitType(KDGameData.Collection[enemy.id + ""]);
 	return true;
 }
 
