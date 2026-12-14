@@ -218,8 +218,9 @@ function KDShowItchWebsocketPopup() {
 		Object.assign(p.style, {
 			margin: "0 0 0.75em",
 			fontSize: "1.25em",
+			whiteSpace: "pre-line",
 		});
-		p.textContent = text;
+		p.textContent = text.replaceAll("\\n", "\n");
 		modal.appendChild(p);
 		return p;
 	};
@@ -231,7 +232,7 @@ function KDShowItchWebsocketPopup() {
     
 	const highlightParagraph = (text: string) => {
 		const p = paragraph("");
-		p.style.whiteSpace = "pre-line";
+		text = text.replaceAll("\\n", "\n");
 
 		let lastIndex = 0;
 		for (let m of text.matchAll(/(?:https?|chrome):\/\/[^\s'"]+/g)) {
