@@ -337,6 +337,8 @@ let KDFactionProperties: Record<string, KDFactionProps> = {
 	},
 	DollShoppe: {
 		customDefeat: "DollShoppe",
+		jailRoom: "DollShoppe",
+		selfishFaction: true,
 		jailAlliedFaction: "Dressmaker",
 		jailBackupFaction: "Apprentice",
 		jailFaction: "Dressmaker",

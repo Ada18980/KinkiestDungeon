@@ -2671,7 +2671,9 @@ function KDGetHiSecDialogue(enemy: entity): string {
 function KDGetLeashFaction(leashEnemy: entity): string {
 	let forceFaction = undefined;
 	
-	if (leashEnemy && KDFactionProperties[KDGetFaction(leashEnemy)]?.selfishFaction && KDGetMainFaction() != KDGetFaction(leashEnemy)) return KDGetFaction(leashEnemy);
+	if (leashEnemy && KDFactionProperties[KDGetFaction(leashEnemy)]?.selfishFaction && KDGetMainFaction() != KDGetFaction(leashEnemy))
+		return KDFactionProperties[KDGetFaction(leashEnemy)].jailFaction
+			|| KDGetFaction(leashEnemy);
 	if (leashEnemy && (leashEnemy.Enemy?.Defeat?.alwaysForceJailfaction || leashEnemy.Enemy?.Defeat?.alwaysForceJailroom)
 		&& leashEnemy.Enemy?.Defeat?.jailroom) {
 		return leashEnemy.Enemy.Defeat.jailfaction || KDGetFaction(leashEnemy);
