@@ -80,6 +80,7 @@ Must do
 - Fix for dress up co. prison still appearing
 - Fix for some kinds of tape not appearing in restraining menu
 - Add autotape (eyes) to auto taper loadouts
+- Prevent items from falling into an immobile enemy's tile
 - Fix some buttons not appearing in the correct spot
 
 5.5.14
