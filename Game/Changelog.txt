@@ -76,7 +76,15 @@ Must do
 - Proper stripping
 - species perks
 
+5.5.15
+- Fix for dress up co. prison still appearing
+- Fix for some kinds of tape not appearing in restraining menu
+- Add autotape (eyes) to auto taper loadouts
+- Fix some buttons not appearing in the correct spot
+
 5.5.14
+- Added mod permission features, blocking any attempts to use webcam, mic, or various other features unless granted permission
+- Added sandboxed userdata folder for mods to use without granting the whole mod full system access
 - Added an outfit for the warden
 - Tugging a leash snares the leasher
 - Can now remove Doll Mirror curse using a Heavenly Crunch
