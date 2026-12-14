@@ -28,7 +28,7 @@ let KDPersistentSpawnAIList: Record<string, PersistentSpawnAI> = {
 				return ent.id == id;
 			})) {
 				let npc = KDGetPersistentNPC(id);
-				if (!npc.entity) return false;
+				if (!npc.entity || !KinkyDungeonGetEnemyByName(npc.entity.Enemy)) return false;
 
 				
 				if (npc.entity.hp <= 0) {
@@ -128,7 +128,8 @@ let KDPersistentSpawnAIList: Record<string, PersistentSpawnAI> = {
 				return ent.id == id;
 			})) {
 				let npc = KDGetPersistentNPC(id);
-				if (!npc.entity) return false;
+				if (!npc.entity || !KinkyDungeonGetEnemyByName(npc.entity.Enemy)) return false;
+
 
 				if (npc.entity.hp <= 0) {
 					let packed = KDUnPackEnemy(npc.entity);
