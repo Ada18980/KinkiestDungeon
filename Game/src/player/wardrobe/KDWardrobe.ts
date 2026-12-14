@@ -869,7 +869,7 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 		).YY;
 	}
 
-	KDDrawWardrobeToolsButtons(X + (KDClipboardDisabled ? -width/2 : 0), Y + (KDClipboardDisabled ? 80 : 0), C, Model);
+	KDDrawWardrobeToolsButtons(X + (KDClipboardDisabled ? -width/2 : 0), Y, C, Model);
 
 
 	DrawButtonKDEx("tab_ColorPickerSimple", (_b) => {
@@ -2628,7 +2628,7 @@ function KDGetCharMetadata(C: Character): KDOutfitMetadata {
 function KDDrawWardrobeToolsButtons(X, Y, C, Model) {
 	//Hardocded numbers, check if they've been changed in the future updates in KDDrawColorSliders();
 	let YY = Y;
-	let yOff = KDDebugMode ? -80 : -40;
+	let yOff = KDClipboardDisabled ? 0 : (KDDebugMode ? -80 : -40);
 	let width = 300;
 	if (Model && KDPropsSlider) {
 		//Pivot-to-Mouse button
