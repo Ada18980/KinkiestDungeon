@@ -1883,7 +1883,6 @@ function KDCanDoBasicCapture(enemy: entity, aiData: KDEventDataBoolean, allied: 
 	return true;
 }
 
-/** Filters off if an enemy can do a special capture type, like demons, and prevents doll capture */
 function KDCanDoDollCapture(enemy: entity, aiData: KDEventDataBoolean, allied: boolean, hostile: boolean, aggressive: boolean) {
 	if (KDCanCaptureDemon(enemy, aiData, allied, hostile, aggressive)) return false;
 	return true;

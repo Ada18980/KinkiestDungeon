@@ -77,11 +77,14 @@ Must do
 - species perks
 
 5.5.15
+- Updated to Electron.js 45
 - Fix for dress up co. prison still appearing
+- Fix for demons taking you to regular prisons instead of special demon area
 - Fix for some kinds of tape not appearing in restraining menu
 - Add autotape (eyes) to auto taper loadouts
 - Prevent items from falling into an immobile enemy's tile
 - Fix some buttons not appearing in the correct spot
+- Fix bosses from sometimes not being defeated properly
 
 5.5.14
 - Added mod permission features, blocking any attempts to use webcam, mic, or various other features unless granted permission
