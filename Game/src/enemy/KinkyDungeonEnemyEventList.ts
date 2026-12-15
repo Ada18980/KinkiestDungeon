@@ -1394,6 +1394,7 @@ let KDIntentEvents: Record<string, EnemyEvent> = {
 			if (KDEntityIsPlayerFaction(enemy)) return 0;
 			if (KDLeashConditionFails(enemy, aiData)) return 0;
 			if (KDIsInNonLeashableFurniture(KDPlayer())) return 0;
+			if (!KDCanDoDollCapture(enemy, aiData, _allied, hostile, _aggressive)) return 0;
 			return hostile && KDEnemyJailOrLeashing(enemy) && (KinkyDungeonFlags.has("Released")
 			&& !KDEnemyHasFlag(enemy, "dontChase")
 			&& KinkyDungeonNearestJailPoint(enemy.x, enemy.y, ["dropoff"])) ? 200 : 0;
@@ -1878,6 +1879,12 @@ function KDCanCaptureDemon(enemy: entity, aiData: KDEventDataBoolean, allied: bo
 
 /** Filters off if an enemy can do a special capture type, like demons, and prevents regular capture */
 function KDCanDoBasicCapture(enemy: entity, aiData: KDEventDataBoolean, allied: boolean, hostile: boolean, aggressive: boolean) {
+	if (KDCanCaptureDemon(enemy, aiData, allied, hostile, aggressive)) return false;
+	return true;
+}
+
+/** Filters off if an enemy can do a special capture type, like demons, and prevents doll capture */
+function KDCanDoDollCapture(enemy: entity, aiData: KDEventDataBoolean, allied: boolean, hostile: boolean, aggressive: boolean) {
 	if (KDCanCaptureDemon(enemy, aiData, allied, hostile, aggressive)) return false;
 	return true;
 }
