@@ -1541,7 +1541,7 @@ let KDIntentEvents: Record<string, EnemyEvent> = {
 		// This is the basic leash to jail mechanic
 		weight: (enemy, _aiData, _allied, hostile, _aggressive) => {
 			if (KDEntityIsPlayerFaction(enemy)) return 0;
-			return KDCanCaptureDemon(enemy, _aiData, _allied, hostile, _aggressive) ? 200000 : 0;
+			return (KDCanCaptureDemon(enemy, _aiData, _allied, hostile, _aggressive) && KDPlayerLeashed(KinkyDungeonPlayerEntity)) ? 200000 : 0;
 		},
 		trigger: (enemy, _aiData) => {
 			let point = KinkyDungeonGetRandomEnemyPointCriteria((x,y) => {
@@ -1873,7 +1873,7 @@ function KDIsInNonLeashableFurniture(player: entity) {
 }
 
 function KDCanCaptureDemon(enemy: entity, aiData: KDEventDataBoolean, allied: boolean, hostile: boolean, aggressive: boolean) {
-	return hostile && (enemy.Enemy.tags.leashing && enemy.Enemy.tags.demon) && KDPlayerLeashed(KinkyDungeonPlayerEntity);
+	return hostile && (enemy.Enemy.tags.leashing && enemy.Enemy.tags.demon);
 }
 
 /** Filters off if an enemy can do a special capture type, like demons, and prevents regular capture */
