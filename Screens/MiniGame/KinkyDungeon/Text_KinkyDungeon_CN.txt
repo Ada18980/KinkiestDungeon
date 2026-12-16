@@ -12239,6 +12239,8 @@ SPL！此刻，见识吾之怒火吧！
 唔……算你抓到破绽了。
 - It's over.
 一切结束了。
+- ${You} missed!
+没打中！
 - I'll hand you over when I'm done with you.
 等我玩够了，自会把你交接过去的。
 - Hmph. Stay down.
@@ -16149,6 +16151,8 @@ EnemyName启动了机关，你的束具在两副手铐之间投射出了能量�
 附魔绳缚
 - Strict Magic Ropework
 严密附魔绳缚
+- A tie keeping the legs secured to the arms.
+绑得极为牢固。你拉扯着连接双脚的绳索拼命挣扎。
 - Magic Rope Belt
 附魔绳腰带
 - Magic Harness
@@ -16619,6 +16623,8 @@ RestraintName上的诅咒封印化作一缕转瞬即逝的星尘消散了。
 束缚目标
 - Purify
 净化
+- Need to target an NPC
+你需要指定一名 NPC
 - Must be disabled, or vulnerable and <50% hp
 目标必须处于失能状态，或处于虚弱状态且生命值低于 50%
 - Target acquired!
@@ -17957,10 +17963,16 @@ ${You}当前正处于护盾保护中，可抵御伤害及部分法术。
 神圣光矢
 - The holy orb observes ${your} lack of discipline, and issues a punishment.
 神圣宝珠目睹了你失态堕落的举动，当即降下了惩罚。
+- There is no way even an angel can free herself. Its divine aura causes vibrators to cease right before you go over the edge.
+即便是天使也绝无可能自行挣脱。其神圣光环会在你即将高潮的瞬间强行关停振动器。
 - ${Your} Divine Chastity Belt causes the vibrators to stop.
 你的神圣贞操带强行让振动器停了下来。
+- There is no way even an angel can free herself. Its divine aura prevents you from pleasuring yourself.
+即便是天使也绝无可能自行挣脱。其神圣光环会阻止你取悦自己。
 - ${Your} Divine Chastity Bra causes ${Ytheir} whole body to go numb.
 你的神圣贞操文胸令你的全身一阵发麻无感。
+- There is no way even an angel can free herself. Its divine aura causes vibrators to dampen right before you go over the edge.
+即便是天使也绝无可能自行挣脱。其神圣光环会在你即将高潮失控的瞬间减弱振动器强度。
 - ${Your} Divine Chastity Belt magically dampens the vibrations just enough to edge ${Ythem}.
 你的神圣贞操带以魔力恰到好处地减弱了振动，恰好将你吊在寸止的边缘。
 - The divine aura drains the pleasure from ${your} self-pleasuring and converts it to stamina.
@@ -19191,6 +19203,8 @@ ENMY削弱了你对武器的掌控！如果站得太近，敌人可能会将你�
 寂静大厅
 - The waist-deep water slows ${youObj}!
 齐腰深的积水减慢了你的速度！
+- If you keep them in your mouth, your verbal spells have -50% miscast chance. +10% spell damage.
+将其含在口中时，你的言语法术施法失败率 -50%，法术伤害 +10%。
 - ${You} [Ypl:find/finds] a pair of black panties with pink trim, scrunched up in a ball.
 你发现了一条揉成一团的粉色镶边黑色内裤。
 - ${You} [Ypl:find/finds] a pair of elven panties.
@@ -22619,8 +22633,6 @@ ${PThey}居然以为能战胜我们~
 漂亮一击。
 - You missed!
 打偏了！
-- ${You} missed!
-打偏了！
 - Get over here!
 给我过来！
 - I won't do it again, I swear!
@@ -23307,8 +23319,6 @@ ENEMYNAME将附近的玩偶变成了${Ptheir}臣民！
 魔法驷马缚
 - It's very secure.
 绑得极为牢固。你拉扯着连接双脚的绳索拼命挣扎。
-- A tie keeping the legs secured to the arms.
-绑得极为牢固。你拉扯着连接双脚的绳索拼命挣扎。
 - A tie that hobbles legs together..
 一条将你双腿捆在一起的绳缚。
 - A tie that hobbles the thighs together..
@@ -23410,8 +23420,6 @@ ENEMYNAME将附近的玩偶变成了${Ptheir}臣民！
 - The fighter vanishes and ends up behind ${youObj}!
 战士身影一闪，转眼间便绕到了你身后！
 - ${You} [Ypl:need/needs] to target an NPC
-你需要指定一名 NPC
-- Need to target an NPC
 你需要指定一名 NPC
 - The Shoppe
 商店
@@ -23559,8 +23567,6 @@ ENEMYNAME将附近的玩偶变成了${Ptheir}臣民！
 神圣贞操带
 - A chastity belt forged in holy light. Only a Goddess' will can release it.
 由圣光锻造的贞操带。唯有女神的意志才能将你释放。
-- There is no way even an angel can free herself. Its divine aura causes vibrators to cease right before you go over the edge.
-即便是天使也绝无可能自行挣脱。其神圣光环会在你即将高潮的瞬间强行关停振动器。
 - There is no way even an angel can free themself. Its divine aura causes vibrators to cease right before the edge.
 即便是天使也绝无可能自行挣脱。其神圣光环会在你即将高潮的瞬间强行关停振动器。
 - A chastity belt forged in holy light. Only the will of a Goddess will release you!
@@ -23571,8 +23577,6 @@ ENEMYNAME将附近的玩偶变成了${Ptheir}臣民！
 神圣贞操文胸
 - A chastity bra forged in holy light. Only a Goddess' will can release it.
 由圣光锻造的贞操文胸，唯有女神的意志才能将你释放。
-- There is no way even an angel can free herself. Its divine aura prevents you from pleasuring yourself.
-即便是天使也绝无可能自行挣脱。其神圣光环会阻止你取悦自己。
 - There is no way even an angel can free themself. Its divine aura dampens any sensation from self-pleasure.
 即便是天使也绝无可能自行挣脱。其神圣光环会阻止你取悦自己。
 - A chastity bra forged in holy light. Only the will of a Goddess will release you!
@@ -23581,8 +23585,6 @@ ENEMYNAME将附近的玩偶变成了${Ptheir}臣民！
 你找到了一件天界贞操文胸，不知它是为谁准备的？
 - Heavenly Chastity Belt
 天堂贞操带
-- There is no way even an angel can free herself. Its divine aura causes vibrators to dampen right before you go over the edge.
-即便是天使也绝无可能自行挣脱。其神圣光环会在你即将高潮失控的瞬间减弱振动器强度。
 - There is no way even an angel can free themself. Its divine aura causes vibrators to dampen right before the edge.
 即便是天使也绝无可能自行挣脱。其神圣光环会在你即将高潮失控的瞬间减弱振动器强度。
 - Heavenly Chastity Bra
@@ -23687,8 +23689,6 @@ ENMY伸手去拿${Etheir}VTY！
 萨里尔·文拉加的内裤
 - Legend has it that these were worn by the legendary archmagus herself.
 据传这是那位传奇大法师亲自穿过的内裤。
-- If you keep them in your mouth, your verbal spells have -50% miscast chance. +10% spell damage.
-将其含在口中时，你的言语法术施法失败率 -50%，法术伤害 +10%。
 - If you keep them in the mouth, your verbal spells have -50% miscast chance. +10% spell damage.
 将其含在口中时，你的言语法术施法失败率 -50%，法术伤害 +10%。
 - Elven Panties
@@ -26709,7 +26709,7 @@ Brat
 （SPEAKER瞪了你一眼）\n哦，你不喜欢我的收藏吗？\n没关系，等你亲眼见到时，一定会改变主意的。
 - (The SPEAKER starts to circle around ${youObj},\n${Etheir} heels clacking along the floor in perfect rhythm)\nNow then... which part of you shall we work on first...
 （SPEAKER开始围着你踱步，\n高跟鞋踏在地板上，发出极具韵律的哒哒声）\n那么……咱们先从你身体的哪个部位着手呢……
-- My arms, ${Ehonor}.
+- (Raise ${your} hands to resist ${Ethem})
 我的双臂，${Ehonor}。
 - Start with my feet and move up.
 从我的双脚开始，一路向上吧。
@@ -26721,7 +26721,7 @@ Brat
 （保持沉默，任凭${Ethem}随心所欲）
 - (Wiggle in place in a futile struggle)
 （在原地扭动，做着徒劳的挣扎）
-- (The SPEAKER chuckles)\nThe question was rhetorical, but very well.\n(She reaches for your hands, grabbing them as she smiles)\nDid you know that a doll's arms are much more flexible than\nthose of a human? So long as your strings are not too tight...\n(Your arms feel cold, a faint tension tugs at your now-jointed fingers)
+- (The SPEAKER chuckles...\nand grabs ${your} wrist as a wide grin crosses ${Etheir} face)\nDid you know that a doll's arms are much more flexible than\nthose of a human? So long as your strings are not too tight...\n(${Your} fingers feel cold as a sensation creeps up ${Ytheir} arm,\na faint tension tugs at ${your} now-jointed wrists...)
 （SPEAKER轻笑了一声）\n我本来只是随口一问，不过也好。\n（她微笑着伸出手，握住了你的双手）\n你知道吗？玩偶的手臂比人类可灵活得多，\n只要提线拉得不是太紧……\n（你的双臂感到一阵冰凉，一丝微弱的张力正牵动着你已化作关节的十指）
 - (The SPEAKER smiles)\nJust enjoy it, doll~\nIt'll be over soon.\n(The feeling creeps along ${your} body, until it overtakes ${Ythem} completely)\n(Cold and still... no need to breathe... no need to worry)\n(Just a doll on a stand...)
 （SPEAKER微笑着）\n尽情享受吧，玩偶~\n很快就会结束的。\n（那种感觉顺着你的身躯蔓延开来，直至将你彻底吞没）\n（冰冷而静止……无需呼吸……无需忧虑）\n（只是支架上的一具玩偶……）
@@ -29079,8 +29079,6 @@ Kigurumi 头壳
 乳胶长鞭
 - The EnemyName adds a NewRestraintName
 EnemyName用NewRestraintName束缚了你
-- Yourself
-你自己
 - ${Yourself}
 你自己
 - Voyeur
