@@ -2807,7 +2807,7 @@ function KDGetFurnitureCriteria(entity: entity, enemy?: entity, unoccupied: bool
 				if (en && en != enemy) return false;
 			}
 			let id = entity.id + '|' +x + '|' +y;
-			if (KDFurnitureCriteriaCache.get(id)) return KDFurnitureCriteriaCache.get(id);
+			if (KDFurnitureCriteriaCache.has(id)) return KDFurnitureCriteriaCache.get(id);
 			let furniture: string = KinkyDungeonTilesGet(x + "," + y)?.Furniture;
 			let restrainttags : string[] = point.restrainttags;
 			if (!restrainttags && furniture && KDFurniture[furniture]?.restraintTag) restrainttags = [KDFurniture[furniture]?.restraintTag];
@@ -2834,7 +2834,7 @@ function KDGetFurnitureCriteria(entity: entity, enemy?: entity, unoccupied: bool
 				if (en && en != enemy) return false;
 			}
 			let cid = entity.id + '|' +x + '|' +y;
-			if (KDFurnitureCriteriaCache.get(cid)) return KDFurnitureCriteriaCache.get(cid);
+			if (KDFurnitureCriteriaCache.has(cid)) return KDFurnitureCriteriaCache.get(cid);
 			let furniture: string = KinkyDungeonTilesGet(x + "," + y)?.Furniture;
 			let restrainttags : string[] = point.restrainttags;
 			if (!restrainttags && furniture && KDFurniture[furniture]?.restraintTag) restrainttags = [KDFurniture[furniture]?.restraintTag];

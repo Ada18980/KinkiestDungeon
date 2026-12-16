@@ -3498,6 +3498,7 @@ function KinkyDungeonRun() {
 	KDNPCTooltipMasksDrawn = new Map();
 	if (!preloaded)
 		KDCullPreloadedAssets();
+	KDCullCaches();
 	KDCullRTList(kdRTcache);
 	KDCullTexList(kdTexcache);
 	KDCullModelContainers(CommonTime(), refresh);
@@ -9465,4 +9466,16 @@ let KDCustomToggleIndiv: Record<string, (toggle) => boolean> = {
 	ModDevices: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
 	ModClearClipboard: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
 	ModFileAccess: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+}
+
+
+
+
+let KDLastCacheCull = 0;
+let KDLastCacheCullTime = 100;
+function KDCullCaches() {
+	if (CommonTime() < KDLastCacheCull) return;
+	KDLastCacheCull = CommonTime() + KDLastCacheCullTime;
+	
+	if (KDCanImprisonInFurnitureCache.size > 0) KDCanImprisonInFurnitureCache.clear();
 }

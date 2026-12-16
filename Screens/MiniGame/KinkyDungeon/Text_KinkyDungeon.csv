@@ -32926,6 +32926,7 @@ KDCollectionRemove,"Remove from "
 KDCollectionCant,"Can't assign to "
 KDCollectionCantParty,"Remove from party to assign "
 KDImprison,Imprison
+KDImprisonCantFit,${EName} can't be restrained in this furniture
 
 KDNPCOpinion,"Opinion: "
 KDLastNPCLocation,"Last Seen on Floor FLR, LOC"
@@ -34700,6 +34701,7 @@ rDollTransformResist,"(The SPEAKER caresses you by the chin as you remain locked
 rDollTransformAlready,"(The SPEAKER smiles at you)\nYou look so gorgeous, lovely doll~"
 
 rDollTransform,"(The SPEAKER reaches out with a gentle hand,\npropping up your chin)\nWell well, what do we have here?\nSome gorgeous new materials for my showcase?"
+rDollTransformAltdoll,"(The SPEAKER steps closer. Your body reacts on its own...\na stillness gripping you for a moment)\nOh, what do we have here?\nMaterials do seem to show on my doorstep quite regularly..."
 dDollTransform_Material,"Materials??"
 dDollTransform_MaterialGag,"(Squeak when ${Ethey} say${Es} 'materials')"
 dDollTransformMaterial_Yes,"That actually sounds quite delightful..."
@@ -34743,12 +34745,16 @@ dDollTransformSubby_Next,"Indeed... let's start!"
 dDollTransformSubby_NextGag,"(Close your eyes and moan)"
 
 rDollTransformMaterial,"(The SPEAKER smiles and boops your nose)\nThat's you~\nPretty one."
+rDollTransformMaterialAltdoll,"(PLACEHOLDER)"
 rDollTransformMaterial_Yes,"(The SPEAKER chuckles with a sinister expression)\nAn eager one~\nSuch delight!"
 rDollTransformCaress,"(The SPEAKER pulls back ${Etheir} hand...\nand smacks you across the face)\nA good ${Psub} shouldn't resist ${Ptheir} maker's touch.\nDon't worry, you'll soon learn what perfect stillness is like..."
 rDollTransformCaressAlt,"(The SPEAKER pulls back ${Etheir} hand and merely smiles)\nA good ${Psub} shouldn't resist ${Ptheir} maker's touch.\nDon't worry, you'll soon learn what perfect stillness is like..."
 rDollTransformWhimper,"(The SPEAKER lets a sadistic smile slip across ${Etheir} face)\nDon't worry, you'll be a happy little doll soon.\nVery soon..."
+rDollTransformWhimperAltdoll,"(PLACEHOLDER)"
 rDollTransformCurious,"My showcase is full of lovely dolls.\nLovely dolls just like you will be.\nAren't you excited?"
+rDollTransformCuriousAltdoll,"(PLACEHOLDER)"
 rDollTransformSubby,"(The SPEAKER gives an approving nod)\nExcellent.\nYou'll be fitting right in with all the other dolls!"
+rDollTransformSubbyAltdoll,"(PLACEHOLDER)"
 
 rDollTransformCaress_Caress2,"(The SPEAKER shrugs)\nYou don't have a choice in the matter.\nNot like that you don't~"
 
@@ -34758,15 +34764,16 @@ rDollTransformCurious_Yes2_No,"(The SPEAKER furrows ${Etheir} brow)\nHmmm?"
 rDollTransformCurious_No,"(The SPEAKER glares at you)\nOh, you don't like my collection?\nNo matter, I'm sure you'll change your mind when you see it."
 
 rDollTransformPart2,"(The SPEAKER starts to circle around you,\nher heels clacking along the floor in perfect rhythm)\nNow then... which part of you shall we work on first..."
+rDollTransformPart2Altdoll,"(PLACEHOLDER)"
 
-dDollTransformPart2_Arms,"My arms, ${Ehonor}."
+dDollTransformPart2_Arms,"(Raise your hands to resist ${Ethem})"
 dDollTransformPart2_Legs,"Start with my feet and move up."
 dDollTransformPart2_Face,"What happens to my face, ${Ehonor}?"
 dDollTransformPart2_Body,"Why not all at once, ${Ehonor}?"
 dDollTransformPart2_Silent,"(Remain silent and let ${Ethem} do as ${Ethey} please${Es})"
 dDollTransformPart2_Resist,"(Wiggle in place in a futile struggle)"
 
-rDollTransformPart2_Arms,"(The SPEAKER chuckles)\nThe question was rhetorical, but very well.\n(She reaches for your hands, grabbing them as she smiles)\nDid you know that a doll's arms are much more flexible than\nthose of a human? So long as your strings are not too tight...\n(Your arms feel cold, a faint tension tugs at your now-jointed fingers)"
+rDollTransformPart2_Arms,"(The SPEAKER chuckles...\nand grabs your wrist as a wide grin crosses ${Etheir} face)\nDid you know that a doll's arms are much more flexible than\nthose of a human? So long as your strings are not too tight...\n(Your fingers feel cold as a sensation creeps up your arm,\na faint tension tugs at your now-jointed wrists...)"
 rDollTransformPart2_Arms_Next,"(The SPEAKER smiles)\nJust enjoy it, doll~\nIt'll be over soon.\n(The feeling creeps along your body, until it overtakes you completely)\n(Cold and still... no need to breathe... no need to worry)\n(Just a doll on a stand...)"
 rDollTransformPart2_Legs,"(The SPEAKER smiles and grabs you by the chin)\nI see, I see...\nYou must enjoy the thrill, as your whole body slowly goes cold...\n(${EThey} wrap${Es} a leg around yours, as you feel its skin start to harden)"
 rDollTransformPart2_Legs_Next,"(The SPEAKER steps back as the feeling creeps up your body)\nJust enjoy it, doll~\nIt'll be over soon.\n(The feeling moves up to your core)\n(Then your chest, and your arms, going still)\n(It reaches your face, leaving you cold... no need to breathe... no need to worry)\n(Just a doll on a stand...)"

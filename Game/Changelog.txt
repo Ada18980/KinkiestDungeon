@@ -9,6 +9,11 @@ Vague todo:
 TODO add sugar magic ('Blood Energy Magic')
 TODO make hostile faction enemies able to not attack the player if their opinion is high
 
+TODO implement (have descriptions but no implementation):
+- Spells: ApprenticeAlteration, BruteForce1, Disguise, Grasp, Harvest, HolyBlaze, LockedUp0-3, LockedUpX, PeasantPenalty, PeasantPenalty1-2, Rift, TeleportationCircleA-C, Unarmed1-3
+- Perks: AHardPlace, Angelic, ArmbinderLover, BallGagLover, BeastGirl, Bite, BurnedOut, Claws, Cybernetic, DemonGirl, Hopeless, JacketLover, LockedUp, MagicBlood, MagicExpert, MagicSpec, MeleeSpec, MuzzleLover, RangedExpert, RangedSpec, SelfMiscast, SlimeGirl, SparkOfMagic, SpeciesTeethGnawing, SpeciesTeethSharp, SugarRush, Unfocused, WeaponExpert, Winded
+- Curses: Deflection, Lethargy, Mute
+
 - Goals:
 Spellcaster witch that channels a defensive ward, rapidly gives shield to nearby allies
 Monk class?
@@ -77,6 +82,7 @@ Must do
 - species perks
 
 5.5.16
+- Added 'Player character referenced in third person' option to UI settings
 - Fuuka collar has been nerfed- no hard cap but their HP reduces up to 80% if you have too many, and lifetime halved
 - Fuuka ghosts are also weakly bound to player
 - 

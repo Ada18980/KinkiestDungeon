@@ -228,6 +228,7 @@ let KDToggles = {
 	ModDevices: false,
 	ModClearClipboard: true,
 	ModFileAccess: false,
+	PlayerThirdPerson: false,
 };
 
 let forcePreload = false;
@@ -263,6 +264,7 @@ let KDToggleCategories = {
 	ShowOtherNPCSprites: "GFX",
 	HypnoOverlay: "UI",
 	HypnoSpiral: "UI",
+	PlayerThirdPerson: "UI",
 
 	StruggleBars: "UI",
 	SpellBook: "UI",

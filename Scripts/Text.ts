@@ -647,6 +647,26 @@ class TextProvider {
 		return text.replace(/\$\{(\w+)\}/g, (match, key) => {
 			const value = params[key];
 			return value !== undefined ? String(value) : match;
+		}).replace(
+			
+			// verb agreement handler
+			/\[(\w+):(?!\s)([^[\]]*\/[^[\]]*)\]/g, 
+			(match, key, forms: string) => {
+			const value = params[key];
+			if (value === undefined) return match;
+
+			// Looks through the templates- passed through generic dialogue templates
+
+			const list = forms.split("/");
+
+			let index = value === true || value === "true" ? 0
+				: (value === false || value === "false" || value === "" ? 1 : Number(value));
+
+			if (isNaN(index)) return match;
+
+			return list[Math.max(0, 
+				Math.min(list.length - 1, 
+					Math.floor(index)))];
 		});
 	}
 }
@@ -659,7 +679,20 @@ function TextGet(TextTag: string, params?: TemplateParams): string {
 	if (KDToggles.ModCompat && !params) {
 		return textProvider.getText(TextTag, params, true);
 	}
-	return textProvider.getText(TextTag, params);
+	return KDFillPlayerYouParams(textProvider.getText(TextTag, params));
+}
+
+/**
+ * Best practice is to pass thirdperson params to text keys
+ * However, any key expecting a player will use KDPlayer() even if it didnt get any params.
+ * */
+function KDFillPlayerYouParams(text: string): string {
+	if (!text || !/\$\{[Yy]|\[Y/.test(text)) return text;
+	
+	let player = KDPlayer();
+	if (!player) return text;
+	return TextProvider.applyTemplate(text, 
+		KDGetThirdPersonDialogueParams(player));
 }
 function HasText(TextTag: string, params?: TemplateParams): boolean {
 	return textProvider.hasText(TextTag, params);

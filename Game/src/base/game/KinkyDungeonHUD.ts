@@ -4155,7 +4155,7 @@ function KDDrawPronounPicker(
 			KDGetCustomPronounData(customKey));
 
 	if (customActive) {
-		// 5 fields + plural checkbox
+		// fields + plural checkbox
 		// vertical is broken atm
 		let cells = KDCustomPronounFields.length + 1;
 		let cellW = vertical ? boxW/2 - 2 * pad : (boxW - spacing - pad) / Math.ceil(cells/2) - pad;
@@ -4178,9 +4178,13 @@ function KDDrawPronounPicker(
 			cellW * 0.9, 
 			cellH * 0.9, "text", "", "20", fontsize);
 			ii++;
+			if ((f.field == "themself" || f.field == "theirs") && TF.Element) {
+				TF.Element.placeholder = KDGetCustomPronounForm(customKey, f.type, true);
+			}
 			if (TF.Created) {
 				ElementValue(name, getForms()[f.field] || "");
-				TF.Element.placeholder = TextGet("KDPro_They" + f.type + "LC");
+				if (f.field != "themself" && f.field != "theirs")
+					TF.Element.placeholder = TextGet("KDPro_They" + f.type + "LC");
 				TF.Element.oninput = (_event: any) => {
 					let forms = getForms();
 					forms[f.field] = ElementValue(name);

@@ -3249,6 +3249,18 @@ function KDGetPronounthem(player: entity, override?: string) {
 function KDGetPronountheir(player: entity, override?: string) {
 	return KDGetPronoun(player, "Pos", true, override);
 }
+function KDGetPronounThemself(player: entity, override?: string) {
+	return KDGetPronoun(player, "Self", undefined, override);
+}
+function KDGetPronounthemself(player: entity, override?: string) {
+	return KDGetPronoun(player, "Self", true, override);
+}
+function KDGetPronounTheirs(player: entity, override?: string) {
+	return KDGetPronoun(player, "Poss", undefined, override);
+}
+function KDGetPronountheirs(player: entity, override?: string) {
+	return KDGetPronoun(player, "Poss", true, override);
+}
 
 function KDGetPronountheyve(player: entity, override?: string) {
 	return KDGetPronoun(player, "Have", true, override);
@@ -3282,26 +3294,85 @@ function KDGetTheyThem_is(player: entity, override?: string) {
 		return TextGet("KDTheyThem_are");
 	} else return TextGet("KDTheyThem_is")
 }
+/** 
+ * "true" if pronoun is plural (They use),
+ * "false" otherwise, singular or a name (she uses/Ada uses) */
+function KDGetPluralParam(player: entity, override?: string): string {
+	return KDPronounIsPlural(player, override) ? "true" : "false";
+}
+/**
+ * The player's name when ${You} is used and the toggle is set to use third person
+ * ${You} becomes e.g. "Ada", "Ada's", "Ada is"
+ * @param type - "", "Obj", "Pos", "Poss", "Is", "Have", same as the pronoun types
+ */
+function KDGetPlayerNameForm(player: entity, type: string = ""): string {
+	let data: KDPronounData = {
+		player: player,
+		type: type,
+		pronoun: "",
+		priority: 0,
+		lowercase: false,
+		name: KDEnemyName(player),
+	};
+	data.pronoun = TextGet("KDProName" + type, {Name: data.name});
+	KinkyDungeonSendEvent("playername", data);
+	return data.pronoun;
+}
+/**
+ * Ypl is for verb agreement, used like this in a text string [Ypl:use/uses]
+ */
+function KDGetThirdPersonDialogueParams(player: entity): Record<string, string> {
+	let thirdPerson = player == KDPlayer() && KDToggles.PlayerThirdPerson;
+	let override = (player == KDPlayer() && !KDToggles.PlayerThirdPerson) ? "You" : undefined;
+	let params: Record<string, string> = {
+		Yourself: KDGetPronounThemself(player, override),
+		yourself: KDGetPronounthemself(player, override),
+		Yours: KDGetPronounTheirs(player, override),
+		yours: KDGetPronountheirs(player, override),
+		YTheirs: KDGetPronounTheirs(player, override),
+		Ytheirs: KDGetPronountheirs(player, override),
+		YThey: KDGetPronounThey(player, override),
+		YThem: KDGetPronounThem(player, override),
+		YTheir: KDGetPronounTheir(player, override),
+		YTheyre: KDGetPronounTheyre(player, override),
+		YTheyve: KDGetPronounTheyve(player, override),
+		Ythey: KDGetPronounthey(player, override),
+		Ythem: KDGetPronounthem(player, override),
+		Ytheir: KDGetPronountheir(player, override),
+		Ytheyre: KDGetPronountheyre(player, override),
+		Ytheyve: KDGetPronountheyve(player, override),
+		YTpl: KDGetPluralParam(player, override),
+		You: KDGetPronounThey(player, override),
+		YouObj: KDGetPronounThem(player, override),
+		Your: KDGetPronounTheir(player, override),
+		Youre: KDGetPronounTheyre(player, override),
+		Youve: KDGetPronounTheyve(player, override),
+		you: KDGetPronounthey(player, override),
+		youObj: KDGetPronounthem(player, override),
+		your: KDGetPronountheir(player, override),
+		youre: KDGetPronountheyre(player, override),
+		youve: KDGetPronountheyve(player, override),
+		Ypl: KDGetPluralParam(player, override),
+	};
+	if (thirdPerson) {
+		params.You = params.you = KDGetPlayerNameForm(player, "");
+		params.YouObj = params.youObj = KDGetPlayerNameForm(player, "Obj");
+		params.Your = params.your = KDGetPlayerNameForm(player, "Pos");
+		params.Yours = params.yours = KDGetPlayerNameForm(player, "Poss");
+		params.Youre = params.youre = KDGetPlayerNameForm(player, "Is");
+		params.Youve = params.youve = KDGetPlayerNameForm(player, "Have");
+		params.Ypl = "false";
+	}
+	return params;
+}
+
 function KDGetGenericDialogueParams(player: entity, enemy?: entity, extraparams?: Record<string, string>, UseYouWhenReferenced: boolean = KDUSEYOUWHENREFERENCED): Record<string, string> {
 	let params: Record<string, string> = {
 		PName: KDEnemyName(player),
 		EName: KDEnemyName(enemy),
-		
-		You: KDGetPronounThey(player, player == KDPlayer() ? "You" : undefined),
-		YouObj: KDGetPronounThem(player, player == KDPlayer() ? "You" : undefined),
-		Your: KDGetPronounTheir(player, player == KDPlayer() ? "You" : undefined),
-		Youre: KDGetPronounTheyre(player, player == KDPlayer() ? "You" : undefined),
-		Youve: KDGetPronounTheyve(player, player == KDPlayer() ? "You" : undefined),
-		you: KDGetPronounthey(player, player == KDPlayer() ? "You" : undefined),
-		youObj: KDGetPronounthem(player, player == KDPlayer() ? "You" : undefined),
-		your: KDGetPronountheir(player, player == KDPlayer() ? "You" : undefined),
-		youre: KDGetPronountheyre(player, player == KDPlayer() ? "You" : undefined),
-		youve: KDGetPronountheyve(player, player == KDPlayer() ? "You" : undefined),
-		Yis: KDGetTheyThem_is(player, player == KDPlayer() ? "You" : undefined),
-		Yhas: KDGetTheyThem_has(player, player == KDPlayer() ? "You" : undefined),
-		Ys: KDGetTheyThem_s(player, player == KDPlayer() ? "You" : undefined),
-		Yes: KDGetTheyThem_es(player, player == KDPlayer() ? "You" : undefined),
-	
+
+		...KDGetThirdPersonDialogueParams(player),
+
 		PHonorinti: KDGetHonorificIntimate(player),
 		PHonor: KDGetHonorific(player),
 		PSub: KDGetSubTitle(player),
@@ -3319,12 +3390,15 @@ function KDGetGenericDialogueParams(player: entity, enemy?: entity, extraparams?
 		Ptheir: KDGetPronountheir(player),
 		Pthem: KDGetPronounthem(player),
 		Pthey: KDGetPronounthey(player),
+		PTheirs: KDGetPronounTheirs(player),
+		Ptheirs: KDGetPronountheirs(player),
 		Ptheyre: KDGetPronountheyre(player),
 		Ptheyve: KDGetPronountheyve(player),
 		Pis: KDGetTheyThem_is(player),
 		Phas: KDGetTheyThem_has(player),
 		Pes: KDGetTheyThem_es(player),
 		Ps: KDGetTheyThem_s(player),
+		Ppl: KDGetPluralParam(player),
 
 		
 		
@@ -3353,14 +3427,17 @@ function KDGetGenericDialogueParams(player: entity, enemy?: entity, extraparams?
 		Ethey: KDGetPronounthey(enemy),
 		Etheyre: KDGetPronountheyre(enemy),
 		Etheyve: KDGetPronountheyve(enemy),
+		ETheirs: KDGetPronounTheirs(enemy),
+		Etheirs: KDGetPronountheirs(enemy),
 		Es: KDGetTheyThem_s(enemy),
 		Ees: KDGetTheyThem_es(enemy),
 		Ehas: KDGetTheyThem_has(enemy),
 		Eis: KDGetTheyThem_is(enemy),
+		Epl: KDGetPluralParam(enemy),
 	} : null;
 	if (enemystuff) {
 		// if enemy is the player we use You instead
-		if (enemy?.id == KDPlayer()?.id && UseYouWhenReferenced) {
+		if (enemy?.id == KDPlayer()?.id && UseYouWhenReferenced && !KDToggles.PlayerThirdPerson) {
 			enemystuff.EThey = params.You;
 			enemystuff.Ethey = params.you;
 			enemystuff.ETheyre = params.Youre;
@@ -3369,12 +3446,15 @@ function KDGetGenericDialogueParams(player: entity, enemy?: entity, extraparams?
 			enemystuff.Etheyve = params.youve;
 			enemystuff.ETheir = params.Your;
 			enemystuff.Etheir = params.your;
+			enemystuff.ETheirs = params.Yours;
+			enemystuff.Etheirs = params.yours;
 			enemystuff.EThem = params.YouObj;
 			enemystuff.Ethem = params.youObj;
-			enemystuff.Eis = params.Yis;
-			enemystuff.Ehas = params.Yhas;
-			enemystuff.Ees = params.Yes;
-			enemystuff.Es = params.Ys;
+			enemystuff.Eis = KDGetTheyThem_is(enemy, "You");
+			enemystuff.Ehas = KDGetTheyThem_has(enemy, "You");
+			enemystuff.Ees = KDGetTheyThem_es(enemy, "You");
+			enemystuff.Es = KDGetTheyThem_s(enemy, "You");
+			enemystuff.Epl = params.Ypl;
 		}
 
 		Object.assign(params, enemystuff);
