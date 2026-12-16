@@ -923,8 +923,19 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 		},
 		"MikoGhost2": (e, _item, data) => {
 			if (!e.chance || KDRandom() < e.chance) {
+				let count = 5;
 				if (data.enemy && data.enemy.lifetime == undefined && data.enemy.playerdmg && !data.enemy.Enemy.tags.ghost && !data.enemy.Enemy.tags.construct) {
-					let ens = KinkyDungeonSummonEnemy(data.enemy.x, data.enemy.y, "MikoGhost", 1, 1.5, true, 40, false, false, "Player");
+					let ens = KinkyDungeonSummonEnemy(data.enemy.x, data.enemy.y, 
+						"MikoGhost", 1, 1.5, true, 
+						20, false, false, "Player");
+					let nearbyGhost = KDNearbyEnemies(data.enemy.x, data.enemy.y, 10).filter(
+						en => {
+							return en.Enemy?.name == "MikoGhost";
+						}
+					)
+					for (let en of ens) {
+						en.hp *= (1 - 0.8 * Math.min(1, nearbyGhost.length/count));
+					}
 					KinkyDungeonSendTextMessage(5, TextGet("KDMikoCollarSummmon2"), KDBasePurple, 2);
 					return ens;
 				}
@@ -7106,7 +7117,7 @@ let KDEventMapSpell: Record<string, Record<string, (e: KinkyDungeonEvent, spell:
 		"Frustration": (_e, _spell, _data) => {
 			for (let en of KDMapData.Entities) {
 				if (en.Enemy.bound && !en.Enemy.nonHumanoid && !(en.Enemy.name == "PetChastity") && en.buffs && KDEntityBuffedStat(en, "Chastity")) {
-					if (KDHelpless(en) && KDCanBeDestroyed(en)) {
+					if (KDHelpless(en) && !KDIsImprisoned(en)) {
 						let Enemy = KinkyDungeonGetEnemyByName("PetChastity");
 						let doll = {
 							summoned: true,
@@ -9497,7 +9508,7 @@ let KDEventMapWeapon: Record<string, Record<string, (e: KinkyDungeonEvent, weapo
 	},
 	"capture": {
 		"Dollmaker": (e, _weapon, data) => {
-			if (data.attacker && data.attacker.player && data.enemy && !KDAllied(data.enemy) && KDCanBeDestroyed(data.enemy)) {
+			if (data.attacker && data.attacker.player && data.enemy && !KDAllied(data.enemy)) {
 				if (!e.chance || KDRandom() < e.chance) {
 					let Enemy = KinkyDungeonGetEnemyByName("AllyDoll");
 					let doll: entity = {
