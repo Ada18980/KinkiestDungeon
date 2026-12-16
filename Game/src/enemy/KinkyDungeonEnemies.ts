@@ -3446,12 +3446,17 @@ function KDGetStolenItems(enemy: entity): string[] {
 }
 
 
+/** if an entity at 0 hp will actually be removed. */
+function KDCanBeDestroyed(enemy: entity): boolean {
+	return !KDIsImprisoned(enemy);
+}
+
 /**
  * @param enemy
  * @param E
  */
 function KinkyDungeonEnemyCheckHP(enemy: entity, E: number, mapData: KDMapDataType): boolean {
-	if (enemy.hp <= 0 && !KDIsImprisoned(enemy)) {
+	if (enemy.hp <= 0 && KDCanBeDestroyed(enemy)) {
 		let noRepHit = false;
 		KinkyDungeonSendEvent("death", {enemy: enemy});
 		if (((KDBoundEffects(enemy) > 3 && enemy.boundLevel > 0) || KDEntityHasFlag(enemy, "cap"))
@@ -11047,6 +11052,7 @@ function KDDespawnEnemy(enemy: entity, E: number,  mapData: KDMapDataType, moveT
 
 /**
  * Removes an enemy and does some stuff like party management, etc to keep things sanitary
+ * kill and capture are true when capturing
  * @param enemy
  * @param [kill]
  * @param [capture]

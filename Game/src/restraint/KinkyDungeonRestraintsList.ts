@@ -6905,7 +6905,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		linkCategories: ["LCollar"],
 		linkSizes: [0.99],
 		events: [
-			{trigger: "beforeStruggleCalc", type: "masterworkDebuff", power: 0.15, inheritLinked: true}
+			{trigger: "beforeStruggleCalc", type: "masterworkDebuff", power: 0.25, inheritLinked: true}
 		],
 		minLevel: 0,
 		allFloors: true,

@@ -7106,7 +7106,7 @@ let KDEventMapSpell: Record<string, Record<string, (e: KinkyDungeonEvent, spell:
 		"Frustration": (_e, _spell, _data) => {
 			for (let en of KDMapData.Entities) {
 				if (en.Enemy.bound && !en.Enemy.nonHumanoid && !(en.Enemy.name == "PetChastity") && en.buffs && KDEntityBuffedStat(en, "Chastity")) {
-					if (KDHelpless(en) && !KDIsImprisoned(en)) {
+					if (KDHelpless(en) && KDCanBeDestroyed(en)) {
 						let Enemy = KinkyDungeonGetEnemyByName("PetChastity");
 						let doll = {
 							summoned: true,
@@ -9497,7 +9497,7 @@ let KDEventMapWeapon: Record<string, Record<string, (e: KinkyDungeonEvent, weapo
 	},
 	"capture": {
 		"Dollmaker": (e, _weapon, data) => {
-			if (data.attacker && data.attacker.player && data.enemy && !KDAllied(data.enemy)) {
+			if (data.attacker && data.attacker.player && data.enemy && !KDAllied(data.enemy) && KDCanBeDestroyed(data.enemy)) {
 				if (!e.chance || KDRandom() < e.chance) {
 					let Enemy = KinkyDungeonGetEnemyByName("AllyDoll");
 					let doll: entity = {

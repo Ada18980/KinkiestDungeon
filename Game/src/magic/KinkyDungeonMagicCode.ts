@@ -818,7 +818,7 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 			}
 
 
-		} else if (en && KDCanBind(en) && KDHelpless(en) && !en.Enemy.nonHumanoid && !KDIsImprisoned(en)) {
+		} else if (en && KDCanBind(en) && KDHelpless(en) && !en.Enemy.nonHumanoid && KDCanBeDestroyed(en)) {
 			// Summon a pet
 			let Enemy = KinkyDungeonGetEnemyByName("PetDisplay");
 			if (Enemy) {
@@ -872,7 +872,7 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 			}
 
 
-		} else if (en && KDCanBind(en) && KDHelpless(en) && !en.Enemy.nonHumanoid) {
+		} else if (en && KDCanBind(en) && KDHelpless(en) && !en.Enemy.nonHumanoid && KDCanBeDestroyed(en)) {
 			KinkyDungeonSendActionMessage(3, TextGet("KinkyDungeonSpellCast"+spell.name, KDGetGenericDialogueParams(entity, en)), "#88AAFF", 2 + (spell.channel ? spell.channel - 1 : 0));
 			// Summon a pet
 			let Enemy = KinkyDungeonGetEnemyByName("Pet");
@@ -957,7 +957,7 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 			for (let Y = -Math.ceil(spell.aoe); Y <= Math.ceil(spell.aoe); Y++) {
 				if (KDistEuclidean(X, Y) <= spell.aoe) {
 					let en = KinkyDungeonEntityAt(tX+X, tY+Y);
-					if (en && !en.player && en.Enemy && KDHelpless(en) && KDEntityBuffedStat(en, "SlimeProgress") >= 1.99) {
+					if (en && !en.player && en.Enemy && KDHelpless(en) && KDCanBeDestroyed(en) && KDEntityBuffedStat(en, "SlimeProgress") >= 1.99) {
 						if (KDRandom() < 0.5)
 							enemies.push(en);
 						else
@@ -1825,7 +1825,7 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 			let count = 0;
 			let seen = 0;
 			for (let en of enList) {
-				if (!KDHelpless(en) && en.Enemy.tags?.dollmakerconvert) {
+				if (!KDHelpless(en) && KDCanBeDestroyed(en) && en.Enemy.tags?.dollmakerconvert) {
 					if (_miscast) return "Miscast";
 					en.hp = 0;
 					let e = DialogueCreateEnemy(en.x, en.y, "DollsmithDoll");
