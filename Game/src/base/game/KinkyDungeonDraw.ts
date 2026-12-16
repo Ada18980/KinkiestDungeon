@@ -29,6 +29,10 @@ interface KDLight {
 }
 
 let KDDebugOverlay = false;
+
+function KDGetPlayerColor(): string {
+	return KDPlayerDefaultColor;
+}
 let CHIBIMODEND: PoseMod[] = [
 	{
 		Layer: "HairBack",

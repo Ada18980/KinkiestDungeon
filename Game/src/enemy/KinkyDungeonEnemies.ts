@@ -1649,10 +1649,11 @@ function KinkyDungeonDrawEnemiesWarning(_canvasOffsetX: number, _canvasOffsetY: 
 						let alphamult = KDMousePlayableAreaStatusFade * (KDToggles.FlashingWarning ? Math.cos(2 * Math.PI *
 							((flashindex*KDWarningFlashPerDelta + KDWarningFlashSpeed * performance.now() * (KDAnimSpeed)) % 2000 / 2000)) * 0.39 + 0.6 : 1);
 						flashindexed = true;
+						let bindercolor = binder.player ? KDGetPlayerColor() : binder.Enemy?.color;
 						KDDraw(kdenemyboard, kdpixisprites, enemy.id + "_weakB", KinkyDungeonRootDirectory + "WeakBinding.png",
 						(tx - CamX)*KinkyDungeonGridSizeDisplay, (ty - CamY)*KinkyDungeonGridSizeDisplay,
-						KinkyDungeonGridSizeDisplay, KinkyDungeonGridSizeDisplay, undefined, binder.Enemy.color ? {
-							tint: string2hex(binder.Enemy.color),
+						KinkyDungeonGridSizeDisplay, KinkyDungeonGridSizeDisplay, undefined, bindercolor ? {
+							tint: string2hex(bindercolor),
 							zIndex: -2.1,
 							
 							alpha: alphamult,

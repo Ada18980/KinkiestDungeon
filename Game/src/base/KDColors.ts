@@ -64,6 +64,8 @@ let KDBaseVLightGrey = `rgb(180, 185, 190)`;
 
 let KDBaseCursedRed = "#f52358";
 
+let KDPlayerDefaultColor = "#77aaff";
+
 
 let KDVibeTextColor = "#ff88ff";
 
