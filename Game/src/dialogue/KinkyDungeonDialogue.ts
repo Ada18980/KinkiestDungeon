@@ -1,5 +1,9 @@
 "use strict";
 
+
+// TODO remove unnecessary breaks from all dialogue
+let KDDebugDialogueWrap = false;
+
 let KDDialogueData = {
 	CurrentDialogueIndex: 0,
 };
@@ -130,6 +134,7 @@ function KDDrawDialogue(delta: number): void {
 			) || KDGameData.CurrentDialogEntity);
 			// Type the message
 			let text = TextGet("r" + KDGameData.CurrentDialogMsg, dialogueParams).split(/\||\\n|\n/);
+			let lines: string[] = [];
 			for (let i = 0; i < text.length; i++) {
 				let tt = text[i];
 				if (KDGameData.CurrentDialogMsgData) {
@@ -154,10 +159,20 @@ function KDDrawDialogue(delta: number): void {
 					 */
 					tt = tt.replace (/\b(?:[Aa]|[Tt]he)\s+SPEAKER/, "SPEAKER");
 				}
-				DrawTextFitKD (tt.replace ("SPEAKER", npc_name),
-					1000, 320 + DialogueSpacingA * i - DialogueSpacingB * text.length, 
-					900, KDBaseWhite, 
-					"black", 26, undefined, 115);
+				lines.push(tt.replace ("SPEAKER", npc_name));
+			}
+			if (KDDebugDialogueWrap) {
+				DrawTextFitKD (lines.join("\n"),
+					1000, 320 + DialogueSpacingA * (lines.length - 1) / 2 - DialogueSpacingB * lines.length,
+					900, KDBaseWhite,
+					"black", 26, undefined, 115, undefined, undefined, undefined, undefined, true);
+			} else {
+				for (let i = 0; i < lines.length; i++) {
+					DrawTextFitKD (lines[i],
+						1000, 320 + DialogueSpacingA * i - DialogueSpacingB * lines.length,
+						900, KDBaseWhite,
+						"black", 26, undefined, 115);
+				}
 			}
 
 			// Draw the options

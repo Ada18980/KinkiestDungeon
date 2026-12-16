@@ -9476,6 +9476,6 @@ let KDLastCacheCullTime = 100;
 function KDCullCaches() {
 	if (CommonTime() < KDLastCacheCull) return;
 	KDLastCacheCull = CommonTime() + KDLastCacheCullTime;
-	
+
 	if (KDCanImprisonInFurnitureCache.size > 0) KDCanImprisonInFurnitureCache.clear();
 }
