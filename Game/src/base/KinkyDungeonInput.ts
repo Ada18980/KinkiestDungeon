@@ -1257,6 +1257,7 @@ let KDInputTypes: Record<string, (data: any) => string> = {
 	"onMe": (data) => {
 		if (data.enemy && data.player) {
 			let enemy = KinkyDungeonFindID(data.enemy.id);
+			if (!enemy) return "";
 			enemy.gx = data.player.x;
 			enemy.gy = data.player.y;
 			if (KDEnemyHasFlag(data.enemy, "NoFollow")) {

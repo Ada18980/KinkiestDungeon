@@ -1967,6 +1967,7 @@ function KDShopDialogue(name: string, items: string[], requireTags: string[], re
 		},
 		clickFunction: (_gagged, _player) => {
 			let e = KDGetSpeaker();
+			if (!e) return false;
 			KDStartDialog("ShopBuy", e.Enemy.name, true, e.personality, e);
 			return true;
 		},

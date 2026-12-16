@@ -697,7 +697,7 @@ function KDRepopulatePersistentNPCs() {
 		(p) => {
 			if (p.requireLeash) return false;
 			// For now only furniture spawns prisoners
-			if (!KinkyDungeonTilesGet(p.x + ',' + p.y).Furniture) return false; // requireFurniture
+			if (!KinkyDungeonTilesGet(p.x + ',' + p.y)?.Furniture) return false; // requireFurniture
 			if (KinkyDungeonEntityAt(p.x, p.y)) return false;
 			return true;
 		}

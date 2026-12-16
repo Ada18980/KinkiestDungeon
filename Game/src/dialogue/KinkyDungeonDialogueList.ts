@@ -4483,6 +4483,7 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 					if (Object.values(KDGetBuffsWithTag(player, "majorcurse_angel")).length > 0
 						&& KDGameData.ShopkeeperFavors >= KDGameData.CurrentDialogMsgValue["${FAVORCOSTCURSE}"]) {
 						let e = KDGetSpeaker();
+						if (!e) return false;
 						KDStartDialog("ShopkeeperOfferHelpCurse", e.Enemy.name, true, e.personality, e);
 						return true;
 					}
@@ -4512,6 +4513,7 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 						|| KDGetRestraintsWithShrine("Rope", KDShopkeeperCriteria(_player), 
 							true, false, false, true).length > 0) {
 						let e = KDGetSpeaker();
+						if (!e) return false;
 						KDStartDialog("ShopkeeperOfferHelp", e.Enemy.name, true, e.personality, e);
 						return true;
 					} else if (KDAllRestraintDynamicList()?.some((item) => {
@@ -4540,6 +4542,7 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 					if (KinkyDungeonPlayerGetRestraintsWithLocks(["Divine2", "Divine"]).length > 0
 						&& KDGameData.ShopkeeperFavors >= KDGameData.CurrentDialogMsgValue["${FAVORCOST}"]) {
 						let e = KDGetSpeaker();
+						if (!e) return false;
 						KDStartDialog("ShopkeeperOfferHelpDivine", e.Enemy.name, true, e.personality, e);
 						return true;
 					}
