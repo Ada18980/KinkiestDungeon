@@ -78038,7 +78038,7 @@ ${Weapon} самостоятельно убирается, чтобы остат
 (SPEAKER сердито смотрит на вас.)\nНе нравится моя коллекция?\nНичего, увидишь её — передумаешь.
 # :: rDollTransformCurious_No
 
-- (The SPEAKER starts to circle around ${youObj},\nher heels clacking along the floor in perfect rhythm)\nNow then... which part of you shall we work on first...
+- (The SPEAKER starts to circle around ${youObj},\n${Etheir} heels clacking along the floor in perfect rhythm)\nNow then... which part of you shall we work on first...
 (SPEAKER начинает обходить вас,\nкаблуки ритмично стучат по полу.)\nИтак... с какой части начнём...
 # :: rDollTransformPart2
 
@@ -79026,7 +79026,7 @@ TargetRestraint надёжно удерживается внутри вас с �
 # :: rDollTransformPart3_Bits
 
 
-- ${You} [Ypl:have/has] been hit by one of Fuuka's talisman projectiles, restricting ${youObj} movement!
+- ${You} [Ypl:have/has] been hit by one of Fuuka's talisman projectiles, restricting ${your} movement!
 В вас попал один из талисманов-снарядов Фууки. Магия Фууки сковывает вас!
 # :: KDBuffDesc_FuukaOrb
 

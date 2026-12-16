@@ -26707,7 +26707,7 @@ Brat
 （SPEAKER皱起了眉头）\n嗯？
 - (The SPEAKER glares at ${youObj})\nOh, you don't like my collection?\nNo matter, I'm sure you'll change your mind when you see it.
 （SPEAKER瞪了你一眼）\n哦，你不喜欢我的收藏吗？\n没关系，等你亲眼见到时，一定会改变主意的。
-- (The SPEAKER starts to circle around ${youObj},\nher heels clacking along the floor in perfect rhythm)\nNow then... which part of you shall we work on first...
+- (The SPEAKER starts to circle around ${youObj},\n${Etheir} heels clacking along the floor in perfect rhythm)\nNow then... which part of you shall we work on first...
 （SPEAKER开始围着你踱步，\n高跟鞋踏在地板上，发出极具韵律的哒哒声）\n那么……咱们先从你身体的哪个部位着手呢……
 - My arms, ${Ehonor}.
 我的双臂，${Ehonor}。
@@ -27795,7 +27795,7 @@ ${Your}防御力提升了！
 时间已完全停滞……
 - Shadowy magic is restricting ${youObj}!
 暗影魔法正在限制${youObj}的行动！
-- ${You} [Ypl:have/has] been hit by one of Fuuka's talisman projectiles, restricting ${youObj} movement!
+- ${You} [Ypl:have/has] been hit by one of Fuuka's talisman projectiles, restricting ${your} movement!
 ${You}被风香的符箓射弹击中了。风香的魔法正在限制${youObj}！
 - An item has increased ${your} spell damage!
 某件物品提升了${your}法术伤害！

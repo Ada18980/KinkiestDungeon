@@ -1055,7 +1055,7 @@ KDBuffDesc_Quickness5,"Time has come to a halt..."
 KDBuffName_ShadowSeal,Sealed by Shadows
 KDBuffDesc_ShadowSeal,"Shadowy magic is restricting ${youObj}!"
 KDBuffName_FuukaOrb,Fuuka's Seal
-KDBuffDesc_FuukaOrb,"${You} [Ypl:have/has] been hit by one of Fuuka's talisman projectiles, restricting ${youObj} movement!"
+KDBuffDesc_FuukaOrb,"${You} [Ypl:have/has] been hit by one of Fuuka's talisman projectiles, restricting ${your} movement!"
 KDBuffName_WaterBubble,Bubbled
 KDBuffDesc_WaterBubble,"Magical water reduces ${your} accuracy and slows ${youObj} significantly!"
 KDBuffName_BattleTrance,Battle Trance
@@ -34772,11 +34772,11 @@ rDollTransformMaterial_Yes,"(The SPEAKER chuckles with a sinister expression)\nA
 rDollTransformCaress,"(The SPEAKER pulls back ${Etheir} hand...\nand smacks ${youObj} across the face)\nA good ${Psub} shouldn't resist ${Ptheir} maker's touch.\nDon't worry, you'll soon learn what perfect stillness is like..."
 rDollTransformCaressAlt,"(The SPEAKER pulls back ${Etheir} hand and merely smiles)\nA good ${Psub} shouldn't resist ${Ptheir} maker's touch.\nDon't worry, you'll soon learn what perfect stillness is like..."
 rDollTransformWhimper,"(The SPEAKER lets a sadistic smile slip across ${Etheir} face)\nDon't worry, you'll be a happy little doll soon.\nVery soon..."
-rDollTransformWhimperAltdoll,"(The SPEAKER's ${Etheir} face takes on a sadistic grin)\nDon't be sad. You'll be smiling soon enough.\nAlways~"
+rDollTransformWhimperAltdoll,(The SPEAKER's face takes on a sadistic grin)\nDon't be sad. You'll be smiling soon enough.\nAlways~
 rDollTransformCurious,"My showcase is full of lovely dolls.\nLovely dolls just like you will be.\nAren't you excited?"
 rDollTransformCuriousAltdoll,"(The SPEAKER smiles)\nFull of lovely dolls, just like you'll be soon.\nAlways smiling, always still,\though sometimes they possess enough will to keep move of their own accord."
 rDollTransformSubby,"(The SPEAKER gives an approving nod)\nExcellent.\nYou'll be fitting right in with all the other dolls!"
-rDollTransformSubbyAltdoll,"(The SPEAKER pats ${you} on the head)|You're so malleable.\nObedient.\nAn elegant, poseable thing.\n(${EThey} [Epl:lean|leans] in closer to whisper)\nGood Doll."
+rDollTransformSubbyAltdoll,"(The SPEAKER pats ${youObj} on the head)|You're so malleable.\nObedient.\nAn elegant, poseable thing.\n(${EThey} [Epl:lean/leans] in closer to whisper)\nGood Doll."
 
 rDollTransformCaress_Caress2,"(The SPEAKER shrugs)\nYou don't have a choice in the matter.\nNot like that you don't~"
 
@@ -34785,8 +34785,8 @@ rDollTransformCurious_Yes2,"(The SPEAKER smiles and nods)\nWhy of course!\nI can
 rDollTransformCurious_Yes2_No,"(The SPEAKER furrows ${Etheir} brow)\nHmmm?"
 rDollTransformCurious_No,"(The SPEAKER glares at ${youObj})\nOh, you don't like my collection?\nNo matter, I'm sure you'll change your mind when you see it."
 
-rDollTransformPart2,"(The SPEAKER starts to circle around ${youObj},\nher heels clacking along the floor in perfect rhythm)\nNow then... which part of you shall we work on first..."
-rDollTransformPart2Altdoll,"(The SPEAKER snaps her fingers, ${your} body tightening)\nI want to see you as the lovely thing|you're meant to be.\nNow, where to begin..."
+rDollTransformPart2,"(The SPEAKER starts to circle around ${youObj},\n${Etheir} heels clacking along the floor in perfect rhythm)\nNow then... which part of you shall we work on first..."
+rDollTransformPart2Altdoll,"(The SPEAKER snaps ${Etheir} fingers, ${your} body tightening)\nI want to see you as the lovely thing|you're meant to be.\nNow, where to begin..."
 
 dDollTransformPart2_Arms,"(Raise ${your} hands to resist ${Ethem})"
 dDollTransformPart2_Legs,"Start with my feet and move up."

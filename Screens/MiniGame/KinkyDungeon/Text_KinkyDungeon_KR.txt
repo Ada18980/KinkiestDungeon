@@ -28219,7 +28219,7 @@ EnemyName이 RestraintName을 활성화할 때 당신은 비명을 질렀습니�
 
 ### ${You} [Ypl:were/was] hit by one of Fuuka's talismans. Fuuka's magic renders ${youObj} helpless!!!
 
-### ${You} [Ypl:have/has] been hit by one of Fuuka's talisman projectiles, restricting ${youObj} movement!
+### ${You} [Ypl:have/has] been hit by one of Fuuka's talisman projectiles, restricting ${your} movement!
 
 ### Sealing Shadows
 

@@ -29652,7 +29652,7 @@ ENMY をパーティから追放した。
 フウカの護符が身体に張り付いた。彼女の魔力により身体が重く感じる。
 - ${You} [Ypl:were/was] hit by one of Fuuka's talismans. Fuuka's magic renders ${youObj} helpless!!!
 フウカの護符が身体に張り付いた。彼女の魔力によりどうすることもできない……
-- ${You} [Ypl:have/has] been hit by one of Fuuka's talisman projectiles, restricting ${youObj} movement!
+- ${You} [Ypl:have/has] been hit by one of Fuuka's talisman projectiles, restricting ${your} movement!
 フウカの護符が身体に張り付いた。彼女の魔力により動きを制限されている。
 
 
