@@ -1770,7 +1770,7 @@ AddModel({
 	])
 });
 
-AddModel(GetModelWithExtraLayers("AdvancedSciFiMuzzle2", "SimpleSciFiMuzzle", [
+AddModel(GetModelWithExtraLayers("AdvancedSciFiMuzzle2", "SimpleSciFiMuzzle2", [
 	{ Name: "Mask", Layer: "GagMuzzleStraps", Pri: 100,
 		Sprite: "HarnessMask",
 		OffsetX: 942,
