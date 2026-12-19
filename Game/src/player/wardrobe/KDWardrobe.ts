@@ -869,7 +869,7 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 		).YY;
 	}
 
-	KDDrawWardrobeToolsButtons(X + (KDClipboardDisabled ? -width/2 : 0), Y + (KDClipboardDisabled ? 80 : 0), C, Model);
+	KDDrawWardrobeToolsButtons(X + (KDClipboardDisabled ? -width/2 : 0), Y, C, Model);
 
 
 	DrawButtonKDEx("tab_ColorPickerSimple", (_b) => {
@@ -1174,7 +1174,8 @@ function KDUpdateModelList(level: number = 0, C?: Character): void {
 				: KDModelWardrobeTabs(model[1]).includes(category)))
 				&& KDWardrobeIsNonRestraint_OrDebug(model[1])) {
 				if (!KDModelListFilter
-					|| TextGet(model[0])?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
+					|| TextGet("m_" + model[0])?.toLowerCase().includes(KDModelListFilter.toLowerCase())
+					|| model[0]?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
 					KDModelList_Toplevel.push(model[0]);
 			}
 		}
@@ -1206,7 +1207,9 @@ function KDUpdateModelList(level: number = 0, C?: Character): void {
 						}))
 					)
 						 && model[0] == toplevel && KDWardrobeIsNonRestraint_OrDebug(model[1]) && KDWardrobeIsItemVisible(C, model[1])) {
-						if (!KDModelListFilter || TextGet(model[1].Parent)?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
+						if (!KDModelListFilter
+							|| TextGet("m_" + model[1].Parent)?.toLowerCase().includes(KDModelListFilter.toLowerCase())
+							|| model[1].Parent?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
 							{already[model[0]] = true; KDModelList_Sublevel.push(model[0]);}
 					}
 				}
@@ -1216,7 +1219,9 @@ function KDUpdateModelList(level: number = 0, C?: Character): void {
 						|| (model[1].Parent2 && model[1].Parent2.some((p) => {
 							return toplevel == p;
 						}))) || KDModelListFilter) && KDWardrobeIsNonRestraint_OrDebug(model[1]) && KDWardrobeIsItemVisible(C, model[1])) {
-						if (!KDModelListFilter || TextGet(model[1].Name)?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
+						if (!KDModelListFilter
+							|| TextGet("m_" + model[1].Name)?.toLowerCase().includes(KDModelListFilter.toLowerCase())
+							|| model[1].Name?.toLowerCase().includes(KDModelListFilter.toLowerCase()))
 							{already[model[0]] = true; KDModelList_Sublevel.push(model[0]);}
 					}
 				}
@@ -1419,7 +1424,8 @@ function KDDrawModelList(X: number, C: Character) {
 					KDCategoryFilterSpecialTopClick[mainCat](C, toplevel, index_top, toplevel)
 					: clickToplevel(toplevel, index_top, sublevel)
 		, true, X+220, 100 + buttonSpacing * i, 190, buttonHeight,
-			!toplevel ? "" : (HasText("c_" + toplevel) ? TextGet("c_" + toplevel) : TextGet("m_" + toplevel)),
+			!toplevel ? "" : 
+			(HasText("c_" + toplevel) ? TextGet("c_" + toplevel) : TextGet("m_" + toplevel)),
 			(KDCurrentModels.get(C).Models.has(toplevel) || hasTopLevel[toplevel]) ? KDBaseWhite : faded, "",
 			undefined, undefined, 
 			KDCategoryFilterSpecialTopNoBorder[mainCat] ?
@@ -1576,42 +1582,13 @@ let KDDefaultWardrobePalettes: Record<string, Record<string, LayerFilter>> = {
 
 let KDWardrobePreviewRestraints = "";
 
-function KDDrawSubmeshEditor() {
-	let CF = KDTextField("KDSubmesh", 10, 60, 480, 30, 
-		undefined, undefined, "300");
-	if (CF.Created) {
-		SubmeshEditorBuffer = null;
-		SubmeshEditorBufferOrig = null;
-		ElementValue("KDSubmesh", KDSubmeshChosen);
-		CF.Element.oninput = (_event: any) => {
-			let value = ElementValue("KDSubmesh");
-			try {
-				if (value && value != KDSubmeshChosen) {
-					KDSubmeshChosen = value;
-					SubmeshEditorBuffer = null;
-		SubmeshEditorBufferOrig = null;
-				}
-			} catch (err) {
-				console.log("Invalid filter");
-			}
-
-		};
-	}
-}
-
 function KDDrawWardrobe(_screen: string, Character: Character) {
 	if (KDOutfitInfo.length == 0) KDRefreshOutfitInfo();
 
 	let C = Character || KinkyDungeonPlayer;
 
 	if (KDDebugMode) {
-		DrawButtonKDEx("togglewireframeeditor", 
-			() => {
-				KDSubmeshEditor = !KDSubmeshEditor;
-				SubmeshEditorBuffer = null;
-				SubmeshEditorBufferOrig = null;
-				return true;
-			}, true, 510, 5, 100, 40, TextGet("KDWardrobeDebug_SubmeshEditor"), KDBaseWhite);
+		KDDrawSubmeshEditorDebug();
 		let II = 0;
 		let debugspacing = 110;
 		if (KDShowCharacterPalette) DrawButtonKDEx("fliplayerbonus", 
@@ -1635,21 +1612,6 @@ function KDDrawWardrobe(_screen: string, Character: Character) {
 			}
 			return true;
 		}, true, 510 + debugspacing * ++II, 5, 100, 40, TextGet("KDWardrobeDebug_FlipLyrbonus"), KDBaseWhite);
-		if (KDSubmeshEditor) {
-			KDDrawSubmeshEditor();
-		}
-		if (SubmeshEditorBufferOrig && SubmeshEditorBuffer)
-			DrawButtonKDEx("exportwireframediff", 
-				() => {
-					let data = [...SubmeshEditorBuffer].map((a, index) => {
-						return a - KDTemplateEmptyMesh[index];
-					});
-					console.log(data);
-					return true;
-				}, true, 605, 5, 100, 40, TextGet("KDWardrobeDebug_PrintSMToConsole"), KDBaseWhite);
-		if (KDSubmeshEditor) {
-			KDDrawSubmeshEditor();
-		}
 	}
 
 	if (KDBGColor) {
@@ -2666,7 +2628,7 @@ function KDGetCharMetadata(C: Character): KDOutfitMetadata {
 function KDDrawWardrobeToolsButtons(X, Y, C, Model) {
 	//Hardocded numbers, check if they've been changed in the future updates in KDDrawColorSliders();
 	let YY = Y;
-	let yOff = KDDebugMode ? -80 : -40;
+	let yOff = KDClipboardDisabled ? 0 : (KDDebugMode ? -80 : -40);
 	let width = 300;
 	if (Model && KDPropsSlider) {
 		//Pivot-to-Mouse button

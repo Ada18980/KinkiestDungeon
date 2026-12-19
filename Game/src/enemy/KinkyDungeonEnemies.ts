@@ -1649,10 +1649,11 @@ function KinkyDungeonDrawEnemiesWarning(_canvasOffsetX: number, _canvasOffsetY: 
 						let alphamult = KDMousePlayableAreaStatusFade * (KDToggles.FlashingWarning ? Math.cos(2 * Math.PI *
 							((flashindex*KDWarningFlashPerDelta + KDWarningFlashSpeed * performance.now() * (KDAnimSpeed)) % 2000 / 2000)) * 0.39 + 0.6 : 1);
 						flashindexed = true;
+						let bindercolor = binder.player ? KDGetPlayerColor() : binder.Enemy?.color;
 						KDDraw(kdenemyboard, kdpixisprites, enemy.id + "_weakB", KinkyDungeonRootDirectory + "WeakBinding.png",
 						(tx - CamX)*KinkyDungeonGridSizeDisplay, (ty - CamY)*KinkyDungeonGridSizeDisplay,
-						KinkyDungeonGridSizeDisplay, KinkyDungeonGridSizeDisplay, undefined, binder.Enemy.color ? {
-							tint: string2hex(binder.Enemy.color),
+						KinkyDungeonGridSizeDisplay, KinkyDungeonGridSizeDisplay, undefined, bindercolor ? {
+							tint: string2hex(bindercolor),
 							zIndex: -2.1,
 							
 							alpha: alphamult,
@@ -3446,12 +3447,17 @@ function KDGetStolenItems(enemy: entity): string[] {
 }
 
 
+/** if an entity at 0 hp will actually be removed. */
+function KDCanBeDestroyed(enemy: entity): boolean {
+	return !KDIsImprisoned(enemy);
+}
+
 /**
  * @param enemy
  * @param E
  */
 function KinkyDungeonEnemyCheckHP(enemy: entity, E: number, mapData: KDMapDataType): boolean {
-	if (enemy.hp <= 0 && !KDIsImprisoned(enemy)) {
+	if (enemy.hp <= 0 && KDCanBeDestroyed(enemy)) {
 		let noRepHit = false;
 		KinkyDungeonSendEvent("death", {enemy: enemy});
 		if (((KDBoundEffects(enemy) > 3 && enemy.boundLevel > 0) || KDEntityHasFlag(enemy, "cap"))
@@ -9807,7 +9813,9 @@ function KDRunBondageResist (
 			for (let r of protectRestraints) {
 				if (count < multiPower) {
 					// @ts-ignore
-					if (KinkyDungeonDropItem({name: r.inventoryVariant || r.inventoryAs || r.name}, KinkyDungeonPlayerEntity, false, true, true)) {
+					if (KinkyDungeonDropItem({name: r.inventoryVariant || r.inventoryAs || r.name}, 
+						KinkyDungeonPlayerEntity, false, 
+						true, true)) {
 						KinkyDungeonRemoveRestraintSpecific(r, false,
 							undefined, undefined, undefined, undefined,
 							undefined, true);
@@ -11045,6 +11053,7 @@ function KDDespawnEnemy(enemy: entity, E: number,  mapData: KDMapDataType, moveT
 
 /**
  * Removes an enemy and does some stuff like party management, etc to keep things sanitary
+ * kill and capture are true when capturing
  * @param enemy
  * @param [kill]
  * @param [capture]
@@ -11136,6 +11145,8 @@ function KDRemoveEntity(enemy: entity, kill?: boolean, capture?: boolean, noEven
 			}
 		}
 	}
+	if ((kill || data.capture) && KDGameData.Collection[enemy.id + ""])
+		KDApplyRecruitType(KDGameData.Collection[enemy.id + ""]);
 	return true;
 }
 

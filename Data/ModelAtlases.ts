@@ -22,6 +22,13 @@ let KDModelTexturesToRemove: Record<string, string[]> = {
 
 }
 
+/** Consecutive failed loads per folder atlas */
+let KDAtlasFailCount: Record<string, number> = {};
+/** CommonTime() before which a failed folder atlas won't be loaded again */
+let KDAtlasRetryTime: Record<string, number> = {};
+/** Failures after which a folder atlas waits the maximum time between retries */
+let KDAtlasMaxBackoff = 6;
+
 
 /**
  * Gets the texture atlas a texture would be packed into

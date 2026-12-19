@@ -2680,6 +2680,8 @@ interface spell {
 	noSumMsg?: boolean;
 	/** Targeted like a bolt, showing the aim line */
 	projectileTargeting?: boolean;
+	/** same as projectileTargeting but only applies to path drawing */
+	drawProjectileTargeting?: boolean;
 	/** Adds additional distance on the cast when targeted by an enemy */
 	extraDist?: number
 	/** CastInWalls */
@@ -4560,6 +4562,7 @@ type PIXIRenderTexture = import('pixi.js').RenderTexture;
 type PIXITexture = import('pixi.js').Texture;
 type PIXIText = import('pixi.js').Text;
 type PIXISprite = import('pixi.js').Sprite;
+type PIXIGraphics = import('pixi.js').Graphics;
 
 
 type PIXIPlane = import('pixi.js').SimplePlane;

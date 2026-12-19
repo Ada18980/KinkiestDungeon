@@ -923,8 +923,20 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 		},
 		"MikoGhost2": (e, _item, data) => {
 			if (!e.chance || KDRandom() < e.chance) {
+				let count = 5;
 				if (data.enemy && data.enemy.lifetime == undefined && data.enemy.playerdmg && !data.enemy.Enemy.tags.ghost && !data.enemy.Enemy.tags.construct) {
-					let ens = KinkyDungeonSummonEnemy(data.enemy.x, data.enemy.y, "MikoGhost", 1, 1.5, true, 40, false, false, "Player");
+					let nearbyGhost = KDNearbyEnemies(data.enemy.x, data.enemy.y, 10).filter(
+						en => {
+							return en.Enemy?.name == "MikoGhost" && KDAllied(en);
+						}
+					)
+					let ens = KinkyDungeonSummonEnemy(data.enemy.x, data.enemy.y,
+						"MikoGhost", 1, 1.5, true,
+						20, false, false, "Player",
+						undefined, undefined, undefined, undefined, undefined, undefined, undefined, -1, true);
+					for (let en of ens) {
+						en.hp *= (1 - 0.8 * Math.min(1, nearbyGhost.length/count));
+					}
 					KinkyDungeonSendTextMessage(5, TextGet("KDMikoCollarSummmon2"), KDBasePurple, 2);
 					return ens;
 				}

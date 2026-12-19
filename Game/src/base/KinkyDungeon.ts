@@ -1046,6 +1046,8 @@ function KDLoadToggles() {
 	KDUpdateForcePreload();
 
 	KDUpdateButtplug();
+
+	KDSyncModPermissions();
 }
 function KDSaveToggles() {
 	KDUpdateForcePreload();
@@ -1294,8 +1296,7 @@ function KinkyDungeonLoad(): void {
 	KDInitInventory();
 
 	try {
-		//@ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API) {
 			KDExitButton = true;
 		}
@@ -1505,8 +1506,7 @@ let KDLogoEndTime2 = 800;
 
 function KDOpenFullscreen() {
 	try {
-		// @ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API?.setFullscreen) API.setFullscreen();
 	} catch (err) {
 		console.log(err);
@@ -1515,8 +1515,7 @@ function KDOpenFullscreen() {
 
 function KDCloseFullscreen() {
 	try {
-		// @ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API?.setWindowed) API.setWindowed();
 	} catch (err) {
 		console.log(err);
@@ -2231,8 +2230,7 @@ function KinkyDungeonRun() {
 			let ii = 680;
 			if (KDExitButton) {
 				DrawButtonKDEx("KDExitButton", () => {
-					//@ts-ignore
-					let API = window.kdAPI;
+					let API = KDGetAPI();
 					if (API?.close) API.close();
 					return true;
 				}, true, 1000-350/2, ii, 350, 64, TextGet("KDExit"), KDBaseWhite, "");
@@ -3470,6 +3468,16 @@ function KinkyDungeonRun() {
 		}
 		DrawButtonKDEx("ngp_leave", () => {
 			KinkyDungeonState = "Menu";
+			// restore outfit
+			let itt = localStorage.getItem("kinkydungeonappearance" + KDCurrentOutfit);
+			if (itt) {
+				
+				CharacterAppearanceRestore(KinkyDungeonPlayer, itt, false);
+				KinkyDungeonNewDress = true;
+				KinkyDungeonDressSet();
+				KinkyDungeonCheckClothesLoss = true;
+				KinkyDungeonDressPlayer();
+			}
 			return true;
 		}, true, 1075, 850, 350, 64, TextGet("KinkyDungeonMenu"),
 		KDBaseWhite, "");
@@ -3501,6 +3509,7 @@ function KinkyDungeonRun() {
 	KDNPCTooltipMasksDrawn = new Map();
 	if (!preloaded)
 		KDCullPreloadedAssets();
+	KDCullCaches();
 	KDCullRTList(kdRTcache);
 	KDCullTexList(kdTexcache);
 	KDCullModelContainers(CommonTime(), refresh);
@@ -8843,10 +8852,12 @@ let KDCustomOptionsFontSize = {
 	UI: 20,
 };
 let KDCustomOptionsSize = {
+	Main: 58,
 	UI: 50,
 	"ClothesToggles": 48,
 };
 let KDCustomOptionsSpacing = {
+	"Main": 68,
 	UI: 54,
 	"ClothesToggles": 52,
 };
@@ -8970,7 +8981,7 @@ function KDTogglesDraw() {
 
 		let XX = KDToggleTab == "Main" ? 940 : 540;
 		let YYstart = 60;
-		let YYmax = 800;
+		let YYmax = 810;
 		let YY = YYstart;
 
 		let YYd = KDCustomOptionsSpacing[KDToggleTab] || 74;
@@ -9459,5 +9470,23 @@ let KDCustomToggleIndiv: Record<string, (toggle) => boolean> = {
 	ModelMultisample: (toggle) => {
 		KDRefreshAllModels();
 		return true;
-	}
+	},
+	ModMicrophone: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+	ModWebcam: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+	ModNotifications: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+	ModDevices: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+	ModClearClipboard: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+	ModFileAccess: (toggle) => {KDSetModPermission(toggle, !KDToggles[toggle]); return false;},
+}
+
+
+
+
+let KDLastCacheCull = 0;
+let KDLastCacheCullTime = 100;
+function KDCullCaches() {
+	if (CommonTime() < KDLastCacheCull) return;
+	KDLastCacheCull = CommonTime() + KDLastCacheCullTime;
+
+	if (KDCanImprisonInFurnitureCache.size > 0) KDCanImprisonInFurnitureCache.clear();
 }

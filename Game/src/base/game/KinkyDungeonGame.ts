@@ -1972,7 +1972,7 @@ let canvasOffsetY = 0;
 const canvasOffsetX_ui = 500;
 const canvasOffsetY_ui = 164;
 
-interface MoveDirection {
+interface MoveDirection extends KDPoint {
 	x: number,
 	y: number,
 	delta: number,
@@ -2997,8 +2997,7 @@ function KDDoCapture(Enemy: entity, attackCost: number, noadvance: boolean, skip
 	KDSetToExpectedBondage(Enemy, 0);
 	KinkyDungeonSetEnemyFlag(Enemy, "cap", noadvance ? 1 : 2);
 	if (KDDoCollect(Enemy)) {
-		let val = KDAddCollection(Enemy);
-		if (val) KDApplyRecruitType(val);
+		KDAddCollection(Enemy);
 	}
 	else {
 		KDFreeNPCRestraints(Enemy.id, KDPlayer().id);

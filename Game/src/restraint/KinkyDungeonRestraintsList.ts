@@ -1316,7 +1316,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		Filters: {
 			Tape: {"gamma":0.8333333333333333,"saturation":0.9833333333333333,"contrast":1.4166666666666665,"brightness":0.7833333333333334,"red":1,"green":1.4333333333333333,"blue":3.216666666666667,"alpha":1},
 		},
-		enemyTags: {},
+		enemyTags: {"autoTape":3},
 		playerTags: {NoBlindfolds: -1000},
 		minLevel: 0,
 		allFloors: true,
@@ -6905,7 +6905,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		linkCategories: ["LCollar"],
 		linkSizes: [0.99],
 		events: [
-			{trigger: "beforeStruggleCalc", type: "masterworkDebuff", power: 0.15, inheritLinked: true}
+			{trigger: "beforeStruggleCalc", type: "masterworkDebuff", power: 0.25, inheritLinked: true}
 		],
 		minLevel: 0,
 		allFloors: true,

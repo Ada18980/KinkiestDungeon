@@ -5,9 +5,11 @@ interface KDPronounData {
 	pronoun: string,
 	priority: number,
 	lowercase: boolean,
+	/** Only for the playername event */
+	name?: string,
 }
 
-type KDCustomPronounForm = "they" | "them" | "their" | "theyre" | "theyve";
+type KDCustomPronounForm = "they" | "them" | "their" | "theyre" | "theyve" | "themself" | "theirs";
 
 interface KDCustomPronounData {
 	they?: string,
@@ -15,6 +17,8 @@ interface KDCustomPronounData {
 	their?: string,
 	theyre?: string,
 	theyve?: string,
+	themself?: string,
+	theirs?: string,
 	/** e.g. "they attack" instead of "she attacks" */
 	plural?: boolean,
 }
@@ -25,6 +29,8 @@ let KDCustomPronounFields: {type: string, field: KDCustomPronounForm}[] = [
 	{type: "Pos", field: "their"},
 	{type: "Is", field: "theyre"},
 	{type: "Have", field: "theyve"},
+	{type: "Self", field: "themself"},
+	{type: "Poss", field: "theirs"},
 ];
 
 /** Generates a key based on id */
@@ -47,6 +53,12 @@ function KDDeleteCustomPronoun(id: number | string) {
 function KDGetCustomPronounForm(pronoun: string, type: string, lowercase: boolean, data: KDGameDataBase = KDGameData): string {
 	let field = KDCustomPronounFields.find((f) => f.type == type)?.field;
 	let form = field ? KDGetCustomPronounData(pronoun, data)?.[field] : undefined;
+
+	// backwards compat
+	if (!form && type == "Self" && KDGetCustomPronounData(pronoun, data)?.them)
+		form = KDGetCustomPronounData(pronoun, data).them + "self";
+	if (!form && type == "Poss" && KDGetCustomPronounData(pronoun, data)?.their)
+		form = KDGetCustomPronounData(pronoun, data).their + "s";
 
     // default to They
 	if (!form) return TextGet("KDPro_They" + type + (lowercase ? "LC" : ""));

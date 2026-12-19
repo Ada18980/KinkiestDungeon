@@ -1394,6 +1394,7 @@ let KDIntentEvents: Record<string, EnemyEvent> = {
 			if (KDEntityIsPlayerFaction(enemy)) return 0;
 			if (KDLeashConditionFails(enemy, aiData)) return 0;
 			if (KDIsInNonLeashableFurniture(KDPlayer())) return 0;
+			if (!KDCanDoDollCapture(enemy, aiData, _allied, hostile, _aggressive)) return 0;
 			return hostile && KDEnemyJailOrLeashing(enemy) && (KinkyDungeonFlags.has("Released")
 			&& !KDEnemyHasFlag(enemy, "dontChase")
 			&& KinkyDungeonNearestJailPoint(enemy.x, enemy.y, ["dropoff"])) ? 200 : 0;
@@ -1541,7 +1542,7 @@ let KDIntentEvents: Record<string, EnemyEvent> = {
 		// This is the basic leash to jail mechanic
 		weight: (enemy, _aiData, _allied, hostile, _aggressive) => {
 			if (KDEntityIsPlayerFaction(enemy)) return 0;
-			return KDCanCaptureDemon(enemy, _aiData, _allied, hostile, _aggressive) ? 200000 : 0;
+			return (KDCanCaptureDemon(enemy, _aiData, _allied, hostile, _aggressive) && KDPlayerLeashed(KinkyDungeonPlayerEntity)) ? 200000 : 0;
 		},
 		trigger: (enemy, _aiData) => {
 			let point = KinkyDungeonGetRandomEnemyPointCriteria((x,y) => {
@@ -1873,11 +1874,16 @@ function KDIsInNonLeashableFurniture(player: entity) {
 }
 
 function KDCanCaptureDemon(enemy: entity, aiData: KDEventDataBoolean, allied: boolean, hostile: boolean, aggressive: boolean) {
-	return hostile && (enemy.Enemy.tags.leashing && enemy.Enemy.tags.demon) && KDPlayerLeashed(KinkyDungeonPlayerEntity);
+	return hostile && (enemy.Enemy.tags.leashing && enemy.Enemy.tags.demon);
 }
 
 /** Filters off if an enemy can do a special capture type, like demons, and prevents regular capture */
 function KDCanDoBasicCapture(enemy: entity, aiData: KDEventDataBoolean, allied: boolean, hostile: boolean, aggressive: boolean) {
+	if (KDCanCaptureDemon(enemy, aiData, allied, hostile, aggressive)) return false;
+	return true;
+}
+
+function KDCanDoDollCapture(enemy: entity, aiData: KDEventDataBoolean, allied: boolean, hostile: boolean, aggressive: boolean) {
 	if (KDCanCaptureDemon(enemy, aiData, allied, hostile, aggressive)) return false;
 	return true;
 }

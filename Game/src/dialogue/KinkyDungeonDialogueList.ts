@@ -1157,14 +1157,16 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 			KDGameData.CurrentDialogMsgValue.GaveBits = KinkyDungeonStatsChoice.get("arousalMode") ? 0 : 1;
 
 			if (KinkyDungeonFlags.get("DollTransform_Resisted")) KDGameData.CurrentDialogMsg = "DollTransformResist";
+			else KDDollTransformDoPrettyDoll(_player);
 			return false;
 		},
 		options: {
 			"Material": {
 				response: "Default", gag: true,
 				prerequisiteFunction: () => {return !KinkyDungeonFlags.get("DollTransform_Resisted");},
-				clickFunction: () => {
+				clickFunction: (_gagged, player) => {
 					KinkyDungeonSetFlag("DollTransformDialogue_Mat", 10);
+					KDDollTransformDoPrettyDoll(player);
 					return false;
 				},
 				options: {
@@ -1239,6 +1241,10 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 			"Curious": {
 				prerequisiteFunction: () => {return !KinkyDungeonFlags.get("DollTransform_Resisted");},
 				response: "Default", gag: true,
+				clickFunction: (_gagged, player) => {
+					KDDollTransformDoPrettyDoll(player);
+					return false;
+				},
 				options: {
 					"Yes": {
 						response: "Default",gag: true,
@@ -1293,6 +1299,7 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 				response: "Default",
 				clickFunction: (gagged, player) => {
 					//KinkyDungeonChangeRep("Dominant", -5, player);
+					KDDollTransformDoPrettyDoll(player);
 					return false;
 				},
 				options: {
@@ -1310,6 +1317,7 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 				response: "Default", gag: true,
 				clickFunction: (gagged, player) => {
 					KinkyDungeonChangeRep("Ghost", 10, player);
+					KDDollTransformDoPrettyDoll(player);
 					return false;
 				},
 				options: {
@@ -1325,9 +1333,14 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 			},
 			"Part2": {
 				prerequisiteFunction: () => {return false;},
+				enterFunction: (_gagged, player) => {
+					KDDollTransformDoPrettyDoll(player);
+					return false;
+				},
 				response: "Default", gag: true,
 				options: {
 					"Arms": {
+						prerequisiteFunction: () => {return !KinkyDungeonIsArmsBound();},
 						playertext: "Default", response: "Default",
 						options: {
 							"Next": {
@@ -4470,6 +4483,7 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 					if (Object.values(KDGetBuffsWithTag(player, "majorcurse_angel")).length > 0
 						&& KDGameData.ShopkeeperFavors >= KDGameData.CurrentDialogMsgValue["${FAVORCOSTCURSE}"]) {
 						let e = KDGetSpeaker();
+						if (!e) return false;
 						KDStartDialog("ShopkeeperOfferHelpCurse", e.Enemy.name, true, e.personality, e);
 						return true;
 					}
@@ -4499,6 +4513,7 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 						|| KDGetRestraintsWithShrine("Rope", KDShopkeeperCriteria(_player), 
 							true, false, false, true).length > 0) {
 						let e = KDGetSpeaker();
+						if (!e) return false;
 						KDStartDialog("ShopkeeperOfferHelp", e.Enemy.name, true, e.personality, e);
 						return true;
 					} else if (KDAllRestraintDynamicList()?.some((item) => {
@@ -4527,6 +4542,7 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 					if (KinkyDungeonPlayerGetRestraintsWithLocks(["Divine2", "Divine"]).length > 0
 						&& KDGameData.ShopkeeperFavors >= KDGameData.CurrentDialogMsgValue["${FAVORCOST}"]) {
 						let e = KDGetSpeaker();
+						if (!e) return false;
 						KDStartDialog("ShopkeeperOfferHelpDivine", e.Enemy.name, true, e.personality, e);
 						return true;
 					}
@@ -7365,6 +7381,14 @@ function KDShopkeeperCriteria(player?: entity) {
 }
 
 let KDSummitFurnitureCacheBuilt = false;
+
+/** update dialogue variant */
+function KDDollTransformDoPrettyDoll(player: entity) {
+	if (KDEntityBuffedStat(player, "Hypno_Doll") >= 90
+		&& HasText("r" + KDGameData.CurrentDialogMsg + "Altdoll"))
+		KDGameData.CurrentDialogMsg = KDGameData.CurrentDialogMsg + "Altdoll";
+}
+
 function KDSummitFurnitureBuildCache() {
 	if (KDSummitFurnitureCacheBuilt) {
 		return;

@@ -318,24 +318,21 @@ let KDSpecialFilters: Record<string, Record<string, (item: item, handle: boolean
 			return !(KDRestraintSpecial(item));
 		},
 		Disassemble: (item, _handle) => {
-			return KDRestraint(item)?.disassembleAs != undefined;
+			return !!KDRestraint(item)?.disassembleAs;
 		},
 		QuickBind: (item, _handle) => {
-			return KDRestraint(item)?.quickBindCondition != undefined;
+			return !!KDRestraint(item)?.quickBindCondition;
 		},
 		Chastity: (item, _handle) => {
 			return !!KDRestraint(item)?.chastity || !!KDRestraint(item)?.chastitybra;
 		},
-		Harness: (item, _handle) => {
-			return KDRestraint(item)?.shrine?.includes("Harness") != undefined;
-		},
 		Harnesses: (item, _handle) => {
-			return KDRestraint(item)?.shrine?.includes("Harnesses") != undefined
-				|| KDRestraint(item)?.shrine?.includes("ArmbinderHarness") != undefined;
+			return KDRestraint(item)?.shrine?.includes("Harnesses")
+				|| KDRestraint(item)?.shrine?.includes("ArmbinderHarness");
 		},
 		Devices: (item, _handle) => {
-			return KDRestraint(item)?.shrine?.includes("Devices") != undefined
-				|| KDRestraint(item)?.shrine?.includes("Modules") != undefined;
+			return KDRestraint(item)?.shrine?.includes("Devices")
+				|| KDRestraint(item)?.shrine?.includes("Modules");
 		},
 		Sensedep: (item, _handle) => {
 			return !!KDRestraint(item)?.blindfold

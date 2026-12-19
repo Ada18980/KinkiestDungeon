@@ -591,6 +591,11 @@ AddModel({
 	Restraint: true,
 	Categories: ["Restraints", "Leather", "Suspension"],
 	AddPose: ["Suspended"],
+	AddPoseIf: {
+		"Hogtie": ["SuspendedHogtie"],
+		"Kneel": ["SuspendedKneel"],
+		"KneelClosed": ["SuspendedKneel"],
+	},
 	HideLayerGroups: ["Waistbelts"],
 	Layers: ToLayerMap([
 		{ Name: "Suspension", Layer: "FurnitureBack", Pri: 10,

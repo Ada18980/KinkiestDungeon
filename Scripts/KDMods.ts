@@ -22,8 +22,33 @@ let KDModCompat = {
 	"KinkyDungeonCanPickStat(": "KDCanPickPerk(",
 };
 
-/** For mod compat */
+/** Mod compatibility stubs */
 function CharacterLoadCanvas() {}
+let KinkyDungeonDresses: Record<string, KinkyDungeonDress> = new Proxy({}, {
+	get: (_this, key) => KDModelDresses[key as string],
+	set: (_this, key, value) => {
+		KDModelDresses[key as string] = value;
+		return true;
+	},
+	has: (_this, key) => key in KDModelDresses,
+	deleteProperty: (_this, key) => delete KDModelDresses[key as string],
+	ownKeys: () => Reflect.ownKeys(KDModelDresses),
+	getOwnPropertyDescriptor: (_this, key) => {
+		let desc = Reflect.getOwnPropertyDescriptor(KDModelDresses, key);
+		if (desc) desc.configurable = true;
+		return desc;
+	},
+});
+let TextScreenCache = {
+	cache: new Proxy({} as Record<string, string>, {
+		get: (_this, key) => typeof key == "string" ? TextGet(key) : undefined,
+		set: (_this, key, value) => {
+			if (typeof key == "string") addTextKey(key, String(value));
+			return true;
+		},
+		has: (_this, key) => typeof key == "string" && HasText(key),
+	}),
+};
 
 let KDModToggleTab = "None";
 let KDModListPage = 0;
@@ -84,11 +109,145 @@ function KDLoadModJSON(json: string): MODJSON {
 	return ret;
 }
 
+function KDGetAPI() {
+	//@ts-ignore
+	let API = window.kdAPI;
+	if (API) {return API;}
+	return null;
+}
+
+interface KDUserData {
+	/** directory + filename */
+	base: string,
+	/**  filename */
+	name: string,
+	/** directory */
+	directory: string,
+	/** is this a dir */
+	isDirectory?: true,
+	file?: Uint8Array,
+}
+
+interface KDUserDataOpRet {
+	ok: boolean,
+	error?: string,
+}
+
+async function KDGetUserData(): Promise<KDUserData[]> {
+	try {
+		let API = KDGetAPI();
+		if (API) {
+			KDOffline = true;
+			return await API.getUserData();
+		}
+	} catch (err) {
+		console.error(err);
+	}
+	return [];
+}
+
+async function KDWriteUserDataFile(relativePath: string,
+	data: string | ArrayBuffer | ArrayBufferView,
+	folder?: boolean): Promise<KDUserDataOpRet> {
+	try {
+		let API = KDGetAPI();
+		if (API) {
+			KDOffline = true;
+			return await API.writeUserDataFile(relativePath, folder ? null : data, !!folder);
+		}
+		return {ok: false, error: "No API- offline only feature"};
+	} catch (err) {
+		console.error(err);
+		return {ok: false, error: String(err?.message || err)};
+	}
+}
+async function KDDeleteUserDataFile(relativePath: string): Promise<KDUserDataOpRet> {
+	try {
+		let API = KDGetAPI();
+		if (API) {
+			KDOffline = true;
+			return await API.deleteUserDataFile(relativePath);
+		}
+		return {ok: false, error: "No API- offline only feature"};
+	} catch (err) {
+		console.error(err);
+		return {ok: false, error: String(err?.message || err)};
+	}
+}
+/** Deletes a whole folder. Be careful!!!!!!!! */
+async function KDDeleteUserDataFolder(relativePath: string): Promise<KDUserDataOpRet> {
+	try {
+		let API = KDGetAPI();
+		if (API) {
+			KDOffline = true;
+			return await API.deleteUserDataFolder(relativePath);
+		}
+		return {ok: false, error: "No API- offline only feature"};
+	} catch (err) {
+		console.error(err);
+		return {ok: false, error: String(err?.message || err)};
+	}
+}
+async function KDMoveUserDataFile(from: string, to: string): Promise<KDUserDataOpRet> {
+	try {
+		let API = KDGetAPI();
+		if (API) {
+			KDOffline = true;
+			return await API.moveUserDataFile(from, to);
+		}
+		return {ok: false, error: "No API- offline only feature"};
+	} catch (err) {
+		console.error(err);
+		return {ok: false, error: String(err?.message || err)};
+	}
+}
+
+/** Mod permission toggles. The Electron main process owns the real values, since mods can edit KDToggles */
+let KDModPermissionToggles = ["ModMicrophone", "ModWebcam", "ModNotifications", "ModDevices", "ModClearClipboard", "ModFileAccess"];
+
+/** Copies the main process's mod permission settings into KDToggles */
+async function KDSyncModPermissions() {
+	try {
+		let API = KDGetAPI();
+		if (!API?.getModPermissions) return;
+		let perms = await API.getModPermissions();
+		for (let key of KDModPermissionToggles) {
+			if (perms && typeof perms[key] == "boolean") KDToggles[key] = perms[key];
+		}
+	} catch (err) {
+		console.error(err);
+	}
+}
+
+/** Asks the main process to change a mod permission. Loosening one asks the player in a native dialog */
+async function KDSetModPermission(key: string, value: boolean) {
+	try {
+		let API = KDGetAPI();
+		if (!API?.setModPermission) return;
+		let perms = await API.setModPermission(key, value);
+		if (perms && typeof perms[key] == "boolean") {
+			KDToggles[key] = perms[key];
+			KDSaveToggles();
+		}
+	} catch (err) {
+		console.error(err);
+	}
+}
+
+/** Runs right before any mod code executes */
+async function KDModsLoadingHook() {
+	try {
+		let API = KDGetAPI();
+		if (API?.modsLoading) await API.modsLoading();
+	} catch (err) {
+		console.error(err);
+	}
+}
+
 async function KDGetModsLoad(execute) {
 	let modsFromIndexedDB: File[]
 	try {
-		//@ts-ignore
-		let API = window.kdAPI;
+		let API = KDGetAPI();
 		if (API) {
 			KDOffline = true;
 			/*if (localStorage.getItem("KDMods") && JSON.parse(localStorage.getItem("KDMods"))) {
@@ -223,8 +382,7 @@ function getFileInputType(Type: string = undefined, callback?, ...callbackArgs) 
 		let files = Array.from(input.files);
 		if (callback) {callback(files,...callbackArgs);}
 		else {
-			// @ts-ignore
-			const api = window.kdAPI;
+			const api = KDGetAPI();
 			// [online] save mods to indexedDB
 			if (KDToggles.AutoLoadMods && !api) {
 				batchSaveMods(files);
@@ -351,6 +509,7 @@ async function KDExecuteMods() {
 	if (KDExecuted || Object.keys(KDModLoadOrder).length == 0) return;
 	KDExecuted = true;
 	KDAwaitingModLoad = true;
+	await KDModsLoadingHook();
 	KDAllModFiles = [];
 	KDUpdatedSeenConsents = false;
 
@@ -628,13 +787,13 @@ function KinkyDungeonShowModLoadFailedModal(errormod: string) {
 	});
 	modal.appendChild(hr);
 
-	modal.appendChild(KinkyDungeonErrorPreamble([
+	const preamble = KinkyDungeonErrorPreamble([
 		TextGetFallback("KDModCrashFailed", "Kinky Dungeon failed to load mods last time it was running. "),
 		TextGetFallback("KDModCrashDisabled", "Automatic mod loading has been disabled for this session."),
-        TextGetFallback("KDModCrashCause", "The mod that caused the crash on loading was "),
-        errormod,
-        modtext
-	]));
+		TextGetFallback("KDModCrashCause", "The mod that caused the crash on loading was "),
+	]);
+	preamble.appendChild(document.createTextNode(" " + errormod + " " + modtext));
+	modal.appendChild(preamble);
 
     const buttons = document.createElement("div");
 	Object.assign(buttons.style, {

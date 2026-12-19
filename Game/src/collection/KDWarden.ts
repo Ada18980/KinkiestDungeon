@@ -24,6 +24,22 @@ function KDDrawWarden(x: number, y: number, width: number): number {
 			KinkyDungeonRootDirectory + "UI/Safe.png", undefined, undefined, undefined, undefined, undefined, undefined, {
 				centered: true,
 			}
+		);
+
+		let facility = "Warden"
+		
+		DrawButtonKDEx(
+			"wardenUpdate", () => {
+				KDSendInput("wardenUpdate", {delta: 1});
+				return true;
+			}, true, x + 50, yy + 80 + 30*ii++, 200, 60, 
+			TextGet("KDUpdate"), KDGameData.FacilitiesData["Servants_" + facility] ? KDBaseWhite : KDBaseLightGrey,
+			KinkyDungeonRootDirectory + "UI/Cycle.png", undefined, 
+			undefined, !KDGameData.FacilitiesData["Servants_" + facility], 
+			undefined, undefined, 
+			true, {
+				centered: true,
+			}
 		)
 	}
 	return dd;

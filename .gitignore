@@ -37,6 +37,9 @@
 /tools/models/
 /tools/mobile/
 
+!/electron.js
+!/preload.js
+
 .DS_Store
 */.DS_Store
 *.kra

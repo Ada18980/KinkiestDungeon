@@ -171,7 +171,6 @@ let KDToggles = {
 	OverrideOutfit: false,
 	OverrideConsent: true,
 	SaveOutfit: true,
-	ModCompat: false,
 
 	ApplyPaletteRestraint: true,
 	//ApplyPaletteOutfit: true,
@@ -219,6 +218,17 @@ let KDToggles = {
 	StruggleScroll: !CommonIsMobile,
 	Buttplug: false,
 	NativeCompression: true,
+
+	
+	ModCompat: false,
+
+	ModMicrophone: false,
+	ModWebcam: false,
+	ModNotifications: false,
+	ModDevices: false,
+	ModClearClipboard: true,
+	ModFileAccess: false,
+	PlayerThirdPerson: false,
 };
 
 let forcePreload = false;
@@ -254,6 +264,7 @@ let KDToggleCategories = {
 	ShowOtherNPCSprites: "GFX",
 	HypnoOverlay: "UI",
 	HypnoSpiral: "UI",
+	PlayerThirdPerson: "UI",
 
 	StruggleBars: "UI",
 	SpellBook: "UI",
@@ -342,9 +353,21 @@ let KDToggleCategories = {
 	ShowDefensiveStats: "UI",
 };
 
+if (!KDGetAPI()) {
+	for (let key of [
+		"ModMicrophone",
+		"ModWebcam",
+		"ModNotifications",
+		"ModDevices",
+		"ModClearClipboard",
+		"ModFileAccess",
+	]) {
+		delete KDToggles[key];
+	}
+}
+
 function KDUpdateForcePreload() {
-	//@ts-ignore
-	if ((!window.kdAPI && !TestMode)) forcePreload = true;
+	if ((!KDGetAPI() && !TestMode)) forcePreload = true;
 	else forcePreload = false;
 
 	if (forcePreload) {

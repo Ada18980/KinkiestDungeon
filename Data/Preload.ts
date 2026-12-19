@@ -457,8 +457,31 @@ async function LoadTextureAtlas(list, scale_mode, preload = false) {
 
 }
 
+/** Chance to fail a connection- use for testing a spotty connection. 0 is default*/
+let KDDEBUG_ATLAS_FAIL_CHANCE = 0;
+
+/**
+ * calls PIXI.Assets.load with an increasing interval
+ * @param url
+ * @param attempts - max tries
+ * @param delay - ms before the first retry, increasing quadratically
+ */
+async function KDLoadAssetRetry(url: string, attempts: number = 99, delay: number = 500): Promise<any> {
+	for (let i = 0; ; i++) {
+		try {
+			if (KDDEBUG_ATLAS_FAIL_CHANCE > 0 && Math.random() < KDDEBUG_ATLAS_FAIL_CHANCE)
+				throw new Error(`pretend fail due to debug: ${url}`);
+			return await PIXI.Assets.load(url);
+		} catch (err) {
+			if (i >= attempts - 1) throw err;
+			console.warn(`Atlas load failed due to network connection: ${url}\nRetrying x${i + 1}/${attempts - 1}`);
+			await new Promise((r) => setTimeout(r, delay * (i*i+1)));
+		}
+	}
+}
+
 async function LoadSingleTextureAtlas(dataFile: string, scale_mode, preload) {
-	let result = !preload ? await PIXI.Assets.load(dataFile+ buildSuff).then((value) => {
+	let result = !preload ? await KDLoadAssetRetry(dataFile+ buildSuff).then((value) => {
 
 		let amount = 100;
 		//console.log(value)
@@ -472,7 +495,7 @@ async function LoadSingleTextureAtlas(dataFile: string, scale_mode, preload) {
 		CurrentLoading = "Error Loading " + dataFile;
 		KDLoadingDone += amount;
 	})
-		: await PIXI.Assets.load(dataFile + buildSuff).then((value) => {
+		: await KDLoadAssetRetry(dataFile + buildSuff).then((value) => {
 		for (let s of Object.values(value.linkedSheets)) {
 			for (let t of Object.keys((s as any).textures)) {
 				let tsprite = PIXI.Sprite.from(KDTex(t, scale_mode == PIXI.SCALE_MODES.NEAREST));

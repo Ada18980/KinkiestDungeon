@@ -1254,8 +1254,11 @@ let KinkyDungeonSpellList: Record<string, spell[]> = { // List of spells you can
 			]},
 
 
-		{name: "RecoverObject", prerequisite: "FloatingWeapon", tags: ["telekinesis", "utility"], sfx: "Teleport", school: "Conjure", manacost: 4.0, components: ["Arms"], level:1,
+		{name: "RecoverObject", prerequisite: "FloatingWeapon", tags: ["telekinesis", "utility"], sfx: "Teleport",
+			school: "Conjure", manacost: 4.0, components: ["Arms"], level:1,
 			type:"special", special: "RecoverObject",
+			noDirectionOffset: true,
+			drawProjectileTargeting: true,
 			onhit:"", time:0, power: 1.0, range: 4.99, size: 1, damage: "glue"},
 
 		{name: "RecoverObject2", prerequisite: "RecoverObject", tags: ["telekinesis", "utility"], sfx: "Teleport", school: "Conjure", manacost: 8.0, components: ["Arms"], level:1,
@@ -1462,6 +1465,8 @@ let KinkyDungeonSpellList: Record<string, spell[]> = { // List of spells you can
 			}}, // Throws a ball of slime which oozes more slime
 
 		{name: "Swap", tags: ["physics", "utility", "offense"], prerequisite: "ApprenticePhysics", sfx: "Teleport",
+			noDirectionOffset: true,
+			drawProjectileTargeting: true,
 			school: "Conjure", manacost: 5.5, components: ["Arms"], level:1, type:"special", special: "Swap", noMiscast: true,
 			onhit:"", time:25, power: 2, range: 3.5, size: 1, damage: ""},
 		{name: "Leap", prerequisite: "ApprenticePhysics", tags: ["physics", "utility", "defense"], sfx: "Teleport", school: "Conjure", spellPointCost: 1, autoLearn: ["Leap2", "Leap3"],
@@ -1656,8 +1661,10 @@ let KinkyDungeonSpellList: Record<string, spell[]> = { // List of spells you can
 			requireLOS: true,
 			onhit:"", time:0, power: 0.5, range: 3.5, size: 1, aoe: 2.5, damage: "glue"},
 
-		{name: "ElasticGrip", prerequisite: "ApprenticeLatex", tags: ["latex", "utility"], sfx: "FireSpell", school: "Conjure", manacost: 2, components: ["Arms"], level:1,
+		{name: "ElasticGrip", prerequisite: "ApprenticeLatex", tags: ["latex", "utility"], sfx: "Grope2", school: "Conjure", manacost: 2, components: ["Arms"], level:1,
 			type:"special", special: "ElasticGrip",
+			noDirectionOffset: true,
+			drawProjectileTargeting: true,
 			onhit:"", time:0, power: 1.0, range: 7.99, size: 1, damage: "glue"},
 
 		{name: "SlimeToLatex", prerequisite: "ApprenticeLatex", tags: ["latex", "aoe", "utility", "denial"], sfx: "MagicSlash", school: "Conjure", manacost: 9, components: ["Legs"], level:1,

@@ -1687,40 +1687,67 @@ let KDCollectionTabScreen = {
 
 };
 
+let KDCanImprisonInFurnitureCacheTime = 250;
+let KDCanImprisonInFurnitureCache: Map<string, {result: boolean, time: number}> = new Map();
+
+function KDCanImprisonInFurniture(value: KDCollectionEntry, x: number, y: number, allowCache: boolean = true): boolean {
+	let key = value.id + "," + x + "," + y;
+	let now = CommonTime();
+	if (allowCache) {
+		let cached = KDCanImprisonInFurnitureCache.get(key);
+		if (cached && now - cached.time < KDCanImprisonInFurnitureCacheTime) return cached.result;
+	}
+
+	let result = false;
+	let furn = KDFurniture[KinkyDungeonTilesGet(x + ',' + y)?.Furniture];
+	let enemy = value.Enemy || KinkyDungeonGetEnemyByName(value.type);
+	if (furn?.restraintTag && enemy?.bound && !enemy.allied && KDCapturableType(enemy)) {
+		result = !!KinkyDungeonGetRestraint(
+			{tags: [furn.restraintTag]}, MiniGameKinkyDungeonLevel,
+			KDCurrIndex(),
+			true,
+			"",
+			true,
+			false,
+			false, undefined, true)
+			&& KDGetNPCEligibleRestraints_fromTags(value.id, [furn.restraintTag], {forceLock: "White"}).length > 0;
+	}
+
+	KDCanImprisonInFurnitureCache.set(key, {result: result, time: now});
+	return result;
+}
+
 let KDCollectionTabDraw: Record<string, KDCollectionTabDrawDef> = {
 	Imprison: (value, buttonSpacing, III, x, y) => {
 		let entity = KinkyDungeonFindID(value.id) || KinkyDungeonEntityAt(KDGameData.InteractTargetX, KDGameData.InteractTargetY);
+		let canImprison = !entity && !KDNPCUnavailable(value.id, value.status)
+			&& KDCanImprisonInFurniture(value, KDGameData.InteractTargetX, KDGameData.InteractTargetY);
 		DrawButtonKDEx("ImprisonNPC", (_b) => {
 
 			if (entity || KDNPCUnavailable(value.id, value.status)) {
 				return false;
 			}
 
+			if (!KDCanImprisonInFurniture(value, KDGameData.InteractTargetX, KDGameData.InteractTargetY, false)) {
+				if (KDSoundEnabled()) AudioPlayInstantSoundKD(KinkyDungeonRootDirectory + "Audio/ClickError.ogg");
+				return true;
+			}
+
 			let tile = KinkyDungeonTilesGet(KDGameData.InteractTargetX + ',' + KDGameData.InteractTargetY);
 			let furn = KDFurniture[tile.Furniture];
-			let rest = KinkyDungeonGetRestraint(
-				{tags: [furn.restraintTag]}, MiniGameKinkyDungeonLevel,
-				KDCurrIndex(),
-				true,
-				"",
-				true,
-				false,
-				false, undefined, true);
-			if (rest) {
-				let en = DialogueCreateEnemy(KDGameData.InteractTargetX, KDGameData.InteractTargetY,
-					(value.Enemy || KinkyDungeonGetEnemyByName(value.type)).name, value.id, true);
-				if (en) {
-					KDImprisonEnemy(en, true, "PrisonerJailOwn", [furn.restraintTag],
-						 undefined, undefined, undefined, undefined, "White"
-					);
-					//en.ceasefire = 9999;
-					en.playWithPlayer = 0;
-					if (KDNPCChar.get(en.id))
-						KDRefreshCharacter.set(KDNPCChar.get(en.id), true);
-					KDUpdatePersistentNPC(en.id, true);
-					//KDGoToScreen("Game");
-					KinkyDungeonAdvanceTime(1);
-				}
+			let en = DialogueCreateEnemy(KDGameData.InteractTargetX, KDGameData.InteractTargetY,
+				(value.Enemy || KinkyDungeonGetEnemyByName(value.type)).name, value.id, true);
+			if (en) {
+				KDImprisonEnemy(en, true, "PrisonerJailOwn", [furn.restraintTag],
+					 undefined, undefined, undefined, undefined, "White"
+				);
+				//en.ceasefire = 9999;
+				en.playWithPlayer = 0;
+				if (KDNPCChar.get(en.id))
+					KDRefreshCharacter.set(KDNPCChar.get(en.id), true);
+				KDUpdatePersistentNPC(en.id, true);
+				//KDGoToScreen("Game");
+				KinkyDungeonAdvanceTime(1);
 			}
 
 			if (KDSoundEnabled())
@@ -1729,9 +1756,9 @@ let KDCollectionTabDraw: Record<string, KDCollectionTabDrawDef> = {
 		}, true, x + 10 + buttonSpacing*III++, y + 730 - 10 - 80, 80, 80,
 		"", KDBaseWhite, KinkyDungeonRootDirectory + "UI/Imprison.png",
 		undefined, undefined, entity != undefined,
-			KDNPCUnavailable(value.id, value.status) ? KDBaseRed : KDButtonColor, undefined, undefined, {
+			!canImprison ? KDBaseRed : KDButtonColor, undefined, undefined, {
 				centered: true,
-			}, KDButtonTooltip(TextGet("KDImprison"), undefined, "center"));
+			}, KDButtonTooltip((entity || KDNPCUnavailable(value.id, value.status) || canImprison) ? TextGet("KDImprison") : TextGet("KDImprisonCantFit", {EName: value.name}), undefined, "center"));
 		return III;
 	},
 	Dropoff: (value, buttonSpacing, III, x, y) => {
