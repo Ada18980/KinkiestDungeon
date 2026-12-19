@@ -155,15 +155,9 @@ function KinkyDungeonDrawLore() {
 
 	// Draw the current note
 
-	//let wrapAmount = KDBigLanguages.includes(TranslationLanguage) ? 19 : 45;
 	let loreName = TextGet("KDLoreTitle" + KinkyDungeonCurrentLore);
-	let loreOrig = TextGet("KDLoreText" + KinkyDungeonCurrentLore).split(/\||\\n|\n/);
-	let lore = [];
-	let mult = KDGetFontMult();
-	if (KDLoreEnemy[KinkyDungeonCurrentLore]) mult *= 0.74;
-	for (let str of loreOrig) {
-		lore.push(...(KinkyDungeonWordWrap(str, 26*mult, 60*mult).split('\n')));
-	}
+	let loreText = TextGet("KDLoreText" + KinkyDungeonCurrentLore);
+	let loreWidth = (KDLoreEnemy[KinkyDungeonCurrentLore] ? 0.55 : 0.75) * 640 * KinkyDungeonLoreScale;
 	let i = 0;
 	DrawTextFitKD(loreName,
 		0.75 * 640*KinkyDungeonLoreScale * 0.525
@@ -393,10 +387,13 @@ function KinkyDungeonDrawLore() {
 		}
 	}
 	i = KDLoreImg[KinkyDungeonCurrentLore] ? 10 : 4;
-	for (let N = 0; N < lore.length; N++) {
-		DrawTextFitKD(lore[N],
-			canvasOffsetX_ui - 100 + 640*KinkyDungeonLoreScale/8, canvasOffsetY_ui - 100 + 483*KinkyDungeonLoreScale/6 + i * KDLoreTextSpace, 
-			0.75 * 640*KinkyDungeonLoreScale, KDBookText, KDTextTan, 20, "left"); i++;}
+	DrawTextFitKDgetHeight(
+		loreText,
+		canvasOffsetX_ui - 100 + 640*KinkyDungeonLoreScale/8,
+		canvasOffsetY_ui - 100 + 483*KinkyDungeonLoreScale/6 + i * KDLoreTextSpace - KDLoreTextSpace / 2,
+		loreWidth, KDBookText, KDTextTan, 20, "left",
+		110, 1.0, undefined, undefined, undefined, true, "top", KDLoreTextSpace
+	);
 
 	if (KinkyDungeonNewLoreList.includes(KinkyDungeonCurrentLore)) {
 		KinkyDungeonNewLoreList.splice(KinkyDungeonNewLoreList.indexOf(KinkyDungeonCurrentLore), 1);
