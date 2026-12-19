@@ -3467,6 +3467,16 @@ function KinkyDungeonRun() {
 		}
 		DrawButtonKDEx("ngp_leave", () => {
 			KinkyDungeonState = "Menu";
+			// restore outfit
+			let itt = localStorage.getItem("kinkydungeonappearance" + KDCurrentOutfit);
+			if (itt) {
+				
+				CharacterAppearanceRestore(KinkyDungeonPlayer, itt, false);
+				KinkyDungeonNewDress = true;
+				KinkyDungeonDressSet();
+				KinkyDungeonCheckClothesLoss = true;
+				KinkyDungeonDressPlayer();
+			}
 			return true;
 		}, true, 1075, 850, 350, 64, TextGet("KinkyDungeonMenu"),
 		KDBaseWhite, "");
