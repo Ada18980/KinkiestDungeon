@@ -244,7 +244,7 @@ let KDPatronCustomEnemies = new Map([
 	],
 	],
 	["Adventurer_Brat_Fighter", [
-		{name: "", color: KDBaseRed, prisoner: true, free: true, customPlayLine: "", customIntro: "", customSprite: "Rook",
+		{name: "Rook", color: KDBaseRed, prisoner: true, free: true, customPlayLine: "", customIntro: "", customSprite: "Rook",
 			customOutfit: "Rook", customStyle: "Rook"},
 	],
 	],
