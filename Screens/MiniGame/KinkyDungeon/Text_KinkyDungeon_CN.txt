@@ -234,7 +234,7 @@ Kinky Dungeon
 - Resisted Bondage!
 抵抗束缚！
 - ${You} [Ypl:bump/bumps] into a wall.
-你撞到了一堵墙。
+${You}撞到了一堵墙。
 - Game Resolution:
 游戏分辨率：
 - Resolution:
@@ -288,7 +288,7 @@ Kinky Dungeon
 - Helpless
 虚弱无助
 - Become physically weak. Struggling is much less effective.
-你的身体虚弱，挣扎效果大幅降低。
+身体变得虚弱，挣扎效果大幅降低。
 - Flexible
 灵活
 - Slightly boosts the Remove/Unlock option, escaping is 1.5x as fast except picking, and can use items/buckles if feet are free.
@@ -296,7 +296,7 @@ Kinky Dungeon
 - Inflexible
 笨重
 - Get a penalty to the Remove and Unlock action, and escaping is 0.75x as fast.
-移除和解锁受到惩罚，逃脱速度降低至 0.75 倍。
+“移除”和“解锁”束缚能力下降，逃脱速度降低至 0.75 倍。
 - Locksmith
 撬锁达人
 - Get a bonus to lockpicking, allowing you to pick some high-security locks previously impossible.
@@ -306,7 +306,7 @@ Kinky Dungeon
 - You have no idea how to pick locks. Picking is 0.5x as fast and you can't pick most advanced locks.
 你对撬锁一窍不通。撬锁速度降至 0.5 倍，且无法撬开大多数高级锁具。
 - No longer drop keys and picks while trying to use them, and don't need hands for items/potions or unlocking restraints.
-你身上的钥匙和撬锁工具将不再掉落，双手被缚时也能为自己解锁拘束具，使用物品和药水也无需双手。
+身上的钥匙和撬锁工具将不再掉落，使用物品和药水也无需双手。
 - Novice
 初学者
 - All spells above 1st level cost 2x as many spell points.
@@ -334,7 +334,7 @@ Kinky Dungeon
 - Bondage Lover
 束缚爱好
 - Struggling and trying to escape is highly arousing.
-尝试挣脱束缚会让你更加性奋。
+尝试挣脱束缚会让人更加性奋。
 - Focused Dodge
 集中闪避
 - While miscast chance is 0%, gain +40 Evasion.
@@ -398,11 +398,11 @@ Kinky Dungeon
 - Undeniable
 无可争辩
 - Can no longer refuse bondage from dialogues.
-你天生有强烈的顺从欲望，你无法在对话中拒绝束缚请求。
+无法在对话中拒绝束缚请求。
 - Frantic Struggle
 疯狂挣扎
 - Escaping is 3 times as fast, but is less efficient in terms of stamina.
-逃脱速度提升至 3 倍，但体力消耗效率变差。
+逃脱速度提升至 3 倍，但体力消耗效率降低。
 - Escape Artist
 绳艺大师
 - Start with high Rope reputation, and all rope restraints are easier to escape from.
@@ -428,15 +428,15 @@ Kinky Dungeon
 - Slayer
 元素法师
 - Can cast Elemental spells without having the components, at twice the cost. Start w/ Firebolt.
-你可以以两倍法力消耗为代价无视施法条件使用元素法术。开局自带“火焰箭”。
+可以以两倍法力消耗为代价无视施法条件使用元素法术，开局自带“火焰箭”。
 - Can cast Conjuration spells without having the components, at twice the cost. Start w/ Conjure Chain.
-你可以以两倍法力消耗为代价无视施法条件使用咒术。开局自带“召唤锁链”。
+你可以以两倍法力消耗为代价无视施法条件使用咒术，开局自带“召唤锁链”。
 - Can cast Illusion spells without having the components, at twice the cost. Start w/ Shadow Dagger.
-你可以以两倍法力消耗为代价无视施法条件使用幻术。开局自带“暗影匕首”。
+你可以以两倍法力消耗为代价无视施法条件使用幻术，开局自带“暗影匕首”。
 - Narcoleptic
 嗜睡症
 - Slowly lose stamina over time.
-随着时间推移，你会缓慢失去体力。
+随着时间推移，会缓慢失去体力。
 - Stealth Mission
 隐匿任务
 - Become harder to detect and find more chests per level, but enemies have 50% more HP, are more evasive, and drop no gold.
