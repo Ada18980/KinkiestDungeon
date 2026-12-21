@@ -3154,7 +3154,7 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 				data.escapePenalty += amt;
 				if (!data.query)
 					KinkyDungeonSendTextMessage(8, 
-				TextGet("KDOneBarDebuff" + Math.floor(KDRandom() * 3)), 
+				TextGet((KDGameData.HeelPower > 0 ? "KDOneBarDebuff" : "KDOneBarDebuffKneel") + Math.floor(KDRandom() * 3)), 
 				KDBaseYellow, 2, true);
 			}
 		},
