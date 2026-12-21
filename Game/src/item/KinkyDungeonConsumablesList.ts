@@ -103,6 +103,8 @@ let KDCookies: Record<string, consumable> = {
 Object.assign(KinkyDungeonConsumables, KDCookies);
 
 let KDRechargeCost = 100;
+let KDRechargeCostPerUse = 20;
+let KDRechargeMaxUseGrowth = 10;
 
 /** Criteria that must be true for an enemy to sell you an item */
 let KDSellCriteria: Record<string, (seller: entity) => boolean> = {

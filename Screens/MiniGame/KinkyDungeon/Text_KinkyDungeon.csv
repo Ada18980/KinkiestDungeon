@@ -2160,7 +2160,7 @@ KinkyDungeonChargerPlace,${You} [Ypl:place/places] the crystal into the receptac
 KinkyDungeonChargerRemove,${You} [Ypl:take/takes] the crystal from the receptacle and all goes dark.
 KinkyDungeonChargerNoRemove,${You} [Ypl:try/tries] to take the crystal but the cage around it is secured with a magic purple lock.
 KinkyDungeonChargerCharge,Place spent crystal
-KinkyDungeonChargerChargeSuccess,VALUE gold vanishes from ${your} satchel as the receptacle explodes and ${Ytheir} crystal is recharged!
+KinkyDungeonChargerChargeSuccess,VALUE gold vanishes from ${your} satchel as ${Ytheir} crystal is recharged!
 KinkyDungeonChargerChargeFailure,Nothing seems to happen
 
 KinkyDungeonTorsoGrab,The EnemyName grabs ${youObj} by the RestraintName and keeps ${Ythem} in place!
@@ -33820,7 +33820,7 @@ KDLatexSolvent,solvent
 
 RestraintLatexDollStand,Latex Doll Stand
 RestraintLatexDollStandDesc,"A stand for your latex dolls, coated in a smooth rubber coating."
-RestraintLatexDollStandDesc2,"Has a flange for propping up even dolls wearing chastity belts."
+RestraintLatexDollStandDesc2,"Perfect for displaying toys of all shapes and bondage."
 
 
 rStripSearch,"(The SPEAKER strokes a hand over ${your} body)|It looks like you're carrying some dangerous goods.|Prisoners shouldn't be carrying what doesn't belong to them~"
@@ -34276,6 +34276,10 @@ KDMasterworkDebuff2,"${Your} masterwork collar keeps everything firmly in place!
 KDOneBarDebuff0,"${Your} heels make it more difficult to get off the stand!"
 KDOneBarDebuff1,"${Your} feet are already extended, ${Ythey} can't lift ${yourself} off the stand."
 KDOneBarDebuff2,"${Your} feet, locked in heels, can lift ${Ythem} no further to take ${Ythem} off the stand."
+
+KDOneBarDebuffKneel0,"On ${Ytheir} knees, the one-bar stand is difficult to rise from!"
+KDOneBarDebuffKneel1,"${Your} legs are kneeling, ${Ythey} can't lift ${yourself} off the stand."
+KDOneBarDebuffKneel2,"${Your} legs, stuck in a kneeling position, can lift ${Ythem} no further to take ${Ythem} off the stand."
 
 KDPlayerTitleUnlock,Unlocked Player Title: 
 

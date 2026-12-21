@@ -394,7 +394,7 @@ AddModel({
 	Layers: ToLayerMap([
 		{ Name: "WolfL", Layer: "AnimalEars", Pri: 10,
 			Invariant: true,
-			InheritColor: "EarR",
+			InheritColor: "EarL",
 		},
 		{ Name: "WolfInnerL", Layer: "AnimalEars", Pri: 10.1,
 			Invariant: true,

@@ -1223,7 +1223,12 @@ function KDAnimEnemy(Entity: entity): { offX: number, offY: number } {
 			offY = offamount * Math.sign(Entity.fy - Entity.y);
 		}
 	} else {
-		if (noAmbushWait && KDToggles.EnemyAnimations && Entity.Enemy && (KDBoundEffects(Entity) > 3 || KDHelpless(Entity) || Entity.bind > 0) && !KinkyDungeonIsStunned(Entity)) {
+		if (noAmbushWait && KDToggles.EnemyAnimations && Entity.Enemy
+			&& (KDBoundEffects(Entity) > 3
+				|| KDHelpless(Entity)
+				|| Entity.bind > 0)
+				&& !KDIsImmobile(Entity)
+				&& !KinkyDungeonIsStunned(Entity)) {
 			if (resetAnim) {
 				Entity.offY = 0;
 				Entity.offX = 0;

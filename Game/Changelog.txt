@@ -85,7 +85,7 @@ Must do
 - Added 'Player character referenced in third person' option to UI settings
 - Fuuka collar has been nerfed- no hard cap but their HP reduces up to 80% if you have too many, and lifetime halved
 - Fuuka ghosts are also weakly bound to player
-- 
+- Chargers no longer explode but cost increases by 20% each time
 
 5.5.15
 - Updated to Electron.js 45

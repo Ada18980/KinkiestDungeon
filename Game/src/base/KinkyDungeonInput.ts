@@ -1447,18 +1447,27 @@ let KDInputTypes: Record<string, (data: any) => string> = {
 	"chargerInteract": (data) => {
 		KDDelayedActionPrune(["Action", "World"]);
 		if (data.action == "charge") {
-			if (KinkyDungeonInventoryGet("AncientPowerSourceSpent") && KinkyDungeonGold >= KDRechargeCost) {
+			let tile = KinkyDungeonTilesGet(data.targetTile);
+			let rechargeCost = KDGetRechargeCost(tile)
+			if (KinkyDungeonInventoryGet("AncientPowerSourceSpent") && KinkyDungeonGold >= rechargeCost) {
 				KinkyDungeonChangeConsumable(KinkyDungeonConsumables.AncientPowerSource, 1);
 				KinkyDungeonChangeConsumable(KinkyDungeonConsumables.AncientPowerSourceSpent, -1);
-				KinkyDungeonAddGold(-KDRechargeCost);
+				KinkyDungeonAddGold(-rechargeCost);
 				KinkyDungeonAdvanceTime(1);
 				KinkyDungeonSendActionMessage(10, TextGet("KinkyDungeonChargerChargeSuccess").replace("VALUE", "" + KDRechargeCost), "yellow", 1);
+				
+				if (tile) {
+					tile.Uses = (tile.Uses || 0) + 1;
+				}
+				/**
+				 * 
 				let x = parseInt(data.targetTile.split(',')[0]);
 				let y = parseInt(data.targetTile.split(',')[1]);
 				if (x && y) {
 					KDClearTile(data.targetTile);
 					KinkyDungeonMapSet(x, y, '-');
 				}
+				 */
 				
 				return "Pass";
 			} else {

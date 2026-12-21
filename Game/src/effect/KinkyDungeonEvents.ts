@@ -3142,7 +3142,9 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 
 		"onebardebuff": (e, item, data) => {
 			if (data.restraint && data.struggleType === "Struggle" && item == data.restraint
-				&& KDGameData.HeelPower > 0) {
+				&& (KDGameData.HeelPower > 0
+					|| KDIsOnKnees(KDPlayer())
+					|| !KinkyDungeonCanStand(KDPlayer()))) {
 				let amt = e.power ? e.power : 0.075;
 				if (KDGameData.HeelPower < 10) {
 					amt *= KDGameData.HeelPower / 5;

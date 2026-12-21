@@ -1093,3 +1093,9 @@ function KDGetPerkRarityColor(cost: number): string {
 	}
 	return perkraritycolor;
 }
+
+
+function KDGetRechargeCost(tile: KDTile) {
+	let uses = tile?.Uses || 0;
+	return KDRechargeCost + Math.min(KDRechargeMaxUseGrowth, uses) * KDRechargeCostPerUse;
+}

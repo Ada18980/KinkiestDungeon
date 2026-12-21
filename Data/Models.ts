@@ -3519,19 +3519,28 @@ let KDSSAAScratch: PIXIRenderTexture = null;
 
 function KDRenderSupersampled(container: PIXIContainer, target: PIXIRenderTexture) {
 	let w = target.width, h = target.height;
+	let res = target.resolution * 2;
+	if (KDSSAAScratch && KDSSAAScratch.resolution != res) {
+		KDSSAAScratch.destroy(true);
+		KDSSAAScratch = null;
+	}
 	// Create a shared larger texture to supersample from
-	if (!KDSSAAScratch) KDSSAAScratch = PIXI.RenderTexture.create(
-		{width: w, height: h,
-			multisample: PIXI.MSAA_QUALITY.MEDIUM,
-			resolution: target.resolution * 2,
-			scaleMode: PIXI.SCALE_MODES.NEAREST});
-	else if (KDSSAAScratch.width < w || KDSSAAScratch.height < h)
-		KDSSAAScratch.resize(
-	Math.max(w, KDSSAAScratch.width), 
-	Math.max(h, KDSSAAScratch.height));
-	
-	PIXIapp.renderer.render(container, {renderTexture: KDSSAAScratch, clear: true, blit: true,});
-	let spr = new PIXI.Sprite(new PIXI.Texture(KDSSAAScratch.baseTexture, new PIXI.Rectangle(0, 0, w, h)));
+	if (!KDSSAAScratch) {
+		KDSSAAScratch = PIXI.RenderTexture.create(
+			{width: Math.ceil(w) + 1, height: Math.ceil(h) + 1,
+				multisample: PIXI.MSAA_QUALITY.MEDIUM,
+				resolution: res,
+				scaleMode: PIXI.SCALE_MODES.NEAREST});
+	}
+	let scratch = KDSSAAScratch;
+	if (scratch.width < w || scratch.height < h)
+		scratch.resize(
+			Math.ceil(Math.max(w, scratch.width)) + 1,
+			Math.ceil(Math.max(h, scratch.height)) + 1);
+
+	PIXIapp.renderer.render(container, {renderTexture: scratch, clear: true, blit: true,});
+	let spr = new PIXI.Sprite(new PIXI.Texture(scratch.baseTexture,
+		new PIXI.Rectangle(0, 0, Math.min(w, scratch.baseTexture.width), Math.min(h, scratch.baseTexture.height))));
 	PIXIapp.renderer.render(spr, {renderTexture: target, clear: true});
 	spr.destroy();
 }
