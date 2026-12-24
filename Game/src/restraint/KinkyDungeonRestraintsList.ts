@@ -5325,10 +5325,10 @@ const KinkyDungeonRestraints: restraint[] = [
 		unlimited: true,
 		spiritbond: true,
 		events: [
-			{trigger: "onWear", type: "SpiritbondCollar"},
-			{trigger: "tick", type: "SpiritbondCollar"},
-			{trigger: "tickAfter", type: "SpiritbondCollar"},
-			{trigger: "drawPMIcons", type: "Linked"}
+			{trigger: "onWear", type: "SpiritbondCollar", inheritLinked: true},
+			{trigger: "tick", type: "SpiritbondCollar", inheritLinked: true},
+			{trigger: "tickAfter", type: "SpiritbondCollar", inheritLinked: true},
+			{trigger: "drawPMIcons", type: "Linked", inheritLinked: true}
 		],
 	},
 	// endregion

@@ -8849,14 +8849,15 @@ function KDRefreshSleep() {
 
 let KDCustomOptionsFontSize = {
 	UI: 20,
+	Main: 22,
 };
 let KDCustomOptionsSize = {
-	Main: 58,
+	Main: 54,
 	UI: 50,
 	"ClothesToggles": 48,
 };
 let KDCustomOptionsSpacing = {
-	"Main": 68,
+	"Main": 64,
 	UI: 54,
 	"ClothesToggles": 52,
 };
