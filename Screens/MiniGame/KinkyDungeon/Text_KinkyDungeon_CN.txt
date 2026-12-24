@@ -2399,7 +2399,7 @@ ${You}找到了一些黏糊糊的东西，也许能用来扯掉织物。
 你想取出水晶，但外面的笼框被一把紫色的魔法锁牢牢锁住了。
 - Place spent crystal
 放入耗尽的水晶
-- VALUE gold vanishes from ${your} satchel as the receptacle explodes and ${Ytheir} crystal is recharged!
+- VALUE gold vanishes from ${your} satchel as ${Ytheir} crystal is recharged!
 VALUE 金币从你的背包中消失，容器轰然炸裂，你的水晶也重新充能完毕！
 - Nothing seems to happen
 似乎什么也没发生
@@ -24123,7 +24123,7 @@ PTRN的RMTPE
 乳胶玩偶架
 - A stand for your latex dolls, coated in a smooth rubber coating.
 为你的乳胶玩偶准备的架子，表面覆有一层光滑的橡胶涂层。
-- Has a flange for propping up even dolls wearing chastity belts.
+- Perfect for displaying toys of all shapes and bondage.
 配有凸缘支架，即使玩偶穿着贞操带也能稳稳架住。
 - (The SPEAKER strokes a hand over ${your} body)|It looks like you're carrying some dangerous goods.|Prisoners shouldn't be carrying what doesn't belong to them~
 （SPEAKER伸手抚过你的身体）|你身上好像带着些危险物品呢。|囚犯可不该私藏不属于自己的东西~
