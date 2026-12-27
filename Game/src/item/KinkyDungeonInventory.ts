@@ -2418,7 +2418,7 @@ function KinkyDungeonSendInventoryEvent(Event: string, data: any) {
 					let d_curse = KDGetCurse(d_item);
 					if (oldEvents)
 						for (let e of oldEvents) {
-							if (e.inheritLinked && e.trigger === Event && (!e.curse || d_curse) && (!e.requireEnergy || ((!e.energyCost && KDGameData.AncientEnergyLevel > 0) || (e.energyCost && KDGameData.AncientEnergyLevel > e.energyCost)))) {
+							if (e.inheritLinked !== false && e.trigger === Event && (!e.curse || d_curse) && (!e.requireEnergy || ((!e.energyCost && KDGameData.AncientEnergyLevel > 0) || (e.energyCost && KDGameData.AncientEnergyLevel > e.energyCost)))) {
 								if (iteration == (e.delayedOrder ? e.delayedOrder : 0)) {
 									KinkyDungeonHandleInventoryEvent(Event, e, d_item, data);
 								} else {

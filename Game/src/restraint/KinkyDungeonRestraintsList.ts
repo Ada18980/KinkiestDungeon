@@ -83,7 +83,7 @@ const KinkyDungeonRestraints: restraint[] = [
 			Struggle: 0.5,
 		},
 		playerTags: {},
-		events: [{trigger: "tick", type: "PuppetStringTether", requiredTag: "strings", chance: 1.0, dist: 1.5}, {
+		events: [{trigger: "tick", type: "PuppetStringTether", requiredTag: "strings", chance: 1.0, dist: 1.5}, {inheritLinked: true, 
 			trigger: "hit", type: "PuppetStringsTransfer"
 		}],
 		enemyTags: {"puppetstrings":100},
@@ -1968,7 +1968,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		minLevel: 0,
 		allFloors: true,
 		shrine: ["Latex", "Rope", "Leather", "Metal", "Wrapping", "Shadow", "Illusion"],
-		events: [{trigger: "tick", type: "ShadowHandTether", requiredTag: "shadowHandEnemy", chance: 1.0, dist: 1.5},{trigger: "beforeStruggleCalc", type: "shadowBuff", inheritLinked: true}]
+		events: [{trigger: "struggle", type: "crotchrope"}, {trigger: "tick", type: "ShadowHandTether", requiredTag: "shadowHandEnemy", chance: 1.0, dist: 1.5},{trigger: "beforeStruggleCalc", type: "shadowBuff", inheritLinked: true}]
 	},
 
 	{
@@ -2039,7 +2039,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		escapeChance: {"Struggle": 0.3, "Cut": 0, "Remove": 0},
 		LinkableBy: [...KDRubberLink, ],
 		renderWhenLinked: [...KDRubberLink],
-		events: [{trigger: "tick", type: "slimeSpread", power: 0.04, inheritLinked: true}, {trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
+		events: [{trigger: "tick", type: "slimeSpread", power: 0.04, inheritLinked: true}, {inheritLinked: true, trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
 		slimeLevel: 1,
 		Model: "SlimeBoots",
 		tightType: "Thick",
@@ -2070,7 +2070,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		power: 4,
 		weight: -100,
 		escapeChance: {"Struggle": 0.3, "Cut": 0, "Remove": 0},
-		events: [{trigger: "tick", type: "slimeSpread", power: 0.05, inheritLinked: true}, {trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
+		events: [{trigger: "tick", type: "slimeSpread", power: 0.05, inheritLinked: true}, {inheritLinked: true, trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
 		slimeLevel: 1,
 		LinkableBy: [...KDRubberLink, ],
 		renderWhenLinked: [...KDRubberLink],
@@ -2104,7 +2104,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		power: 4,
 		weight: -102,
 		escapeChance: {"Struggle": 0.22, "Cut": 0, "Remove": 0},
-		events: [{trigger: "tick", type: "slimeSpread", power: 0.07, inheritLinked: true}, {trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
+		events: [{trigger: "tick", type: "slimeSpread", power: 0.07, inheritLinked: true}, {inheritLinked: true, trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
 		slimeLevel: 1,
 		LinkableBy: [...KDRubberLink, ],
 		renderWhenLinked: [...KDRubberLink],
@@ -2139,7 +2139,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		power: 6,
 		weight: -102,
 		escapeChance: {"Struggle": 0.2, "Cut": 0, "Remove": 0},
-		events: [{trigger: "tick", type: "slimeSpread", power: 0.1, inheritLinked: true}, {trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1}],
+		events: [{trigger: "tick", type: "slimeSpread", power: 0.1, inheritLinked: true}, {inheritLinked: true, trigger: "remove", type: "slimeStop"}, {inheritLinked: true, trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1}],
 		slimeLevel: 1,
 		LinkableBy: [...KDRubberLink, ],
 		renderWhenLinked: [...KDRubberLink],
@@ -2171,7 +2171,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		power: 4.5,
 		weight: -102,
 		escapeChance: {"Struggle": 0.4, "Cut": 0, "Remove": 0},
-		events: [{trigger: "tick", type: "slimeSpread", power: 0.05, inheritLinked: true}, {trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
+		events: [{trigger: "tick", type: "slimeSpread", power: 0.05, inheritLinked: true}, {inheritLinked: true, trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
 		slimeLevel: 1,
 		LinkableBy: [...KDRubberLink, ],
 		renderWhenLinked: [...KDRubberLink],
@@ -2203,7 +2203,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		power: 4,
 		weight: -102,
 		escapeChance: {"Struggle": 0.22, "Cut": 0, "Remove": 0},
-		events: [{trigger: "tick", type: "slimeSpread", power: 0.05, inheritLinked: true}, {trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
+		events: [{trigger: "tick", type: "slimeSpread", power: 0.05, inheritLinked: true}, {inheritLinked: true, trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
 		slimeLevel: 1,
 		LinkableBy: [...KDRubberLink, ],
 		renderWhenLinked: [...KDRubberLink],
@@ -2235,7 +2235,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		power: 4,
 		weight: -103,
 		escapeChance: {"Struggle": 0.22, "Cut": 0, "Remove": 0},
-		events: [{trigger: "tick", type: "slimeSpread", power: 0.05, inheritLinked: true}, {trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
+		events: [{trigger: "tick", type: "slimeSpread", power: 0.05, inheritLinked: true}, {inheritLinked: true, trigger: "remove", type: "slimeStop"}, {trigger: "beforeStruggleCalc", type: "boostWater", power: 0.1, inheritLinked: true}],
 		slimeLevel: 1,
 		LinkableBy: [...KDRubberLink, ],
 		renderWhenLinked: [...KDRubberLink],
@@ -2771,7 +2771,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		events: [
 			{trigger: "postUnlock", type: "RequireLocked", inheritLinked: true},
 			{trigger: "postApply", type: "ControlHarness", power: 1, inheritLinked: true},
-			{trigger: "remotePunish", type: "RemoteControlHarness", kind: "RemoteLink", noLeash: false, enemyDialogue: "KDDialogueRemoteLinkTether", msg: "KDMsgRemoteLinkCHTether"},
+			{inheritLinked: true, trigger: "remotePunish", type: "RemoteControlHarness", kind: "RemoteLink", noLeash: false, enemyDialogue: "KDDialogueRemoteLinkTether", msg: "KDMsgRemoteLinkCHTether"},
 		]
 	},
 
@@ -3916,7 +3916,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		quickBindMult: 0.5,
 		events: [
 			{trigger: "tick", type: "crystalDrain", power: -0.025, inheritLinked: true},
-			{trigger: "struggle", type: "crystalPunish"},
+			{inheritLinked: true, trigger: "struggle", type: "crystalPunish"},
 			{trigger: "postRemoval", type: "replaceItem", requireFlag: "Struggle", list: ["CrystalGagNecklace"], keepLock: true, power: 1, msg: "KDGagNecklaceOn"}
 		],
 		factionFilters: {
@@ -3966,7 +3966,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		},
 		events: [
 			{trigger: "tick", type: "crystalDrain", power: -0.025, inheritLinked: true},
-			{trigger: "struggle", type: "crystalPunish"},
+			{inheritLinked: true, trigger: "struggle", type: "crystalPunish"},
 		],
 		escapeChance: {"Struggle": 0.15, "Cut": 0.15, "Remove": 0.1, "Pick": 0.35},
 		limitChance: {"Struggle": 0.2, "Cut": 0.1, "Remove": 0.45, "Unlock": 0.2},
@@ -4056,7 +4056,7 @@ const KinkyDungeonRestraints: restraint[] = [
 			{trigger: "tick", type: "callGuardFurniture", inheritLinked: true},
 			{trigger: "playerMove", type: "removeOnMove", inheritLinked: true},
 			{trigger: "beforeStruggleCalc", type: "latexDebuff", power: 0.15, inheritLinked: true},
-			{trigger: "afterPlayerDamage", type: "shatter", mult: 1.5, subMult: 0.5, count: 3, inheritLinked: true},
+			{trigger: "afterPlayerDamage", type: "shatter", mult: 1.5, subMult: 0.5, count: 2, inheritLinked: true},
 		]
 	},
 	//endregion
@@ -4626,7 +4626,7 @@ const KinkyDungeonRestraints: restraint[] = [
 
 		events: [
 			{type: "FactionStealth", trigger: 'calcSneak', kind: "Dressmaker", mult: 0.8, power: 2,},
-			{type: "DollHypno_Passive", trigger: "tick", power: 1, chance: 0.1},
+			{inheritLinked: true, type: "DollHypno_Passive", trigger: "tick", power: 1, chance: 0.1},
 		],
 		LinkableBy: [...KDDressLink],
 		alwaysRender: true,
@@ -4937,7 +4937,6 @@ const KinkyDungeonRestraints: restraint[] = [
 		name: "TransportJacket",
 		inventory: true,
 		debris: "Belts",
-		events: [{type: "PrisonerJacket", trigger: "afterDress"}], 
 		Model: "SleepsackJacket",
 		sfxGroup: "Leather",
 		LinkableBy: [...KDTransportLink],
@@ -5139,7 +5138,6 @@ const KinkyDungeonRestraints: restraint[] = [
 		name: "SleepsackJacket",
 		inventory: true,
 		debris: "Belts",
-		events: [{type: "PrisonerJacket", trigger: "afterDress"}], 
 		Model: "SleepsackJacket",
 		sfxGroup: "Leather",
 		LinkableBy: [...KDJacketLink],
@@ -5177,7 +5175,6 @@ const KinkyDungeonRestraints: restraint[] = [
 		name: "SleepsackArmbinder",
 		inventory: true,
 		debris: "Belts",
-		events: [{type: "PrisonerJacket", trigger: "afterDress"}], 
 		Model: "SleepsackJacket",
 		sfxGroup: "Leather",
 		LinkableBy: [...KDArmbinderLink],
@@ -5216,7 +5213,6 @@ const KinkyDungeonRestraints: restraint[] = [
 		name: "SleepsackBoxbinder",
 		inventory: true,
 		debris: "Belts",
-		events: [{type: "PrisonerJacket", trigger: "afterDress"}], 
 		Model: "SleepsackJacket",
 		sfxGroup: "Leather",
 		LinkableBy: [...KDBoxbinderLink],
@@ -8547,8 +8543,8 @@ const KinkyDungeonRestraints: restraint[] = [
 		vibeLocation: "ItemVulvaPiercings",
 		events: [
 			{trigger: "beforeStruggleCalc", type: "vibeStruggle", inheritLinked: true}, // Harder to remove by crotch rope
-			{trigger:"playerCast",  type: "MagicallySensitive"},
-			{trigger:"punish", type: "PunishSelf", power: 1, time: 24, edgeOnly: true},
+			{inheritLinked: true, trigger:"playerCast",  type: "MagicallySensitive"},
+			{inheritLinked: true, trigger:"punish", type: "PunishSelf", power: 1, time: 24, edgeOnly: true},
 		]
 	},
 	{
@@ -8574,11 +8570,11 @@ const KinkyDungeonRestraints: restraint[] = [
 		allowRemote: true,
 		events: [
 			{trigger: "beforeStruggleCalc", type: "vibeStruggle", inheritLinked: true}, // Harder to remove by crotch rope
-			{trigger:"playerCast",  type: "MagicallySensitive"},
-			{trigger:"punish", type: "PunishSelf", power: 3, time: 12, edgeOnly: true},
-			{trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 1, time: 48, edgeOnly: true},
-			{trigger:"tick",  type: "PeriodicTeasing", power: 2, time: 20, edgeOnly: true, cooldown: {"normal": 90, "tease": 20}, chance: 0.02},
-			{trigger:"tick",  type: "PeriodicTeasing", power: 3, time: 15, edgeOnly: false, cooldown: {"normal": 90, "tease": 20}, chance: 0.02},
+			{inheritLinked: true, trigger:"playerCast",  type: "MagicallySensitive"},
+			{inheritLinked: true, trigger:"punish", type: "PunishSelf", power: 3, time: 12, edgeOnly: true},
+			{inheritLinked: true, trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 1, time: 48, edgeOnly: true},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicTeasing", power: 2, time: 20, edgeOnly: true, cooldown: {"normal": 90, "tease": 20}, chance: 0.02},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicTeasing", power: 3, time: 15, edgeOnly: false, cooldown: {"normal": 90, "tease": 20}, chance: 0.02},
 		]
 	},
 	{
@@ -8602,9 +8598,9 @@ const KinkyDungeonRestraints: restraint[] = [
 		vibeLocation: "ItemVulva",
 		events: [
 			{trigger: "beforeStruggleCalc", type: "vibeStruggle", inheritLinked: true}, // Harder to remove by crotch rope
-			{trigger:"playerCast",  type: "MagicallySensitive", chance: 0.5},
-			{trigger:"punish", type: "PunishSelf", power: 2, time: 12, edgeOnly: true},
-			{trigger:"tick",  type: "PeriodicTeasing", power: 2, time: 32, edgeOnly: true, cooldown: {"normal": 90, "tease": 20}, chance: 0.015},
+			{inheritLinked: true, trigger:"playerCast",  type: "MagicallySensitive", chance: 0.5},
+			{inheritLinked: true, trigger:"punish", type: "PunishSelf", power: 2, time: 12, edgeOnly: true},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicTeasing", power: 2, time: 32, edgeOnly: true, cooldown: {"normal": 90, "tease": 20}, chance: 0.015},
 		]
 	},
 
@@ -8631,10 +8627,10 @@ const KinkyDungeonRestraints: restraint[] = [
 		allowRemote: true,
 		events: [
 			{trigger: "beforeStruggleCalc", type: "vibeStruggle", inheritLinked: true},
-			{trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: true},
-			{trigger:"tick",  type: "PeriodicTeasing", power: 1, time: 12, edgeOnly: false, cooldown: {"normal": 60, "tease": 20}, chance: 0.02},
-			{trigger:"tick",  type: "PeriodicDenial", power: 1, time: 36, edgeOnly: false, cooldown: {"normal": 60, "tease": 20}, chance: 0.02},
-			{trigger:"tick",  type: "PeriodicTeasing", power: 3, time: 16, edgeOnly: false, cooldown: {"normal": 60, "tease": 20}, chance: 0.02},
+			{inheritLinked: true, trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: true},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicTeasing", power: 1, time: 12, edgeOnly: false, cooldown: {"normal": 60, "tease": 20}, chance: 0.02},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicDenial", power: 1, time: 36, edgeOnly: false, cooldown: {"normal": 60, "tease": 20}, chance: 0.02},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicTeasing", power: 3, time: 16, edgeOnly: false, cooldown: {"normal": 60, "tease": 20}, chance: 0.02},
 		]
 	},
 	{
@@ -8660,8 +8656,8 @@ const KinkyDungeonRestraints: restraint[] = [
 		allowRemote: true,
 		events: [
 			{trigger: "beforeStruggleCalc", type: "vibeStruggle", inheritLinked: true},
-			{trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: true},
-			{trigger:"tick",  type: "PeriodicDenial", power: 1, time: 60, edgeOnly: false, cooldown: {"normal": 50, "tease": 10}, chance: 0.05},
+			{inheritLinked: true, trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: true},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicDenial", power: 1, time: 60, edgeOnly: false, cooldown: {"normal": 50, "tease": 10}, chance: 0.05},
 		]
 	},
 	{
@@ -8687,8 +8683,8 @@ const KinkyDungeonRestraints: restraint[] = [
 		allowRemote: true,
 		events: [
 			{trigger: "beforeStruggleCalc", type: "vibeStruggle", inheritLinked: true},
-			{trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: false},
-			{trigger:"tick",  type: "PeriodicDenial", power: 2, time: 36, cooldown: {"normal": 150, "tease": 40}, chance: 0.05},
+			{inheritLinked: true, trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: false},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicDenial", power: 2, time: 36, cooldown: {"normal": 150, "tease": 40}, chance: 0.05},
 		]
 	},
 	{
@@ -8714,12 +8710,12 @@ const KinkyDungeonRestraints: restraint[] = [
 		allowRemote: true,
 		events: [
 			{trigger: "beforeStruggleCalc", type: "vibeStruggle", inheritLinked: true},
-			{trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: false},
-			{trigger:"tick",  type: "PeriodicTeasing", power: 3, time: 20, edgeOnly: false, cooldown: {"normal": 40, "tease": 20}, chance: 0.01},
-			{trigger:"tick",  type: "PeriodicDenial", power: 2, time: 30, edgeOnly: true, cooldown: {"normal": 70, "tease": 20}, chance: 0.02},
-			{trigger:"tick",  type: "PeriodicTeasing", power: 4, time: 10, edgeOnly: false, cooldown: {"normal": 90, "tease": 5}, chance: 0.03},
-			{trigger:"tryOrgasm",  type: "ForcedOrgasmPower", power: 1},
-			{trigger:"tryOrgasm",  type: "ForcedOrgasmMin", power: 3},
+			{inheritLinked: true, trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: false},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicTeasing", power: 3, time: 20, edgeOnly: false, cooldown: {"normal": 40, "tease": 20}, chance: 0.01},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicDenial", power: 2, time: 30, edgeOnly: true, cooldown: {"normal": 70, "tease": 20}, chance: 0.02},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicTeasing", power: 4, time: 10, edgeOnly: false, cooldown: {"normal": 90, "tease": 5}, chance: 0.03},
+			{inheritLinked: true, trigger:"tryOrgasm",  type: "ForcedOrgasmPower", power: 1},
+			{inheritLinked: true, trigger:"tryOrgasm",  type: "ForcedOrgasmMin", power: 3},
 		]
 	},
 
@@ -8746,11 +8742,11 @@ const KinkyDungeonRestraints: restraint[] = [
 		allowRemote: true,
 		events: [
 			{trigger: "beforeStruggleCalc", type: "vibeStruggle", inheritLinked: true},
-			{trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: false},
-			{trigger:"tick",  type: "PeriodicTeasing", power: 2, time: 36, edgeOnly: false, cooldown: {"normal": 60, "tease": 30}, chance: 0.05},
-			{trigger:"tick",  type: "PeriodicTeasing", power: 4, time: 24, edgeOnly: false, cooldown: {"normal": 90, "tease": 15}, chance: 0.03},
-			{trigger:"tryOrgasm",  type: "ForcedOrgasmPower", power: 3},
-			{trigger:"tryOrgasm",  type: "ForcedOrgasmMin", power: 6},
+			{inheritLinked: true, trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: false},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicTeasing", power: 2, time: 36, edgeOnly: false, cooldown: {"normal": 60, "tease": 30}, chance: 0.05},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicTeasing", power: 4, time: 24, edgeOnly: false, cooldown: {"normal": 90, "tease": 15}, chance: 0.03},
+			{inheritLinked: true, trigger:"tryOrgasm",  type: "ForcedOrgasmPower", power: 3},
+			{inheritLinked: true, trigger:"tryOrgasm",  type: "ForcedOrgasmMin", power: 6},
 		]
 	},
 
@@ -8824,8 +8820,8 @@ const KinkyDungeonRestraints: restraint[] = [
 		allowRemote: true,
 		events: [
 			{trigger: "beforeStruggleCalc", type: "vibeStruggle", inheritLinked: true},
-			{trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: true},
-			{trigger:"tick",  type: "PeriodicTeasing", power: 1, time: 30, edgeOnly: true, cooldown: {"normal": 120, "tease": 20}, chance: 0.02},
+			{inheritLinked: true, trigger:"remoteVibe",  type: "RemoteActivatedVibe", power: 2, time: 12, edgeOnly: true},
+			{inheritLinked: true, trigger:"tick",  type: "PeriodicTeasing", power: 1, time: 30, edgeOnly: true, cooldown: {"normal": 120, "tease": 20}, chance: 0.02},
 		]
 	},
 
@@ -10132,7 +10128,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		weight: 2,
 		Model: "BlindfoldLeather",
 		events: [
-			{trigger: "tick", type: "InvisibleGhosts"},
+			{inheritLinked: false, trigger: "tick", type: "InvisibleGhosts"},
 		],
 		cutVulnerability: 2.0,
 		Filters: {
@@ -11005,9 +11001,9 @@ const KinkyDungeonRestraints: restraint[] = [
 			Panel: {"gamma":1,"saturation":0.05,"contrast":1,"brightness":1,"red":1,"green":1,"blue":1,"alpha":1},
 		},
 		events: [
-			{trigger: "playerAttack", type: "ElementalEffect", power: 0.5, distract: 3.0, damage: "tickle", sfx: "Tickle"},
-			{trigger: "playerAttack", type: "DestroyDirt", power: 5, damage: "plush"},
-			{trigger: "playerAttack", type: "DestroyMold", power: 2, damage: "plush"},
+			{inheritLinked: false, trigger: "playerAttack", type: "ElementalEffect", power: 0.5, distract: 3.0, damage: "tickle", sfx: "Tickle"},
+			{inheritLinked: false, trigger: "playerAttack", type: "DestroyDirt", power: 5, damage: "plush"},
+			{inheritLinked: false, trigger: "playerAttack", type: "DestroyMold", power: 2, damage: "plush"},
 		],
 		value: 100,
 		Group: "ItemMouth",
@@ -12868,7 +12864,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		maxwill: 0.1,
 		DefaultLock: "White",
 		events: [
-			{trigger: "postRemoval", type: "RequireHogtie"}
+			{inheritLinked: true, trigger: "postRemoval", type: "RequireHogtie"}
 		]
 	},
 	/*{unlimited: true, inventory: true, name: "RopeSnakeHogtie", debris: "Ropes", accessible: true, Type: "Hogtied", Group: "ItemArms",
@@ -13971,7 +13967,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		events: [
 			{trigger: "tick", type: "tetherRegen", power: 0.1, count: 5, inheritLinked: true},
 			{trigger: "afterPlayerDamage", type: "tetherDamage", mult: 1.0, subMult: 2.1, count: 7.5, inheritLinked: true},
-			{trigger: "postRemoval", type: "RequireHogtie"},
+			{inheritLinked: true, trigger: "postRemoval", type: "RequireHogtie"},
 			{trigger: "postRemoval", type: "RequireTag", requiredTag: "CyberWristCuffs", inheritLinked: true},
 			{trigger: "postRemoval", type: "RequireTag", requiredTag: "CyberAnkleCuffs", inheritLinked: true},
 		]
@@ -14057,7 +14053,7 @@ const KinkyDungeonRestraints: restraint[] = [
 			{trigger: "afterPlayerDamage", type: "tetherDamage", mult: 1.0, subMult: 2.1, count: 3.5, inheritLinked: true},
 			{trigger: "postUnlock", type: "RequireLocked", inheritLinked: true},
 			{trigger: "postRemoval", type: "RequireTag", requiredTag: "CyberAnkleCuffs", inheritLinked: true},
-			{trigger: "postRemoval", type: "RequireBaseAnkleCuffs"}
+			{inheritLinked: true, trigger: "postRemoval", type: "RequireBaseAnkleCuffs"}
 		]
 	},
 
@@ -15028,7 +15024,8 @@ const KinkyDungeonRestraints: restraint[] = [
 		playerTags: {"ItemPelvisFull":-1},
 		minLevel: 0,
 		allFloors: true,
-		shrine: ["Chains", "Ties","Metal"]
+		shrine: ["Chains", "Ties","Metal"],
+		events: [{trigger: "struggle", type: "crotchrope"}],
 	},
 	//endregion
 
@@ -15419,7 +15416,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		},
 		value: 500,
 		events: [
-			{trigger:"tryOrgasm",  type: "DivineBelt"},
+			{inheritLinked: true, trigger:"tryOrgasm",  type: "DivineBelt"},
 		],
 		specStruggleTypes: ["Struggle"],
 		escapeChance: {"Struggle": -99, "Cut": -99, "Remove": 1, Pick: -100},
@@ -15458,7 +15455,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		},
 		value: 500,
 		events: [
-			{trigger:"tryOrgasm",  type: "DivineBelt2"},
+			{inheritLinked: true, trigger:"tryOrgasm",  type: "DivineBelt2"},
 		],
 		DefaultLock: "Divine2",
 		specStruggleTypes: ["Struggle"],
@@ -15501,7 +15498,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		shrine: ["Divine", "Chastity", "Metal", "Latex", "Rope", "Leather", "ChastityBras", "SupremeBra"],
 		//LinkableBy: ["Ornate"],
 		events: [
-			{trigger:"playSelf",  type: "DivineBra"},
+			{inheritLinked: true, trigger:"playSelf",  type: "DivineBra"},
 		],
 	},
 	{
@@ -15533,7 +15530,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		shrine: ["Divine", "Chastity", "Metal", "Latex", "Rope", "Leather", "ChastityBras", "SupremeBra"],
 		//LinkableBy: ["Ornate"],
 		events: [
-			{trigger:"playSelf",  type: "DivineBra2"},
+			{inheritLinked: true, trigger:"playSelf",  type: "DivineBra2"},
 		],
 	},
 
@@ -15839,7 +15836,7 @@ const KinkyDungeonRestraints: restraint[] = [
 			Chain: {color: "DarkNeutral", override: true},
 		},
 		events: [
-			{type: "EssenceMote", trigger: "miscast", dist: 1.5, chance: 0.5},
+			{inheritLinked: true, type: "EssenceMote", trigger: "miscast", dist: 1.5, chance: 0.5},
 		],
 		enemyTags: {},
 		playerTags: {},
@@ -15866,7 +15863,7 @@ const KinkyDungeonRestraints: restraint[] = [
 			Strap: {color: "DarkNeutral", override: true},
 		},
 		events: [
-			{trigger: "postApply", type: "requireNoGags"},
+			{inheritLinked: true, trigger: "postApply", type: "requireNoGags"},
 		],
 		enemyTags: {},
 		playerTags: {},
@@ -15896,7 +15893,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		},
 		events: [
 			{trigger: "tick", type: "crystalDrain", power: -0.005, inheritLinked: true},
-			{trigger: "postApply", type: "requireNoGags"},
+			{inheritLinked: true, trigger: "postApply", type: "requireNoGags"},
 		],
 		enemyTags: {},
 		playerTags: {},
@@ -16255,8 +16252,8 @@ const KinkyDungeonRestraints: restraint[] = [
 		//renderWhenLinked: ["Ornate],
 		LinkableBy: ["Ornate"],
 		events: [
-			{trigger: "calcMiscast", type: "ReduceMiscastFlat", power: 0.3, requireEnergy: true},
-			{trigger: "tick", type: "RegenStamina", power: 1, requireEnergy: true, energyCost: 0.0005},
+			{inheritLinked: true, trigger: "calcMiscast", type: "ReduceMiscastFlat", power: 0.3, requireEnergy: true},
+			{inheritLinked: true, trigger: "tick", type: "RegenStamina", power: 1, requireEnergy: true, energyCost: 0.0005},
 		]
 	},
 	{
@@ -16325,7 +16322,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		events: [
 			{trigger: "tick", type: "ApplySlowLevelBuff", power: -1, requireEnergy: true, energyCost: 0.0005, inheritLinked: true},
 			{type: "ShadowHeel", trigger: "playerAttack", requireEnergy: true, energyCost: 0.00225, inheritLinked: true},
-			//{trigger: "beforePlayerAttack", type: "BoostDamage", power: 1, requireEnergy: true, energyCost: 0.001125}
+			//{inheritLinked: true, trigger: "beforePlayerAttack", type: "BoostDamage", power: 1, requireEnergy: true, energyCost: 0.001125}
 		]
 	},
 	{
@@ -16518,7 +16515,7 @@ const KinkyDungeonRestraints: restraint[] = [
 		LinkableBy: [...KDArmbinderLink],
 		renderWhenLinked: [...KDArmbinderLink],
 		events: [
-			{trigger: "tick", type: "spellRange", power: 0.5, requireEnergy: true},
+			{inheritLinked: true, trigger: "tick", type: "spellRange", power: 0.5, requireEnergy: true},
 			{trigger: "beforeDamageEnemy", type: "MultiplyDamageMagic", power: 1.4, requireEnergy: true, energyCost: 0.00002, inheritLinked: true}
 		]
 	},
@@ -16606,7 +16603,7 @@ KDAddRopeVariants(
 			level_divine: 1,
 		},
 	},
-	[{trigger: "struggle", type: "celestialRopePunish"}],
+	[{inheritLinked: true, trigger: "struggle", type: "celestialRopePunish"}],
 	{
 		Struggle: -0.15,
 		Cut: 0,
@@ -16840,7 +16837,7 @@ KDAddCuffVariants(
 		{trigger: "spellOrb", type: "wardenPunish", dynamic: true, inheritLinked: true},
 		{trigger: "afterShrineDrink", type: "wardenPunish", dynamic: true, inheritLinked: true},
 		{trigger: "afterShrineBottle", type: "wardenPunish", dynamic: true, inheritLinked: true},
-		{trigger: "afterFailGoddessQuest", type: "wardenPunish", dynamic: true},
+		{inheritLinked: true, trigger: "afterFailGoddessQuest", type: "wardenPunish", dynamic: true},
 	],
 	{
 		Struggle: 0.0,
@@ -17038,7 +17035,7 @@ KDAddCuffVariants(
 	},
 	[
 		{trigger: "tick", type: "crystalDrain", power: -0.025, inheritLinked: true},
-		{trigger: "struggle", type: "crystalPunish"},
+		{inheritLinked: true, trigger: "struggle", type: "crystalPunish"},
 	],
 	{
 		Struggle: 0.25,
@@ -17181,8 +17178,8 @@ KDAddHardSlimeVariants(
 		},
 	},
 	[
-		{trigger: "tick", type: "ApplyConduction", duration: 2},
-		{type: "Buff", trigger: "tick", power: -0.1, buffType: "electricDamageResist"},
+		{inheritLinked: false, trigger: "tick", type: "ApplyConduction", duration: 2},
+		{type: "Buff", trigger: "tick", power: -0.1, buffType: "electricDamageResist", inheritLinked: false},
 	],
 	{
 		Struggle: -0.1,
@@ -17391,7 +17388,7 @@ KinkyDungeonAddCursedVariants(KinkyDungeonCreateRestraint({
 	inventory: true,
 	removePrison: true,
 	events: [
-		{trigger: "tick", type: "ApplyConduction", duration: 2},
+		{inheritLinked: false, trigger: "tick", type: "ApplyConduction", duration: 2},
 		{trigger: "tick", type: "RestraintBlock", power: 2.5, inheritLinked: true},
 		{trigger: "tick", type: "sneakBuff", power: -0.15, inheritLinked: true},
 	],
@@ -17580,7 +17577,7 @@ KinkyDungeonAddCursedVariants(KinkyDungeonCreateRestraint({
 	noRecover: true,
 	removePrison: true,
 	events: [
-		{trigger: "tick", type: "ApplyConduction", duration: 2},
+		{inheritLinked: false, trigger: "tick", type: "ApplyConduction", duration: 2},
 		{trigger: "tick", type: "armorBuff", power: 1.0, inheritLinked: true},
 		{trigger: "tick", type: "RestraintBlock", power: 5, inheritLinked: true},
 		{trigger: "tick", type: "evasionBuff", power: -0.5, inheritLinked: true},
@@ -17625,7 +17622,7 @@ KinkyDungeonAddCursedVariants(KinkyDungeonCreateRestraint({
 	linkSize: 0.6,
 	removePrison: true,
 	events: [
-		{trigger: "tick", type: "ApplyConduction", duration: 2},
+		{inheritLinked: false, trigger: "tick", type: "ApplyConduction", duration: 2},
 		{trigger: "tick", type: "RestraintBlock", power: 2.0, inheritLinked: true},
 	],
 }, "Chainmail Bikini", "Covers the important bits, anyway.", "+20 Bondage Resist. Conducts electricity.")
@@ -17667,7 +17664,7 @@ KinkyDungeonAddCursedVariants(KinkyDungeonCreateRestraint({
 	displayPower: 10,
 	removePrison: true,
 	events: [
-		{trigger: "tick", type: "ApplyConduction", duration: 2},
+		{inheritLinked: false, trigger: "tick", type: "ApplyConduction", duration: 2},
 		{trigger: "tick", type: "armorBuff", power: 0.5, inheritLinked: true},
 		{trigger: "tick", type: "RestraintBlock", power: 8, inheritLinked: true},
 	],
@@ -17752,7 +17749,7 @@ KinkyDungeonAddCursedVariants(KinkyDungeonCreateRestraint({
 	displayPower: 5,
 	removePrison: true,
 	events: [
-		{trigger: "tick", type: "ApplyConduction", duration: 2},
+		{inheritLinked: false, trigger: "tick", type: "ApplyConduction", duration: 2},
 		{trigger: "tick", type: "RestraintBlock", power: 3.5, inheritLinked: true},
 	],
 }, "Chain Skirt", "A defensive garment providing optimal coverage to the lower torso.", "Provides medium protection. No impact to stealth or evasion")
@@ -17796,7 +17793,7 @@ KinkyDungeonAddCursedVariants(KinkyDungeonCreateRestraint({
 	displayPower: 8,
 	removePrison: true,
 	events: [
-		{trigger: "tick", type: "ApplyConduction", duration: 2},
+		{inheritLinked: false, trigger: "tick", type: "ApplyConduction", duration: 2},
 		{trigger: "tick", type: "armorBuff", power: 0.5, inheritLinked: true},
 		{trigger: "tick", type: "RestraintBlock", power: 5, inheritLinked: true},
 	],
@@ -17838,7 +17835,7 @@ KinkyDungeonAddCursedVariants(KinkyDungeonCreateRestraint({
 	inventory: true,
 	removePrison: true,
 	events: [
-		{trigger: "tick", type: "ApplyConduction", duration: 2},
+		{inheritLinked: false, trigger: "tick", type: "ApplyConduction", duration: 2},
 		{trigger: "tick", type: "armorBuff", power: 0.5, inheritLinked: true},
 		{trigger: "tick", type: "RestraintBlock", power: 2.5, inheritLinked: true},
 		{trigger: "playerAttack", type: "armorNoise", chance: 0.4, dist: 8, vol: 0.15, sfx: "Chain", msg: "KinkyDungeonPunishPlayerArmor", inheritLinked: true},
@@ -18049,7 +18046,7 @@ KinkyDungeonAddCursedVariants(KinkyDungeonCreateRestraint({
 	removePrison: true,
 	inventory: true,
 	events: [
-		{trigger: "tick", type: "ApplyConduction", duration: 2},
+		{inheritLinked: false, trigger: "tick", type: "ApplyConduction", duration: 2},
 		{trigger: "tick", type: "armorBuff", power: 0.5, inheritLinked: true},
 		{trigger: "tick", type: "RestraintBlock", power: 2.5, inheritLinked: true},
 		{trigger: "tick", type: "sneakBuff", power: -0.35, inheritLinked: true},

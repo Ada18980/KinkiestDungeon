@@ -4022,13 +4022,16 @@ function KDGetEntityFlagCache() {
 
 
 let KDItemEventCache = new Map();
+let KDItemIDCache: Map<number, item> = new Map();
 let KDUpdateItemEventCache = false;
 
 function KDGetItemEventCache() {
 	if (!KDItemEventCache || KDUpdateItemEventCache) {
 		KDItemEventCache = new Map();
+		KDItemIDCache = new Map();
 		let set = false;
 		for (let inv of KinkyDungeonAllRestraintDynamic()) {
+			if (inv.item.id != undefined) KDItemIDCache.set(inv.item.id, inv.item);
 			//set = false;
 			if (!KDRestraint(inv.item)) continue;
 			if (!set && KDRestraint(inv.item)?.events) {
@@ -4055,6 +4058,15 @@ function KDGetItemEventCache() {
 		}
 		KDUpdateItemEventCache = false;
 	}
+}
+
+function KDGetWornRestraintByID(id: number): item {
+	KDGetItemEventCache();
+	return KDItemIDCache.get(id);
+}
+
+function KDItemHasEventType(item: item, type: string): boolean {
+	return !!(item.events || KDRestraint(item)?.events)?.some((ev) => ev.type == type);
 }
 
 let KDAllowDialogue = true;

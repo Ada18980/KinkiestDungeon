@@ -867,48 +867,6 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 		},
 	},
 	"afterDress": {
-		/*"PrisonerJacket": (_e, item, _data) => {
-			if (!StandalonePatched)
-				for (let A = 0; A < KinkyDungeonPlayer.Appearance.length; A++) {
-					let asset = KinkyDungeonPlayer.Appearance[A].Asset;
-					if (asset?.Name == KDRestraint(item).Asset) {
-						KinkyDungeonPlayer.Appearance[A].Property = {
-							"Text": "PATIENT",
-							"Type": "ShortsAndStraps",
-							"Block": [
-								"ItemNipples",
-								"ItemNipplesPiercings",
-								"ItemTorso",
-								"ItemBreast",
-								"ItemHands",
-								"ItemVulva",
-								"ItemVulvaPiercings",
-								"ItemButt",
-								"ItemPelvis"
-							],
-							"Hide": [
-								"Cloth",
-								"ClothLower",
-								"ItemNipplesPiercings",
-								"ItemVulva",
-								"ItemVulvaPiercings",
-								"ItemButt",
-								"Panties",
-								"Corset"
-							],
-							"HideItemExclude": [
-								"ClothLowerJeans1",
-								"ClothLowerJeans2",
-								"ClothLowerLatexPants1",
-								"ClothLowerLeggings1",
-								"ClothLowerLeggings2",
-								"PantiesHarnessPanties1",
-								"PantiesHarnessPanties2"
-							]
-						};
-					}
-				}
-		},*/
 	},
 	"kill": {
 		"MikoGhost": (e, _item, data) => {
@@ -1493,7 +1451,8 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 				buff.text = "" + total;
 			}
 		},
-		"InvisibleGhosts": (_e, _item, _data) => {
+		"InvisibleGhosts": (_e, item, _data) => {
+			if (item.dynamicLink) return;
 			for (let entity of KDMapData.Entities) {
 				if (entity.Enemy?.tags?.ghost) {
 					KinkyDungeonSetEnemyFlag(entity, "hidden", 2);
@@ -1817,6 +1776,10 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 		
 		"PuppetStringTether": (e, item, _data) => {
 			let player = KDPlayer();
+			if (player.leash?.restraintID && player.leash.restraintID != item.id) {
+				let tetherItem = KDGetWornRestraintByID(player.leash.restraintID);
+				if (tetherItem && KDItemHasEventType(tetherItem, "PuppetStringTether")) return;
+			}
 			let enemy = (player.leash?.x && player.leash?.y) ? KinkyDungeonEnemyAt(player.leash.x, player.leash.y) : undefined;
 			if ((KDGameData.KinkyDungeonLeashedPlayer > 0 && KinkyDungeonLeashingEnemy() && enemy != KinkyDungeonLeashingEnemy())) {
 				return;
@@ -1836,6 +1799,10 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 		},
 		"ShadowHandTether": (e, item, _data) => {
 			let player = KDPlayer();
+			if (player.leash?.restraintID && player.leash.restraintID != item.id) {
+				let tetherItem = KDGetWornRestraintByID(player.leash.restraintID);
+				if (tetherItem && KDItemHasEventType(tetherItem, "ShadowHandTether")) return;
+			}
 			let enemy = (player.leash?.x && player.leash?.y) ? KinkyDungeonEnemyAt(player.leash.x, player.leash.y) : undefined;
 			if (KinkyDungeonFlags.get("ShadowDommed") || (KDGameData.KinkyDungeonLeashedPlayer > 0 && KinkyDungeonLeashingEnemy() && enemy != KinkyDungeonLeashingEnemy())) {
 				return;
@@ -1935,12 +1902,12 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 			}
 		},
 		"EnchantedAnkleCuffs2": (_e, item, _data) => {
-			KinkyDungeonRemoveRestraint(KDRestraint(item).Group, undefined, undefined, undefined, undefined, undefined, undefined, true);
+			KinkyDungeonRemoveRestraintSpecific(item, undefined, undefined, undefined, undefined, undefined, undefined, true);
 			KinkyDungeonAddRestraintIfWeaker(KinkyDungeonGetRestraintByName("EnchantedAnkleCuffs"), 0, true, undefined, false, undefined, undefined, item.faction, true);
 		},
 		"EnchantedAnkleCuffs": (_e, item, _data) => {
 			if (KDGameData.AncientEnergyLevel <= 0.0000001) {
-				KinkyDungeonRemoveRestraint(KDRestraint(item).Group, undefined, undefined, undefined, undefined, undefined, undefined, true);
+				KinkyDungeonRemoveRestraintSpecific(item, undefined, undefined, undefined, undefined, undefined, undefined, true);
 				KinkyDungeonAddRestraintIfWeaker(KinkyDungeonGetRestraintByName("EnchantedAnkleCuffs2"), 0, true, undefined, false, undefined, undefined, item.faction, true);
 			}
 		},
@@ -2569,7 +2536,7 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 				}
 				if (KinkyDungeonPlayerTags.get("Collars")) collar = true;
 				if (!collar) {
-					KinkyDungeonRemoveRestraint(KDRestraint(item).Group, true, false, false, undefined, undefined, data.Remover);
+					KinkyDungeonRemoveRestraintSpecific(item, true, false, false, undefined, undefined, data.Remover);
 				}
 			}
 		},
@@ -2665,7 +2632,7 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 					}
 				}
 				if (!collar) {
-					KinkyDungeonRemoveRestraint(KDRestraint(item).Group, true, false, false);
+					KinkyDungeonRemoveRestraintSpecific(item, true, false, false);
 					KinkyDungeonSendTextMessage(4, TextGet("KinkyDungeonRemoveCollarModule"), KDBaseLightGreen, 2);
 				}
 			}
@@ -2692,7 +2659,7 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 					}
 				}
 				if (!armbinder) {
-					KinkyDungeonRemoveRestraint(KDRestraint(item).Group, true, false, false);
+					KinkyDungeonRemoveRestraintSpecific(item, true, false, false);
 					KinkyDungeonSendTextMessage(4, TextGet("KinkyDungeonRemoveArmbinderHarness"), KDBaseLightGreen, 2);
 				}
 			}
@@ -2806,7 +2773,9 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 						let newRestraint = KinkyDungeonGetRestraintByName(e.restraint || KDRestraint(item).Link);
 						//KinkyDungeonLinkItem(newRestraint, item, item.tightness, "");
 						if (
-							KinkyDungeonAddRestraintIfWeaker(newRestraint, item.tightness, true, "", false, undefined, undefined, item.faction, true)) {
+							KinkyDungeonAddRestraintIfWeaker(newRestraint, item.tightness, true, 
+								"", false, undefined, undefined, item.faction, 
+								true)) {
 							if (KDSoundEnabled() && e.sfx) KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/" + e.sfx + ".ogg");
 						}
 
@@ -2944,7 +2913,7 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 		},
 		"Kittify": (_e, item, _data) => {
 			// get defeat, upgrade suit
-			KinkyDungeonRemoveRestraint("ItemArms", false, false, true, false);
+			KinkyDungeonRemoveRestraintSpecific(item, false, false, true, false);
 			KinkyDungeonAddRestraintIfWeaker(KinkyDungeonGetRestraintByName("KittyPetSuit"), 15, undefined, undefined, undefined, undefined, undefined, item.faction, true);
 			// leash if collared
 			let collared = KinkyDungeonPlayerTags.get("Collars");
@@ -2954,11 +2923,14 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 		},
 	},
 	"struggle": {
-		"crotchrope": (_e, _item, data) => {
-			if (data.restraint && KDRestraint(data.restraint)?.crotchrope
+		"crotchrope": (_e, item, data) => {
+			if (data.restraint && data.restraint === item && KDRestraint(data.restraint)?.crotchrope
 				&& (data.struggleType === "Struggle" || data.struggleType === "Remove")) {
-				KDChangeDistraction("player", "crotchrope", "struggle", 0.5, false, 0.2);
-				KinkyDungeonSendTextMessage(3, TextGet("KinkyDungeonCrotchRope").replace("RestraintName", TextGet("Restraint" + data.restraint.name)), "pink", 3);
+				if (!KinkyDungeonFlags.get("crotchropestruggle")) {
+					KDChangeDistraction("player", "crotchrope", "struggle", 0.5, false, 0.2);
+					KinkyDungeonSendTextMessage(3, TextGet("KinkyDungeonCrotchRope").replace("RestraintName", TextGet("Restraint" + data.restraint.name)), "pink", 3);
+					KinkyDungeonSetFlag("crotchropestruggle", 1);
+				}
 			}
 		},
 		"VibeOnStruggle": (e, item, data) => {
@@ -3565,7 +3537,7 @@ let KDEventMapInventory: Record<string, Record<string, (e: KinkyDungeonEvent, it
 		"removeOnMove": (e, item, _data) => {
 			if (!e.chance || KDRandom() < e.chance) {
 				if (!e.prereq || KDCheckPrereq(KinkyDungeonPlayerEntity)) {
-					KinkyDungeonRemoveRestraint(KDRestraint(item).Group, false, false);
+					KinkyDungeonRemoveRestraintSpecific(item, false, false);
 				}
 				if (e.sfx) KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/" + e.sfx + ".ogg", undefined, e.vol);
 				return true;

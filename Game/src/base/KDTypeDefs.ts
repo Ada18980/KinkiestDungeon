@@ -1778,7 +1778,7 @@ interface KinkyDungeonEvent {
 	/** Limit of whatever thius event modifies */
 	limit?: number
 	energyCost?: number;
-	/** The event gets copied to any restraint if the item is linked */
+	/** The event still fires while the item is linked under another restraint. Defaults to true; set false to only fire when the item is on top */
 	inheritLinked?: boolean;
 	/** Spell to cast at the target */
 	spell?: string;

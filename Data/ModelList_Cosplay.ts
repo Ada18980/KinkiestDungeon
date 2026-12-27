@@ -518,6 +518,7 @@ AddModel({
 			TieToLayer: "FoxL",
 			NoOverride: true,
 			InheritColor: "InnerEarL",
+			Sprite: "FoxInnerL",
 		},
 	])
 });
