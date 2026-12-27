@@ -79,7 +79,7 @@ AddModel({
 			Invariant: true,
 			HideWhenOverridden: true,
 			HidePrefixPose: ["Encase"],	HidePrefixPoseSuffix: ["Chest"],
-			AppendPose: {Chesttied: "Chesttied"},
+			//AppendPose: {Chesttied: "Chesttied"},
 			EraseAmount: 100,
 			EraseSprite: "LaceChest", EraseInvariant: true,
 			EraseLayers: ToMap(["CorsetBra"]),

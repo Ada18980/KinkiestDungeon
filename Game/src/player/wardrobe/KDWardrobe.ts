@@ -413,6 +413,7 @@ function KDDrawSavedColors(X: number, y: number, max: number, C: Character): voi
 			if (filters && KDSelectedModel) {
 				KDSavedColors[ii] = Object.assign({}, filters);
 				localStorage.setItem("kdcolorfilters", JSON.stringify(KDSavedColors));
+				KinkyDungeonReplaceColorConfirm = -999;
 			}
 			return true;
 		}, true, 
