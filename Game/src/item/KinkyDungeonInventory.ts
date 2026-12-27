@@ -1528,7 +1528,7 @@ function KinkyDungeonDrawInventorySelected (
 						yOffset + canvasOffsetY_ui + 483*KinkyDungeonBookScale/5 + 46 - spritesize + 133,
 						spritesize, spritesize,
 					)) {
-						descText = TextGet("KDWeaponTagD_damage");
+						descText = TextGet("KDWeaponTagD_damage") + TextGet("KinkyDungeonDamageType" + weapon.type);
 					}
 				} else {
 					// Draw the tag
