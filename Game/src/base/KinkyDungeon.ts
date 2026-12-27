@@ -2261,7 +2261,8 @@ function KinkyDungeonRun() {
 			
 			DrawTextKD(TextGet("Language") + " ->", 1675, 898, KDBaseWhite, KDTextGray2, undefined, "right");
 			DrawButtonKDEx("menulanguage", (_bdata) => {
-				let langIndex = KDLanguages.indexOf(localStorage.getItem("BondageClubLanguage")) || 0;
+				let currentLang = localStorage.getItem("BondageClubLanguage") ?? "";
+				let langIndex = Math.max(0, KDLanguages.indexOf(currentLang));
 				let newIndex = (langIndex + 1) % KDLanguages.length;
 				localStorage.setItem("BondageClubLanguage", KDLanguages[newIndex]);
 				localStorage.setItem("LanguageChange", "1");

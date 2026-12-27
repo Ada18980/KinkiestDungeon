@@ -587,35 +587,30 @@ function KinkyDungeonDrawShrine() {
 				item: item?.item,
 			};
 			KinkyDungeonSendEvent("inventoryTooltip", data);
-			let mult = KDGetFontMult();
-			let textSplit = KinkyDungeonWordWrap(TextGet("KinkyDungeonInventoryItem" + KDMapData.ShopItems[KinkyDungeonShopIndex].name + "Desc"),
-				15*mult, 40*mult).split('\n');
-			let textSplit2 = KinkyDungeonWordWrap(TextGet("KinkyDungeonInventoryItem" + KDMapData.ShopItems[KinkyDungeonShopIndex].name +  "Desc2"),
-				15*mult, 40*mult).split('\n');
-			let i = 0;
+			let descText = TextGet("KinkyDungeonInventoryItem" + KDMapData.ShopItems[KinkyDungeonShopIndex].name + "Desc");
+			let desc2Text = TextGet("KinkyDungeonInventoryItem" + KDMapData.ShopItems[KinkyDungeonShopIndex].name + "Desc2");
 			let descSpacing = 24;
-			const encoder = new TextEncoder();
-			for (let N = 0; N < textSplit.length; N++) {
-				DrawTextFitKD(textSplit[N],
-					KDModalArea_x+650, YY + 200 - shopHeight + i * descSpacing, 380 * (encoder.encode(textSplit[N]).length / 40), KDBaseWhite, undefined, 20, undefined, 70);
-				i++;
+			let curY = YY + 200 - shopHeight - descSpacing / 2;
+			let descH = DrawTextFitKDgetHeight(descText,
+				KDModalArea_x + 650, curY, 380, KDBaseWhite, undefined, 20, undefined, 70,
+				1.0, undefined, undefined, undefined, true, "top", descSpacing);
+			if (descH > 0) {
+				curY += Math.max(descSpacing, descH);
 			}
-			i += 1;
-			for (let N = 0; N < data.extraLinesPre.length; N++) {
-				DrawTextFitKD(data.extraLinesPre[N],
-					KDModalArea_x+650, YY + 200 - shopHeight + i * descSpacing, 380 * (encoder.encode(data.extraLinesPre[N]).length / 40), data.extraLineColorPre[N], data.extraLineColorBGPre[N], 20, undefined, 70);
-				i++;
-			}
-			for (let N = 0; N < textSplit2.length; N++) {
-				DrawTextFitKD(textSplit2[N],
-					KDModalArea_x+650, YY + 200 - shopHeight + i * descSpacing, 380 * (encoder.encode(textSplit2[N]).length / 40), KDBaseWhite, undefined, 20, undefined, 70);
-				i++;
-			}
-			for (let N = 0; N < data.extraLines.length; N++) {
-				DrawTextFitKD(data.extraLines[N],
-					KDModalArea_x+650, YY + 200 - shopHeight + i * descSpacing, 380 * (encoder.encode(data.extraLines[N]).length / 40), data.extraLineColor[N], data.extraLineColorBG[N], 20, undefined, 70);
-				i++;
-			}
+			curY += descSpacing;
+			KDDrawTooltipDescStack(
+				KDModalArea_x + 650,
+				curY,
+				380,
+				20,
+				descSpacing,
+				70,
+				KDBaseWhite,
+				undefined,
+				data,
+				desc2Text,
+				true,
+			);
 			// Next button
 			//DrawButtonVis(KDModalArea_x + 613, KDModalArea_y + 25, 112, 60, TextGet("KinkyDungeonCommerceNext"), KDBaseWhite, "", "");
 

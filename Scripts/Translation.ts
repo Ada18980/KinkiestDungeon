@@ -1,22 +1,34 @@
 let TranslationLanguage = "EN";
 let TranslationCache: Record<string, string[]> = {};
 
+const KDLocaleLanguageMap: Record<string, string> = {
+	en: "",
+	zh: "CN",
+	ja: "JP",
+	ko: "KR",
+	ru: "RU",
+	es: "ES",
+};
+
 /**
- * Loads the previous translation language from local storage if it exists
+ * Loads the previous translation language from local storage if it exists,
+ * otherwise detects the user's preferred language.
  */
 function TranslationLoad(): void {
-	let language;
-	if (localStorage.getItem("LanguageChange") == "1")
-	{
-		language = localStorage.getItem("BondageClubLanguage");
-	}
-	else
-	{
-		language = GetUserPreferredLanguage();
-		if (language != null) localStorage.setItem("BondageClubLanguage",language);
+	let language: string | null = null;
+	if (localStorage.getItem("LanguageChange") == "1") {
+		const saved = localStorage.getItem("BondageClubLanguage");
+		if (saved != null && (saved === "EN" || KDLanguages.includes(saved))) {
+			language = saved;
+		}
 	}
 
-	if (language != null) TranslationLanguage = language;
+	if (language == null) {
+		language = GetUserPreferredLanguage();
+		localStorage.setItem("BondageClubLanguage", language);
+	}
+
+	TranslationLanguage = language;
 
 	KDGameGlobals.Pronouns = [...KDGameGlobals.PronounsBase];
 
@@ -28,22 +40,63 @@ function TranslationLoad(): void {
 	}
 }
 
-function GetUserPreferredLanguage() {
-  var languages;
-  try {
-    languages = Intl.DateTimeFormat().resolvedOptions().locale.split("-");
-  } catch {
-    languages = navigator.language.split("-");
-  }
-  if (!languages) {
-    return "";
-  }
+/**
+ * Collects browser preferred locales in priority order.
+ */
+function KDGetBrowserPreferredLocales(): string[] {
+	const locales: string[] = [];
+	if (typeof navigator !== "undefined") {
+		if (Array.isArray(navigator.languages)) {
+			for (const locale of navigator.languages) {
+				if (typeof locale === "string" && locale.trim()) {
+					locales.push(locale);
+				}
+			}
+		}
+		if (locales.length === 0 && typeof navigator.language === "string" && navigator.language.trim()) {
+			locales.push(navigator.language);
+		}
+	}
 
-  for (let i = 0; i < languages.length; i++) {
-    let lang = languages[i];
-    if (KDLanguages.includes(lang)) return lang;
-  }
-  return "";
+	if (locales.length === 0) {
+		try {
+			const resolved = Intl.DateTimeFormat().resolvedOptions().locale;
+			if (typeof resolved === "string" && resolved.trim()) {
+				locales.push(resolved);
+			}
+		} catch {
+			// Ignore Intl fallback errors
+		}
+	}
+
+	return locales;
+}
+
+/**
+ * Maps a BCP 47 locale tag to a supported KDLanguages entry based on its primary language subtag.
+ */
+function KDResolveLanguageFromLocale(locale: string): string | null {
+	if (typeof locale !== "string") return null;
+	const parts = locale.trim().toLowerCase().split(/[-_]+/).filter(Boolean);
+	if (parts.length === 0) return null;
+
+	const primary = parts[0];
+	const mapped = KDLocaleLanguageMap[primary];
+	if (mapped === undefined) return null;
+
+	return KDLanguages.includes(mapped) ? mapped : null;
+}
+
+/**
+ * Detects the best matching game language from the user's browser preferences.
+ */
+function GetUserPreferredLanguage(): string {
+	const locales = KDGetBrowserPreferredLocales();
+	for (const locale of locales) {
+		const matched = KDResolveLanguageFromLocale(locale);
+		if (matched !== null) return matched;
+	}
+	return "";
 }
 
 
