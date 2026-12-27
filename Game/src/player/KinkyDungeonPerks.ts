@@ -1447,15 +1447,17 @@ function KDGetRandomPerks(existing: Record<string, boolean>, debuff?: boolean, t
 		}
 
 		if (!debuff && netcost < 0 && negperk) {
-			singlepointcandidates = negcandidates.filter((p) => {
+			singlepointcandidates = singlepointcandidates.filter((p) => {
 				return (KDCanPickPerk(p[0], 999)
 				&& p[0] != poscandidate[0]
 				&& p[0] != negperk[0]
 				&& !KDPerkBlocked(p[0], poscandidate[0])
 				&& !KDPerkBlocked(p[0], negperk[0]));
 			});
-			let newperk = singlepointcandidates[Math.floor(singlepointcandidates.length * KDRandom())];
-			perks = [perks[0], newperk[0], perks[1]];
+			if (singlepointcandidates.length > 0) {
+				let newperk = singlepointcandidates[Math.floor(singlepointcandidates.length * KDRandom())];
+				perks = [perks[0], newperk[0], perks[1]];
+			}
 		}
 	}
 	return perks;

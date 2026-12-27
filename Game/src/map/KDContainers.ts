@@ -278,7 +278,6 @@ function KDDrawContainer(name: string, xOffset = -125, filters = [Restraint, Out
 			item: item,
 		};
 		KinkyDungeonSendEvent("inventoryTooltip", data);
-		let mult = KDGetFontMult();
 
 		let unidentified = KinkyDungeonStatsChoice.get("UnidentifiedWear") && KDIsUnidentified(item);
 		let prefix = "KinkyDungeonInventoryItem";
@@ -286,50 +285,38 @@ function KDDrawContainer(name: string, xOffset = -125, filters = [Restraint, Out
 			prefix = "Restraint";
 		}
 
-
-		let textSplit = KinkyDungeonWordWrap((unidentified && prefix == "Restraint")
+		let descText = (unidentified && prefix == "Restraint")
 			? TextGet(`${prefix}${KDRestraint(item).name}Desc`)
-			: TextGet(prefix + KDItem(item)?.name + "Desc"), 15*mult, 40*mult).split('\n');
-		let textSplit2 = KinkyDungeonWordWrap((unidentified && prefix == "Restraint")
+			: TextGet(prefix + KDItem(item)?.name + "Desc");
+		let desc2Text = (unidentified && prefix == "Restraint")
 			? TextGet(`${prefix}${KDRestraint(item).name}Desc2`)
-			: TextGet(prefix + KDItem(item)?.name + "Desc2"), 15*mult, 40*mult).split('\n');
+			: TextGet(prefix + KDItem(item)?.name + "Desc2");
 
-		let i = 0;
 		let descSpacing = 20;
 		let fSize = 16;
-		const encoder = new TextEncoder();
 		DrawTextFitKD(`${KDGetItemName(item)} - ${TextGet("KinkyDungeonRarity" +
 			(KDRestraint(item) ? Math.max(0, Math.min(Math.floor(
 				(KDRestraint(item).displayPower || KDRestraint(item).power)/5
 			),10))
 			: (KDConsumable(item)?.rarity || KDWeapon(item)?.rarity || 0))
 		)}`,
-			XX, YY + 200 + i * descSpacing, 500, KDBaseWhite, undefined, fSize + 4, undefined, 70);
-		i++;
-		i++;
-		for (let N = 0; N < textSplit.length; N++) {
-			DrawTextFitKD(textSplit[N],
-				XX, YY + 200 + i * descSpacing, 380 * (encoder.encode(textSplit[N]).length / 40), KDBaseWhite, undefined, fSize, undefined, 70);
-			i++;
-		}
-		i = 0;
-		for (let N = 0; N < data.extraLinesPre.length; N++) {
-			DrawTextFitKD(data.extraLinesPre[N],
-				XX + 420, YY + 200 + i * descSpacing, 380 * (encoder.encode(data.extraLinesPre[N]).length / 40), data.extraLineColorPre[N], data.extraLineColorBGPre[N], fSize, undefined, 70);
-			i++;
-		}
-		for (let N = 0; N < textSplit2.length; N++) {
-			DrawTextFitKD(textSplit2[N],
-				XX + 420, YY + 200 + i * descSpacing, 380 * (encoder.encode(textSplit2[N]).length / 40), KDBaseWhite, undefined, fSize, undefined, 70);
-			i++;
-		}
-		if ((unidentified && item.type == Restraint) || (!unidentified)) {
-			for (let N = 0; N < data.extraLines.length; N++) {
-				DrawTextFitKD(data.extraLines[N],
-					XX + 420, YY + 200 + i * descSpacing, 380 * (encoder.encode(data.extraLines[N]).length / 40), data.extraLineColor[N], data.extraLineColorBG[N], fSize, undefined, 70);
-				i++;
-			}
-		}
+			XX, YY + 200, 500, KDBaseWhite, undefined, fSize + 4, undefined, 70);
+		DrawTextFitKDgetHeight(descText,
+			XX, YY + 200 + 2 * descSpacing - descSpacing / 2, 380, KDBaseWhite, undefined, fSize, undefined, 70,
+			1.0, undefined, undefined, undefined, true, "top", descSpacing);
+		KDDrawTooltipDescStack(
+			XX + 420,
+			YY + 200 - descSpacing / 2,
+			380,
+			fSize,
+			descSpacing,
+			70,
+			KDBaseWhite,
+			undefined,
+			data,
+			desc2Text,
+			(unidentified && item.type == Restraint) || (!unidentified),
+		);
 
 
 
