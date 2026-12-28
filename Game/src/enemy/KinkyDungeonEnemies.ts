@@ -5265,7 +5265,7 @@ function KDRunDefeatForEnemy() {
 	if (CD && KDCustomDefeats[CD]) KDCustomDefeats[CD](CDE, forceRegular);
 	else if (!KinkyDungeonFlags.get("CustomDefeat")) {
 		if (forceRegular || KDRunRegularJailDefeatAttempt(CDE)) {
-			let putInJail = KDIsLeashingToPrison(KDCustomDefeatEnemy);
+			let putInJail = KDIsLeashingToPrison(CDE);
 
 			if (CDE?.IntentLeashPoint) {
 				let exit = KDGetNearestExit(CDE.x, CDE.y, KDMapData, true);
