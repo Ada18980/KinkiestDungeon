@@ -1888,7 +1888,9 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 
 	let f = null;
 
-	let silhouette = KDGetSilhouette(ContainerContainer, Zoom);
+	// Only needed for auto squish
+	let silhouette = Object.keys(AutoSquishFilters).length > 0 ? KDGetSilhouette(ContainerContainer, Zoom) : null;
+	if (!silhouette) KDCullAutoSquishMaps();
 
 	// Now that we have the final list of models we do a KDDraw
 	for (let m of Models.values()) {
@@ -2268,7 +2270,7 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 						}
 					}
 				}
-				if (spr && !spr.destroyed && sg != "Head" && (m.Categories?.includes("Body") || KDGetSilhouetteBodyLayers()[origlayer])
+				if (silhouette && spr && !spr.destroyed && sg != "Head" && (m.Categories?.includes("Body") || KDGetSilhouetteBodyLayers()[origlayer])
 					&& !((MC.Poses.Front || MC.Poses.Crossed) && (KDSilhouetteExcludedLayers[l.Name] || KDSilhouetteExcludedLayers[origlayer]))) {
 					KDAddSilhouetteSprite(silhouette, id, spr, silFilters.filter((sf) => {return filters.includes(sf);}), origlayer);
 				}
@@ -2288,13 +2290,15 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 		}
 	}
 
-	if (KDRenderSilhouette(ContainerContainer, silhouette, Zoom, MC.Poses)) load = true;
-	let bake = load ? undefined : KDBakeAutoSquish(ContainerContainer, silhouette, Zoom);
-	if (bake?.loading) load = true;
-	if (bake?.changed || silhouette.rendered) {
-		modified = true;
-		for (let submesh of ContainerContainer.Submeshes.values()) {
-			submesh.lhash = -1;
+	if (silhouette) {
+		if (KDRenderSilhouette(ContainerContainer, silhouette, Zoom, MC.Poses)) load = true;
+		let bake = load ? undefined : KDBakeAutoSquish(ContainerContainer, silhouette, Zoom);
+		if (bake?.loading) load = true;
+		if (bake?.changed || silhouette.rendered) {
+			modified = true;
+			for (let submesh of ContainerContainer.Submeshes.values()) {
+				submesh.lhash = -1;
+			}
 		}
 	}
 
@@ -3558,18 +3562,7 @@ function KDClearContainer(Container: ContainerInfo) {
 		sg.destroy();
 	}
 
-	if (Container.Silhouette) {
-		KDCopyLayerDestroy(Container.Silhouette.body);
-		for (let rt of [...Object.values(Container.Silhouette.rts), ...Object.values(Container.Silhouette.rtsBlur)]) {
-			if (rt && !rt.destroyed) rt.destroy(true);
-		}
-		if (Container.Silhouette.blurSprite && !Container.Silhouette.blurSprite.destroyed) Container.Silhouette.blurSprite.destroy();
-		for (let slot of Container.Silhouette.squishSlots.values()) {
-			KDCopyLayerDestroy(slot.rope);
-			KDCopyLayerDestroy(slot.cloth);
-		}
-		Container.Silhouette = undefined;
-	}
+	KDDestroySilhouette(Container);
 
 	for (let submesh of Container.Submeshes.values()) {
 		KDRTActive.delete(submesh.mesh);

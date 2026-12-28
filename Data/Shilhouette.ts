@@ -83,6 +83,21 @@ interface KDSilhouette {
 
 
 
+function KDDestroySilhouette(CC: ContainerInfo) {
+	let sil = CC.Silhouette;
+	if (!sil) return;
+	KDCopyLayerDestroy(sil.body);
+	for (let rt of [...Object.values(sil.rts), ...Object.values(sil.rtsBlur)]) {
+		if (rt && !rt.destroyed) rt.destroy(true);
+	}
+	if (sil.blurSprite && !sil.blurSprite.destroyed) sil.blurSprite.destroy();
+	for (let slot of sil.squishSlots.values()) {
+		KDCopyLayerDestroy(slot.rope);
+		KDCopyLayerDestroy(slot.cloth);
+	}
+	CC.Silhouette = undefined;
+}
+
 function KDGetSilhouette(CC: ContainerInfo, Zoom: number): KDSilhouette {
 	let w = MODELWIDTH * 2 * Zoom;
 	let h = MODELHEIGHT * 2 * Zoom;

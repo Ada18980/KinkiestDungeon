@@ -183,6 +183,7 @@
         "Data/Poses.ts",
         "Data/SubmeshEditorDebug.ts",
         "Data/Shilhouette.ts",
+        "Data/ThighSquishExport.ts",
         "Data/Models.ts",
         "Data/ModelAtlases.ts",
         "Data/MeshWarpList.ts",
