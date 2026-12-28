@@ -1,5 +1,5 @@
 // Turns baked auto squish maps into regular displacement maps, so items can ship a DisplacementSprite instead
-// this function was AI generated, it just exports game memory to a file and handles file renaming to the format used by the game
+// this function was AI generated, it is not actually part of the game
 // Usage: KDExportThighSquish(item: string, pose: string)
 
 /** Size of the model images */
@@ -104,6 +104,22 @@ async function KDCopyTextureToClipboard(src: PIXITexture | PIXIContainer, width:
 	return canvas;
 }
 
+/** Saves a blob as a file download */
+function KDDownloadBlob(blob: Blob, name: string) {
+	let link = document.createElement("a");
+	link.download = name;
+	link.href = URL.createObjectURL(blob);
+	link.click();
+	setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+}
+
+/** PNG file bytes of a render texture */
+async function KDRenderTextureToPNG(rt: PIXIRenderTexture): Promise<Uint8Array> {
+	let canvas = PIXIapp.renderer.extract.canvas(rt) as HTMLCanvasElement;
+	let blob: Blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+	return new Uint8Array(await blob.arrayBuffer());
+}
+
 /** Saves a canvas as a PNG download */
 function KDDownloadCanvas(canvas: HTMLCanvasElement, name: string = "export.png") {
 	let link = document.createElement("a");
@@ -148,6 +164,7 @@ function KDThighSquishRender(width: number, height: number): PIXIRenderTexture {
  * @param item - Model name, e.g. "RopeHarness"
  * @param pose - The pose the maps are for, e.g. "Kneel". Becomes part of the file name and DisplacementPoses. "" exports one invariant map for every pose
  * @param amount - DisplaceAmount. Default is measured from the map, and reused for later poses of the same layer
+ * @param download - Saves a zip with the maps under DisplacementMaps/, to unzip into the game folder. false copies each map to the clipboard instead
  */
 async function KDExportThighSquish(item: string, pose: string, C: Character = KinkyDungeonPlayer, amount?: number, download: boolean = true, containerID?: string): Promise<string> {
 	let MC = KDCurrentModels.get(C);
@@ -186,6 +203,7 @@ async function KDExportThighSquish(item: string, pose: string, C: Character = Ki
 	let H = KDModelImageHeight;
 
 	if (!KDThighSquishExports[item]) KDThighSquishExports[item] = {};
+	let files: Record<string, Uint8Array> = {};
 	for (let l of Object.values(m.Layers)) {
 		if (!l.AutoThighSquishLayers) continue;
 		let prefix = "asq_" + m.Name + "," + l.Name + "_";
@@ -257,7 +275,8 @@ async function KDExportThighSquish(item: string, pose: string, C: Character = Ki
 
 		let sprite = m.Name + l.Name + "Squish";
 		let file = ModelLayerStringCustom(m, l, MC.Poses, sprite, "DisplacementMaps", false, true, pose ? {[pose]: pose} : undefined, true);
-		await KDCopyTextureToClipboard(out, W, H, download, file.replace("DisplacementMaps/", ""));
+		if (download) files[file] = await KDRenderTextureToPNG(out);
+		else await KDCopyTextureToClipboard(out, W, H, false);
 		out.destroy(true);
 
 		if (!entry) {
@@ -267,6 +286,14 @@ async function KDExportThighSquish(item: string, pose: string, C: Character = Ki
 		entry.amount = layerAmount;
 		if (!entry.poses.includes(pose)) entry.poses.push(pose);
 		console.log(l.Name + ": " + file + " from " + slots.length + " outline side(s), DisplaceAmount " + layerAmount);
+	}
+
+	if (Object.keys(files).length > 0) {
+		// PNGs are already compressed, so just store them
+		let zip: Uint8Array = (window as any).fflate.zipSync(files, {level: 0});
+		let name = item + (pose ? "_" + pose : "") + "_ThighSquish.zip";
+		KDDownloadBlob(new Blob([zip], {type: "application/zip"}), name);
+		console.log("Saved " + name + ", unzip it into the game folder");
 	}
 
 	let code = KDThighSquishCode(item);
