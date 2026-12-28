@@ -182,6 +182,7 @@
         "Data/Defs.ts",
         "Data/Poses.ts",
         "Data/SubmeshEditorDebug.ts",
+        "Data/Shilhouette.ts",
         "Data/Models.ts",
         "Data/ModelAtlases.ts",
         "Data/MeshWarpList.ts",

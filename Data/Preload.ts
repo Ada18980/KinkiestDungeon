@@ -146,11 +146,12 @@ let KDButtonFont = KDFontName;
 let KDButtonFontListIndex = 0;
 let KDButtonFontList = Array.from(KDFonts.keys());
 
+/** present only for mod compat */
 let KDOptimizeDisplacementMapInfo: Record<string, {xPad: number, yPad: number}> = {
-	'DisplacementMaps/CorsetSquish.png': {
-		xPad: 0,
-		yPad: 1000,
-	}
+	//'DisplacementMaps/CorsetSquish.png': {
+	//	xPad: 0,
+	//	yPad: 1000,
+	//}
 };
 
 let DisplacementMaps = [

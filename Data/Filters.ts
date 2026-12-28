@@ -60,96 +60,6 @@ void main(void)
 
 
 
-let occlusionfragment = `
-
-varying vec2 vFilterCoord;
-varying vec2 vTextureCoord;
-
-uniform mat2 rotation;
-uniform sampler2D uSampler;
-uniform sampler2D mapSampler;
-
-uniform vec2 scale;
-uniform highp vec4 inputSize;
-uniform vec4 inputClamp;
-
-void main(void)
-{
-  vec4 map = texture2D(mapSampler, vFilterCoord);
-  vec4 mapL = texture2D(mapSampler, clamp(vec2(vFilterCoord.x - 0.01 * scale.x, vFilterCoord.y - 0.005 * scale.y),
-        inputClamp.xy,
-        inputClamp.zw));
-  vec4 mapR = texture2D(mapSampler, clamp(vec2(vFilterCoord.x + 0.01 * scale.x, vFilterCoord.y - 0.005 * scale.y),
-        inputClamp.xy,
-        inputClamp.zw));
-  vec4 colorL = texture2D(uSampler, clamp(vec2(vTextureCoord.x - 0.015 * scale.x, vTextureCoord.y - 0.01 * scale.y),
-        inputClamp.xy,
-        inputClamp.zw));
-  vec4 colorR = texture2D(uSampler, clamp(vec2(vTextureCoord.x + 0.015 * scale.x, vTextureCoord.y - 0.01 * scale.y),
-        inputClamp.xy,
-        inputClamp.zw));
-
-
-  vec4 mapU = texture2D(mapSampler, clamp(vec2(vFilterCoord.x, vFilterCoord.y - 0.01 * scale.y),
-        inputClamp.xy,
-        inputClamp.zw));
-  vec4 mapD = texture2D(mapSampler, clamp(vec2(vFilterCoord.x, vFilterCoord.y + 0.01 * scale.y),
-        inputClamp.xy,
-        inputClamp.zw));
-  vec4 colorU = texture2D(uSampler, clamp(vec2(vTextureCoord.x, vTextureCoord.y - 0.015 * scale.y),
-        inputClamp.xy,
-        inputClamp.zw));
-  vec4 colorD = texture2D(uSampler, clamp(vec2(vTextureCoord.x, vTextureCoord.y + 0.015 * scale.y),
-        inputClamp.xy,
-        inputClamp.zw));
-
-  vec4 color = texture2D(uSampler, vTextureCoord);
-  // sorcery
-  // I dont even know how this works myself
-  color.rgba *= clamp(1.
-    - clamp((mapL.a - mapR.a) * abs(1. - colorR.a), 0., 1.)
-    - clamp((mapR.a - mapL.a) * abs(1. - colorL.a), 0., 1.)
-    - 0.5*clamp((mapU.a - mapD.a) * abs(1. - colorD.a), 0., 1.)
-    - 0.5*clamp((mapD.a - mapU.a) * abs(1. - colorU.a), 0., 1.)
-    , 0., 1.);
-
-  gl_FragColor = color;
-}
-`;
-
-let occlusionvertex = `
-attribute vec2 aVertexPosition;
-
-uniform mat3 projectionMatrix;
-uniform mat3 filterMatrix;
-
-varying vec2 vTextureCoord;
-varying vec2 vFilterCoord;
-
-uniform vec4 inputSize;
-uniform vec4 outputFrame;
-
-vec4 filterVertexPosition( void )
-{
-    vec2 position = aVertexPosition * max(outputFrame.zw, vec2(0.)) + outputFrame.xy;
-
-    return vec4((projectionMatrix * vec3(position, 1.0)).xy, 0.0, 1.0);
-}
-
-vec2 filterTextureCoord( void )
-{
-    return aVertexPosition * (outputFrame.zw * inputSize.zw);
-}
-
-void main(void)
-{
-	gl_Position = filterVertexPosition();
-	vTextureCoord = filterTextureCoord();
-	vFilterCoord = ( filterMatrix * vec3( vTextureCoord, 1.0)  ).xy;
-}
-`;
-
-
 
 let displacefragment = `
 varying vec2 vFilterCoord;
@@ -648,49 +558,337 @@ class DisplaceFilter extends PIXI.Filter
 
 
 
-class OcclusionFilter extends PIXI.Filter
+let autosquishmapvertex = `
+precision highp float;
+attribute vec2 aVertexPosition;
+attribute vec2 aUV;
+uniform mat3 projectionMatrix;
+uniform mat3 translationMatrix;
+varying vec2 vUV;
+
+void main(void)
+{
+    vUV = aUV;
+    gl_Position = vec4((projectionMatrix * translationMatrix * vec3(aVertexPosition, 1.0)).xy, 0.0, 1.0);
+}
+`;
+
+let autosquishbakefragment = `
+precision highp float;
+varying vec2 vUV;
+
+uniform sampler2D bodySampler;
+uniform sampler2D bodyBlurSampler;
+uniform sampler2D ropeSampler;
+uniform sampler2D clothSampler;
+// uv per pixel
+uniform vec2 texel;
+uniform float innerRadius;
+uniform float outerRadius;
+uniform float baggyReach;
+uniform float baggySigma;
+uniform float baggyStrength;
+uniform float baggyUp;
+uniform float baggyDown;
+uniform vec2 bodyRot;
+uniform float baggyFalloff;
+uniform float encScale;
+uniform float encBias;
+
+const float PI_2 = 6.28318530718;
+const float HALFRING = 5.0273;
+
+float sampleIn(sampler2D tex, vec2 uv) {
+    if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) return 0.0;
+    return texture2D(tex, uv).a;
+}
+
+// use the body silhouette
+float bodyAlpha(vec2 uv) { return sampleIn(bodySampler, uv); }
+float bodyBlurAlpha(vec2 uv) { return sampleIn(bodyBlurSampler, uv); }
+
+// preblur sprite
+float ropeAlpha(vec2 uv) { return sampleIn(ropeSampler, uv); }
+
+// target to squish
+float clothAlpha(vec2 uv) { return sampleIn(clothSampler, uv); }
+
+float ropeAtEdge(vec2 uv, vec2 inward) {
+    return max(ropeAlpha(uv), max(ropeAlpha(uv + inward * 0.5), ropeAlpha(uv + inward)));
+}
+
+// Distance along dir to the body outline, or -1 if it isnt within maxT
+float bodyEdge(vec2 p, vec2 dir, float maxT) {
+    float prevT = 0.0;
+    for (int k = 1; k <= 24; k++) {
+        float t = maxT * float(k) / 24.0;
+        if (bodyAlpha(p + dir * t * texel) >= 0.5) {
+            float lo = prevT;
+            float hi = t;
+            for (int j = 0; j < 6; j++) {
+                float mid = 0.5 * (lo + hi);
+                if (bodyAlpha(p + dir * mid * texel) >= 0.5) hi = mid;
+                else lo = mid;
+            }
+            return 0.5 * (lo + hi);
+        }
+        prevT = t;
+    }
+    return -1.0;
+}
+
+float clothEndDistance(vec2 p, vec2 dir, float maxT) {
+    float stepT = maxT / 48.0;
+    float gapMax = maxT * 0.3;
+    float endT = 0.0;
+    bool found = false;
+    float run = 0.0;
+    for (int k = 0; k <= 48; k++) {
+        float t = stepT * float(k);
+        if (clothAlpha(p + dir * t * texel) >= 0.5) {
+            run += 1.0;
+            float start = t - (run - 1.0) * stepT;
+            if (t - endT <= stepT * 1.01 || (run >= 3.0 && start - endT <= gapMax)) {
+                endT = t;
+                found = true;
+            }
+        } else {
+            run = 0.0;
+        }
+        if (t - endT > gapMax + 3.0 * stepT) break;
+    }
+    if (!found) return 0.0;
+    float lo = endT;
+    float hi = min(maxT, endT + stepT);
+    for (int j = 0; j < 6; j++) {
+        float mid = 0.5 * (lo + hi);
+        if (clothAlpha(p + dir * mid * texel) >= 0.5) lo = mid;
+        else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+}
+
+vec2 bodyOutlineSlope(vec2 p, float h, float spread) {
+    vec2 g = vec2(0.0);
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++) {
+            vec2 q = p + vec2(float(i) - 1.0, float(j) - 1.0) * spread * texel;
+            g += vec2(
+                bodyBlurAlpha(q + vec2(h, 0.0) * texel) - bodyBlurAlpha(q - vec2(h, 0.0) * texel),
+                bodyBlurAlpha(q + vec2(0.0, h) * texel) - bodyBlurAlpha(q - vec2(0.0, h) * texel));
+        }
+    }
+    return g;
+}
+
+void main(void)
+{
+    vec2 p = vUV;
+    vec2 offset = vec2(0.0);
+    float squish = 0.0;
+    float cinch = 0.0;
+
+    float near = clamp(4.0 * ropeAlpha(p), 0.0, 1.0);
+    if (near > 0.001) {
+        // compute gradient at point
+        vec2 body = vec2(0.0);
+        float fill = 0.0;
+        for (int j = 0; j < 3; j++) {
+            float r = outerRadius * (0.5 + 0.25 * float(j));
+            for (int k = 0; k < 16; k++) {
+                float ang = PI_2 * (float(k) + float(j) / 3.0) / 16.0;
+                vec2 dir = vec2(cos(ang), sin(ang));
+                float a = bodyAlpha(p + dir * r * texel);
+                body += dir * a;
+                fill += a;
+            }
+        }
+
+        float len = length(body);
+
+        if (len >= 0.001) {
+            fill /= 48.0;
+            float edge = clamp(len / (3.0 * HALFRING), 0.0, 1.0) * clamp(2.0 * (1.0 - fill), 0.0, 1.0);
+            edge = smoothstep(0.0, 1.0, edge);
+            squish = near * edge;
+            
+            // pull inward
+            offset -= (body / len) * innerRadius * squish;
+        }
+    }
+
+    // baggy parts
+    vec2 q = p + offset * texel;
+    float vb = bodyBlurAlpha(q);
+    float a0 = bodyAlpha(q);
+
+    if (baggyStrength > 0.0 && vb > 0.002 && a0 < 0.5) {
+        vec2 g = bodyOutlineSlope(q, baggySigma * 0.4, baggyReach * 0.025);
+        float glen = length(g);
+        if (glen > 0.00001) {
+            vec2 toBody = g / glen;
+
+            // blur field gives direction
+            float dist = bodyEdge(q, toBody, baggyReach);
+            if (dist > 0.0) {
+                vec2 edgePt = q + toBody * dist * texel;
+
+                float stepLen = baggyReach * 0.025;
+                vec2 bodyY = vec2(-bodyRot.y, bodyRot.x);
+                vec2 inward = toBody * baggyReach * 0.08 * texel;
+                float ropePeak = 0.0;
+                for (int k = -4; k <= 20; k++) {
+                    ropePeak = max(ropePeak, ropeAtEdge(edgePt - bodyY * float(k) * stepLen * texel, inward));
+                }
+
+                float ropeDist = baggyReach;
+                float prevA = 0.0;
+                for (int k = -4; k <= 20; k++) {
+                    float a = ropeAtEdge(edgePt - bodyY * float(k) * stepLen * texel, inward) / max(ropePeak, 0.0001);
+                    float d = abs(float(k)) * stepLen;
+                    if (a >= 0.7) {
+                        // interpolate
+                        float frac = clamp((0.7 - prevA) / max(a - prevA, 0.0001), 0.0, 1.0);
+                        ropeDist = min(ropeDist, k > 0 ? max(0.0, d - (1.0 - frac) * stepLen) : d);
+                    }
+                    prevA = a;
+                }
+                    
+                float nearEdge = exp(-ropeDist / baggyFalloff) * smoothstep(0.0, 0.08, ropePeak);
+                cinch = nearEdge * smoothstep(0.002, 0.03, vb) * (1.0 - smoothstep(0.7, 1.0, dist / baggyReach));
+                
+                // 1 = cloth hits body
+                float frac = min(1.0, baggyStrength * cinch);
+                float overhang = clothEndDistance(edgePt, -toBody, baggyReach);
+                
+                float ramp = max(baggyReach * 0.01, overhang * 0.05);
+                float x = clamp(dist / ramp, 0.0, 1.0);
+                float pull = frac * overhang * x * x * (3.0 - 2.0 * x);
+
+                // different vertical due to gravity
+                vec2 bodyDir = vec2(bodyRot.x * toBody.x + bodyRot.y * toBody.y, bodyRot.x * toBody.y - bodyRot.y * toBody.x);
+                bodyDir *= vec2(1.0, bodyDir.y < 0.0 ? baggyUp : baggyDown);
+                offset -= vec2(bodyRot.x * bodyDir.x - bodyRot.y * bodyDir.y, bodyRot.y * bodyDir.x + bodyRot.x * bodyDir.y) * pull;
+            }
+        }
+    }
+
+    gl_FragColor = vec4(offset / encScale + encBias, clamp(max(squish, cinch), 0.0, 1.0), 1.0);
+}
+`;
+
+/** Separable blur for the baked map, the raw bake is per pixel and has to be smoothed */
+let autosquishblurfragment = `
+precision highp float;
+varying vec2 vUV;
+uniform sampler2D src;
+// uv between taps
+uniform vec2 dir;
+
+void main(void)
+{
+    vec4 sum = texture2D(src, vUV) * 0.2270270270;
+    sum += (texture2D(src, vUV + dir) + texture2D(src, vUV - dir)) * 0.1945945946;
+    sum += (texture2D(src, vUV + dir * 2.0) + texture2D(src, vUV - dir * 2.0)) * 0.1216216216;
+    sum += (texture2D(src, vUV + dir * 3.0) + texture2D(src, vUV - dir * 3.0)) * 0.0540540541;
+    sum += (texture2D(src, vUV + dir * 4.0) + texture2D(src, vUV - dir * 4.0)) * 0.0162162162;
+    gl_FragColor = vec4(sum.rgb, 1.0);
+}
+`;
+
+/** Reads the baked map. r and g are the offset, b is the squish strength for debug */
+let autosquishmapfragment = `
+varying vec2 vFilterCoord;
+varying vec2 vTextureCoord;
+
+uniform sampler2D uSampler;
+uniform sampler2D mapSampler;
+uniform highp vec4 inputSize;
+uniform vec4 inputClamp;
+uniform float encScale;
+uniform float encBias;
+uniform float enabled;
+uniform float debug;
+
+void main(void)
+{
+    vec4 color = texture2D(uSampler, vTextureCoord);
+    if (enabled < 0.5 || vFilterCoord.x < 0.0 || vFilterCoord.y < 0.0 || vFilterCoord.x > 1.0 || vFilterCoord.y > 1.0) {
+        gl_FragColor = color;
+        return;
+    }
+    vec4 m = texture2D(mapSampler, vFilterCoord);
+    vec2 off = (m.xy - encBias) * encScale;
+    gl_FragColor = texture2D(uSampler, clamp(vTextureCoord + off * inputSize.zw, inputClamp.xy, inputClamp.zw));
+    if (debug > 0.5) {
+        // red = squish strength
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(gl_FragColor.a, 0.0, 0.0), 0.75 * clamp(m.z, 0.0, 1.0));
+    }
+}
+`;
+
+let KDAutoSquishDebug = false;
+
+let KDAutoSquishOuterRatio = 2;
+
+let KDAutoSquishBaggyMax = 230;
+/** pulls in baggy clothes so that they can get thigh squished too */
+let KDAutoSquishBaggyStrength = 1;
+
+// baggy is weaker vertically to avoid pulling the neck in
+let KDAutoSquishBaggyUp = 0.15;
+let KDAutoSquishBaggyDown = 0.4;
+
+let KDAutoSquishBaggyFalloff = 19; // pixels
+
+let KDAutoSquishMapResolution = 0.25;
+let KDAutoSquishMapBlur = 6;
+let KDAutoSquishMapCullTime = 300000;
+let KDAutoSquishRopeBlur = 0.5;
+
+let KDAutoSquishBlurCache: Map<number, PIXIFilter> = new Map();
+
+function KDGetAutoSquishBlur(radius: number): PIXIFilter {
+    let strength = Math.max(1, radius * KDAutoSquishRopeBlur);
+    if (!KDAutoSquishBlurCache.has(strength)) {
+        let blur = new PIXI.filters.BlurFilter(strength, 4, 1, 9);
+        blur.multisample = 0;
+        KDAutoSquishBlurCache.set(strength, blur);
+    }
+    return KDAutoSquishBlurCache.get(strength);
+}
+
+/** Displaces a layer by a baked auto squish map */
+class AutoSquishMapFilter extends PIXI.Filter
 {
     public maskSprite: ISpriteMaskTarget;
     public maskMatrix: PIXIMatrix;
-    public scale: PIXIPoint;
+    public slot: KDAutoSquishSlot;
 
     /**
-     * @param {PIXI.Sprite} sprite - The sprite used for the displacement map. (make sure its added to the scene!)
-     * @param scale - The scale of the displacement
+     * @param sprite
+     * @param slot
      */
-    constructor(sprite: ISpriteMaskTarget, scale?: number)
+    constructor(sprite: ISpriteMaskTarget, slot: KDAutoSquishSlot)
     {
         const maskMatrix = new PIXI.Matrix();
 
         sprite.renderable = false;
 
-        super(occlusionvertex, occlusionfragment, {
+        super(displacevertex, autosquishmapfragment, {
             mapSampler: sprite._texture,
             filterMatrix: maskMatrix,
-            scale: { x: 1, y: 1 },
-            rotation: new Float32Array([1, 0, 0, 1]),
+            encScale: 1,
+            encBias: 0,
+            enabled: 0,
+            debug: 0,
         });
-        if (scale === null || scale === undefined)
-        {
-            scale = 20;
-        }
-        /**
-         * scaleX, scaleY for displacements
-         * @member {PIXI.Point}
-         */
-        this.scale = new PIXI.Point(scale, scale);
 
         this.maskSprite = sprite;
         this.maskMatrix = maskMatrix;
+        this.slot = slot;
     }
 
-    /**
-     * Applies the filter.
-     * @param filterManager - The manager.
-     * @param input - The input target.
-     * @param output - The output target.
-     * @param clearMode - clearMode.
-     */
     public apply(
         filterManager: PIXIFilterSystem,
         input: PIXIRenderTexture,
@@ -698,35 +896,25 @@ class OcclusionFilter extends PIXI.Filter
         clearMode: PIXICLEAR_MODES
     ): void
     {
-        // fill maskMatrix with _normalized sprite texture coords_
-        this.uniforms.filterMatrix = filterManager.calculateSpriteMatrix(this.maskMatrix, this.maskSprite);
-
-        // Extract rotation from world transform
-        const wt = this.maskSprite.worldTransform;
-        const lenX = Math.sqrt((wt.a * wt.a) + (wt.b * wt.b));
-        const lenY = Math.sqrt((wt.c * wt.c) + (wt.d * wt.d));
-
-        if (lenX !== 0 && lenY !== 0)
-        {
-            this.uniforms.rotation[0] = wt.a / lenX;
-            this.uniforms.rotation[1] = wt.b / lenX;
-            this.uniforms.rotation[2] = wt.c / lenY;
-            this.uniforms.rotation[3] = wt.d / lenY;
+        if (!this.uniformGroup?.uniforms || !this.uniforms) {
+            KDFilterCacheToDestroy.push(this);
+            return;
         }
+        let map = this.slot?.map;
+        // passthrough until loading done
+        if (map && !map.destroyed && this.maskSprite && !(this.maskSprite as any).destroyed && this.maskSprite._texture == map) {
+            this.uniforms.filterMatrix =
+                filterManager.calculateSpriteMatrix(this.maskMatrix, this.maskSprite);
+            this.uniforms.mapSampler = map;
+            this.uniforms.encScale = this.slot.encScale;
+            this.uniforms.encBias = this.slot.encBias;
+            this.uniforms.enabled = 1;
+        } else {
+            this.uniforms.enabled = 0;
+        }
+        this.uniforms.debug = KDAutoSquishDebug ? 1 : 0;
 
-        // draw the filter...
         filterManager.applyFilter(this, input, output, clearMode);
-    }
-
-    /** The texture used for the displacement map. Must be power of 2 sized texture. */
-    get map(): PIXITexture
-    {
-        return this.uniforms.mapSampler;
-    }
-
-    set map(value: PIXITexture)
-    {
-        this.uniforms.mapSampler = value;
     }
 }
 

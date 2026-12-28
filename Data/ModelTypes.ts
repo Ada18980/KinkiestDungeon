@@ -176,6 +176,10 @@ interface ModelLayer extends Namable {
 	/** Amount of displacement */
 	DisplaceAmount?: number,
 	DisplaceZBonus?: number,
+	/** Automatically squishes thighs with no need for a displacement map. More performance intensive than a displacement map, less VRAM though. */
+	AutoThighSquishLayers?: Record<string, boolean>,
+	/** Thigh squish radius */
+	AutoThighSquishAmount?: number,
 	/** Prevents displacement maps from applying to this item */
 	NoDisplace?: boolean,
 

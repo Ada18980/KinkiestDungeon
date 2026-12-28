@@ -116,6 +116,7 @@ interface Submesh {
 }
 
 interface ContainerInfo {
+	Silhouette?: KDSilhouette;
 	SpriteList: Map<string, any>;
 	readonly SpritesDrawn: Map<string, any>;
 	readonly Container: PIXIContainer;
@@ -561,6 +562,7 @@ function DrawCharacter(C: Character, X: number, Y: number, Zoom: number,
 	
 
 	let OldSubmeshes = null;
+	let OldSilhouette: KDSilhouette = null;
 	let OldMesh: PIXIMesh = null;
 	let OldContainer: PIXIContainer = null;
 	if (MC.Containers.get(containerID) && !MC.Update.has(containerID) && MC.Refresh.has(containerID)) {
@@ -578,6 +580,7 @@ function DrawCharacter(C: Character, X: number, Y: number, Zoom: number,
 		};
 		KinkyDungeonSendEvent("beforeMeshDestroy", data);
 		OldSubmeshes = data.ContainerInfo.Submeshes;
+		OldSilhouette = data.ContainerInfo.Silhouette;
 		/*for (let submesh of OldSubmeshes.values()) {
 			KDMeshToDestroy.push(submesh.mesh);
 			//submesh.mesh.texture.destroy();
@@ -648,6 +651,7 @@ function DrawCharacter(C: Character, X: number, Y: number, Zoom: number,
 			SpritesDrawn: new Map(),
 			SpriteGroups: new Map(),//OldSpriteGroups || 
 			Submeshes: OldSubmeshes || new Map(),
+			Silhouette: OldSilhouette || undefined,
 			RenderTexture: RT as PIXIRenderTexture,
 			SpriteList: new Map(),
 			Matrix: Object.assign([], Mesh.geometry.getBuffer('aVertexPosition').data),
@@ -1307,7 +1311,9 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 		}
 	}
 
-	interface FilterDef {sprite: PIXISprite, spriteFunc: () => PIXISprite, id: string, spriteName?: string, hash: string, type?: string[], amount: number, zIndex?: number};
+	interface FilterDef {sprite: PIXISprite, spriteFunc: () => PIXISprite, id: string, spriteName?: string, hash: string, type?: string[], amount: number, zIndex?: number,
+		
+		spriteFuncIn?: (cont: PIXIContainer, key: string) => PIXISprite, spritesIn?: Map<PIXIContainer, PIXISprite>};
 
 	// Create the layer extra filter matrix
 	let ExtraFilters: Record<string, LayerFilter[]> = {};
@@ -1315,10 +1321,9 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 	let DisplaceFilters_LG: Record<string, FilterDef[]> = {};
 	// map of maps of lists
 	let DisplaceFiltersOptIn: Record<string, Record<string, FilterDef[]>> = {};
-	//let OcclusionFilters: Record<string, {sprite: any, id: string, spriteName?: string, hash: string, amount: number, zIndex?: number}[]> = {};
 	let DisplaceFiltersInUse: Record<string,number> = {};
 	let DisplaceFilterAmt: Record<string,number> = {};
-	//let OcclusionFiltersInUse = {};
+	let AutoSquishFilters: Record<string, FilterDef[]> = {};
 	let EraseFilters: Record<string, FilterDef[]> = {};
 	let EraseFilters_LG: Record<string, FilterDef[]> = {};
 	let EraseFiltersInUse: Record<string,number> = {};
@@ -1359,7 +1364,7 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 
 
 			// Apply displacement
-			if ((l.DisplaceLayers || l.DisplaceLayerGroups)
+			if ((l.DisplaceLayers || l.DisplaceLayerGroups || l.AutoThighSquishLayers)
 				&& !(l.CancelDisplacementPoses && l.CancelDisplacementPoses.some((pose) => {return !!MC.Poses[pose];}))
 				
 				&& (!l.DisplacementPoses
@@ -1445,27 +1450,110 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 					layer = LayerProperties[layer]?.Parent;
 				}
 
-				let filterMap = l.DisplaceLayerGroups ? DisplaceFilters_LG : DisplaceFilters;
-
-				for (let ll of Object.entries(l.DisplaceLayerGroups || l.DisplaceLayers)) {
-					let sid = ModelLayerStringCustom(m, l, MC.Poses, l.DisplacementSprite,
-						"DisplacementMaps", false, l.DisplacementInvariant,
-						l.DisplacementMorph, l.NoAppendDisplacement);
-					let id = (l.DisplaceLayerGroups ? "LG_" + ll +"_" : "") + sid;
-
+				if (l.AutoThighSquishLayers && dAmount != 0) {
+					let img = ModelLayerString(m, l, MC.Poses);
+					let sid = "asq_" + m.Name + "," + l.Name + "_" + img;
+					let blurRadius = Math.max(1, Math.round(l.AutoThighSquishAmount || 20));
 					let zzz = (l.DisplaceZBonus || 0)*LAYER_INCREMENT-ModelLayers[LayerLayer(MC, l, m, totalMods[l.Name])] + (LayerPri(MC, l, m, totalMods[l.Name]) || 0);
-					if (DisplaceFiltersInUse[id] != undefined && DisplaceFiltersInUse[id] < zzz) {
-						DisplaceFiltersInUse[id] = zzz;
-						for (let dg of Object.keys(l.DisplaceLayerGroups || LayerGroups[ll[0]])) {
-							if (l.DisplaceSource?.some((src) => 
-								{return DisplaceFiltersOptIn[src] ? DisplaceFiltersOptIn[src][dg] : undefined;}
-							))
-								l.DisplaceSource?.forEach((src) => {
-									for (let ft of DisplaceFiltersOptIn[src][dg]) {
-										if (ft.id == id && ft.zIndex < zzz && (!l.NoDispVetoOptIn && (
+					let ox = transform.ox;
+					let oy = transform.oy;
+					let ax = transform.ax;
+					let ay = transform.ay;
+					let sx = transform.sx;
+					let sy = transform.sy;
+					let rot = transform.rot;
+					let obj: FilterDef = {
+						amount: dAmount * (l.AutoThighSquishAmount || 20) * Zoom,
+						hash: sid,
+						zIndex: zzz,
+						id: sid,
+						spriteFunc: null,
+						spritesIn: new Map(),
+						spriteFuncIn: (cont: PIXIContainer, key: string) => {
+							let tex = KDTex(img);
+							if (!tex?.baseTexture?.valid) {
+								if (KDAutoSquishTexLoading(img, tex)) load = true;
+								return null;
+							}
+							let old: PIXISprite = ContainerContainer.SpriteList.get(sid + "_" + key);
+							if (old && !KDSpriteAlive(old)) {
+								ContainerContainer.SpriteList.delete(sid + "_" + key);
+								if (!old.destroyed) old.destroy();
+							} else if (old) {
+								KDGetOrMakeRenderTexture(img, undefined, "asq" + blurRadius + "_" + KDAutoSquishRopeBlur,
+									[KDGetAutoSquishBlur(blurRadius)], true, false);
+							}
+							return KDDrawRT(
+							cont,
+							ContainerContainer.SpriteList,
+							sid + "_" + key, "asq" + blurRadius + "_" + KDAutoSquishRopeBlur,
+							img,
+							ox * Zoom, oy * Zoom, undefined, undefined,
+							rot, {
+								zIndex: zzz,
+								anchorx: (ax - (l.OffsetX/MODELWIDTH || 0)) * (l.AnchorModX || 1),
+								anchory: (ay - (l.OffsetY/MODELHEIGHT || 0)) * (l.AnchorModY || 1),
+								normalizeAnchorX: MODELWIDTH,
+								normalizeAnchorY: MODELHEIGHT,
+								scalex: sx != 1 ? sx : undefined,
+								scaley: sy != 1 ? sy : undefined,
+								alpha: 0.0,
+								cullable: KDCulling,
+							}, false,
+							ContainerContainer.SpritesDrawn,
+							Zoom, undefined, [KDGetAutoSquishBlur(blurRadius)], 
+							true, false
+						)},
+						sprite: null
+					};
+					for (let lg of Object.keys(l.AutoThighSquishLayers)) {
+						for (let dg of (LayerGroups[lg] ? Object.keys(LayerGroups[lg]) : [lg])) {
+							if (!AutoSquishFilters[dg]) AutoSquishFilters[dg] = [];
+							if (!AutoSquishFilters[dg].includes(obj)) AutoSquishFilters[dg].push(obj);
+						}
+					}
+				}
+
+				if (l.DisplaceLayers || l.DisplaceLayerGroups) {
+					let filterMap = l.DisplaceLayerGroups ? DisplaceFilters_LG : DisplaceFilters;
+
+					for (let ll of Object.entries(l.DisplaceLayerGroups || l.DisplaceLayers)) {
+						let sid = ModelLayerStringCustom(m, l, MC.Poses, l.DisplacementSprite,
+							"DisplacementMaps", false, l.DisplacementInvariant,
+							l.DisplacementMorph, l.NoAppendDisplacement);
+						let id = (l.DisplaceLayerGroups ? "LG_" + ll +"_" : "") + sid;
+
+						let zzz = (l.DisplaceZBonus || 0)*LAYER_INCREMENT-ModelLayers[LayerLayer(MC, l, m, totalMods[l.Name])] + (LayerPri(MC, l, m, totalMods[l.Name]) || 0);
+						if (DisplaceFiltersInUse[id] != undefined && DisplaceFiltersInUse[id] < zzz) {
+							DisplaceFiltersInUse[id] = zzz;
+							for (let dg of Object.keys(l.DisplaceLayerGroups || LayerGroups[ll[0]])) {
+								if (l.DisplaceSource?.some((src) => 
+									{return DisplaceFiltersOptIn[src] ? DisplaceFiltersOptIn[src][dg] : undefined;}
+								))
+									l.DisplaceSource?.forEach((src) => {
+										for (let ft of DisplaceFiltersOptIn[src][dg]) {
+											if (ft.id == id && ft.zIndex < zzz && (!l.NoDispVetoOptIn && (
+												!ft.type || !l.DisplacementVeto || !l.DisplacementVeto.some((veto) => {
+													return ft.type.includes(veto)
+												}))
+											)) {
+												ft.zIndex = zzz;
+												DisplaceFilterAmt[id + dg] = Math.max(
+													dAmount * (l.DisplaceAmount || 50) * Zoom,
+													DisplaceFilterAmt[id + dg] || 0,
+												)
+												ft.amount = Math.max(ft.amount, dAmount * (l.DisplaceAmount || 50) * Zoom);
+											}
+										}
+									});
+								
+								else 
+								if (filterMap[dg])
+									for (let ft of filterMap[dg]) {
+										if (ft.id == id && ft.zIndex < zzz && (
 											!ft.type || !l.DisplacementVeto || !l.DisplacementVeto.some((veto) => {
 												return ft.type.includes(veto)
-											}))
+											})
 										)) {
 											ft.zIndex = zzz;
 											DisplaceFilterAmt[id + dg] = Math.max(
@@ -1475,119 +1563,102 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 											ft.amount = Math.max(ft.amount, dAmount * (l.DisplaceAmount || 50) * Zoom);
 										}
 									}
-								});
-								
-							else 
-							if (filterMap[dg])
-								for (let ft of filterMap[dg]) {
-									if (ft.id == id && ft.zIndex < zzz && (
-										!ft.type || !l.DisplacementVeto || !l.DisplacementVeto.some((veto) => {
-											return ft.type.includes(veto)
-										})
-									)) {
-										ft.zIndex = zzz;
-										DisplaceFilterAmt[id + dg] = Math.max(
-											dAmount * (l.DisplaceAmount || 50) * Zoom,
-											DisplaceFilterAmt[id + dg] || 0,
-										)
-										ft.amount = Math.max(ft.amount, dAmount * (l.DisplaceAmount || 50) * Zoom);
-									}
-								}
-						}
-						continue;
-					}
-					if (dAmount == 0) continue;
-					DisplaceFiltersInUse[id] = zzz;
-
-					for (let dg of Object.keys(l.DisplaceLayerGroups || LayerGroups[ll[0]])) {
-						DisplaceFilterAmt[id + dg] = Math.max(
-							dAmount * (l.DisplaceAmount || 50) * Zoom,
-							DisplaceFilterAmt[id + dg] || 0,
-						)
-
-						let tt = transform;
-						if (KDOptimizeDisplacementMapInfo[id]) {
-							tt = new Transform(
-								tt.ox,
-								tt.oy,
-								tt.ax,
-								tt.ay,
-								tt.sx,
-								tt.sy,
-								tt.rot,
-							).recursiveTransform(
-								KDOptimizeDisplacementMapInfo[id].xPad || 0,
-								KDOptimizeDisplacementMapInfo[id].yPad || 0,
-								0,
-								0,
-								1,
-								1,
-								0
-							);
-						}
-
-						let ox = tt.ox;
-						let oy = tt.oy;
-						let ax = tt.ax;
-						let ay = tt.ay;
-						let sx = tt.sx;
-						let sy = tt.sy;
-						let rot = tt.rot;
-
-						let obj: FilterDef = {
-								amount: DisplaceFilterAmt[id + dg],
-								hash: id + m.Name + "," + l.Name,
-								zIndex: zzz,
-								id: id,
-								type: l.DisplaceSource,
-								spriteName: l.DisplacementSprite,
-								spriteFunc: () => {return KDDrawRT(
-									ContainerContainer.Container,
-									ContainerContainer.SpriteList,
-									id, id,
-									sid,
-									ox * Zoom, oy * Zoom, undefined, undefined,
-									rot, {
-										zIndex: zzz,
-										anchorx: l.NoOffsetDisplacement ? ax : ((ax - (l.OffsetX/MODELWIDTH || 0)) * (l.AnchorModX || 1)),
-										anchory: l.NoOffsetDisplacement ? ay : ((ay - (l.OffsetY/MODELHEIGHT || 0)) * (l.AnchorModY || 1)),
-										scalex: sx != 1 ? sx : undefined,
-										scaley: sy != 1 ? sy : undefined,
-										alpha: 0.0,
-										cullable: KDCulling,
-									}, false,
-									ContainerContainer.SpritesDrawn,
-									Zoom, undefined, undefined, true, false
-								)},
-								sprite: null
-							};
-						if (l.DisplaceOptIn) {
-							let iii = 0;
-							for (let src of l.DisplaceSource) {
-								if (l.DisplaceOptIn[iii]) {
-									if (!DisplaceFiltersOptIn[src]) DisplaceFiltersOptIn[src] = {};
-									if (!DisplaceFiltersOptIn[src][dg]) DisplaceFiltersOptIn[src][dg] = [];
-									DisplaceFiltersOptIn[src][dg].push(
-										obj
-									);
-								} else {
-									if (!filterMap[dg]) filterMap[dg] = [];
-									filterMap[dg].push(
-										obj
-									);
-								}
-								iii++;
-								
 							}
-						} else {
-						if (!filterMap[dg]) filterMap[dg] = [];
-							filterMap[dg].push(
-								obj
-							);
+							continue;
 						}
-						
-					}
+						if (dAmount == 0) continue;
+						DisplaceFiltersInUse[id] = zzz;
 
+						for (let dg of Object.keys(l.DisplaceLayerGroups || LayerGroups[ll[0]])) {
+							DisplaceFilterAmt[id + dg] = Math.max(
+								dAmount * (l.DisplaceAmount || 50) * Zoom,
+								DisplaceFilterAmt[id + dg] || 0,
+							)
+
+							let tt = transform;
+							if (KDOptimizeDisplacementMapInfo[id]) {
+								tt = new Transform(
+									tt.ox,
+									tt.oy,
+									tt.ax,
+									tt.ay,
+									tt.sx,
+									tt.sy,
+									tt.rot,
+								).recursiveTransform(
+									KDOptimizeDisplacementMapInfo[id].xPad || 0,
+									KDOptimizeDisplacementMapInfo[id].yPad || 0,
+									0,
+									0,
+									1,
+									1,
+									0
+								);
+							}
+
+							let ox = tt.ox;
+							let oy = tt.oy;
+							let ax = tt.ax;
+							let ay = tt.ay;
+							let sx = tt.sx;
+							let sy = tt.sy;
+							let rot = tt.rot;
+
+							let obj: FilterDef = {
+									amount: DisplaceFilterAmt[id + dg],
+									hash: id + m.Name + "," + l.Name,
+									zIndex: zzz,
+									id: id,
+									type: l.DisplaceSource,
+									spriteName: l.DisplacementSprite,
+									spriteFunc: () => {return KDDrawRT(
+										ContainerContainer.Container,
+										ContainerContainer.SpriteList,
+										id, id,
+										sid,
+										ox * Zoom, oy * Zoom, undefined, undefined,
+										rot, {
+											zIndex: zzz,
+											anchorx: l.NoOffsetDisplacement ? ax : ((ax - (l.OffsetX/MODELWIDTH || 0)) * (l.AnchorModX || 1)),
+											anchory: l.NoOffsetDisplacement ? ay : ((ay - (l.OffsetY/MODELHEIGHT || 0)) * (l.AnchorModY || 1)),
+											scalex: sx != 1 ? sx : undefined,
+											scaley: sy != 1 ? sy : undefined,
+											alpha: 0.0,
+											cullable: KDCulling,
+										}, false,
+										ContainerContainer.SpritesDrawn,
+										Zoom, undefined, undefined, true, false
+									)},
+									sprite: null
+								};
+							if (l.DisplaceOptIn) {
+								let iii = 0;
+								for (let src of l.DisplaceSource) {
+									if (l.DisplaceOptIn[iii]) {
+										if (!DisplaceFiltersOptIn[src]) DisplaceFiltersOptIn[src] = {};
+										if (!DisplaceFiltersOptIn[src][dg]) DisplaceFiltersOptIn[src][dg] = [];
+										DisplaceFiltersOptIn[src][dg].push(
+											obj
+										);
+									} else {
+										if (!filterMap[dg]) filterMap[dg] = [];
+										filterMap[dg].push(
+											obj
+										);
+									}
+									iii++;
+								
+								}
+							} else {
+							if (!filterMap[dg]) filterMap[dg] = [];
+								filterMap[dg].push(
+									obj
+								);
+							}
+						
+						}
+
+					}
 				}
 			}
 			// Apply erase
@@ -1817,6 +1888,8 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 
 	let f = null;
 
+	let silhouette = KDGetSilhouette(ContainerContainer, Zoom);
+
 	// Now that we have the final list of models we do a KDDraw
 	for (let m of Models.values()) {
 		for (let l of Object.values(m.Layers)) {
@@ -1907,7 +1980,50 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 				}
 
 				let extrafilter: PIXIFilter[] = [];
+				let silFilters: PIXIFilter[] = [];
 				let zz = -ModelLayers[origlayer] + (LayerPri(MC, l, m, totalMods[l.Name]) || 0);
+				let sg = KDGetSpriteGroup(-zz);
+				let cc = ContainerContainer.Container;
+				if (sg) {
+					if (!ContainerContainer.SpriteGroups.has(sg)) {
+						cc = new PIXI.Container();
+						cc.sortableChildren = true;
+
+
+						// same as main container
+						cc.angle = rotation;
+						cc.pivot.x = MODELWIDTH*Zoom * X_Anchor + MODEL_XOFFSET*Zoom;
+						cc.pivot.y = MODELHEIGHT*Zoom * Y_Anchor;
+						cc.x = (MODELWIDTH * (1 + X_Offset)) * Zoom + MODEL_XOFFSET*Zoom;
+						cc.y = (MODELHEIGHT * (1 + Y_Offset)) * Zoom;
+
+						//cc.cacheAsBitmap = true;
+						ContainerContainer.SpriteGroups.set(sg, cc);
+						// note: zoom is multiplied by MODEL_SCALE so here it cancels
+						let RT = ContainerContainer.Submeshes.get(sg)?.rt
+							|| KDGetRenderTexture(
+								MODELWIDTH * 2 * Zoom,
+								MODELHEIGHT * 2 * Zoom,
+								KDModelResolution,//Math.min(KDGetModelResolution()*0.99, resolution),
+							)
+						if (ContainerContainer.Submeshes.get(sg)?.mesh) {
+							if (!ContainerContainer.Submeshes.get(sg)?.mesh.destroyed)
+								ContainerContainer.Submeshes.get(sg)?.mesh.destroy();
+							KDRTActive.delete(ContainerContainer.Submeshes.get(sg)?.mesh);
+						}
+						let Mesh = (ModelGetMaxMeshWarp(MC.Poses, sg, "pri_basic", "BasicMesh") || KDSubmeshEditorWantsGrid(sg)) ?
+							new PIXI.SimplePlane(RT, 30, 30)
+							: new PIXI.SimplePlane(RT, 2, 2);
+
+						KDRTActive.set(Mesh, RT);
+												
+						Mesh.zIndex = -ModelLayers[metaLayerForward[sg][metaLayerForward[sg].length - 1]] - LAYER_INCREMENT;
+						ContainerContainer.Mesh.addChild(Mesh);
+						ContainerContainer.Submeshes.set(sg, {mesh: Mesh, rt: RT, container: cc,
+							hash: 0, lhash: ContainerContainer.Submeshes.get(sg)?.lhash,
+							matrix: Object.assign([], Mesh.geometry.getBuffer('aVertexPosition').data)});
+					} else cc = ContainerContainer.SpriteGroups.get(sg);
+				}
 				// Add extrafilters
 				if (ExtraFilters[origlayer]) {
 					for (let ef of ExtraFilters[origlayer]) {
@@ -1954,6 +2070,7 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 							KDAdjustmentFilterCache.set(efh, efilter);
 						}
 						extrafilter.push(...efilter);
+						silFilters.push(...efilter);
 					}
 				}
 
@@ -1998,6 +2115,7 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 									KDAdjustmentFilterCache.set(efh, efilter);
 								}
 								extrafilter.push(...efilter);
+								silFilters.push(...efilter);
 								// hash map is love
 								alreadyAdded.set(ef, true);
 							}
@@ -2040,32 +2158,46 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 							KDAdjustmentFilterCache.set(efh, efilter);
 						}
 						extrafilter.push(...efilter);
+						silFilters.push(...efilter);
 					}
 				}
-				// Add occlusion filters AFTER displacement
-				/*if (!l.NoErase && OcclusionFilters[origlayer]) {
-					for (let ef of OcclusionFilters[origlayer]) {
-						if (!ef.sprite) continue;
-						if (ef.spriteName != undefined && ef.spriteName == l.EraseSprite) continue;
+				let squishSlots: KDAutoSquishSlot[] = [];
+				if (!l.NoDisplace && AutoSquishFilters[origlayer]) {
+					for (let ef of AutoSquishFilters[origlayer]) {
 						if (ef.zIndex != undefined && ef.zIndex - (l.DisplaceZBonus || 0) <= zz + 0.01) continue;
-						let efh = containerID + "occ_" + ef.hash;
-						let dsprite = ef.sprite;
+						let dsprite = ef.spritesIn.get(cc);
+						if (!dsprite) {
+							dsprite = ef.spriteFuncIn(cc, sg || "main");
+							if (!dsprite) continue;
+							ef.spritesIn.set(cc, dsprite);
+						}
+						let silSide = KDSilhouetteSideFor(origlayer);
+						let slotId = ef.hash + "_" + silSide;
+						let slot = KDGetAutoSquishSlot(silhouette, slotId, silSide, ef.amount);
+						KDAutoSquishAddRope(slot, dsprite);
+						squishSlots.push(slot);
+						let mapSpr = KDGetAutoSquishMask(ContainerContainer, silhouette, slot, slotId, cc, sg || "main");
+						let efh = containerID + "asq_" + slotId + "_" + (sg || "main");
 						if (refreshfilters) {
-							//KDFilterCacheToDestroy.push(...KDAdjustmentFilterCache.get(efh));
 							KDAdjustmentFilterCache.delete(efh);
 						}
-						KDTex(dsprite.name, false); // try to preload it
-						f = new OcclusionFilter(
-							dsprite,
-						);
-						f.multisample = 0;
+						if (!KDAdjustmentFilterCache.get(efh) || KDDropFilterIfStale(efh, mapSpr)) {
+							f = new AutoSquishMapFilter(mapSpr, slot);
+							KDSetFilterSprite({hash: efh, filter: f}, mapSpr);
+							f.multisample = 0;
+						}
+
 						let efilter = (KDAdjustmentFilterCache.get(efh) || [f]);
 						if (efilter && !KDAdjustmentFilterCache.get(efh)) {
 							KDAdjustmentFilterCache.set(efh, efilter);
 						}
+						for (let sf of efilter) {
+							if (sf instanceof AutoSquishMapFilter) sf.slot = slot;
+						}
 						extrafilter.push(...efilter);
 					}
-				}*/
+				}
+				
 
 				let img = ModelLayerString(m, l, MC.Poses);
 				let id = `layer_${m.Name}_${l.Name}_${img}_${fh}_${Math.round(ax*10000)}_${Math.round(ay*10000)}_${Math.round(rot*1000)}_${Math.round(sx*1000)}_${Math.round(sy*1000)}`;
@@ -2078,50 +2210,10 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 					KDFilterDrawn.set(filter, true);
 				}
 				
-				let sg = KDGetSpriteGroup(-zz);
-				let cc = ContainerContainer.Container;
 				if (!modified && !ContainerContainer.SpriteList.has(id)) {modified = true;}
 				let filtercount = extrafilter?.length || 0;
 				
 				if (sg) {
-					if (!ContainerContainer.SpriteGroups.has(sg)) {
-						cc = new PIXI.Container();
-						cc.sortableChildren = true;
-
-
-						// same as main container
-						cc.angle = rotation;
-						cc.pivot.x = MODELWIDTH*Zoom * X_Anchor + MODEL_XOFFSET*Zoom;
-						cc.pivot.y = MODELHEIGHT*Zoom * Y_Anchor;
-						cc.x = (MODELWIDTH * (1 + X_Offset)) * Zoom + MODEL_XOFFSET*Zoom;
-						cc.y = (MODELHEIGHT * (1 + Y_Offset)) * Zoom;
-
-						//cc.cacheAsBitmap = true;
-						ContainerContainer.SpriteGroups.set(sg, cc);
-						// note: zoom is multiplied by MODEL_SCALE so here it cancels
-						let RT = ContainerContainer.Submeshes.get(sg)?.rt
-							|| KDGetRenderTexture(
-								MODELWIDTH * 2 * Zoom,
-								MODELHEIGHT * 2 * Zoom,
-								KDModelResolution,//Math.min(KDGetModelResolution()*0.99, resolution),
-							)
-						if (ContainerContainer.Submeshes.get(sg)?.mesh) {
-							if (!ContainerContainer.Submeshes.get(sg)?.mesh.destroyed)
-								ContainerContainer.Submeshes.get(sg)?.mesh.destroy();
-							KDRTActive.delete(ContainerContainer.Submeshes.get(sg)?.mesh);
-						}
-						let Mesh = (ModelGetMaxMeshWarp(MC.Poses, sg, "pri_basic", "BasicMesh") || KDSubmeshEditorWantsGrid(sg)) ?
-							new PIXI.SimplePlane(RT, 30, 30)
-							: new PIXI.SimplePlane(RT, 2, 2);
-
-						KDRTActive.set(Mesh, RT);
-												
-						Mesh.zIndex = -ModelLayers[metaLayerForward[sg][metaLayerForward[sg].length - 1]] - LAYER_INCREMENT;
-						ContainerContainer.Mesh.addChild(Mesh);
-						ContainerContainer.Submeshes.set(sg, {mesh: Mesh, rt: RT, container: cc,
-							hash: 0, lhash: ContainerContainer.Submeshes.get(sg)?.lhash,
-							matrix: Object.assign([], Mesh.geometry.getBuffer('aVertexPosition').data)});
-					} else cc = ContainerContainer.SpriteGroups.get(sg);
 					let sm = ContainerContainer.Submeshes.get(sg);
 					sm.hash += Math.round(KDGetStringHash(id) + ox * Zoom + oy * Zoom + 
 						transform.ax + transform.ay + transform.rot + transform.sx + transform.sy + transform.ox + transform.oy
@@ -2176,10 +2268,33 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 						}
 					}
 				}
+				if (spr && !spr.destroyed && sg != "Head" && (m.Categories?.includes("Body") || KDGetSilhouetteBodyLayers()[origlayer])
+					&& !((MC.Poses.Front || MC.Poses.Crossed) && (KDSilhouetteExcludedLayers[l.Name] || KDSilhouetteExcludedLayers[origlayer]))) {
+					KDAddSilhouetteSprite(silhouette, id, spr, silFilters.filter((sf) => {return filters.includes(sf);}), origlayer);
+				}
+				if (spr && !spr.destroyed) {
+					for (let slot of squishSlots) {
+						KDAutoSquishAddCloth(slot, id, spr, silFilters.filter((sf) => {return filters.includes(sf);}));
+					}
+				}
+				// Head gets its own outline, e.g. for gag squish
+				//if (spr && !spr.destroyed && sg == "Head" && (m.Categories?.includes("Body") || KDGetSilhouetteBodyLayers()[origlayer])) {
+				//	KDAddSilhouetteSprite(headSilhouette, id, spr, silFilters.filter((sf) => {return filters.includes(sf);}), origlayer);
+				//}
 				
 				//}
 
 			}
+		}
+	}
+
+	if (KDRenderSilhouette(ContainerContainer, silhouette, Zoom, MC.Poses)) load = true;
+	let bake = load ? undefined : KDBakeAutoSquish(ContainerContainer, silhouette, Zoom);
+	if (bake?.loading) load = true;
+	if (bake?.changed || silhouette.rendered) {
+		modified = true;
+		for (let submesh of ContainerContainer.Submeshes.values()) {
+			submesh.lhash = -1;
 		}
 	}
 
@@ -3441,6 +3556,19 @@ function KDClearContainer(Container: ContainerInfo) {
 	
 	for (let sg of Container.SpriteGroups.values()) {
 		sg.destroy();
+	}
+
+	if (Container.Silhouette) {
+		KDCopyLayerDestroy(Container.Silhouette.body);
+		for (let rt of [...Object.values(Container.Silhouette.rts), ...Object.values(Container.Silhouette.rtsBlur)]) {
+			if (rt && !rt.destroyed) rt.destroy(true);
+		}
+		if (Container.Silhouette.blurSprite && !Container.Silhouette.blurSprite.destroyed) Container.Silhouette.blurSprite.destroy();
+		for (let slot of Container.Silhouette.squishSlots.values()) {
+			KDCopyLayerDestroy(slot.rope);
+			KDCopyLayerDestroy(slot.cloth);
+		}
+		Container.Silhouette = undefined;
 	}
 
 	for (let submesh of Container.Submeshes.values()) {

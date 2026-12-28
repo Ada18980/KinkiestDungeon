@@ -120,7 +120,7 @@ AddModel({
 			HideWhenOverridden: true,
 			HidePrefixPose: ["Encase"],	HidePrefixPoseSuffix: ["ArmLeft"],
 		},
-		{ Name: "ShoulderLeft", Layer: "UpSleeveLeft", Pri: 40,
+		{ Name: "ShoulderLeft", Layer: "ShoulderLeft", Pri: 40,
 			HideWhenOverridden: true,
 			InheritColor: "SleeveLeft",
 			Poses: ToMap([...SHOULDERPOSES]),

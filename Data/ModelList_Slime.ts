@@ -93,10 +93,9 @@ AddModel({
 			NoOverride: true,
 			InheritColor: "Slime",
 			ApplyFilterToLayerGroup: ToMap(["SlimeFeet", "BelowShoes", "Shoes"]),
-			DisplaceLayers: ToMap(["Heels"]),
-			DisplaceAmount: 100,
-			DisplacementSprite: "SlimeLeft",
 			DisplacementPoses: ["Closed"],
+			AutoThighSquishAmount: 20,
+			AutoThighSquishLayers: ToMap(["Heels"]),
 		},
 		{ Name: "FootRight", Layer: "WrappingLegsRight", Pri: -150,
 			//SwapLayerPose: {Kneel: "WrappingLegsRight", KneelClosed: "WrappingLegsRight"},
@@ -105,10 +104,9 @@ AddModel({
 			NoOverride: true,
 			InheritColor: "Slime",
 			ApplyFilterToLayerGroup: ToMap(["SlimeFeet", "BelowShoes", "Shoes"]),
-			DisplaceLayers: ToMap(["HeelRight"]),
-			DisplaceAmount: 100,
-			DisplacementSprite: "SlimeRight",
 			DisplacementPoses: ["Closed"],
+			AutoThighSquishAmount: 20,
+			AutoThighSquishLayers: ToMap(["HeelRight"]),
 		},
 	])
 });
@@ -132,6 +130,8 @@ AddModel({
 			InheritColor: "Slime",
 			MorphPoses: {KneelClosed: "Kneel"},
 			HideWhenOverridden: true,
+			AutoThighSquishAmount: 25,
+			AutoThighSquishLayers: ToMap(["SlimeTorsoLower"]),
 		},
 	])
 });
@@ -154,9 +154,8 @@ AddModel({
 			ApplyFilterToLayerGroup: ToMap(["SlimeLegs"]),
 			InheritColor: "Slime",
 			HideWhenOverridden: true,
-			DisplaceAmount: 100,
-			DisplaceLayers: ToMap(["SlimeThighs"]),
-			DisplacementSprite: "SlimeThighs",
+			AutoThighSquishAmount: 25,
+			AutoThighSquishLayers: ToMap(["SlimeThighs"]),
 		},
 		{ Name: "LegRight", Layer: "WrappingLegsOver2", Pri: 24,
 			//SwapLayerPose: {Kneel: "WrappingLegsRightOver", KneelClosed: "WrappingLegsRightOver"},
@@ -165,6 +164,8 @@ AddModel({
 			ApplyFilterToLayerGroup: ToMap(["SlimeLegs"]),
 			InheritColor: "Slime",
 			HideWhenOverridden: true,
+			AutoThighSquishAmount: 25,
+			AutoThighSquishLayers: ToMap(["SlimeThighs"]),
 		},
 	])
 });
@@ -207,9 +208,8 @@ AddModel({
 			SwapLayerPose: {Kneel: "WrappingLegsOver", KneelClosed: "WrappingLegsOver"},
 			InheritColor: "Slime",
 			HideWhenOverridden: true,
-			DisplaceLayers: {StockingLeft: true,},
-			DisplacementSprite: "SockLSquish_Mid",
-			DisplaceAmount: 10,
+			AutoThighSquishAmount: 10,
+			AutoThighSquishLayers: {StockingLeft: true,},
 		},
 		{ Name: "AnkleRight", Layer: "WrappingAnklesOver", Pri: 15,
 			Poses: ToMap(["Closed", "KneelClosed", "Hogtie"]),
@@ -217,9 +217,8 @@ AddModel({
 			ApplyFilterToLayerGroup: ToMap(["SlimeFeet", "BelowShoes", "Shoes"]),
 			InheritColor: "Slime",
 			HideWhenOverridden: true,
-			DisplaceLayers: {StockingRight: true,},
-			DisplacementSprite: "SockRSquish_Mid",
-			DisplaceAmount: 10,
+			AutoThighSquishAmount: 10,
+			AutoThighSquishLayers: {StockingRight: true,},
 		},
 	])
 });
@@ -242,6 +241,8 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["Front", "Crossed"]),
 			InheritColor: "Slime",
 			HideWhenOverridden: true,
+			AutoThighSquishAmount: 20,
+			AutoThighSquishLayers: ToMap(["Arms"]),
 		},
 	])
 });
@@ -263,6 +264,8 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["Front", "Crossed"]),
 			InheritColor: "Slime",
 			HideWhenOverridden: true,
+			AutoThighSquishAmount: 20,
+			AutoThighSquishLayers: ToMap(["Arms"]),
 		},
 	])
 });
@@ -287,6 +290,8 @@ AddModel({
 			EraseLayers: ToMap(["BustierPoses"]),
 			EraseInvariant: true,
 			EraseSprite: "SlimeCorsetErase",
+			AutoThighSquishAmount: 25,
+			AutoThighSquishLayers: ToMap(["RopeTorso"]),
 		},
 		{ Name: "Chest", Layer: "WrappingChest", Pri: 15,
 			Invariant: true,
@@ -296,6 +301,8 @@ AddModel({
 			ForceSingleOverride: true,
 			InheritColor: "Slime",
 			MorphPoses: {Crossed: "Crossed", Boxtie: "Boxtie", Wristtie: "Wristtie"},
+			AutoThighSquishAmount: 25,
+			AutoThighSquishLayers: ToMap(["RopeTorso"]),
 		},
 	])
 });
@@ -340,6 +347,8 @@ AddModel({
 			InheritColor: "Slime",
 			EraseSprite: "Mitts",
 			EraseLayers: ToMap(["Mitts"]),
+			AutoThighSquishAmount: 15,
+			AutoThighSquishLayers: ToMap(["Arms"]),
 		},
 	])
 });
@@ -361,6 +370,8 @@ AddModel({
 			HidePoses: ToMap(["HideHands"]),
 			GlobalDefaultOverride: ToMap(["Front"]),
 			InheritColor: "Slime",
+			AutoThighSquishAmount: 15,
+			AutoThighSquishLayers: ToMap(["Arms"]),
 		},
 	])
 });

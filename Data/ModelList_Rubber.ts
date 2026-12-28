@@ -77,9 +77,8 @@ AddModel({
 			NoOverride: true,
 			InheritColor: "Rubber",
 			ApplyFilterToLayerGroup: ToMap(["SlimeFeet", "BelowShoes", "Shoes"]),
-			DisplaceLayers: ToMap(["Heels"]),
-			DisplaceAmount: 100,
-			DisplacementSprite: "SlimeLeft",
+			AutoThighSquishAmount: 20,
+			AutoThighSquishLayers: ToMap(["Heels"]),
 			DisplacementPoses: ["Closed"],
 		},
 		{ Name: "FootRight", Layer: "WrappingLegsRight", Pri: 50,
@@ -89,9 +88,8 @@ AddModel({
 			NoOverride: true,
 			InheritColor: "Rubber",
 			ApplyFilterToLayerGroup: ToMap(["SlimeFeet", "BelowShoes", "Shoes"]),
-			DisplaceLayers: ToMap(["HeelRight"]),
-			DisplaceAmount: 100,
-			DisplacementSprite: "SlimeRight",
+			AutoThighSquishAmount: 20,
+			AutoThighSquishLayers: ToMap(["HeelRight"]),
 			DisplacementPoses: ["Closed"],
 		},
 	])
@@ -112,6 +110,8 @@ AddModel({
 			InheritColor: "Rubber",
 			MorphPoses: {KneelClosed: "Kneel"},
 			HideWhenOverridden: true,
+			AutoThighSquishAmount: 25,
+			AutoThighSquishLayers: ToMap(["SlimeTorsoLower"]),
 		},
 	])
 });
@@ -130,9 +130,8 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["KneelClosed", "Hogtie"]),
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
-			DisplaceAmount: 100,
-			DisplaceLayers: ToMap(["SlimeThighs"]),
-			DisplacementSprite: "SlimeThighs",
+			AutoThighSquishAmount: 25,
+			AutoThighSquishLayers: ToMap(["SlimeThighs"]),
 		},
 		{ Name: "LegRight", Layer: "WrappingLegsOver2", Pri: 25,
 			//SwapLayerPose: {Kneel: "WrappingLegsRightOver", KneelClosed: "WrappingLegsRightOver"},
@@ -140,6 +139,8 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["KneelClosed", "Hogtie"]),
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
+			AutoThighSquishAmount: 25,
+			AutoThighSquishLayers: ToMap(["SlimeThighs"]),
 		},
 	])
 });
@@ -176,9 +177,8 @@ AddModel({
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
 			ApplyFilterToLayerGroup: ToMap(["SlimeFeet", "BelowShoes", "Shoes"]),
-			DisplaceLayers: {StockingLeft: true,},
-			DisplacementSprite: "SockLSquish_Mid",
-			DisplaceAmount: 10,
+			AutoThighSquishAmount: 10,
+			AutoThighSquishLayers: {StockingLeft: true,},
 		},
 		{ Name: "AnkleRight", Layer: "WrappingAnklesOver", Pri: 25,
 			Poses: ToMap(["Closed", "KneelClosed", "Hogtie"]),
@@ -186,9 +186,8 @@ AddModel({
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
 			ApplyFilterToLayerGroup: ToMap(["SlimeFeet", "BelowShoes", "Shoes"]),
-			DisplaceLayers: {StockingRight: true,},
-			DisplacementSprite: "SockRSquish_Mid",
-			DisplaceAmount: 10,
+			AutoThighSquishAmount: 10,
+			AutoThighSquishLayers: {StockingRight: true,},
 		},
 	])
 });
@@ -225,6 +224,8 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["Front", "Crossed"]),
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
+			AutoThighSquishAmount: 20,
+			AutoThighSquishLayers: ToMap(["Arms"]),
 		},
 	])
 });
@@ -243,6 +244,8 @@ AddModel({
 			GlobalDefaultOverride: ToMap(["Front", "Crossed"]),
 			InheritColor: "Rubber",
 			HideWhenOverridden: true,
+			AutoThighSquishAmount: 20,
+			AutoThighSquishLayers: ToMap(["Arms"]),
 		},
 	])
 });
@@ -264,6 +267,8 @@ AddModel({
 			EraseLayers: ToMap(["BustierPoses"]),
 			EraseInvariant: true,
 			EraseSprite: "SlimeCorsetErase",
+			AutoThighSquishAmount: 25,
+			AutoThighSquishLayers: ToMap(["RopeTorso"]),
 		},
 		{ Name: "Chest", Layer: "WrappingChest", Pri: 25,
 			Invariant: true,
@@ -273,6 +278,8 @@ AddModel({
 			HideOverrideLayerMulti: ["ChestBinding"],
 			ForceSingleOverride: true,
 			MorphPoses: {Crossed: "Crossed", Boxtie: "Boxtie", Wristtie: "Wristtie"},
+			AutoThighSquishAmount: 25,
+			AutoThighSquishLayers: ToMap(["RopeTorso"]),
 		},
 	])
 });
@@ -311,6 +318,8 @@ AddModel({
 			InheritColor: "Rubber",
 			EraseSprite: "Mitts",
 			EraseLayers: ToMap(["Mitts"]),
+			AutoThighSquishAmount: 15,
+			AutoThighSquishLayers: ToMap(["Arms"]),
 		},
 	])
 });
@@ -329,6 +338,8 @@ AddModel({
 			HidePoses: ToMap(["HideHands"]),
 			GlobalDefaultOverride: ToMap(["Front"]),
 			InheritColor: "Rubber",
+			AutoThighSquishAmount: 15,
+			AutoThighSquishLayers: ToMap(["Arms"]),
 		},
 	])
 });

@@ -51,6 +51,7 @@ let LAYERS_BASE = [
 	"GagWrap",
 	// Head
 	"Eyes",
+	"HeadphoneMicFront",
 	"Mouth",
 	"Blush",
 	"Fear",
@@ -522,6 +523,7 @@ let LAYERS_BASE = [
 	"AnkleLeftHogtie",
 	"ShoeLeftHogtie",
 	"PantsLeftHogtie",
+	"TightPantsLeftHogtie",
 	"SockLeftHogtie",
 	"FootLeftHogtie",
 	"LegLeftHogtie",
