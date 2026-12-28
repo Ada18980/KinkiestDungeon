@@ -10,6 +10,7 @@ let KDStairsAltAction = {
 		}, false, false, undefined, undefined, undefined, true);
 		if (point) {
 			KDMovePlayer(point.x, point.y, false);
+			KDSyncVisualPosition(KDPlayer());
 			KinkyDungeonMapSet(KinkyDungeonPlayerEntity.x, KinkyDungeonPlayerEntity.y, '2');
 			delete KinkyDungeonTilesGet(KinkyDungeonPlayerEntity.x + "," + KinkyDungeonPlayerEntity.y).AltStairAction;
 

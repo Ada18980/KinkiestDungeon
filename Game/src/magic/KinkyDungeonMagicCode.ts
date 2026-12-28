@@ -1394,6 +1394,8 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 
 					KDMovePlayer(en.x, en.y, true, false, false, true);
 					KDMoveEntity(en, newX, newY, false, false, KDHostile(en));
+					KDSyncVisualPosition(KDPlayer());
+					KDSyncVisualPosition(en);
 
 					KinkyDungeonRemoveBuffsWithTag(en, ["displaceend"]);
 					KinkyDungeonRemoveBuffsWithTag(KDPlayer(), ["displaceend"]);
@@ -1406,6 +1408,7 @@ let KinkyDungeonSpellSpecials: Record<string, KDSpellSpecialCode> = {
 					let point = KinkyDungeonGetNearbyPoint(en.x, en.y, true, undefined, true, true);
 					if (point) {
 						KDMovePlayer(point.x, point.y, true, false, false, true);
+						KDSyncVisualPosition(KDPlayer());
 
 						KinkyDungeonSendActionMessage(3, TextGet("KinkyDungeonSpellCastPartial"+spell.name), "#88AAFF", 2 + (spell.channel ? spell.channel - 1 : 0));
 						KDChangeMana(spell.name, "spell", "cast", -KinkyDungeonGetManaCost(spell));

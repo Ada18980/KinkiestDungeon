@@ -2914,6 +2914,7 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 							KDGameData.TeleportLocations.commerce.portalpos_y,
 							false, undefined, undefined, true, true
 						)
+						KDSyncVisualPosition(KDPlayer());
 					}
 					return false;
 				},

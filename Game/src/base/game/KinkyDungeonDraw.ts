@@ -3046,6 +3046,12 @@ function KDhexToRGB(h: string) {
 	return {r:r, g:g, b:b};
 }
 
+function KDSyncVisualPosition(Entity: entity) {
+	if (!Entity) return;
+	Entity.visual_x = Entity.x;
+	Entity.visual_y = Entity.y;
+}
+
 function KinkyDungeonUpdateVisualPosition(Entity: any /*entity | KDBulletVisual*/, amount: number) {
 	// TODO refactor this to somehow allow the handling of both entity and KDBulletVisual
 	if (amount < 0 || Entity.visual_x == undefined || Entity.visual_y == undefined) {

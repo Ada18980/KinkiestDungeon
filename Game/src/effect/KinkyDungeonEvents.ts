@@ -4043,6 +4043,7 @@ const KDEventMapBuff: Record<string, Record<string, (e: KinkyDungeonEvent, buff:
 					&& !KinkyDungeonEntityAt(buff.data.x, buff.data.y)
 					&& !KDIsImmobile(entity)) {
 						KDMoveEntity(entity, buff.data.x, buff.data.y, true, true, true)
+						KDSyncVisualPosition(entity);
 
 						KinkyDungeonRemoveBuffsWithTag(entity, ["displaceend"]);
 					}
@@ -10494,6 +10495,7 @@ let KDEventMapBullet: Record<string, Record<string, (e: KinkyDungeonEvent, b: KD
 					KDBreakAllLeashedTo(enemy);
 					KDBreakTether(enemy);
 					KDMoveEntity(enemy, nearest.x, nearest.y, true);
+					KDSyncVisualPosition(enemy);
 					KinkyDungeonRemoveBuffsWithTag(enemy, ["displaceend"]);
 				}
 				KinkyDungeonSendTextMessage(5, TextGet("KDDragonTeleport"), "#814fb8", 1);
@@ -10556,6 +10558,7 @@ let KDEventMapBullet: Record<string, Record<string, (e: KinkyDungeonEvent, b: KD
 					KDBreakAllLeashedTo(enemy);
 					KDBreakTether(enemy);
 					KDMoveEntity(enemy, point.x, point.y, true);
+					KDSyncVisualPosition(enemy);
 					KinkyDungeonRemoveBuffsWithTag(enemy, ["displaceend"]);
 					//KinkyDungeonSendTextMessage(5, TextGet("KDDragonTeleport"), "#814fb8", 1);
 					KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/Teleport.ogg", enemy);
@@ -10846,6 +10849,7 @@ let KDEventMapBullet: Record<string, Record<string, (e: KinkyDungeonEvent, b: KD
 							KDBreakAllLeashedTo(en);
 							KDBreakTether(en);
 							KDMoveEntity(en, point.x, point.y, false, false, true);
+							KDSyncVisualPosition(en);
 							KinkyDungeonRemoveBuffsWithTag(en, ["displaceend"]);
 						}
 					}
@@ -10876,6 +10880,7 @@ let KDEventMapBullet: Record<string, Record<string, (e: KinkyDungeonEvent, b: KD
 							KDBreakAllLeashedTo(en);
 							KDBreakTether(en);
 							KDMoveEntity(en, point.x, point.y, false, false, true);
+							KDSyncVisualPosition(en);
 							en.teleporting = Math.max(en.teleporting || 0, 4);
 							en.teleportingmax = Math.max(en.teleportingmax || 0, 4);
 							KinkyDungeonRemoveBuffsWithTag(en, ["displaceend"]);
@@ -10908,6 +10913,7 @@ let KDEventMapBullet: Record<string, Record<string, (e: KinkyDungeonEvent, b: KD
 							KDBreakAllLeashedTo(en);
 							KDBreakTether(en);
 							KDMoveEntity(en, point.x, point.y, false, false, true);
+							KDSyncVisualPosition(en);
 							en.teleporting = Math.max(en.teleporting || 0, 1);
 							en.teleportingmax = Math.max(en.teleportingmax || 0, 1);
 							KinkyDungeonRemoveBuffsWithTag(en, ["displaceend"]);

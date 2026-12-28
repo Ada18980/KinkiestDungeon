@@ -2823,6 +2823,7 @@ function KinkyDungeonBulletHit(b: KDBullet, born: number, outOfTime?: boolean, o
 						KDBreakTether(KDPlayer());
 						KDBreakAllLeashedTo(KDPlayer());
 						KDMovePlayer(point.x, point.y, false);
+						KDSyncVisualPosition(KDPlayer());
 						KinkyDungeonSendTextMessage(10, TextGet("KDTeleportNearby"), "#e7cf1a", 2, undefined, undefined, undefined, "Combat");
 						KinkyDungeonSendEvent("teleport", tdata);
 					} else {
@@ -2848,6 +2849,7 @@ function KinkyDungeonBulletHit(b: KDBullet, born: number, outOfTime?: boolean, o
 					KDBreakAllLeashedTo(KDPlayer());
 					KDBreakTether(KDPlayer());
 					KDMovePlayer(b.x, b.y, false);
+					KDSyncVisualPosition(KDPlayer());
 					KinkyDungeonSendEvent("teleport", tdata);
 				} else {
 					KinkyDungeonSendTextMessage(10, TextGet("KDTeleportFail"), "#e7cf1a", 2, undefined, undefined, undefined, "Combat");
