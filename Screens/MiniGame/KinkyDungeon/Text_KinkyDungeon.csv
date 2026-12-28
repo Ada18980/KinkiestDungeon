@@ -35302,3 +35302,6 @@ KDNoDamage,no damage
 
 KDTogglePlayerThirdPerson,Player character referenced in third person
 KDToggleDescPlayerThirdPerson,Uses the third person to refer to the player ('Ada attacks the slime') instead of second person ('You attack the slime')
+
+KDOptionsUndoHypno,Anti-Hypnosis
+KDOptionsUndoHypnoDesc,"The game is not intended to hypnotize the player,\nbut if you find yourself overly suggestible,\nthis short session will reinforce the fact that this is just a game."

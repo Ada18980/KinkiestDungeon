@@ -9137,6 +9137,13 @@ function KDTogglesDraw() {
 					font: KDButtonFont
 				});
 			YY += YYd;
+			DrawButtonKDEx("antiHypnoButton", () => {
+				return true;
+			}, true, CombarXX, YY, 350, CombarHeight, 
+			TextGet("KDOptionsUndoHypno"), KDBaseWhite, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined,
+			KDButtonTooltip(TextGet("KDOptionsUndoHypnoDesc"), 
+			600, "center"))
+			YY += YYd;
 
 
 
