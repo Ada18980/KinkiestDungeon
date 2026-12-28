@@ -180,6 +180,8 @@ interface ModelLayer extends Namable {
 	AutoThighSquishLayers?: Record<string, boolean>,
 	/** Thigh squish radius */
 	AutoThighSquishAmount?: number,
+	AutoThighSquishScaleX?: number,
+	AutoThighSquishScaleY?: number,
 	/** Prevents displacement maps from applying to this item */
 	NoDisplace?: boolean,
 

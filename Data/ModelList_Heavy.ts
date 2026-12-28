@@ -394,7 +394,7 @@ AddModel({
 			HideWhenOverridden: true,
 			InheritColor: "Binder",
 			DisplaceAmount: 100,
-			DisplaceLayers: ToMap(["Legbinder"]),
+			DisplaceLayers: ToMap(["LegbinderSquish"]),
 			DisplacementSprite: "LegbinderSquish",
 
 		},

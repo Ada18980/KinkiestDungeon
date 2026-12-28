@@ -591,6 +591,7 @@ uniform float baggyStrength;
 uniform float baggyUp;
 uniform float baggyDown;
 uniform vec2 bodyRot;
+uniform vec2 squishScale;
 uniform float baggyFalloff;
 uniform float encScale;
 uniform float encBias;
@@ -773,6 +774,10 @@ void main(void)
         }
     }
 
+    // scale sideways and vertical
+    vec2 local = vec2(bodyRot.x * offset.x + bodyRot.y * offset.y, bodyRot.x * offset.y - bodyRot.y * offset.x) * squishScale;
+    offset = vec2(bodyRot.x * local.x - bodyRot.y * local.y, bodyRot.y * local.x + bodyRot.x * local.y);
+
     gl_FragColor = vec4(offset / encScale + encBias, clamp(max(squish, cinch), 0.0, 1.0), 1.0);
 }
 `;
@@ -828,6 +833,7 @@ void main(void)
 `;
 
 let KDAutoSquishDebug = false;
+let KDAutoSquishDebugLast = false;
 
 let KDAutoSquishOuterRatio = 2;
 
@@ -844,6 +850,7 @@ let KDAutoSquishBaggyFalloff = 19; // pixels
 let KDAutoSquishMapResolution = 0.25;
 let KDAutoSquishMapBlur = 6;
 let KDAutoSquishMapCullTime = 300000;
+let KDAutoSquishMapMax = 48;
 let KDAutoSquishRopeBlur = 0.5;
 
 let KDAutoSquishBlurCache: Map<number, PIXIFilter> = new Map();

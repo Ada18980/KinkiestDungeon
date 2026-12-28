@@ -92,6 +92,7 @@ function KDDestroySilhouette(CC: ContainerInfo) {
 	}
 	if (sil.blurSprite && !sil.blurSprite.destroyed) sil.blurSprite.destroy();
 	for (let slot of sil.squishSlots.values()) {
+		if (slot.mapKey) KDAutoSquishMapCache.get(slot.mapKey)?.users.delete(slot);
 		KDCopyLayerDestroy(slot.rope);
 		KDCopyLayerDestroy(slot.cloth);
 	}
@@ -406,6 +407,9 @@ function KDCopyLayerDestroy(cl: KDCopyLayer) {
 interface KDAutoSquishSlot {
 	side: KDSilhouetteSide,
 	innerRadius: number,
+	/** Sideways and vertical multipliers, relative to the body */
+	scaleX: number,
+	scaleY: number,
 	/** The blurred squishing sprite */
 	rope: KDCopyLayer,
 	/** Every layer it squishes, combined */
@@ -416,11 +420,12 @@ interface KDAutoSquishSlot {
 	map: PIXIRenderTexture,
 	encScale: number,
 	encBias: number,
+	mapKey?: string,
 
 	retries?: number,
 }
 
-let KDAutoSquishMapCache: Map<string, {rt: PIXIRenderTexture, encScale: number, encBias: number, lastUsed: number}> = new Map();
+let KDAutoSquishMapCache: Map<string, {rt: PIXIRenderTexture, encScale: number, encBias: number, lastUsed: number, users: Set<KDAutoSquishSlot>}> = new Map();
 let KDAutoSquishMapLastCull = 0;
 
 function KDCullAutoSquishMaps() {
@@ -435,12 +440,26 @@ function KDCullAutoSquishMaps() {
 	}
 }
 
-function KDGetAutoSquishSlot(sil: KDSilhouette, id: string, side: KDSilhouetteSide, innerRadius: number): KDAutoSquishSlot {
+/** Keeps a cap on maps to keep it from growing too fast */
+function KDEvictAutoSquishMaps() {
+	if (KDAutoSquishMapCache.size <= KDAutoSquishMapMax) return;
+	let free = [...KDAutoSquishMapCache.entries()].filter(([_key, entry]) => {return entry.users.size == 0;});
+	free.sort((a, b) => {return a[1].lastUsed - b[1].lastUsed;});
+	for (let [key, entry] of free) {
+		if (KDAutoSquishMapCache.size <= KDAutoSquishMapMax) break;
+		KDAutoSquishMapCache.delete(key);
+		if (!entry.rt.destroyed) entry.rt.destroy(true);
+	}
+}
+
+function KDGetAutoSquishSlot(sil: KDSilhouette, id: string, side: KDSilhouetteSide, innerRadius: number, scaleX: number = 1, scaleY: number = 1): KDAutoSquishSlot {
 	let slot = sil.squishSlots.get(id);
 	if (!slot) {
 		slot = {
 			side: side,
 			innerRadius: innerRadius,
+			scaleX: scaleX,
+			scaleY: scaleY,
 			rope: KDNewCopyLayer(),
 			cloth: KDNewCopyLayer(),
 			used: true,
@@ -453,6 +472,8 @@ function KDGetAutoSquishSlot(sil: KDSilhouette, id: string, side: KDSilhouetteSi
 	}
 	slot.used = true;
 	slot.innerRadius = innerRadius;
+	slot.scaleX = scaleX;
+	slot.scaleY = scaleY;
 	return slot;
 }
 
@@ -526,6 +547,7 @@ function KDAutoSquishGetMesh(w: number, h: number): PIXIMesh {
 			baggyUp: 0,
 			baggyDown: 0,
 			bodyRot: new Float32Array([1, 0]),
+			squishScale: new Float32Array([1, 1]),
 			baggyFalloff: 1,
 			encScale: 1,
 			encBias: 0,
@@ -556,7 +578,8 @@ function KDBakeAutoSquishMap(CC: ContainerInfo, sil: KDSilhouette, slot: KDAutoS
 	let float = KDAutoSquishUseFloat();
 	let reach = KDAutoSquishBaggyMax * Zoom;
 	// 8 bit has to fit the largest offset around 0.5
-	let encScale = float ? 1 : 2 * (slot.innerRadius + reach * Math.max(1, KDAutoSquishBaggyStrength));
+	let encScale = float ? 1 : 2 * (slot.innerRadius + reach * Math.max(1, KDAutoSquishBaggyStrength))
+		* Math.max(1, Math.abs(slot.scaleX), Math.abs(slot.scaleY));
 	let encBias = float ? 0 : 0.5;
 
 	KDUpdateContainerTransform(CC.Container);
@@ -588,6 +611,8 @@ function KDBakeAutoSquishMap(CC: ContainerInfo, sil: KDSilhouette, slot: KDAutoS
 	u.baggyDown = KDAutoSquishBaggyDown;
 	u.bodyRot[0] = Math.cos(CC.Container.rotation);
 	u.bodyRot[1] = Math.sin(CC.Container.rotation);
+	u.squishScale[0] = slot.scaleX;
+	u.squishScale[1] = slot.scaleY;
 	u.baggyFalloff = Math.max(1, KDAutoSquishBaggyFalloff * Zoom);
 	u.encScale = encScale;
 	u.encBias = encBias;
@@ -618,6 +643,7 @@ function KDBakeAutoSquish(CC: ContainerInfo, sil: KDSilhouette, Zoom: number): {
 	let loading = false;
 	for (let [id, slot] of [...sil.squishSlots.entries()]) {
 		if (!slot.used) {
+			if (slot.mapKey) KDAutoSquishMapCache.get(slot.mapKey)?.users.delete(slot);
 			KDCopyLayerDestroy(slot.rope);
 			KDCopyLayerDestroy(slot.cloth);
 			sil.squishSlots.delete(id);
@@ -631,7 +657,7 @@ function KDBakeAutoSquish(CC: ContainerInfo, sil: KDSilhouette, Zoom: number): {
 		if (ready) slot.retries = 0;
 		else if ((slot.retries = (slot.retries || 0) + 1) < 60) loading = true;
 		if (ready && slot.rope.sprites.size > 0) {
-			let key = [slot.side, slot.innerRadius, Zoom, KDModelResolution, KDAutoSquishMapResolution, KDAutoSquishMapBlur,
+			let key = [slot.side, slot.innerRadius, slot.scaleX, slot.scaleY, Zoom, KDModelResolution, KDAutoSquishMapResolution, KDAutoSquishMapBlur,
 				KDAutoSquishBaggyMax, KDAutoSquishBaggyStrength, KDAutoSquishBaggyUp, KDAutoSquishBaggyDown, KDAutoSquishBaggyFalloff,
 				CC.Container.angle, CC.Container.pivot.x, CC.Container.pivot.y, CC.Container.x, CC.Container.y, CC.Container.scale.x, CC.Container.scale.y,
 				sil.hash, rope.hash, cloth.hash].join("|");
@@ -646,10 +672,15 @@ function KDBakeAutoSquish(CC: ContainerInfo, sil: KDSilhouette, Zoom: number): {
                 
 				//  existing map has the right size to bake into
 				let baked = KDBakeAutoSquishMap(CC, sil, slot, Zoom, redo ? entry.rt : undefined);
-				entry = {rt: baked.rt, encScale: baked.encScale, encBias: baked.encBias, lastUsed: CommonTime()};
+				entry = {rt: baked.rt, encScale: baked.encScale, encBias: baked.encBias, lastUsed: CommonTime(), users: entry?.users || new Set()};
 				KDAutoSquishMapCache.set(key, entry);
 			}
 			entry.lastUsed = CommonTime();
+			if (slot.mapKey != key) {
+				if (slot.mapKey) KDAutoSquishMapCache.get(slot.mapKey)?.users.delete(slot);
+				slot.mapKey = key;
+			}
+			entry.users.add(slot);
 			if (slot.map != entry.rt) {
 				slot.map = entry.rt;
 				changed = true;
@@ -661,5 +692,6 @@ function KDBakeAutoSquish(CC: ContainerInfo, sil: KDSilhouette, Zoom: number): {
 			if (!mask.destroyed && slot.map && !slot.map.destroyed && mask.texture != slot.map) mask.texture = slot.map;
 		}
 	}
+	KDEvictAutoSquishMaps();
 	return {changed: changed, loading: loading};
 }

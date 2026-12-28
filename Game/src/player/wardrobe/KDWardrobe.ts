@@ -1263,11 +1263,7 @@ function KDDrawModelList(X: number, C: Character) {
 			if (!en) return false;
 			KDModelList_Categories_index = index;
 			KDModelList_Sublevel_index = -1;
-			if (KDModelListFilter) {
-				KDModelListFilter = "";
-				KDUpdateModelList(0, C);
-				KDUpdateModelList(2, C);
-			}
+			KDModelListFilter = "";
 			KDUpdateModelList(1, C);
 			if (sublevel && KDCurrentModels.get(C).Models.has(sublevel)) {
 				KDSelectedModel = C.Appearance.find((value) => {

@@ -526,6 +526,10 @@ function DrawCharacter(C: Character, X: number, Y: number, Zoom: number,
 	extraPoses: string[] = undefined, containerID?: string,
 	EndMods: PoseMod[] = []): PIXIMesh {
 	if (!DrawCanvas) DrawCanvas = kdcanvas;
+	if (KDAutoSquishDebug != KDAutoSquishDebugLast) {
+		KDAutoSquishDebugLast = KDAutoSquishDebug;
+		for (let mc of KDCurrentModels.values()) mc.ForceUpdate.clear();
+	}
 
 	// Update the RenderCharacterQueue
 	let renderqueue = RenderCharacterQueue.get(C);
@@ -1312,6 +1316,7 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 	}
 
 	interface FilterDef {sprite: PIXISprite, spriteFunc: () => PIXISprite, id: string, spriteName?: string, hash: string, type?: string[], amount: number, zIndex?: number,
+		squishScaleX?: number, squishScaleY?: number,
 		
 		spriteFuncIn?: (cont: PIXIContainer, key: string) => PIXISprite, spritesIn?: Map<PIXIContainer, PIXISprite>};
 
@@ -1464,6 +1469,8 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 					let rot = transform.rot;
 					let obj: FilterDef = {
 						amount: dAmount * (l.AutoThighSquishAmount || 20) * Zoom,
+						squishScaleX: l.AutoThighSquishScaleX ?? 1,
+						squishScaleY: l.AutoThighSquishScaleY ?? 1,
 						hash: sid,
 						zIndex: zzz,
 						id: sid,
@@ -2175,7 +2182,7 @@ function DrawCharacterModels(containerID: string, MC: ModelContainer, X, Y, Zoom
 						}
 						let silSide = KDSilhouetteSideFor(origlayer);
 						let slotId = ef.hash + "_" + silSide;
-						let slot = KDGetAutoSquishSlot(silhouette, slotId, silSide, ef.amount);
+						let slot = KDGetAutoSquishSlot(silhouette, slotId, silSide, ef.amount, ef.squishScaleX, ef.squishScaleY);
 						KDAutoSquishAddRope(slot, dsprite);
 						squishSlots.push(slot);
 						let mapSpr = KDGetAutoSquishMask(ContainerContainer, silhouette, slot, slotId, cc, sg || "main");
