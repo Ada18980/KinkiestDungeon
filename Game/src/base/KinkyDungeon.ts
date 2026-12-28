@@ -1326,12 +1326,9 @@ function KinkyDungeonLoad(): void {
 			// Trigger mouse clicked
 			//MouseClicked = true;
 			let wasContextOpen = KDContextMenu;
-			if (KDDrawGameContextMenu[KDCurrentHoverButton?.contextMenu]) {
-				if (KDDrawGameContextMenu[KDCurrentHoverButton.contextMenu](false, MouseX, MouseY).length > 0) {
-					KDContextMenu = !KDContextMenu;
-				}
-			} else if (KDDrawGameContextMenu[KinkyDungeonDrawState]) {
-				if (KDDrawGameContextMenu[KinkyDungeonDrawState](false, MouseX, MouseY).length > 0) {
+			let menu = KDGetActiveContextMenu();
+			if (menu) {
+				if (menu(false, MouseX, MouseY).length > 0) {
 					KDContextMenu = !KDContextMenu;
 				}
 			} else KDContextMenu = false;
@@ -1347,16 +1344,11 @@ function KinkyDungeonLoad(): void {
 		} else {
 			event.preventDefault();
 			let wasContextOpen = KDContextMenu;
-			if (KDDrawGameContextMenu[KDCurrentHoverButton?.contextMenu]) {
-				if (KDDrawGameContextMenu[KDCurrentHoverButton.contextMenu](false, MouseX, MouseY).length > 0) {
+			let menu = KDGetActiveContextMenu();
+			if (menu) {
+				if (menu(false, MouseX, MouseY).length > 0) {
 					KDContextMenu = !KDContextMenu;
 				}
-			} else if (KinkyDungeonState == "Game") {
-				if (KDDrawGameContextMenu[KinkyDungeonDrawState]) {
-					if (KDDrawGameContextMenu[KinkyDungeonDrawState](false, MouseX, MouseY).length > 0) {
-						KDContextMenu = !KDContextMenu;
-					}
-				} else KDContextMenu = false;
 			} else KDContextMenu = false;
 
 			let cancel = false;
@@ -1708,6 +1700,7 @@ function KinkyDungeonRun() {
 	if (KinkyDungeonState != KDLastClickState) {
 		KDLastClickState = KinkyDungeonState;
 		KDClickStateChangeTime = CommonTime();
+		KDContextMenu = false;
 	}
 
 	if (KDButtonHovering > 0) KDButtonHovering--;
@@ -1879,16 +1872,17 @@ function KinkyDungeonRun() {
 	KDUpdateMusic();
 
 	KDDoFade();
-	
+
+	if (KDCurrentHoverBox && !KDLastButtonsCache[KDCurrentHoverBox.name]) {
+		KDCurrentHoverBox = undefined;
+	}
+
     if (KDHoverTypes.includes(KDCurrentHoverBox?.Hover?.type)) {
         KDHoverFunctions[KDCurrentHoverBox?.Hover?.type](KDCurrentHoverBox, KDCurrentHoverBox.Hover);
     }
 
-	if (KDContextMenu && KDCurrentHoverButton?.contextMenu) {
-		KDDrawGameContextMenu[KDCurrentHoverButton.contextMenu](true, MouseX, MouseY);
-	} else
-	if (KDContextMenu && KDDrawGameContextMenu[KinkyDungeonDrawState]) {
-		KDDrawGameContextMenu[KinkyDungeonDrawState](true, MouseX, MouseY);
+	if (KDContextMenu) {
+		KDGetActiveContextMenu()?.(true, MouseX, MouseY);
 	}
 
 	if (KDErrorText && KDErrorTextTime + KDErrorTextTime_DELAY > CommonTime()) {
@@ -2258,6 +2252,7 @@ function KinkyDungeonRun() {
 				DrawButtonKDEx("antiHypnoButton", () => {
 					KDFadeOut = "AntiHypnosis";
 					KDFadeOutSpeed = 1/1000;
+					KDFadeInSpeed = 1/1000;
 					KDFadeColor = "#000000";
 					KDCurrentFadeAlpha = 0;
 					return true;
@@ -6816,16 +6811,7 @@ let KDAwaitingModLoad = false;
 function KDHandleMouseDown() {
 	allowMusic = true;
 	if (KDAwaitingModLoad) return true;
-	if (KDContextMenu && KDCurrentHoverButton?.contextMenu
-	) {
-		if (!MouseIn(KDContextXX, KDContextYY, KDContextW, KDContextH)) {
-			//KDContextMenu = false;
-			return true;
-		}
-		KDProcessHoldButtons();
-		return true;
-	} else if (KDContextMenu && KDDrawGameContextMenu[KinkyDungeonDrawState]
-	) {
+	if (KDContextMenu && KDGetActiveContextMenu()) {
 		if (!MouseIn(KDContextXX, KDContextYY, KDContextW, KDContextH)) {
 			//KDContextMenu = false;
 			return true;
@@ -6846,16 +6832,7 @@ function KinkyDungeonHandleClick(event: MouseEvent) {
 	KDLastForceRefresh = CommonTime() - KDLastForceRefreshInterval - 10;
 	if (KDAwaitingModLoad) return true;
 	if (KinkyDungeonState != KDLastClickState || CommonTime() - KDClickStateChangeTime < KDClickStateLockoutTime) return true;
-	if (KDContextMenu && KDCurrentHoverButton?.contextMenu
-	) {
-		if (!MouseIn(KDContextXX, KDContextYY, KDContextW, KDContextH)) {
-			KDContextMenu = false;
-			return true;
-		}
-		KDProcessButtons();
-		return true;
-	} else if (KDContextMenu && KDDrawGameContextMenu[KinkyDungeonDrawState]
-	) {
+	if (KDContextMenu && KDGetActiveContextMenu()) {
 		if (!MouseIn(KDContextXX, KDContextYY, KDContextW, KDContextH)) {
 			KDContextMenu = false;
 			return true;
@@ -7274,12 +7251,9 @@ window.addEventListener('touchend', function(event: TouchEvent) {
 		if (!HoldMoved && LastHoldTime > LongHoldThresh) {
 			if (KDMouseInPlayableArea()) {
 				let wasContextOpen = KDContextMenu;
-				if (KDContextMenu && KDCurrentHoverButton?.contextMenu) {
-					if (KDDrawGameContextMenu[KDCurrentHoverButton.contextMenu](false, MouseX, MouseY).length > 0) {
-						KDContextMenu = !KDContextMenu;
-					}
-				} else if (KDDrawGameContextMenu[KinkyDungeonDrawState]) {
-					if (KDDrawGameContextMenu[KinkyDungeonDrawState](false, MouseX, MouseY).length > 0) {
+				let menu = KDGetActiveContextMenu(KDContextMenu);
+				if (menu) {
+					if (menu(false, MouseX, MouseY).length > 0) {
 						KDContextMenu = !KDContextMenu;
 					}
 				} else KDContextMenu = false;
@@ -9566,12 +9540,14 @@ function KDCullCaches() {
 
 let KDFadeOut: string = "";
 let KDFadeOutSpeed = 1/1000;
+let KDFadeInSpeed = 1/1000;
+
 let KDCurrentFadeAlpha = 0;
 let KDFadeColor = "#000000";
 
 function KDDoFade() {
 	if (KDCurrentFadeAlpha > 0) {
-		if (!KDFadeOut) KDCurrentFadeAlpha = Math.max(0,  KDCurrentFadeAlpha - KDFadeOutSpeed * KDDrawDelta);
+		if (!KDFadeOut) KDCurrentFadeAlpha = Math.max(0,  KDCurrentFadeAlpha - KDFadeInSpeed * KDDrawDelta);
 	}
 	if (KDFadeOut) {
 		KDCurrentFadeAlpha = Math.min(1,  KDCurrentFadeAlpha + KDFadeOutSpeed * KDDrawDelta);

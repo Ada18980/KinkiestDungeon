@@ -340,12 +340,9 @@ let KDStruggleButtons: Record<string, (data: KDStruggleButtonData, i: number, qu
         let allowed = false;
         if (
             DrawButtonKDExContext("sgContext" + button_index + sg.group, "RestraintContext", (_b) => {
-                if (KDContextMenu && KDCurrentHoverButton?.contextMenu) {
-                    if (KDDrawGameContextMenu[KDCurrentHoverButton.contextMenu](false, MouseX, MouseY).length > 0) {
-                        KDContextMenu = !KDContextMenu;
-                    }
-                } else if (KDDrawGameContextMenu[KinkyDungeonDrawState]) {
-                    if (KDDrawGameContextMenu[KinkyDungeonDrawState](false, MouseX, MouseY).length > 0) {
+                let menu = KDGetActiveContextMenu(KDContextMenu);
+                if (menu) {
+                    if (menu(false, MouseX, MouseY).length > 0) {
                         KDContextMenu = !KDContextMenu;
                     }
                 } else KDContextMenu = false;

@@ -315,14 +315,19 @@ function KDDrawAntiHypnosis() {
 
     let bw = 350;
     let bh = 64;
-    if (MouseIn(PIXIWidth/2 - PIXIWidth/6, PIXIHeight - 300, PIXIWidth/3, 300)) {
-        KDAntiHypnoBackButtonY = Math.min(KDAntiHypnoBackButtonYMax, KDAntiHypnoBackButtonY + (2 - KDAntiHypnoBackButtonY/KDAntiHypnoBackButtonYMax) * KDAntiHypnoBackButtonYSpeed * KDDrawDelta);
+    if (MouseIn(PIXIWidth/2 - PIXIWidth/6, PIXIHeight - 200, PIXIWidth/3, 200)) {
+        KDAntiHypnoBackButtonY = Math.min(KDAntiHypnoBackButtonYMax, KDAntiHypnoBackButtonY +
+            (2 - KDAntiHypnoBackButtonY/KDAntiHypnoBackButtonYMax) * KDAntiHypnoBackButtonYSpeed * KDDrawDelta);
     } else {
         KDAntiHypnoBackButtonY = Math.max(0, KDAntiHypnoBackButtonY - KDAntiHypnoBackButtonYSpeed * KDDrawDelta);
     }
     if (KDAntiHypnoBackButtonY > 0) {
         DrawButtonKDEx("antiHypnoBack", () => {
-            KinkyDungeonState = "Menu";
+            KDFadeOut = "Menu";
+            KDFadeOutSpeed = 1/1000;
+            KDFadeInSpeed = 1/1000;
+            KDFadeColor = "#000000";
+            KDCurrentFadeAlpha = 0;
             return true;
         }, true, PIXIWidth/2 - bw/2, PIXIHeight - KDAntiHypnoBackButtonY, bw, bh,
         TextGet("KDAntiHypnosisBack"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {
@@ -333,7 +338,7 @@ function KDDrawAntiHypnosis() {
 
 let KDAntiHypnoBackButtonY = 0;
 let KDAntiHypnoBackButtonYMax = 100;
-let KDAntiHypnoBackButtonYSpeed = .25 * KDAntiHypnoBackButtonYMax;
+let KDAntiHypnoBackButtonYSpeed = .7 * KDAntiHypnoBackButtonYMax / 1000;
 function KDUpdateAntiHypnosisGraphics(g: PIXIGraphics, elapsed: number) {
     KDHypnoSpiralProgress += KDDrawDelta;
     g.clear();

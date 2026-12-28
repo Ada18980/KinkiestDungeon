@@ -145,6 +145,19 @@ let KDDrawGameContextMenu = {
 	},
 }
 
+// TODO
+let KDDrawStateContextMenu: Record<string, (draw: boolean, mouseX: number, mouseY: number) => string[]> = {
+
+};
+
+function KDGetActiveContextMenu(useHover: boolean = true): (draw: boolean, mouseX: number, mouseY: number) => string[] {
+	if (useHover && KDCurrentHoverButton?.contextMenu && KDDrawGameContextMenu[KDCurrentHoverButton.contextMenu])
+		return KDDrawGameContextMenu[KDCurrentHoverButton.contextMenu];
+	return KinkyDungeonState == "Game"
+		? KDDrawGameContextMenu[KinkyDungeonDrawState]
+		: KDDrawStateContextMenu[KinkyDungeonState];
+}
+
 
 
 function KDGetGameContextActionsVanilla(
