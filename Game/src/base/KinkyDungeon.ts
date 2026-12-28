@@ -1878,7 +1878,7 @@ function KinkyDungeonRun() {
 	KDUpdateVibeSounds();
 	KDUpdateMusic();
 
-
+	KDDoFade();
 	
     if (KDHoverTypes.includes(KDCurrentHoverBox?.Hover?.type)) {
         KDHoverFunctions[KDCurrentHoverBox?.Hover?.type](KDCurrentHoverBox, KDCurrentHoverBox.Hover);
@@ -1962,6 +1962,7 @@ function KinkyDungeonRun() {
 			KinkyDungeonPlayer == Char ? KDToggles.FlipPlayer : false,
 			undefined, KDMAINPORTRAITID);
 	}
+
 
 	if (CommonIsMobile && mouseDown && !KDMouseInPlayableArea()) {
 		KDDraw(kdcanvas, kdpixisprites, "cursor", KinkyDungeonRootDirectory + "Cursor.png", MouseX, MouseY, 72, 72, undefined, {
@@ -2242,9 +2243,74 @@ function KinkyDungeonRun() {
 					KinkyDungeonState = "TileEditor";
 					KinkyDungeonUpdateLightGrid = true;
 					return true;
-				}, true, 1000-350/2, ii, 350, 64, TextGet("KDTileEditorOpen"), KDBaseWhite, "");
+				}, true, 1000-350/2, ii, 350, 64, 
+				TextGet("KDTileEditorOpen"), KDBaseWhite, "");
+				ii += 80;
 			}
 
+			if (!KinkyDungeonStatsChoice.get("NoHypno")) {
+
+				let bw = 350;
+				let bx = 1000-350/2;
+				let by = ii;
+				let bh = 64;
+
+				DrawButtonKDEx("antiHypnoButton", () => {
+					KDFadeOut = "AntiHypnosis";
+					KDFadeOutSpeed = 1/1000;
+					KDFadeColor = "#000000";
+					KDCurrentFadeAlpha = 0;
+					return true;
+				}, true, 
+				bx, by, bw, bh,
+				TextGet("KDOptionsUndoHypno"), KDBaseWhite, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined,
+				KDButtonTooltip(TextGet("KDOptionsUndoHypnoDesc"),
+				600, "center"))
+				//DrawBoxKD(CombarXX, YY, 350, CombarHeight, KDBaseWhite, false, 
+				//	0.1 + 0.05 * Math.sin(CommonTime()/800), 100);
+
+				if (KDToggles.HypnoSpiral) {
+
+					let mask = FillRectKD(kdcanvas, kdpixisprites, 
+					"antiHypnoButton_mask", {
+						Left: bx,
+						Top: by,
+						Width: bw - 1,
+						Height: bh - 1,
+						Color: KDBaseWhite,
+						zIndex: 100 + 0.01,
+						alpha: 1.0
+					});
+
+					let angle = kdpixisprites.get("antiHypnoButton_spiral")?.rotation || 0;
+					let exists = !!kdpixisprites.get("antiHypnoButton_spiral");
+					let ang = (angle - KDDrawDelta * KDHypnoSpin * (1 + 1 * KDHypnoSpinMult)) % (Math.PI * 2);
+
+					let spiral = KDDraw(kdcanvas, kdpixisprites, 
+						"antiHypnoButton_spiral",
+						KinkyDungeonRootDirectory + "HypnoSpiral.png", 
+						bx + bw/2, 
+						by + bh/2, 
+						undefined, undefined,
+						ang, {
+							zIndex: 100 + 0.01,
+							mask: mask,
+							alpha: (0.1 + 0.9 * 1) * 0.5 * 0.4 * (0.7 + 0.3 * Math.sin((CommonTime() / 3000) % (Math.PI * 2)))
+						}
+					)
+					if (!spiral) return;
+					if (!exists) {
+						spiral.anchor.set(0.5);
+
+					}
+					spiral.scale.set(1.1* bw/512);
+					spiral.rotation = ang;
+				}
+
+				
+
+				ii += 80;
+			}
 
 			KDDrawWardrobeButton();
 
@@ -3483,6 +3549,8 @@ function KinkyDungeonRun() {
 		KDBaseWhite, "");
 	} else if (KinkyDungeonState == "Toggles") {
 		KDTogglesDraw();
+	} else if (KinkyDungeonState == "AntiHypnosis") {
+		KDDrawAntiHypnosis();
 	} else if (KinkyDungeonState == "ModConfig") {
 		KDDrawModConfigs();
 	} else if (KinkyDungeonState == "LoadSlots") {
@@ -8940,6 +9008,9 @@ function KDTogglesDraw() {
 		KDCustomToggleTab[KDToggleTab]();
 	} else {
 		if (KDToggleTab == "Main") {
+
+			
+
 			DrawButtonKDEx("kdtoggle_save", (b) => {
 
 				KDGenBackupString().then((text) => {
@@ -8953,7 +9024,7 @@ function KDTogglesDraw() {
 				})
 				return true;
 			}, !KDBusySavingBackup && !KinkyDungeonGameFlag, 
-			PIXIWidth - 235, 900, 200, 64, 
+			PIXIWidth - 235, PIXIHeight - 100, 200, 64, 
 			TextGet("KDFullBackup"), (KDBusySavingBackup || KinkyDungeonGameFlag) ? KDBaseLightGrey : KDBaseWhite,  undefined,  undefined,  undefined, 
 			undefined,  undefined, undefined, undefined, {
 				hoverData: {
@@ -8983,7 +9054,7 @@ function KDTogglesDraw() {
 		let XX = KDToggleTab == "Main" ? 940 : 540;
 		let YYstart = 60;
 		let YYmax = 810;
-		let YY = YYstart;
+		let by = YYstart;
 
 		let YYd = KDCustomOptionsSpacing[KDToggleTab] || 74;
 		let size = KDCustomOptionsSize[KDToggleTab] || 64;
@@ -9004,23 +9075,23 @@ function KDTogglesDraw() {
 					KDToggles[toggle] = !KDToggles[toggle];
 				KDSaveToggles();
 				return true;
-			}, true, XX, YY, size, size, TextGet("KDToggle" + toggle), KDToggles[toggle], false, KDBaseWhite, undefined, {
+			}, true, XX, by, size, size, TextGet("KDToggle" + toggle), KDToggles[toggle], false, KDBaseWhite, undefined, {
 				maxWidth: 350,
 				fontSize: KDCustomOptionsFontSize[KDToggleTab] || 24,
 				scaleImage: true,
 			}, KDToggleTooltip(toggle));
 
-			YY += YYd;
-			if (YY > YYmax) {
-				YY = YYstart;
+			by += YYd;
+			if (by > YYmax) {
+				by = YYstart;
 				XX += XXd;
 			}
 		}
 		//MainCanvas.textAlign = "center";
 
-		YY = YYstart + 0;
+		by = YYstart + 0;
 		YYd = 72;
-		let CombarXX = 550;
+		let bx = 550;
 		let CombarHeight = 50;
 
 
@@ -9035,11 +9106,11 @@ function KDTogglesDraw() {
 					KDUpdateScreen();
 					return true;
 				}, true,
-					CombarXX, YY, 350, CombarHeight,
+					bx, by, 350, CombarHeight,
 					TextGet("KDResolution" + (KDResolutionConfirm ? "Confirm" : "")) + " " + Math.round(KDResolution * 50) + "%", KDBaseWhite, "",
 					() => KDResolutionList[(KDResolutionListIndex + KDResolutionList.length - 1) % KDResolutionList.length] * 50 + "%",
 					() => KDResolutionList[(KDResolutionListIndex + 1) % KDResolutionList.length] * 50 + "%");
-				YY += YYd;
+				by += YYd;
 				DrawBackNextButtonKDEx("optModelResolution", (dir, _bdata) => {
 					KDModelResolutionListIndex = KDCycleIndex(KDModelResolutionListIndex, KDResolutionList.length, dir);
 					KDModelResolution = KDResolutionList[KDModelResolutionListIndex];
@@ -9047,11 +9118,11 @@ function KDTogglesDraw() {
 					KDRefreshAllModels();
 					return true;
 				}, true,
-					CombarXX, YY, 350, CombarHeight,
+					bx, by, 350, CombarHeight,
 					TextGet("KDModelResolution") + " " + Math.round(KDModelResolution * 50) + "%", KDBaseWhite, "",
 					() => KDResolutionList[(KDModelResolutionListIndex + KDResolutionList.length - 1) % KDResolutionList.length] * 50 + "%",
 					() => KDResolutionList[(KDModelResolutionListIndex + 1) % KDResolutionList.length] * 50 + "%");
-				YY += YYd;
+				by += YYd;
 				DrawBackNextButtonKDEx("optGamma", (dir, _bdata) => {
 					KDGammaListIndex = KDCycleIndex(KDGammaListIndex, KDGammaList.length, dir);
 					KDGamma = KDGammaList[KDGammaListIndex] || 0;
@@ -9059,20 +9130,20 @@ function KDTogglesDraw() {
 					kdgammafilterstore[0] = KDGamma;
 					return true;
 				}, true,
-					CombarXX, YY, 350, CombarHeight, TextGet("KDGamma") + " " + (Math.round(KDGamma * 100) + "%"), KDBaseWhite, "",
+					bx, by, 350, CombarHeight, TextGet("KDGamma") + " " + (Math.round(KDGamma * 100) + "%"), KDBaseWhite, "",
 					() => KDGammaList[(KDGammaListIndex + KDGammaList.length - 1) % KDGammaList.length] * 100 + "%",
 					() => KDGammaList[(KDGammaListIndex + 1) % KDGammaList.length] * 100 + "%");
-				YY += YYd * 1.25;
+				by += YYd * 1.25;
 				DrawBackNextButtonKDEx("optCharSize", (dir, _bdata) => {
 					KDCharSizeListIndex = KDCycleIndex(KDCharSizeListIndex, KDCharSizeList.length, dir);
 					KDCharSize = KDCharSizeList[KDCharSizeListIndex] || 0;
 					localStorage.setItem("KDCharSize", "" + KDCharSizeListIndex);
 					return true;
 				}, true,
-					CombarXX, YY, 350, CombarHeight, TextGet("KDCharSize") + " " + (Math.round(KDCharSize * 100) + "%"), KDBaseWhite, "",
+					bx, by, 350, CombarHeight, TextGet("KDCharSize") + " " + (Math.round(KDCharSize * 100) + "%"), KDBaseWhite, "",
 					() => KDCharSizeList[(KDCharSizeListIndex + KDCharSizeList.length - 1) % KDCharSizeList.length] * 100 + "%",
 					() => KDCharSizeList[(KDCharSizeListIndex + 1) % KDCharSizeList.length] * 100 + "%");
-				YY += YYd;
+				by += YYd;
 			}
 
 			DrawBackNextButtonKDEx("optVibeVolume", (dir, _bdata) => {
@@ -9081,69 +9152,63 @@ function KDTogglesDraw() {
 				localStorage.setItem("KDVibeVolume", "" + KDVibeVolumeListIndex);
 				return true;
 			}, true,
-				CombarXX, YY, 350, CombarHeight, TextGet("KDVibeVolume") + " " + (KDVibeVolume * 100 + "%"), KDBaseWhite, "",
+				bx, by, 350, CombarHeight, TextGet("KDVibeVolume") + " " + (KDVibeVolume * 100 + "%"), KDBaseWhite, "",
 				() => KDVibeVolumeList[(KDVibeVolumeListIndex + KDVibeVolumeList.length - 1) % KDVibeVolumeList.length] * 100 + "%",
 				() => KDVibeVolumeList[(KDVibeVolumeListIndex + 1) % KDVibeVolumeList.length] * 100 + "%");
-			YY += YYd;
+			by += YYd;
 			DrawBackNextButtonKDEx("optMusicVolume", (dir, _bdata) => {
 				KDMusicVolumeListIndex = KDCycleIndex(KDMusicVolumeListIndex, KDMusicVolumeList.length, dir);
 				KDMusicVolume = KDMusicVolumeList[KDMusicVolumeListIndex];
 				localStorage.setItem("KDMusicVolume", "" + KDMusicVolumeListIndex);
 				return true;
 			}, true,
-				CombarXX, YY, 350, CombarHeight, TextGet("KDMusicVolume") + " " + (KDMusicVolume * 100 + "%"), KDBaseWhite, "",
+				bx, by, 350, CombarHeight, TextGet("KDMusicVolume") + " " + (KDMusicVolume * 100 + "%"), KDBaseWhite, "",
 				() => KDMusicVolumeList[(KDMusicVolumeListIndex + KDMusicVolumeList.length - 1) % KDMusicVolumeList.length] * 100 + "%",
 				() => KDMusicVolumeList[(KDMusicVolumeListIndex + 1) % KDMusicVolumeList.length] * 100 + "%");
-			YY += YYd;
+			by += YYd;
 			DrawBackNextButtonKDEx("optSfxVolume", (dir, _bdata) => {
 				KDSfxVolumeListIndex = KDCycleIndex(KDSfxVolumeListIndex, KDSfxVolumeList.length, dir);
 				KDSfxVolume = KDSfxVolumeList[KDSfxVolumeListIndex];
 				localStorage.setItem("KDSfxVolume", "" + KDSfxVolumeListIndex);
 				return true;
 			}, true,
-				CombarXX, YY, 350, CombarHeight, TextGet("KDSfxVolume") + " " + (KDSfxVolume * 100 + "%"), KDBaseWhite, "",
+				bx, by, 350, CombarHeight, TextGet("KDSfxVolume") + " " + (KDSfxVolume * 100 + "%"), KDBaseWhite, "",
 				() => KDSfxVolumeList[(KDSfxVolumeListIndex + KDSfxVolumeList.length - 1) % KDSfxVolumeList.length] * 100 + "%",
 				() => KDSfxVolumeList[(KDSfxVolumeListIndex + 1) % KDSfxVolumeList.length] * 100 + "%");
-			YY += YYd;
+			by += YYd;
 			DrawBackNextButtonKDEx("optAnimSpeed", (dir, _bdata) => {
 				KDAnimSpeedListIndex = KDCycleIndex(KDAnimSpeedListIndex, KDAnimSpeedList.length, dir);
 				KDAnimSpeed = KDAnimSpeedList[KDAnimSpeedListIndex] || 0;
 				localStorage.setItem("KDAnimSpeed", "" + KDAnimSpeedListIndex);
 				return true;
 			}, true,
-				CombarXX, YY, 350, CombarHeight, TextGet("KDAnimSpeed") + " " + (KDAnimSpeed * 100 + "%"), KDBaseWhite, "",
+				bx, by, 350, CombarHeight, TextGet("KDAnimSpeed") + " " + (KDAnimSpeed * 100 + "%"), KDBaseWhite, "",
 				() => KDAnimSpeedList[(KDAnimSpeedListIndex + KDAnimSpeedList.length - 1) % KDAnimSpeedList.length] * 100 + "%",
 				() => KDAnimSpeedList[(KDAnimSpeedListIndex + 1) % KDAnimSpeedList.length] * 100 + "%");
-			YY += YYd * 1.25;
+			by += YYd * 1.25;
 			DrawBackNextButtonKDEx("optSelectedFont", (dir, _bdata) => {
 				KDSelectedFontListIndex = KDCycleIndex(KDSelectedFontListIndex, KDSelectedFontList.length, dir);
 				KDSelectedFont = KDFonts.get(KDSelectedFontList[KDSelectedFontListIndex])?.alias || KDFontName;
 				localStorage.setItem("KDSelectedFont", "" + KDSelectedFontListIndex);
 				return true;
 			}, true,
-				CombarXX, YY, 350, CombarHeight, TextGet("KDSelectedFont") + " " + (KDSelectedFont), KDBaseWhite, "",
+				bx, by, 350, CombarHeight, TextGet("KDSelectedFont") + " " + (KDSelectedFont), KDBaseWhite, "",
 				() => KDSelectedFontList[(KDSelectedFontListIndex + KDSelectedFontList.length - 1) % KDSelectedFontList.length],
 				() => KDSelectedFontList[(KDSelectedFontListIndex + 1) % KDSelectedFontList.length]);
-			YY += YYd;
+			by += YYd;
 			DrawBackNextButtonKDEx("optButtonFont", (dir, _bdata) => {
 				KDButtonFontListIndex = KDCycleIndex(KDButtonFontListIndex, KDButtonFontList.length, dir);
 				KDButtonFont = KDFonts.get(KDButtonFontList[KDButtonFontListIndex])?.alias || KDFontName;
 				localStorage.setItem("KDButtonFont", "" + KDButtonFontListIndex);
 				return true;
 			}, true,
-				CombarXX, YY, 350, CombarHeight, TextGet("KDButtonFont") + " " + (KDButtonFont), KDBaseWhite, "",
+				bx, by, 350, CombarHeight, TextGet("KDButtonFont") + " " + (KDButtonFont), KDBaseWhite, "",
 				() => KDButtonFontList[(KDButtonFontListIndex + KDButtonFontList.length - 1) % KDButtonFontList.length],
 				() => KDButtonFontList[(KDButtonFontListIndex + 1) % KDButtonFontList.length], undefined, undefined, undefined, {
 					font: KDButtonFont
 				});
-			YY += YYd;
-			DrawButtonKDEx("antiHypnoButton", () => {
-				return true;
-			}, true, CombarXX, YY, 350, CombarHeight, 
-			TextGet("KDOptionsUndoHypno"), KDBaseWhite, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined,
-			KDButtonTooltip(TextGet("KDOptionsUndoHypnoDesc"), 
-			600, "center"))
-			YY += YYd;
+			by += YYd;
+			
 
 
 
@@ -9497,4 +9562,33 @@ function KDCullCaches() {
 	KDLastCacheCull = CommonTime() + KDLastCacheCullTime;
 
 	if (KDCanImprisonInFurnitureCache.size > 0) KDCanImprisonInFurnitureCache.clear();
+}
+
+let KDFadeOut: string = "";
+let KDFadeOutSpeed = 1/1000;
+let KDCurrentFadeAlpha = 0;
+let KDFadeColor = "#000000";
+
+function KDDoFade() {
+	if (KDCurrentFadeAlpha > 0) {
+		if (!KDFadeOut) KDCurrentFadeAlpha = Math.max(0,  KDCurrentFadeAlpha - KDFadeOutSpeed * KDDrawDelta);
+	}
+	if (KDFadeOut) {
+		KDCurrentFadeAlpha = Math.min(1,  KDCurrentFadeAlpha + KDFadeOutSpeed * KDDrawDelta);
+		if (KDCurrentFadeAlpha >= 1) {
+			KinkyDungeonState = KDFadeOut;
+			KDFadeOut = ""; 
+		}
+	}
+	if (KDCurrentFadeAlpha > 0) {
+		FillRectKD(kdcanvas, kdpixisprites, "fadebg", {
+			Left: 0,
+			Top: 0,
+			Width: PIXIWidth,
+			Height: PIXIHeight,
+			Color: KDFadeColor,
+			zIndex: 10000,
+			alpha: KDCurrentFadeAlpha,
+		});
+	}
 }

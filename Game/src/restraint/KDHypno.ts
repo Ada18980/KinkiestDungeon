@@ -49,7 +49,7 @@ let KDHypnoRenderTypes: Record<string, KDHypnoRenderType> = {
             let exists = !!kdpixisprites.get("hypnobutton_" + button.x + "," + button.y + "," + button.textKey + "_spiral");
             let ang = (angle + KDDrawDelta * KDHypnoSpin * (1 + trance * KDHypnoSpinMult)) % (Math.PI * 2);
 
-            KDDraw(kdcanvas, kdpixisprites, "hypnobutton_" + button.x + "," + button.y + "," + button.textKey + "_spiral",
+            let spiral = KDDraw(kdcanvas, kdpixisprites, "hypnobutton_" + button.x + "," + button.y + "," + button.textKey + "_spiral",
                 KinkyDungeonRootDirectory + "HypnoSpiral.png", 
                  x + button.width*KinkyDungeonGridSizeDisplay/2, 
                  y + button.height*KinkyDungeonGridSizeDisplay/2, 
@@ -60,12 +60,13 @@ let KDHypnoRenderTypes: Record<string, KDHypnoRenderType> = {
                     alpha: (0.1 + 0.9 * trance) * alpha * 0.4 * (0.7 + 0.3 * Math.sin((CommonTime() / 3000) % (Math.PI * 2)))
                 }
             )
+            if (!spiral) return;
             if (!exists) {
-                kdpixisprites.get("hypnobutton_" + button.x + "," + button.y + "," + button.textKey + "_spiral").anchor.set(0.5);
-                
+                spiral.anchor.set(0.5);
+
             }
-            kdpixisprites.get("hypnobutton_" + button.x + "," + button.y + "," + button.textKey + "_spiral").scale.set(1.1* button.width*KinkyDungeonGridSizeDisplay/512);
-            kdpixisprites.get("hypnobutton_" + button.x + "," + button.y + "," + button.textKey + "_spiral").rotation = ang;
+            spiral.scale.set(1.1* button.width*KinkyDungeonGridSizeDisplay/512);
+            spiral.rotation = ang;
             
         },
     },
@@ -127,7 +128,12 @@ function KDAddHypnoButton(buff: string, amount: number, textKey: string, textDat
         button.y = Math.round(Math.sin(angle) * length);
     }
 
+    if (!KDGameData.HypnoButtons) {
+        KDGameData.HypnoButtons = [];
+    }
+
     let isOnScreen: (button: HypnoButton) => boolean = (button) => {
+        if (!KDPlayer()) return true;
         let rx = KDPlayer().x - KinkyDungeonCamX + button.x;
         let ry = KDPlayer().y - KinkyDungeonCamY + button.y;
         return rx >= KDPlayerPortraitWidth/KinkyDungeonGridSizeDisplay && ry >= 0
@@ -184,9 +190,6 @@ function KDAddHypnoButton(buff: string, amount: number, textKey: string, textDat
         }
     }
 
-    if (!KDGameData.HypnoButtons) {
-        KDGameData.HypnoButtons = [];
-    }
     KDGameData.HypnoButtons.push(button);
     return button;
 }
@@ -206,10 +209,10 @@ function KDDrawHypnoButton(button: HypnoButton, x: number, y: number, alpha: num
                 } else {
                     button.clicked = true;
                     let player = KDPlayer();
-                    if (button.extratrance) {
+                    if (button.extratrance && player) {
                         KDAddTrance(player, button.extratrance);
                     }
-                    if (button.amount) {
+                    if (button.amount && player) {
                         KDAddSpecialStat(button.buff, player, button.amount, true);
                     }
                     if (button.callback && KinkyDungeonFindID(button.player)) {
@@ -272,6 +275,7 @@ let KDHypnoCallbacks : Record<string, (data: any) => void> = {
         }
     },
     DollStill: (data) => {
+        if (!KDPlayer()) return;
         KDStunTurns(Math.floor(2 * (0.5 + KDRandom())), false);
     },
     DollSilent: (data) => {
@@ -280,3 +284,60 @@ let KDHypnoCallbacks : Record<string, (data: any) => void> = {
         KDApplyGenBuffs(player, "Silenced", Math.floor(5 * (0.5 + KDRandom())));
     },
 }
+
+let KDHypnoSpiralProgress = 0;
+
+function KDDrawAntiHypnosis() {
+    FillRectKD(kdcanvas, kdpixisprites, "antiHypnoBG", {
+        Left: 0,
+        Top: 0,
+        Width: PIXIWidth,
+        Height: PIXIHeight,
+        Color: "#000000",
+        zIndex: 50,
+        alpha: 1,
+    });
+
+    let id = "antiHypnoGraphics";
+    let g: PIXIGraphics = kdpixisprites.get(id);
+    if (!g || g.destroyed) {
+        g = new PIXI.Graphics();
+        g.name = id;
+        kdcanvas.addChild(g);
+        kdpixisprites.set(id, g);
+        KDHypnoSpiralProgress = 0;
+    }
+    kdSpritesDrawn.set(id, true);
+    g.visible = true;
+    g.zIndex = -100;
+    g.position.set(PIXIWidth/2, PIXIHeight/2);
+    KDUpdateAntiHypnosisGraphics(g, KDDrawDelta);
+
+    let bw = 350;
+    let bh = 64;
+    if (MouseIn(PIXIWidth/2 - PIXIWidth/6, PIXIHeight - 300, PIXIWidth/3, 300)) {
+        KDAntiHypnoBackButtonY = Math.min(KDAntiHypnoBackButtonYMax, KDAntiHypnoBackButtonY + (2 - KDAntiHypnoBackButtonY/KDAntiHypnoBackButtonYMax) * KDAntiHypnoBackButtonYSpeed * KDDrawDelta);
+    } else {
+        KDAntiHypnoBackButtonY = Math.max(0, KDAntiHypnoBackButtonY - KDAntiHypnoBackButtonYSpeed * KDDrawDelta);
+    }
+    if (KDAntiHypnoBackButtonY > 0) {
+        DrawButtonKDEx("antiHypnoBack", () => {
+            KinkyDungeonState = "Menu";
+            return true;
+        }, true, PIXIWidth/2 - bw/2, PIXIHeight - KDAntiHypnoBackButtonY, bw, bh,
+        TextGet("KDAntiHypnosisBack"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {
+            zIndex: 110,
+        });
+    }
+}
+
+let KDAntiHypnoBackButtonY = 0;
+let KDAntiHypnoBackButtonYMax = 100;
+let KDAntiHypnoBackButtonYSpeed = .25 * KDAntiHypnoBackButtonYMax;
+function KDUpdateAntiHypnosisGraphics(g: PIXIGraphics, elapsed: number) {
+    KDHypnoSpiralProgress += KDDrawDelta;
+    g.clear();
+
+
+}
+

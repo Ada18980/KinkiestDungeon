@@ -35305,3 +35305,4 @@ KDToggleDescPlayerThirdPerson,Uses the third person to refer to the player ('Ada
 
 KDOptionsUndoHypno,Anti-Hypnosis
 KDOptionsUndoHypnoDesc,"The game is not intended to hypnotize the player,\nbut if you find yourself overly suggestible,\nthis short session will reinforce the fact that this is just a game."
+KDAntiHypnosisBack,Back to Menu
