@@ -3612,6 +3612,7 @@ function KinkyDungeonAdvanceTime(delta: number, NoUpdate?: boolean, NoMsgTick?: 
 	if (delta > 0) {
 		KDEventData.sounddesc = [];
 	}
+	KinkyDungeonFlags.delete("kdautosprint");
 	if (!KinkyDungeonPlayerEntity.id) KinkyDungeonPlayerEntity.id = -1;
 
 	if (delta > 0) {
@@ -5113,8 +5114,7 @@ function KDGetPropagationFunc(point: KDPoint, dist: number, callback: (tile: KDT
 function KDAutoSprintCriteria(player: entity) : boolean {
 	if (KinkyDungeonLeashingEnemy() || (
 		KinkyDungeonFlags.get("ZeroResistance")
-		|| !KinkyDungeonFlags.get("PlayerCombat")
 	)) return false;
 
-	return KDPlayerIsSlowedMovementOnly();
+	return KDPlayerIsSlowedMovementOnly() && !!KinkyDungeonFlags.get("kdautosprint");
 }

@@ -22,6 +22,10 @@ let KDInputTypes: Record<string, (data: any) => string> = {
 		KinkyDungeonSuppressSprint = data.Suppress;
 		return "";
 	},
+	setAutoSprintFlag: (_data) => {
+		KinkyDungeonSetFlag("kdautosprint", -1);
+		return "";
+	},
 	"setrestraintpalette": (data) => {
 		let currentItem = data.currentItem;
 		let player = data.player;

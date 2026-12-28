@@ -684,6 +684,7 @@ let KDDangerTime = 2;
 function KinkyDungeonInDanger(allowFlag: boolean = true) {
 	if (allowFlag && KinkyDungeonFlags.get("danger")) return true;
 	if (KDGetWarnings(KDPlayer().x, KDPlayer().y).length > 0) {
+		KinkyDungeonSetFlag("kdautosprint", -1);
 		if (KDSoundEnabled() && KDToggles.WarningSound) KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/Warning.ogg");
 		return true;
 	}
@@ -759,8 +760,10 @@ function KinkyDungeonDrawEnemies(_canvasOffsetX: number, _canvasOffsetY: number,
 		if (!KinkyDungeonFlags.get("startPath")) {
 		
 			if (!KinkyDungeonAutoWait)
-				if (KinkyDungeonFastMove && !KinkyDungeonFastMoveSuppress)
+				if (KinkyDungeonFastMove && !KinkyDungeonFastMoveSuppress) {
+					KDSendInput("setAutoSprintFlag", {}, false, true, false);
 					KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/Warning.ogg");
+				}
 
 			if (KDGameData.FocusControlToggle.AutoPathSuppressBeforeCombat) {
 				if (KinkyDungeonFlags.get("startPath") && KinkyDungeonFastMovePath.length > 0) {
@@ -7085,6 +7088,7 @@ function KinkyDungeonEnemyLoop(enemy: entity, player: any, delta: number, vision
 							enemy.fx = player.x;
 							enemy.fy = player.y;
 						} else {
+							if (player?.player && KDDoWarning()) KinkyDungeonSetFlag("kdautosprint", -1);
 							if (player?.player && KDSoundEnabled() && KDToggles.WarningSound && KDDoWarning()) KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/Warning.ogg");
 						}
 					}
@@ -7110,6 +7114,7 @@ function KinkyDungeonEnemyLoop(enemy: entity, player: any, delta: number, vision
 							}
 						}
 					} else {
+						if (player?.player) KinkyDungeonSetFlag("kdautosprint", -1);
 						if (player?.player && KDSoundEnabled() && KDToggles.WarningSound) KinkyDungeonPlaySound(KinkyDungeonRootDirectory + "Audio/Warning.ogg");
 					}
 				}

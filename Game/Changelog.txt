@@ -82,7 +82,8 @@ Must do
 - species perks
 
 5.5.17
-
+- Auto sprint now triggers only when slowed and when player is in a warning tile
+- Added anti-hypnosis session to main menu
 
 5.5.16
 - Added 'Player character referenced in third person' option to UI settings
