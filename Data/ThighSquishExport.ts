@@ -30,6 +30,10 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 	uniform float amount;
 	// 1 = write the offset length instead, to size the amount
 	uniform float measure;
+	// the layer's own displacement map, applied before the squish, so the export does both
+	uniform sampler2D baseMap;
+	uniform float baseAmount;
+	uniform vec2 imageSize;
 
 	vec2 offsetOf(sampler2D m, float s, float b, vec2 uv) {
 	    return toModel * ((texture2D(m, uv).xy - b) * s);
@@ -59,6 +63,11 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 	            }
 	        }
 	    }
+	    if (baseAmount > 0.0) {
+	        // The squish samples p + off, and that point was moved by the old map first
+	        vec4 b = texture2D(baseMap, vUV + off / imageSize);
+	        off += baseAmount * (b.xy - 0.5 * b.a);
+	    }
 	    if (measure > 0.5) {
 	        gl_FragColor = vec4(clamp(length(off) / amount, 0.0, 1.0), 0.0, 0.0, 1.0);
 	        return;
@@ -73,7 +82,21 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 	let KDThighSquishExportShader: any = null;
 
 	/** Every export this session by item and layer, so the printed code covers all poses exported so far */
-	let KDThighSquishExports: Record<string, Record<string, {amount: number, poses: string[], sprite: string, layers: string[]}>> = {};
+	let KDThighSquishExports: Record<string, Record<string, KDThighSquishEntry>> = {};
+	/** replaces is the layer's own DisplacementSprite, which got combined into this map */
+	type KDThighSquishEntry = {amount: number, poses: string[], sprite: string, layers: string[], replaces?: string};
+	/** Model source files as edited this session. Read from the server once, so later exports build on earlier ones without a rebuild */
+	let KDThighSquishSources: Record<string, string> = {};
+	/** Every file exported this session, so the latest zip has all of them */
+	let KDThighSquishFiles: Record<string, Uint8Array> = {};
+
+	/** Forgets this session's exports and edits, the next export reads the source files again */
+	function KDThighSquishReset() {
+		KDThighSquishExports = {};
+		KDThighSquishSources = {};
+		KDThighSquishFiles = {};
+		(window as any).KDThighSquishExports = KDThighSquishExports;
+	}
 
 	/** download saves a PNG file instead of using the clipboard */
 	async function KDCopyTextureToClipboard(src: PIXITexture | PIXIContainer, width: number = KDModelImageWidth, height: number = KDModelImageHeight, download: boolean = true, name: string = "export.png"): Promise<HTMLCanvasElement> {
@@ -147,6 +170,9 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 				toModel: new Float32Array(4),
 				amount: 1,
 				measure: 0,
+				baseMap: PIXI.Texture.EMPTY,
+				baseAmount: 0,
+				imageSize: new Float32Array([KDModelImageWidth, KDModelImageHeight]),
 			});
 		}
 		return KDThighSquishExportShader;
@@ -231,8 +257,43 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 			let det = (L.a * L.d - L.b * L.c) * Zoom;
 			let toModel = new Float32Array([L.d / det, -L.b / det, -L.c / det, L.a / det]);
 
-			let cloths: PIXIRenderTexture[] = [];
 			let u = KDThighSquishGetShader().uniforms;
+
+			// A layer can only have one DisplacementSprite, so its own map gets combined into the export
+			let base: PIXIRenderTexture = null;
+			let replaces: string = undefined;
+			u.baseAmount = 0;
+			u.baseMap = PIXI.Texture.EMPTY;
+			if (l.DisplacementSprite) {
+				let sameLayers = !l.DisplaceLayerGroups && l.DisplaceLayers
+					&& Object.keys(l.DisplaceLayers).sort().join(",") == Object.keys(l.AutoThighSquishLayers).sort().join(",");
+				if (!sameLayers) {
+					console.warn(l.Name + ": its DisplacementSprite \"" + l.DisplacementSprite + "\" displaces other layers than the squish, can't combine them");
+					continue;
+				}
+				replaces = l.DisplacementSprite;
+				let active = (!l.DisplacementPoses || l.DisplacementPoses.some((p) => {return MC.Poses[p];}))
+					&& (!l.DisplacementPosesExclude || l.DisplacementPosesExclude.every((p) => {return !MC.Poses[p];}))
+					&& !(l.CancelDisplacementPoses && l.CancelDisplacementPoses.some((p) => {return MC.Poses[p];}));
+				if (active) {
+					let path = ModelLayerStringCustom(m, l, MC.Poses, l.DisplacementSprite, "DisplacementMaps", false,
+						l.DisplacementInvariant, l.DisplacementMorph, l.NoAppendDisplacement);
+					let tex = KDTex(path);
+					if (!tex?.baseTexture?.valid) {
+						console.warn(l.Name + ": " + path + " isnt loaded, skipped");
+						continue;
+					}
+					base = PIXI.RenderTexture.create({width: W, height: H, resolution: 1});
+					let spr = new PIXI.Sprite(tex);
+					PIXIapp.renderer.render(spr, {renderTexture: base, clear: true});
+					spr.destroy();
+					u.baseMap = base;
+					u.baseAmount = l.DisplaceAmount || 50;
+					console.log(l.Name + ": combining its own map " + path);
+				}
+			}
+
+			let cloths: PIXIRenderTexture[] = [];
 			for (let i = 0; i < 3; i++) {
 				let slot = slots[i];
 				let cloth: PIXIRenderTexture = null;
@@ -275,6 +336,9 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 			u.measure = 0;
 			let out = KDThighSquishRender(W, H);
 			for (let cloth of cloths) cloth.destroy(true);
+			if (base) base.destroy(true);
+			u.baseMap = PIXI.Texture.EMPTY;
+			u.baseAmount = 0;
 
 			let sprite = m.Name + l.Name + "Squish";
 			let file = ModelLayerStringCustom(m, l, MC.Poses, sprite, "DisplacementMaps", false, true, pose ? {[pose]: pose} : undefined, true);
@@ -286,6 +350,7 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 				entry = {amount: layerAmount, poses: [], sprite: sprite, layers: Object.keys(l.AutoThighSquishLayers)};
 				KDThighSquishExports[item][l.Name] = entry;
 			}
+			if (replaces) entry.replaces = replaces;
 			entry.amount = layerAmount;
 			if (!entry.poses.includes(pose)) entry.poses.push(pose);
 			console.log(l.Name + ": " + file + " from " + slots.length + " outline side(s), DisplaceAmount " + layerAmount);
@@ -296,13 +361,13 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 			for (let [path, text] of Object.entries(await KDThighSquishEditSource(item))) {
 				files[path] = encoder.encode(text);
 			}
-		}
-		if (Object.keys(files).length > 0) {
+			Object.assign(KDThighSquishFiles, files);
 			// PNGs are already compressed, so just store them
-			let zip: Uint8Array = (window as any).fflate.zipSync(files, {level: 0});
+			let zip: Uint8Array = (window as any).fflate.zipSync(KDThighSquishFiles, {level: 0});
 			let name = item + (pose ? "_" + pose : "") + "_ThighSquish.zip";
 			KDDownloadBlob(new Blob([zip], {type: "application/zip"}), name);
-			console.log("Saved " + name + ", unzip it into the game folder");
+			console.log("Saved " + name + " with every export this session (" + Object.keys(KDThighSquishFiles).length
+				+ " files), unzip it into the game folder. KDThighSquishReset() starts over");
 		}
 
 		let code = KDThighSquishCode(item);
@@ -317,7 +382,7 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 		for (let [layer, entry] of Object.entries(KDThighSquishExports[item] || {})) {
 			let l = m?.Layers[layer];
 			lines.push("// " + layer + ":");
-			if (l?.DisplacementSprite) lines.push("// already has DisplacementSprite \"" + l.DisplacementSprite + "\", a layer can only use one");
+			if (entry.replaces) lines.push("// replaces DisplacementSprite \"" + entry.replaces + "\", which is combined into this map");
 			if (l?.DisplacementPoses) lines.push("// already has DisplacementPoses " + JSON.stringify(l.DisplacementPoses));
 			lines.push(...KDThighSquishLayerLines(entry));
 		}
@@ -325,7 +390,7 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 	}
 
 	/** The displacement properties for one exported layer */
-	function KDThighSquishLayerLines(entry: {amount: number, poses: string[], sprite: string, layers: string[]}): string[] {
+	function KDThighSquishLayerLines(entry: KDThighSquishEntry): string[] {
 		let lines: string[] = [];
 		lines.push("DisplacementSprite: \"" + entry.sprite + "\",");
 		lines.push("DisplacementInvariant: true,");
@@ -387,7 +452,7 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 		"DisplacementMorph", "DisplacementPoses", "DisplaceAmount", "DisplaceLayers"];
 
 	/** Swaps a layer's auto squish properties for the exported displacement ones. Returns the new text, or an error */
-	function KDThighSquishEditLayer(text: string, open: number, close: number, props: string[], sprite: string): {text?: string, error?: string} {
+	function KDThighSquishEditLayer(text: string, open: number, close: number, props: string[], sprite: string, replaces?: string): {text?: string, error?: string} {
 		let nl = text.includes("\r\n") ? "\r\n" : "\n";
 		let rows = text.slice(open, close + 1).split(nl);
 		let found: number[] = [];
@@ -396,7 +461,8 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 			if (!key) continue;
 			if (i == 0 || !/,\s*$/.test(rows[i])) return {error: key + " isnt on its own line"};
 			// Displacement already there is only replaced if it came from an earlier export
-			if (key == "DisplacementSprite" && !rows[i].includes("\"" + sprite + "\"")) return {error: "already has its own DisplacementSprite"};
+			if (key == "DisplacementSprite" && !rows[i].includes("\"" + sprite + "\"") && !(replaces && rows[i].includes("\"" + replaces + "\"")))
+				return {error: "already has its own DisplacementSprite"};
 			found.push(i);
 		}
 		if (!rows.some((r) => {return /^\s*AutoThighSquishLayers\s*:/.test(r) || r.includes("\"" + sprite + "\"");})) {
@@ -417,9 +483,10 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 			console.warn("Couldnt read tsconfig.json from the server, paste the code yourself");
 			return {};
 		}
-		let texts: Record<string, string> = {};
+		let texts = KDThighSquishSources;
 		let changed: Record<string, string> = {};
 		for (let path of [...new Set(tsconfig.match(/Data\/ModelList\w*\.ts/g) || [])]) {
+			if (texts[path]) continue;
 			let text = await KDThighSquishFetch(path);
 			if (text) texts[path] = text;
 		}
@@ -453,7 +520,7 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 				console.warn(layer + ": couldnt find its definition, paste the code yourself");
 				continue;
 			}
-			let res = KDThighSquishEditLayer(texts[where.path], where.open, where.close, KDThighSquishLayerLines(entry), entry.sprite);
+			let res = KDThighSquishEditLayer(texts[where.path], where.open, where.close, KDThighSquishLayerLines(entry), entry.sprite, entry.replaces);
 			if (res.error) {
 				console.warn(layer + " in " + where.path + ": " + res.error + ", paste the code yourself");
 				continue;
@@ -476,5 +543,6 @@ if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
 		KDExportThighSquish: KDExportThighSquish,
 		KDThighSquishCode: KDThighSquishCode,
 		KDThighSquishEditSource: KDThighSquishEditSource,
+		KDThighSquishReset: KDThighSquishReset,
 	});
 }
