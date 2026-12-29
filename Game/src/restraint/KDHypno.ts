@@ -119,6 +119,8 @@ let KDStandardHypnoDist = 5;
 
 function KDAddHypnoButton(buff: string, amount: number, textKey: string, textData?: Record<string, string>, textKey_after?: string,
         callback?: {name: string, data: any}, player?: number, duration?: number, extraTrance?: number, x?: number, y?: number, renderType?: string) {
+    localStorage.setItem("sawHypno", "1");
+
     let width = KDStandardHypnoWidth;
     let setPoint = (button) => {
         

@@ -660,12 +660,14 @@ async function KDExecuteMods() {
 					|| file?.startsWith("ModelsBack/")
 					|| file?.startsWith("TextureAtlas/")
 					|| file?.startsWith("Music/")
+					|| file?.startsWith("Gui/")
 				|| file?.startsWith("Data\\")
 					|| file?.startsWith("DisplacementMaps\\")
 					|| file?.startsWith("Models\\")
 					|| file?.startsWith("ModelsBack\\")
 					|| file?.startsWith("TextureAtlas\\")
-					|| file?.startsWith("Music\\")) {
+					|| file?.startsWith("Music\\")
+					|| file?.startsWith("Gui\\")) {
 						KDModFiles[file.replace("\\", "/")] = URL.createObjectURL(blob);
 						KDModFiles[(PIXI.utils.path.toAbsolute(file)).replace("\\", "/")] = URL.createObjectURL(blob);
 				}

@@ -35306,3 +35306,22 @@ KDToggleDescPlayerThirdPerson,Uses the third person to refer to the player ('Ada
 KDOptionsUndoHypno,Anti-Hypnosis
 KDOptionsUndoHypnoDesc,"The game is not intended to hypnotize the player,\nbut if you find yourself overly suggestible,\nthis short session will reinforce the fact that this is just a game."
 KDAntiHypnosisBack,Back to Menu
+
+
+
+KDHypnoHeader_Anti_0,Hello there.
+KDHypnoHeader_Anti_1,Enjoying yourself?
+KDHypnoHeader_Anti_2,What are you doing now?
+KDHypno_Anti_2,Playing Kinky Dungeon.
+
+KDHypno_Anti_3,This is a game.
+KDHypno_Anti_4,I am playing Kinky Dungeon.
+KDHypno_Anti_5,Kinky Dungeon is just a game.
+KDHypno_Anti_6,This is just a game.
+
+
+KDHypnoHeader_Anti_9,"When you turn the computer off, what will you do?"
+KDHypno_Anti_9,Go back to being me.
+KDHypnoHeader_Anti_10,"Good."
+KDHypnoHeader_Anti_11,"Now... wake up."
+KDHypno_Anti_11,I'm awake.

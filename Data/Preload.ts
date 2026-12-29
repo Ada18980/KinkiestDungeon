@@ -429,6 +429,11 @@ let nearestList = [
 	"TextureAtlas/game_0000.json",
 ]
 
+/** 3x3 atlases for Draw9SliceKD */
+let guiList = [
+	"Gui/PanelMain.json",
+];
+
 let CurrentLoading = "";
 
 let lastProgress = 0;
@@ -617,6 +622,7 @@ async function load() {
 	
 	await LoadTextureAtlas(nearestList, KDToggles.NearestNeighbor ? PIXI.SCALE_MODES.NEAREST : PIXI.SCALE_MODES.LINEAR);
 	await LoadTextureAtlas(linearList, PIXI.SCALE_MODES.LINEAR, true);
+	await LoadTextureAtlas(guiList, PIXI.SCALE_MODES.NEAREST);
 	//await PreloadDisplacement(displacementList);
 	// Load everything twice... for good measure
 

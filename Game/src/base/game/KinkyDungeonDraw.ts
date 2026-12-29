@@ -3318,6 +3318,68 @@ function DrawBoxKDTo(Container: PIXIContainer, Left: number, Top: number, Width:
 	}
 }
 
+let KD9SliceScale = 1;
+let KD9SliceTextures: Map<string, PIXITexture[]> = new Map();
+
+function KDLoad9SliceTexAtlas(Image: string): PIXITexture[] {
+	if (!KD9SliceTextures.has(Image)) {
+		KD9SliceTextures.set(Image, null);
+		PIXI.Assets.load("Gui/" + Image + ".json").then((sheet: any) => {
+			let frames = Object.entries(sheet?.textures || {}) as [string, PIXITexture][];
+			let num = (key: string) => {return parseInt(key.match(/(\d+)(?!.*\d)/)?.[1] || "0");};
+			frames.sort((a, b) => {return num(a[0]) - num(b[0]);});
+			if (frames.length < 9) {
+				console.log("Error, atlas " + Image + " isn't a nine-slice texture sheet");
+				KD9SliceTextures.set(Image, []);
+				return;
+			}
+			frames[0][1].baseTexture.scaleMode = PIXI.SCALE_MODES.NEAREST;
+			let textures = frames.slice(0, 9).map((f) => {return f[1];});
+			textures.forEach((tex, i) => {kdpixitex.set("Gui/" + Image + "#" + i, tex);});
+			KD9SliceTextures.set(Image, textures);
+		}).catch((e) => {
+			console.log("Failed to load panel " + Image, e);
+			KD9SliceTextures.set(Image, []);
+		});
+	}
+	let tex = KD9SliceTextures.get(Image);
+	return tex?.length >= 9 ? tex : null;
+}
+
+function Draw9SliceKD(Panel: string, Left: number, Top: number, Width: number, Height: number,
+	Alpha: number = 1, zIndex: number = 90, name?: string, tint?: string, Scale: number = KD9SliceScale): boolean {
+	return Draw9SliceKDTo(kdcanvas, Panel, Left, Top, Width, Height, Alpha, zIndex, name, tint, Scale);
+}
+
+function Draw9SliceKDTo(Container: PIXIContainer, Panel: string, Left: number, Top: number, Width: number, Height: number,
+	Alpha: number = 1, zIndex: number = 90, name?: string, tint?: string, Scale: number = KD9SliceScale): boolean {
+	let tex = KDLoad9SliceTexAtlas(Panel);
+	if (!tex) return false;
+	let fw = tex[0].orig.width;
+	let fh = tex[0].orig.height;
+	let s = Math.min(Scale, Width / (2 * fw), Height / (2 * fh));
+	let cw = Math.round(fw * s);
+	let ch = Math.round(fh * s);
+	let xs = [Math.round(Left), Math.round(Left) + cw, Math.round(Left + Width) - cw, Math.round(Left + Width)];
+	let ys = [Math.round(Top), Math.round(Top) + ch, Math.round(Top + Height) - ch, Math.round(Top + Height)];
+	let id = name || ("panel" + Panel + Left + "," + Top + "," + Width + "," + Height + zIndex);
+	for (let row = 0; row < 3; row++) {
+		for (let col = 0; col < 3; col++) {
+			let w = xs[col + 1] - xs[col];
+			let h = ys[row + 1] - ys[row];
+			if (w <= 0 || h <= 0) continue;
+			let i = row * 3 + col;
+			KDDraw(Container || kdcanvas, kdpixisprites, id + "_" + i, "Gui/" + Panel + "#" + i,
+				xs[col], ys[row], w, h, undefined, {
+					zIndex: zIndex,
+					alpha: Alpha,
+					tint: tint || "#ffffff",
+				}, false, undefined, undefined, true);
+		}
+	}
+	return true;
+}
+
 let KDFont = 'Arial';
 
 /**
@@ -4419,6 +4481,8 @@ type ButtonOptions = {
 	bordercolor?: string,
 	fillcolor?: string,
 	highlightcolor?: string,
+	/** 9 slice panel */
+	panel?: string,
 	/** hovering in here counts as not being in playable area
 	 * DEPRECATED is the default behavior no
 	 */
@@ -4540,7 +4604,10 @@ function DrawButtonVisTo (
 ): void
 {
 	let hover = ((MouseX >= Left) && (MouseX <= Left + Width) && (MouseY >= Top) && (MouseY <= Top + Height) && !CommonIsMobile && !Disabled);
-	if (!NoBorder || FillColor)
+	let panel = options?.panel;
+	if (panel && !NoBorder && !FillColor && Draw9SliceKDTo(Container, panel, Left, Top, Width, Height,
+		options?.alpha ?? 1, zIndex, name ? name + "_|||panel" : undefined)) {
+	} else if (!NoBorder || FillColor)
 		DrawBoxKDTo(Container, Left, Top, Width, Height,
 			options?.fillcolor != undefined ? options.fillcolor : (FillColor ? FillColor : (hover ? (KDTextGray2) : KDButtonColor)),
 			NoBorder, options?.alpha || KDBaseButtonAlpha, zIndex,

@@ -2120,7 +2120,7 @@ function KinkyDungeonRun() {
 				|| !!(localStorage.getItem('KDLastSaveSlot') !== null && loadedsaveslots[parseInt(localStorage.getItem('KDLastSaveSlot'))-1]),
 				1000-350/2, 360, 350, 64, TextGet("GameContinue"),
 				(localStorage.getItem('KinkyDungeonSave')
-			|| (localStorage.getItem('KDLastSaveSlot') !== null && loadedsaveslots[parseInt(localStorage.getItem('KDLastSaveSlot')) - 1])) ? KDBaseWhite : "pink", "");
+			|| (localStorage.getItem('KDLastSaveSlot') !== null && loadedsaveslots[parseInt(localStorage.getItem('KDLastSaveSlot')) - 1])) ? KDBaseWhite : "pink", "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
 			DrawButtonKDEx("GameStart", () => {
 				KinkyDungeonState = "Name";
 				KDRestorePlayerPronoun();
@@ -2158,7 +2158,7 @@ function KinkyDungeonRun() {
 					});
 				}
 				return true;
-			}, true, 1000-350/2, 440, 350, 64, TextGet("GameStart"), KDBaseWhite, "");
+			}, true, 1000-350/2, 440, 350, 64, TextGet("GameStart"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
 			DrawButtonKDEx("LoadGame", () => {
 				/*KinkyDungeonState = "Load";*/
 				KinkyDungeonState = "LoadSlots";
@@ -2197,7 +2197,7 @@ function KinkyDungeonRun() {
 				KDExecuteMods();
 				ElementCreateTextArea("saveInputField");
 				return true;
-			}, true, 1000-350/2, 520, 350, 64, TextGet("LoadGame"), KDBaseWhite, "");
+			}, true, 1000-350/2, 520, 350, 64, TextGet("LoadGame"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
 			/*DrawButtonKDEx("GameConfigKeys", () => {
 				KinkyDungeonState = "Keybindings";
 
@@ -2219,7 +2219,7 @@ function KinkyDungeonRun() {
 				KinkyDungeonState = "Toggles";
 				KDOptionFilter = "";
 				return true;
-			}, true, 1000-350/2, 600, 350, 64, TextGet("GameToggles"), KDBaseWhite, "");
+			}, true, 1000-350/2, 600, 350, 64, TextGet("GameToggles"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
 			
 
 			let ii = 680;
@@ -2228,7 +2228,7 @@ function KinkyDungeonRun() {
 					let API = KDGetAPI();
 					if (API?.close) API.close();
 					return true;
-				}, true, 1000-350/2, ii, 350, 64, TextGet("KDExit"), KDBaseWhite, "");
+				}, true, 1000-350/2, ii, 350, 64, TextGet("KDExit"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
 				ii += 80;
 			}
 			if (TestMode) {
@@ -2238,11 +2238,11 @@ function KinkyDungeonRun() {
 					KinkyDungeonUpdateLightGrid = true;
 					return true;
 				}, true, 1000-350/2, ii, 350, 64, 
-				TextGet("KDTileEditorOpen"), KDBaseWhite, "");
+				TextGet("KDTileEditorOpen"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
 				ii += 80;
 			}
 
-			if (!KinkyDungeonStatsChoice.get("NoHypno")) {
+			if (!KinkyDungeonStatsChoice.get("NoHypno") && localStorage.getItem("sawHypno")) {
 
 				let bw = 350;
 				let bx = 1000-350/2;
@@ -2258,7 +2258,9 @@ function KinkyDungeonRun() {
 					return true;
 				}, true, 
 				bx, by, bw, bh,
-				TextGet("KDOptionsUndoHypno"), KDBaseWhite, undefined, undefined, undefined, undefined, undefined, undefined, undefined, undefined,
+				TextGet("KDOptionsUndoHypno"), KDBaseWhite, undefined, undefined, undefined, undefined, undefined, undefined, undefined, {
+					panel: "PanelMain"
+				},
 				KDButtonTooltip(TextGet("KDOptionsUndoHypnoDesc"),
 				600, "center"))
 				//DrawBoxKD(CombarXX, YY, 350, CombarHeight, KDBaseWhite, false, 
@@ -2268,10 +2270,10 @@ function KinkyDungeonRun() {
 
 					let mask = FillRectKD(kdcanvas, kdpixisprites, 
 					"antiHypnoButton_mask", {
-						Left: bx,
-						Top: by,
-						Width: bw - 1,
-						Height: bh - 1,
+						Left: bx + 3,
+						Top: by + 3,
+						Width: bw - 4 - 2,
+						Height: bh - 4 - 2,
 						Color: KDBaseWhite,
 						zIndex: 100 + 0.01,
 						alpha: 1.0
@@ -2293,13 +2295,13 @@ function KinkyDungeonRun() {
 							alpha: (0.1 + 0.9 * 1) * 0.5 * 0.4 * (0.7 + 0.3 * Math.sin((CommonTime() / 3000) % (Math.PI * 2)))
 						}
 					)
-					if (!spiral) return;
-					if (!exists) {
-						spiral.anchor.set(0.5);
-
+					if (spiral) {
+						if (!exists) {
+							spiral.anchor.set(0.5);
+						}
+						spiral.scale.set(1.1* bw/512);
+						spiral.rotation = ang;
 					}
-					spiral.scale.set(1.1* bw/512);
-					spiral.rotation = ang;
 				}
 
 				
