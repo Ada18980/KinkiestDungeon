@@ -35317,11 +35317,24 @@ KDHypno_Anti_2,Playing Kinky Dungeon.
 KDHypno_Anti_3,This is a game.
 KDHypno_Anti_4,I am playing Kinky Dungeon.
 KDHypno_Anti_5,Kinky Dungeon is just a game.
-KDHypno_Anti_6,This is just a game.
+
+KDHypnoHeader_Anti_6,Everything that happens in Kinky Dungeon...
+KDHypnoHeader_Anti_7,Stays in Kinky Dungeon.
+KDHypno_Anti_7,Everything stays here.
+
+KDHypnoHeader_Anti_8,'I am myself.' Repeat.
+KDHypno_Anti_8,I am myself.
+KDHypnoHeader_Anti_9,Good. Repeat.
+KDHypno_Anti_9,I am myself.
+
+KDHypnoHeader_Anti_10,You are who you are.
+KDHypno_Anti_10,I am myself.
 
 
-KDHypnoHeader_Anti_9,"When you turn the computer off, what will you do?"
-KDHypno_Anti_9,Go back to being me.
-KDHypnoHeader_Anti_10,"Good."
-KDHypnoHeader_Anti_11,"Now... wake up."
-KDHypno_Anti_11,I'm awake.
+KDHypnoHeader_Anti_11,"When you turn the computer off, what will you do?"
+KDHypno_Anti_11,Go back to being me.
+KDHypnoHeader_Anti_12,"Good. Now... look around you..."
+KDHypnoHeader_Anti_13,"Up and up..."
+KDHypno_Anti_13,Eyes open.
+KDHypnoHeader_Anti_14,"Wake up."
+KDHypno_Anti_14,I'm awake.
