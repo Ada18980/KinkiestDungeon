@@ -609,10 +609,14 @@ interface KDGameDataBase {
 	SeenEntities?: Record<string, boolean>,
 	CustomPronouns:			Record<string, KDCustomPronounData>,
 	TestState: string,
+	HypnoText: Record<string, KDHypnoTextInfoTypeBasic>,
+	ActiveHypnoStage: number,
 };
 
 
 let KDGameDataBase: KDGameDataBase = {
+	ActiveHypnoStage: -1,
+	HypnoText: {},
 	TestState: "",
 	CustomPronouns: {},
 	CorsetPower: 0,

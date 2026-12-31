@@ -21,6 +21,20 @@ interface HypnoButton {
     renderType?: string,
 }
 
+let KDHypnoTextInfo: {[_: string]: KDHypnoTextInfoType} = {};
+interface KDHypnoTextInfoTypeBasic {
+    id: string,
+    text: string,
+    color: string,
+    stage: number,
+    //keepUntil: number,
+}
+interface KDHypnoTextInfoType extends KDHypnoTextInfoTypeBasic {
+    y: number,
+    alpha: number,
+    fadeDelay: number,
+}
+
 interface KDHypnoRenderType {
     render: (button: HypnoButton, x: number, y: number, alpha: number, trance: number) => void
 }
@@ -348,3 +362,67 @@ function KDUpdateAntiHypnosisGraphics(g: PIXIGraphics, elapsed: number) {
 
 }
 
+let KDHypnoFadeOutRate: number = 0.35;
+let KDHypnoFadeInRate: number = 0.8;
+let KDHypnoFadeInStageInterval = 600;
+let KDHypnoBaseY = 300;
+let KDHypnoStageYInterval = 50;
+let KDHypnoStageFontSize = 36;
+
+
+
+function KDDoHypnoText(delta: number, baseY: number = KDHypnoBaseY) {
+    if (!KDGameData.HypnoText) KDGameData.HypnoText = {};
+
+    let textCurrentStage: string[] = []
+    let textToDelete: string[] = [];
+    let textToFade: string[] = [];
+    let textToFadeIn: string[] = [];
+
+    for (let id in KDHypnoTextInfo) {
+        if (!KDGameData.HypnoText[id]) {
+            if (KDHypnoTextInfo[id].alpha > 0) {
+                textToDelete.push(id);
+            } else {
+                textToFade.push(id);
+            }
+        }
+    }
+    for (let id in KDGameData.HypnoText) {
+        if (KDGameData.ActiveHypnoStage != KDGameData.HypnoText[id].stage) {
+            if (!textToFade.includes(id)) {
+                textToFade.push(id);
+            }
+        } else if (!KDHypnoTextInfo[id]) {
+            let temp: any = {};
+            Object.assign(temp, KDGameData.HypnoText[id]);
+            KDHypnoTextInfo[id] = temp;
+            KDHypnoTextInfo[id].fadeDelay = textCurrentStage.length * KDHypnoFadeInStageInterval;
+            KDHypnoTextInfo[id].alpha = 0;
+            KDHypnoTextInfo[id].y = baseY + textCurrentStage.length * KDHypnoStageYInterval
+            
+            textCurrentStage.push(id);
+
+        } else if (KDGameData.ActiveHypnoStage == KDGameData.HypnoText[id].stage) {
+            textCurrentStage.push(id);
+        }
+    }
+
+    // TODO fade in unfaded text
+    
+
+
+    for (let id of textToFade) {
+        if (KDHypnoTextInfo[id].fadeDelay > 0) {
+            KDHypnoTextInfo[id].fadeDelay -= delta;
+        } else {
+            KDHypnoTextInfo[id].alpha = Math.max(0,  KDHypnoTextInfo[id].alpha - delta * KDHypnoFadeInRate)
+        }
+    }
+
+    for (let id of textToDelete) {
+        delete KDHypnoTextInfo[id];
+    }
+
+    
+}

@@ -3355,13 +3355,27 @@ function Draw9SliceKDTo(Container: PIXIContainer, Panel: string, Left: number, T
 	Alpha: number = 1, zIndex: number = 90, name?: string, tint?: string, Scale: number = KD9SliceScale): boolean {
 	let tex = KDLoad9SliceTexAtlas(Panel);
 	if (!tex) return false;
+
 	let fw = tex[0].orig.width;
 	let fh = tex[0].orig.height;
+
 	let s = Math.min(Scale, Width / (2 * fw), Height / (2 * fh));
 	let cw = Math.round(fw * s);
 	let ch = Math.round(fh * s);
-	let xs = [Math.round(Left), Math.round(Left) + cw, Math.round(Left + Width) - cw, Math.round(Left + Width)];
-	let ys = [Math.round(Top), Math.round(Top) + ch, Math.round(Top + Height) - ch, Math.round(Top + Height)];
+
+	let xs = [
+		Math.round(Left),
+		Math.round(Left) + cw,
+		Math.round(Left + Width) - cw,
+		Math.round(Left + Width)
+	];
+	let ys = [
+		Math.round(Top),
+		Math.round(Top) + ch,
+		Math.round(Top + Height) - ch,
+		Math.round(Top + Height)
+	];
+
 	let id = name || ("panel" + Panel + Left + "," + Top + "," + Width + "," + Height + zIndex);
 	for (let row = 0; row < 3; row++) {
 		for (let col = 0; col < 3; col++) {
