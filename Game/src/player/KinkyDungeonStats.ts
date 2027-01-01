@@ -2214,6 +2214,10 @@ function KinkyDungeonCalculateSlowLevel(delta?: number) {
 	if (KinkyDungeonSlowLevel > 9) {
 		KDGameData.MovePoints = Math.min(-1, KDGameData.MovePoints);
 	}
+
+	if (KDGameData.MovePoints < 0) {
+		KinkyDungeonSlowLevel = Math.max(2, KinkyDungeonSlowLevel);		// If move points negative, you are slowed
+	}
 }
 /**
  * Returns the total level of gagging, 1.0 or higher meaning "fully gagged" and 0.0 being able to speak.
