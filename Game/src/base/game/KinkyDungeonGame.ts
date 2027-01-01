@@ -3160,6 +3160,7 @@ function KinkyDungeonMove(moveDirection: {x: number, y: number }, delta: number,
 							let dotProd = KinkyDungeonPlayerEntity.facing_y*lastFacingY + KinkyDungeonPlayerEntity.facing_x*lastFacingX;
 
 							if (dotProd < 0 || ((D > 1 && (lastFacingY || lastFacingX)) && KDGetInertia(KDPlayer()) > 1)) {
+								willSprint = false;
 								KDGameData.MovePoints = Math.min(KDGameData.MovePoints, 0);
 								if (D > 2) KinkyDungeonSendTextMessage(10, TextGet("KDTurn2"), KDBaseWhite, 1);
 								else KinkyDungeonSendTextMessage(9, TextGet("KDTurn1"), KDBaseWhite, 1);
