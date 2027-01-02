@@ -3585,7 +3585,7 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 				},
 				playertext: "Default", response: "Default", gag: true,
 				clickFunction: (_gagged, _player) => {
-					if (KinkyDungeonGold >= KDDialogueParams.ShopkeeperFee + Math.max(0, KDDialogueParams.ShopkeeperFeePerLevel * (KDGameData.HighestLevelCurrent || 1))) {
+					if (KinkyDungeonGold >= KDGameData.ShopkeeperFee) {
 						KDGameData.CurrentDialogMsg = "ShopkeeperTeleportTabNo";
 						KDGameData.CurrentDialogStage = "";
 						KDGameData.CurrentDialogMsgData.Please = "true";
@@ -3604,7 +3604,6 @@ let KDDialogue: Record<string, KinkyDialogue> = {
 							|| KDGameData.CurrentDialogMsgData.RESTRAINTNAME_Restraint
 							|| KDGameData.CurrentDialogMsgData.RESTRAINTNAME_Collar
 							|| KDGameData.CurrentDialogMsgData.RESTRAINTNAME_Catsuit
-							|| KinkyDungeonGold > KDGameData.ShopkeeperFee
 						)) {
 							if (KinkyDungeonPlayerTags.get("Metal") || KinkyDungeonPlayerTags.get("Leather") || KinkyDungeonPlayerTags.get("Rope") || KinkyDungeonPlayerTags.get("Latex")) {
 								KDGameData.CurrentDialogMsg = "ShopkeeperTeleportTabYesRestrained";
