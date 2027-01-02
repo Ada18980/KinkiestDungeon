@@ -412,25 +412,18 @@ function KDDoHypnoText(delta: number, baseY: number = KDHypnoBaseY, baseX = 500 
     
     let FadedOneIn = false;
     let FadedOneOut = false;
-    for (let id of textCurrentStage) {
-        if (KDHypnoTextInfo[id].fadeInDelay > 0) {
-            if (!FadedOneIn) {
-                FadedOneIn = true;
-                KDHypnoTextInfo[id].fadeInDelay -= delta;
-            }
-        } else if (KDHypnoTextInfo[id].alpha < 1)
-            KDHypnoTextInfo[id].alpha = Math.min(1,  KDHypnoTextInfo[id].alpha + delta * KDHypnoFadeInRate * 0.001)
-    }
-
+    let FadedOut = false;
 
     for (let id of textToFade) {
         if (KDHypnoTextInfo[id].fadeOutDelay > 0) {
             if (!FadedOneOut) {
                 FadedOneOut = true;
                 KDHypnoTextInfo[id].fadeOutDelay -= delta;
+                FadedOut = true;
             }
         } else {
             KDHypnoTextInfo[id].alpha = Math.max(0,  KDHypnoTextInfo[id].alpha - delta * KDHypnoFadeOutRate * 0.001)
+            FadedOut = true;
         }
     }
 
@@ -438,6 +431,19 @@ function KDDoHypnoText(delta: number, baseY: number = KDHypnoBaseY, baseX = 500 
         delete KDHypnoTextInfo[id];
     }
 
+    if (!FadedOut) {
+        for (let id of textCurrentStage) {
+            if (KDHypnoTextInfo[id].fadeInDelay > 0) {
+                if (!FadedOneIn) {
+                    FadedOneIn = true;
+                    KDHypnoTextInfo[id].fadeInDelay -= delta;
+                }
+            } else if (KDHypnoTextInfo[id].alpha < 1)
+                KDHypnoTextInfo[id].alpha = Math.min(1,  KDHypnoTextInfo[id].alpha + delta * KDHypnoFadeInRate * 0.001)
+        }
+    }
+    
+    // droaw
 
     for (let id in KDHypnoTextInfo) {
         let text = KDHypnoTextInfo[id];

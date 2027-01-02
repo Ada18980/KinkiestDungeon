@@ -4624,6 +4624,8 @@ function DrawButtonVisTo (
 {
 	let hover = ((MouseX >= Left) && (MouseX <= Left + Width) && (MouseY >= Top) && (MouseY <= Top + Height) && !CommonIsMobile && !Disabled);
 	let panel = options?.panel;
+	if (!panel && !NoBorder && !options?.fillcolor && (!FillColor || FillColor == KDButtonColor) && !options?.bordercolor && !options?.alpha)
+		panel = "PanelGreySmall";
 	if (panel && !NoBorder && !FillColor && Draw9SliceKDTo(Container, panel, Left, Top, Width, Height,
 		options?.alpha ?? 1, zIndex, name ? name + "_|||panel" : undefined)) {
 	} else if (!NoBorder || FillColor)

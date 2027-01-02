@@ -432,6 +432,8 @@ let nearestList = [
 /** 3x3 atlases for Draw9SliceKD */
 let guiList = [
 	"Gui/PanelMain.json",
+	"Gui/PanelGrey.json",
+	"Gui/PanelGreySmall.json",
 ];
 
 let CurrentLoading = "";

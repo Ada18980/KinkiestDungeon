@@ -2124,7 +2124,7 @@ function KinkyDungeonRun() {
 				|| !!(localStorage.getItem('KDLastSaveSlot') !== null && loadedsaveslots[parseInt(localStorage.getItem('KDLastSaveSlot'))-1]),
 				1000-350/2, 360, 350, 64, TextGet("GameContinue"),
 				(localStorage.getItem('KinkyDungeonSave')
-			|| (localStorage.getItem('KDLastSaveSlot') !== null && loadedsaveslots[parseInt(localStorage.getItem('KDLastSaveSlot')) - 1])) ? KDBaseWhite : "pink", "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
+			|| (localStorage.getItem('KDLastSaveSlot') !== null && loadedsaveslots[parseInt(localStorage.getItem('KDLastSaveSlot')) - 1])) ? KDBaseWhite : "pink", "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelGrey"});
 			DrawButtonKDEx("GameStart", () => {
 				KinkyDungeonState = "Name";
 				KDRestorePlayerPronoun();
@@ -2162,7 +2162,7 @@ function KinkyDungeonRun() {
 					});
 				}
 				return true;
-			}, true, 1000-350/2, 440, 350, 64, TextGet("GameStart"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
+			}, true, 1000-350/2, 440, 350, 64, TextGet("GameStart"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelGrey"});
 			DrawButtonKDEx("LoadGame", () => {
 				/*KinkyDungeonState = "Load";*/
 				KinkyDungeonState = "LoadSlots";
@@ -2201,7 +2201,7 @@ function KinkyDungeonRun() {
 				KDExecuteMods();
 				ElementCreateTextArea("saveInputField");
 				return true;
-			}, true, 1000-350/2, 520, 350, 64, TextGet("LoadGame"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
+			}, true, 1000-350/2, 520, 350, 64, TextGet("LoadGame"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelGrey"});
 			/*DrawButtonKDEx("GameConfigKeys", () => {
 				KinkyDungeonState = "Keybindings";
 
@@ -2223,7 +2223,7 @@ function KinkyDungeonRun() {
 				KinkyDungeonState = "Toggles";
 				KDOptionFilter = "";
 				return true;
-			}, true, 1000-350/2, 600, 350, 64, TextGet("GameToggles"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
+			}, true, 1000-350/2, 600, 350, 64, TextGet("GameToggles"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelGrey"});
 			
 
 			let ii = 680;
@@ -2232,7 +2232,7 @@ function KinkyDungeonRun() {
 					let API = KDGetAPI();
 					if (API?.close) API.close();
 					return true;
-				}, true, 1000-350/2, ii, 350, 64, TextGet("KDExit"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
+				}, true, 1000-350/2, ii, 350, 64, TextGet("KDExit"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelGrey"});
 				ii += 80;
 			}
 			if (TestMode) {
@@ -2242,7 +2242,7 @@ function KinkyDungeonRun() {
 					KinkyDungeonUpdateLightGrid = true;
 					return true;
 				}, true, 1000-350/2, ii, 350, 64, 
-				TextGet("KDTileEditorOpen"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelMain"});
+				TextGet("KDTileEditorOpen"), KDBaseWhite, "", undefined, undefined, undefined, undefined, undefined, undefined, {panel: "PanelGrey"});
 				ii += 80;
 			}
 
@@ -2263,7 +2263,7 @@ function KinkyDungeonRun() {
 				}, true, 
 				bx, by, bw, bh,
 				TextGet("KDOptionsUndoHypno"), KDBaseWhite, undefined, undefined, undefined, undefined, undefined, undefined, undefined, {
-					panel: "PanelMain"
+					panel: "PanelGrey"
 				},
 				KDButtonTooltip(TextGet("KDOptionsUndoHypnoDesc"),
 				600, "center"))
