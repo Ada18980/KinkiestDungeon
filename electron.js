@@ -49,7 +49,7 @@ function setupIPC() {
 		let fileList = [];
 		let ppath = path.join(app.getAppPath(), '../../Mods/');
 		if (os?.platform() == 'darwin') {
-			ppath = path.join(app.getAppPath(), '../../../../KDMods/');
+			ppath = path.join(app.getAppPath(), '../KDMods/');
 		}
 		if (!fs.existsSync(ppath)) return fileList;
 		fs.readdirSync(ppath).forEach(file => {
@@ -204,7 +204,7 @@ function setupIPC() {
 function getUserDataRoot() {
 	let root = path.join(app.getAppPath(), '../../UserData/');
 	if (os?.platform() == 'darwin') {
-		root = path.join(app.getAppPath(), '../../../../UserData/');
+		root = path.join(app.getAppPath(), '../UserData/');
 	}
 	fs.mkdirSync(root, {recursive: true});
 	return fs.realpathSync(root);
