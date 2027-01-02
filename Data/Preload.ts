@@ -429,14 +429,19 @@ let nearestList = [
 	"TextureAtlas/game_0000.json",
 ]
 
-/** 3x3 atlases for Draw9SliceKD */
 let guiList = [
-	"Gui/PanelMain.json",
-	"Gui/PanelGrey.json",
-	"Gui/PanelGreyDark.json",
-	"Gui/PanelGreySmall.json",
-	"Gui/PanelGreySmallDark.json",
+	"Gui/PanelMain.png",
+	"Gui/PanelGrey.png",
+	"Gui/PanelGreyBorder.png",
+	"Gui/PanelGreyDark.png",
+	"Gui/PanelGreySmall.png",
+	"Gui/PanelGreySmallDark.png",
 ];
+
+/** use instead of box as border*/
+let KD9SliceBorder: Record<string, string> = {
+	PanelGrey: "PanelGreyBorder",
+};
 
 let CurrentLoading = "";
 
