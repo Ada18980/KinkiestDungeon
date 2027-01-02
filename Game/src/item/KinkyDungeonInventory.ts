@@ -1256,7 +1256,7 @@ function KDInventoryItemHover(item: item): InventoryHoverObject {
 }
 
 /** lighter than normal because the 9slice tex is kinda dark */
-let KDInvalidActionTint = "#fe9f9f";
+let KDInvalidActionTint = "#ff7777";
 function KDActionPanelTint(color: string): string {
 	return (!color || color == KDButtonColor || color == KDTextGray1) ? undefined : color;
 }

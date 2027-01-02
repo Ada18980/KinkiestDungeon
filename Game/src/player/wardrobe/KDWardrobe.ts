@@ -1081,7 +1081,11 @@ function KDDrawPoseButtons(C: Character, X: number = 960, Y: number = 750, allow
 			X + i*buttonSpacing, Y + 120, buttonWidth, buttonWidth,
 			"",
 			KDBaseWhite, KinkyDungeonRootDirectory + "Poses/"+KDWardrobe_PoseArms[i] + ".png",
-			undefined, false, KDNPCPoses.get(C).CurrentPoseArms != KDWardrobe_PoseArms[i], !AvailableArms.includes(KDWardrobe_PoseArms[i]) ? KDBaseRed : KDButtonColor);
+			undefined, false, KDNPCPoses.get(C).CurrentPoseArms != KDWardrobe_PoseArms[i], !AvailableArms.includes(KDWardrobe_PoseArms[i]) ? KDBaseRed : KDButtonColor,
+			undefined, undefined, {
+				panel: "PanelGrey",
+				paneltint: !AvailableArms.includes(KDWardrobe_PoseArms[i]) ? KDInvalidActionTint : undefined,
+			});
 	}
 	for (let i = 0; i < KDWardrobe_PoseLegs.length; i++) {
 		DrawButtonKDEx("PoseLegs" + i,
@@ -1090,7 +1094,11 @@ function KDDrawPoseButtons(C: Character, X: number = 960, Y: number = 750, allow
 			X + xoff + i*buttonSpacing, Y + 180, buttonWidth, buttonWidth,
 			"",
 			KDBaseWhite, KinkyDungeonRootDirectory + "Poses/"+KDWardrobe_PoseLegs[i] + ".png",
-			undefined, false, KDNPCPoses.get(C).CurrentPoseLegs != KDWardrobe_PoseLegs[i], !AvailableLegs.includes(KDWardrobe_PoseLegs[i]) ? KDBaseRed : KDButtonColor);
+			undefined, false, KDNPCPoses.get(C).CurrentPoseLegs != KDWardrobe_PoseLegs[i], !AvailableLegs.includes(KDWardrobe_PoseLegs[i]) ? KDBaseRed : KDButtonColor,
+			undefined, undefined, {
+				panel: "PanelGrey",
+				paneltint: !AvailableLegs.includes(KDWardrobe_PoseLegs[i]) ? KDInvalidActionTint : undefined,
+			});
 	}
 	for (let i = 0; i < KDWardrobe_PoseEyes.length; i++) {
 		DrawButtonKDEx("PoseEyes" + i, buttonClick("", "", KDWardrobe_PoseEyes[i]), true, X + i*buttonSpacing, Y, buttonWidth, buttonWidth,

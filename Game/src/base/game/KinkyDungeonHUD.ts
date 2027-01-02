@@ -1090,10 +1090,10 @@ function KDDrawWeaponSwap(x: number, y: number): boolean {
 
 	// Draw ancient
 	if (KDGameData.AncientEnergyLevel > 0 || KinkyDungeonInventoryGet("AncientPowerSource")) {
-		KinkyDungeonBar(chargeX + 10, chargeY + 0.25*heightPerBar - 79, 200, heightPerBar*0.5, 100*KDGameData.AncientEnergyLevel, "#ffee83", "#3b2027", 100*KDGameData.OrigEnergyLevel, KDBaseWhite);
+		KinkyDungeonBar(chargeX + 20, chargeY + 0.25*heightPerBar - 79, 200, heightPerBar*0.5, 100*KDGameData.AncientEnergyLevel, "#ffee83", "#3b2027", 100*KDGameData.OrigEnergyLevel, KDBaseWhite);
 
 		DrawTextFitKD(TextGet("StatAncient").replace("PERCENT", Math.round(KDGameData.AncientEnergyLevel*1000) + ""),
-			chargeX + 100, chargeY - 79, 200 , (KDGameData.AncientEnergyLevel > 0.01) ? KDBaseWhite : "pink", "#333333", 16, "center");
+			chargeX + 120, chargeY - 79, 200 , (KDGameData.AncientEnergyLevel > 0.01) ? KDBaseWhite : "pink", "#333333", 16, "center");
 		
 		if (CommonTime() < KinkyDungeonCrystalWarningTime + KinkyDungeonCrystalWarningDuration) {
 			DrawBoxKD(chargeX, chargeY - 127, 340, 120, KDBaseWhite, false, 0.1 + 0.05 * Math.sin(CommonTime()/200), 100);
@@ -1362,10 +1362,10 @@ function KinkyDungeonDrawActionBar(_x: number, _y: number) {
 	// Weapon Switch
 	KDDrawWeaponSwap(actionBarXX-5 + 72, actionBarYY - 5 - 72);
 	if (KinkyDungeonPlayerDamage && KinkyDungeonPlayerDamage.special) {
-		if (MouseIn(580, 825, 50, 90)) DrawTextFitKD(TextGet("KinkyDungeonSpecial" + KinkyDungeonPlayerDamage.name), MouseX, MouseY - 150, 750, KDBaseWhite, "#333333");
+		if (MouseIn(580, 825, 60, 90)) DrawTextFitKD(TextGet("KinkyDungeonSpecial" + KinkyDungeonPlayerDamage.name), MouseX, MouseY - 150, 750, KDBaseWhite, "#333333");
 		DrawButtonKDEx("rangedattackButton", (_b) => {
 			return KinkyDungeonRangedAttack();
-		}, true, 580, 825, 50, 90, "", KDBaseWhite, KinkyDungeonRootDirectory + "Ranged.png", "",
+		}, true, 580, 825, 60, 90, "", KDBaseWhite, KinkyDungeonRootDirectory + "Ranged.png", "",
 		undefined, undefined, undefined, undefined, undefined,
 		{
 			hotkey: KDHotkeyToText(KinkyDungeonKeyWeapon[0]),
