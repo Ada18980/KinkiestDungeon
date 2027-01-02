@@ -433,7 +433,9 @@ let nearestList = [
 let guiList = [
 	"Gui/PanelMain.json",
 	"Gui/PanelGrey.json",
+	"Gui/PanelGreyDark.json",
 	"Gui/PanelGreySmall.json",
+	"Gui/PanelGreySmallDark.json",
 ];
 
 let CurrentLoading = "";
