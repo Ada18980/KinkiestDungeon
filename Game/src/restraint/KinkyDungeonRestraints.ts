@@ -7931,7 +7931,7 @@ function KDDoEquipDelayed(data: any, player: entity): string {
 	let success = KinkyDungeonAddRestraintIfWeaker(KinkyDungeonGetRestraintByName(data.name), 0,
 	true, "",
 	KinkyDungeonGetRestraintItem(data.Group) && !KinkyDungeonLinkableAndStricter(KinkyDungeonGetRestraintByName(data.currentItem),
-		KinkyDungeonGetRestraintByName(data.name)), false, data.events, data.faction, KDDebugLink,
+		KinkyDungeonGetRestraintByName(data.name)), false, data.events, data.faction, true,
 	data.curse, undefined, undefined, data.inventoryVariant, undefined, undefined,
 		undefined, undefined, true);
 	if (success) {
@@ -7968,7 +7968,7 @@ function KDDoEquipGenericDelayed(data: any, player: entity): string {
 	let success = KinkyDungeonAddRestraintIfWeaker(KinkyDungeonGetRestraintByName(data.name), 0,
 	true, "",
 	KinkyDungeonGetRestraintItem(data.Group) && !KinkyDungeonLinkableAndStricter(KinkyDungeonGetRestraintByName(data.currentItem),
-		KinkyDungeonGetRestraintByName(data.name)), false, data.events, data.faction, KDDebugLink,
+		KinkyDungeonGetRestraintByName(data.name)), false, data.events, data.faction, true,
 	data.curse, undefined, undefined, data.inventoryVariant, undefined, undefined,
 		undefined, undefined, true);
 	if (success) {
