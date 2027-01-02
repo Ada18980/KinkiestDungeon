@@ -606,16 +606,15 @@ async function KDExecuteMods() {
 			} else if (file.endsWith('EN.csv') || ((file.endsWith(`${TranslationLanguage}.csv`)) && (TranslationLanguage !== ''))) {
 				try {
 					let reader = new FileReader();
-					let file = new File([blob], entry.filename);
-					reader.onload = function(event) {
-						console.log(`READING TRANSLATIONS FILE ${file}`);
-						if (typeof event.target.result === "string") {
-							//@ts-ignore
-							let res = event.target.result;
-							KDLoadTranslations(res);
-						}
-					};
-					reader.readAsText(file);
+					await new Promise<void>((resolve, reject) => {
+						reader.onload = () => resolve();
+						reader.onerror = reject;
+						reader.readAsText(blob);
+					});
+					console.log(`READING TRANSLATIONS FILE ${file}`);
+					if (typeof reader.result === "string") {
+						KDLoadTranslations(reader.result);
+					}
 				}
 				catch (err) {
 					console.log(`Error while loading ${file} - ${err}`);
