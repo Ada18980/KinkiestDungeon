@@ -35311,17 +35311,10 @@ KDAntiHypnosisBack,Back to Menu
 
 KDHypnoHeader_Anti_0,Hello there.
 KDHypnoHeader_Anti_1a,"Over the course of playing,"
-KDHypnoHeader_Anti_1b,You may have found yourself being... influenced
-KDHypnoHeader_Anti_1c,"Suggestions, ideas, desires..."
-KDHypnoHeader_Anti_1d,"From the game you are playing."
-KDHypno_Anti_1,I am playing a game.
+KDHypnoHeader_Anti_1b,You may have found yourself being
+KDHypnoHeader_Anti_1c,"influenced..."
+KDHypnoHeader_Anti_1d,"By the game you are playing."
+KDHypno_Anti_1,I can leave at any time.
 
+KDHypnoHeader_Anti_1e,"From the game you are playing."
 
-
-KDHypnoHeader_Anti_11,"When you turn the computer off, what will you do?"
-KDHypno_Anti_11,Go back to being me.
-KDHypnoHeader_Anti_12,"Good. Now... look around you..."
-KDHypnoHeader_Anti_13,"Up and up..."
-KDHypno_Anti_13,Eyes open.
-KDHypnoHeader_Anti_14,"Wake up."
-KDHypno_Anti_14,I'm awake.

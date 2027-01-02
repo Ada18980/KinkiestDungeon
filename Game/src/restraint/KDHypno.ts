@@ -29,10 +29,14 @@ interface KDHypnoTextInfoTypeBasic {
     stage: number,
     //keepUntil: number,
 }
-interface KDHypnoTextInfoType extends KDHypnoTextInfoTypeBasic {
+interface KDHypnoTextInfoTypeProps {
     y: number,
     alpha: number,
-    fadeDelay: number,
+    fadeInDelay: number,
+    fadeOutDelay: number,
+}
+
+interface KDHypnoTextInfoType extends KDHypnoTextInfoTypeBasic, KDHypnoTextInfoTypeProps {
 }
 
 interface KDHypnoRenderType {
@@ -95,7 +99,7 @@ let KDDollHypnoSuggestions = 10;
 let KDHypnoDefaultAlphaRate = 0.5;
 let KDMaxHypnoButtons = 20;
 
-function KDDrawHypnoOverlay(xoff: number, yoff: number, xmult: number, ymult: number, alpha: number) {
+function KDDrawHypnoOverlay(xoff: number, yoff: number, xmult: number, ymult: number, alpha: number, delta: number = KinkyDungeonDrawDelta) {
     if (alpha == 0) return;
     if (!KinkyDungeonStatsChoice.get("NoHypno")) {
         let trance = KDEntityBuffedStat(KDPlayer(), "Hypnosis")/100;
@@ -108,9 +112,9 @@ function KDDrawHypnoOverlay(xoff: number, yoff: number, xmult: number, ymult: nu
             if (KDGameData.HypnoButtons.length <= KDMaxHypnoButtons
                 || ii++ > KDGameData.HypnoButtons.length - KDMaxHypnoButtons) {
                 if (button.clicked || KinkyDungeonCurrentTick > button.startTick + button.duration) {
-                    button.alpha -= 2*button.alphaRate*KinkyDungeonDrawDelta*0.001;
+                    button.alpha -= 2*button.alphaRate*delta*0.001;
                 } else if (button.alpha < 1) {
-                    button.alpha += KinkyDungeonDrawDelta * button.alphaRate*0.001;
+                    button.alpha += delta * button.alphaRate*0.001;
                     if (button.alpha > 1) button.alpha = 1;
                 }
                 if (button.alpha > 0) {
@@ -122,6 +126,7 @@ function KDDrawHypnoOverlay(xoff: number, yoff: number, xmult: number, ymult: nu
             
         }
         KDGameData.HypnoButtons = newButtons;
+        KDDoHypnoText(delta);
     }
 }
 
@@ -329,6 +334,8 @@ function KDDrawAntiHypnosis() {
     g.position.set(PIXIWidth/2, PIXIHeight/2);
     KDUpdateAntiHypnosisGraphics(g, KDDrawDelta);
 
+    KDDrawHypnoOverlay(PIXIWidth/2, PIXIHeight/2, KinkyDungeonGridSizeDisplay, KinkyDungeonGridSizeDisplay, 1, KDDrawDelta);
+
     let bw = 350;
     let bh = 64;
     if (MouseIn(PIXIWidth/2 - PIXIWidth/6, PIXIHeight - 200, PIXIWidth/3, 200)) {
@@ -365,41 +372,36 @@ function KDUpdateAntiHypnosisGraphics(g: PIXIGraphics, elapsed: number) {
 let KDHypnoFadeOutRate: number = 0.35;
 let KDHypnoFadeInRate: number = 0.8;
 let KDHypnoFadeInStageInterval = 600;
+let KDHypnoFadeOutStageInterval = 600;
 let KDHypnoBaseY = 300;
 let KDHypnoStageYInterval = 50;
 let KDHypnoStageFontSize = 36;
 
 
 
-function KDDoHypnoText(delta: number, baseY: number = KDHypnoBaseY) {
+function KDDoHypnoText(delta: number, baseY: number = KDHypnoBaseY, baseX = 500 + PIXIWidth/2, zIndex: number = 100) {
     if (!KDGameData.HypnoText) KDGameData.HypnoText = {};
 
     let textCurrentStage: string[] = []
     let textToDelete: string[] = [];
     let textToFade: string[] = [];
-    let textToFadeIn: string[] = [];
 
     for (let id in KDHypnoTextInfo) {
         if (!KDGameData.HypnoText[id]) {
             if (KDHypnoTextInfo[id].alpha > 0) {
-                textToDelete.push(id);
-            } else {
                 textToFade.push(id);
+            } else {
+                textToDelete.push(id);
             }
         }
     }
     for (let id in KDGameData.HypnoText) {
         if (KDGameData.ActiveHypnoStage != KDGameData.HypnoText[id].stage) {
-            if (!textToFade.includes(id)) {
+            if (KDHypnoTextInfo[id] && !textToFade.includes(id)) {
                 textToFade.push(id);
             }
         } else if (!KDHypnoTextInfo[id]) {
-            let temp: any = {};
-            Object.assign(temp, KDGameData.HypnoText[id]);
-            KDHypnoTextInfo[id] = temp;
-            KDHypnoTextInfo[id].fadeDelay = textCurrentStage.length * KDHypnoFadeInStageInterval;
-            KDHypnoTextInfo[id].alpha = 0;
-            KDHypnoTextInfo[id].y = baseY + textCurrentStage.length * KDHypnoStageYInterval
+            KDAddHypnoTextInfo(KDGameData.HypnoText[id], null, -1);
             
             textCurrentStage.push(id);
 
@@ -407,16 +409,28 @@ function KDDoHypnoText(delta: number, baseY: number = KDHypnoBaseY) {
             textCurrentStage.push(id);
         }
     }
-
-    // TODO fade in unfaded text
     
+    let FadedOneIn = false;
+    let FadedOneOut = false;
+    for (let id of textCurrentStage) {
+        if (KDHypnoTextInfo[id].fadeInDelay > 0) {
+            if (!FadedOneIn) {
+                FadedOneIn = true;
+                KDHypnoTextInfo[id].fadeInDelay -= delta;
+            }
+        } else if (KDHypnoTextInfo[id].alpha < 1)
+            KDHypnoTextInfo[id].alpha = Math.min(1,  KDHypnoTextInfo[id].alpha + delta * KDHypnoFadeInRate * 0.001)
+    }
 
 
     for (let id of textToFade) {
-        if (KDHypnoTextInfo[id].fadeDelay > 0) {
-            KDHypnoTextInfo[id].fadeDelay -= delta;
+        if (KDHypnoTextInfo[id].fadeOutDelay > 0) {
+            if (!FadedOneOut) {
+                FadedOneOut = true;
+                KDHypnoTextInfo[id].fadeOutDelay -= delta;
+            }
         } else {
-            KDHypnoTextInfo[id].alpha = Math.max(0,  KDHypnoTextInfo[id].alpha - delta * KDHypnoFadeInRate)
+            KDHypnoTextInfo[id].alpha = Math.max(0,  KDHypnoTextInfo[id].alpha - delta * KDHypnoFadeOutRate * 0.001)
         }
     }
 
@@ -424,5 +438,56 @@ function KDDoHypnoText(delta: number, baseY: number = KDHypnoBaseY) {
         delete KDHypnoTextInfo[id];
     }
 
+
+    for (let id in KDHypnoTextInfo) {
+        let text = KDHypnoTextInfo[id];
+        if (text.alpha == 0) continue;
+        DrawTextFitKD(text.text, baseX, baseY + text.y, PIXIWidth, text.color, KDBaseBlack, 
+            KDHypnoStageFontSize, "center", zIndex, text.alpha, undefined, true
+        )
+    }
     
+}
+
+function KDAddHypnoText(id: string, text: string, stage: number, color?: string, infoProps?: KDHypnoTextInfoTypeProps | boolean, textNum: number = -1): KDHypnoTextInfoType {
+    if (!KDGameData.HypnoText) KDGameData.HypnoText = {};
+    KDGameData.HypnoText[id] = {
+        id: id,
+        text: text,
+        color: color || KDBaseWhite,
+        stage: stage,
+    };
+
+    if (infoProps) {
+        return KDAddHypnoTextInfo(KDGameData.HypnoText[id], 
+            typeof infoProps !== "boolean" ? infoProps : undefined, textNum
+        );
+    }
+    return null;
+}
+
+
+function KDAddHypnoTextInfo(text: KDHypnoTextInfoTypeBasic, textInfo: KDHypnoTextInfoTypeProps, numText: number = -1) {
+    let id = text.id;
+    let temp: any = {};
+    Object.assign(temp, text);
+
+    if (numText == -1) {
+        numText = Object.values(KDHypnoTextInfo).filter((t) => {
+                return t.stage == text.stage;
+            }).length
+    }
+    KDHypnoTextInfo[id] = temp;
+    if (!textInfo) {
+        KDHypnoTextInfo[id].fadeInDelay = KDHypnoFadeInStageInterval;
+        KDHypnoTextInfo[id].fadeOutDelay = KDHypnoFadeOutStageInterval;
+        KDHypnoTextInfo[id].alpha = 0;
+        KDHypnoTextInfo[id].y = numText * KDHypnoStageYInterval
+    } else {
+       Object.assign(temp, textInfo);
+    }
+
+    Object.assign(text, temp);
+    
+    return KDHypnoTextInfo[id];
 }

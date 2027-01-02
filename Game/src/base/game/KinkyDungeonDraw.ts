@@ -3408,7 +3408,7 @@ let KDFont = 'Arial';
  * @param [zIndex]
  * @param [alpha]
  * @param [border]
- * @param [unique] - This button is not differentiated by position
+ * @param [unique] - This button is not differentiated by position. can be string (for id) or bool
  * @param [font] - This button is not differentiated by position
  */
 function DrawTextFitKD (
@@ -3423,7 +3423,7 @@ function DrawTextFitKD (
 	zIndex:     number = 110,
 	alpha:      number = 1.0,
 	border:     number = undefined,
-	unique:     boolean = undefined,
+	unique:     boolean | string = undefined,
 	font?:		string,
 	wordwrap: 	boolean = false
 ): void {
@@ -3442,7 +3442,7 @@ function DrawTextFitKDgetHeight(
 	zIndex:     number = 110,
 	alpha:      number = 1.0,
 	border:     number = undefined,
-	unique:     boolean = undefined,
+	unique:     boolean | string = undefined,
 	font?:		string,
 	wordwrap: 	boolean = false,
 	valign?: 	string,
@@ -3452,7 +3452,7 @@ function DrawTextFitKDgetHeight(
 	if (!Text) return 0;
 	let alignment = Align ? Align : "center";
 
-	return DrawTextVisKD(kdcanvas, kdpixisprites, "tx|" + Text + (!unique ? "," + X + "," + Y : "_unique"), {
+	return DrawTextVisKD(kdcanvas, kdpixisprites, KDTextSpriteID(Text, X, Y, unique), {
 		Text: Text,
 		X: X,
 		Y: Y,
@@ -3487,7 +3487,7 @@ function DrawTextFitKDgetHeight(
  * @param [zIndex]
  * @param [alpha]
  * @param [border]
- * @param [unique] - This button is not differentiated by position
+ * @param [unique] - This button is not differentiated by position. can be string (for id) or bool
  * @param [font] - This button is not differentiated by position
  */
 function RetDrawTextFitKD (
@@ -3502,7 +3502,7 @@ function RetDrawTextFitKD (
 	zIndex:     number = 110,
 	alpha:      number = 1.0,
 	border:     number = undefined,
-	unique:     boolean = undefined,
+	unique:     boolean | string = undefined,
 	font?:		string,
 	wordwrap: 	boolean = false
 ): KDPoint {
@@ -3523,7 +3523,7 @@ function RetDrawTextFitKDgetHeight(
 	zIndex:     number = 110,
 	alpha:      number = 1.0,
 	border:     number = undefined,
-	unique:     boolean = undefined,
+	unique:     boolean | string = undefined,
 	font?:		string,
 	wordwrap: 	boolean = false,
 	valign?: 	string,
@@ -3533,7 +3533,7 @@ function RetDrawTextFitKDgetHeight(
 	if (!Text) return 0;
 	let alignment = Align ? Align : "center";
 
-	return DrawTextVisKD(kdcanvas, kdpixisprites, "tx|" + Text + (!unique ? "," + X + "," + Y : "_unique"), {
+	return DrawTextVisKD(kdcanvas, kdpixisprites, KDTextSpriteID(Text, X, Y, unique), {
 		Text: Text,
 		X: X,
 		Y: Y,
@@ -3606,6 +3606,11 @@ function KDDrawTooltipDescStack(
 	return curY;
 }
 
+function KDTextSpriteID(Text: string, X: number, Y: number, unique: boolean | string): string {
+	if (typeof unique == "string") return unique;
+	return "tx|" + Text + (!unique ? "," + X + "," + Y : "_unique");
+}
+
 type TextParamsType = {
 	Text:      string,
 	X:         number,
@@ -3618,7 +3623,7 @@ type TextParamsType = {
 	zIndex?:   number,
 	alpha?:    number,
 	border?:   number,
-	unique?:   boolean,
+	unique?:   boolean | string,
 	font?:     string,
 	wordwrap?: boolean,
 	valign?: 	string,
@@ -3639,7 +3644,7 @@ type TextParamsType = {
  * @param [zIndex]
  * @param [alpha]
  * @param [border]
- * @param [unique] - This button is not differentiated by position
+ * @param [unique] - This button is not differentiated by position. can be string (for id) or bool
  * @param [font] - This button is not differentiated by position
  */
 function DrawTextFitKDTo (
@@ -3655,7 +3660,7 @@ function DrawTextFitKDTo (
 	zIndex:     number = 110,
 	alpha:      number = 1.0,
 	border:     number = undefined,
-	unique:     boolean = undefined,
+	unique:     boolean | string = undefined,
 	font?: 		string,
 	wordwrap:	boolean = false,
 	id?: string
@@ -3665,7 +3670,7 @@ function DrawTextFitKDTo (
 	if (!Text) return;
 	let alignment = Align ? Align : "center";
 
-	DrawTextVisKD(Container || kdcanvas, kdpixisprites, id ? id : ("tx|" + Text + (!unique ? "," + X + "," + Y : "_unique")), {
+	DrawTextVisKD(Container || kdcanvas, kdpixisprites, id ? id : KDTextSpriteID(Text, X, Y, unique), {
 		Text: Text,
 		X: X,
 		Y: Y,
@@ -3696,7 +3701,7 @@ function DrawTextFitKDTo (
  * @param [zIndex]
  * @param [alpha]
  * @param [border]
- * @param [unique] - This button is not differentiated by position
+ * @param [unique] - This button is not differentiated by position. can be string (for id) or bool
  * @param [font] - This button is not differentiated by position
  */
 function RetDrawTextFitKDTo (
@@ -3712,7 +3717,7 @@ function RetDrawTextFitKDTo (
 	zIndex:     number = 110,
 	alpha:      number = 1.0,
 	border:     number = undefined,
-	unique:     boolean = undefined,
+	unique:     boolean | string = undefined,
 	font?: 		string,
 	wordwrap:	boolean = false,
 	id?: string
@@ -3722,7 +3727,7 @@ function RetDrawTextFitKDTo (
 	if (!Text) return {x: 0, y: 0};
 	let alignment = Align ? Align : "center";
 
-	let ret = DrawTextVisKD(Container || kdcanvas, kdpixisprites, id ? id : ("tx|" + Text + (!unique ? "," + X + "," + Y : "_unique")), {
+	let ret = DrawTextVisKD(Container || kdcanvas, kdpixisprites, id ? id : KDTextSpriteID(Text, X, Y, unique), {
 		Text: Text,
 		X: X,
 		Y: Y,
@@ -3756,7 +3761,7 @@ function RetDrawTextFitKDTo (
  * @param [zIndex]
  * @param [alpha]
  * @param [border]
- * @param [unique] - This button is not differentiated by position
+ * @param [unique] - This button is not differentiated by position. can be string (for id) or bool
  * @param [font] - This button is not differentiated by position
  */
 function DrawTextFitKDTo2 (
@@ -3773,13 +3778,13 @@ function DrawTextFitKDTo2 (
 	zIndex:     number = 110,
 	alpha:      number = 1.0,
 	border:     number = undefined,
-	unique:     boolean = undefined,
+	unique:     boolean | string = undefined,
 	font?:     string
 ): void {
 	if (!Text) return;
 	let alignment = Align ? Align : "center";
 
-	DrawTextVisKD(Container || kdcanvas, Map, "tx|" + Text + (!unique ? "," + X + "," + Y : "_unique"), {
+	DrawTextVisKD(Container || kdcanvas, Map, KDTextSpriteID(Text, X, Y, unique), {
 		Text: Text,
 		X: X,
 		Y: Y,
