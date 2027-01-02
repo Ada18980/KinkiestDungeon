@@ -317,7 +317,7 @@ function KinkyDungeonCreateMap (
 		let gasChance = ((!altType || !altType.noClutter) && MapParams.gaschance && KDRandom() < MapParams.gaschance) ? (MapParams.gasdensity ? MapParams.gasdensity : 0) : 0;
 		let gasType = MapParams.gastype ? MapParams.gastype : "0";
 		let brickchance = MapParams.brickchance; // Chance for brickwork to start being placed
-		let wallRubblechance = MapParams.wallRubblechance ? MapParams.wallRubblechance : 0;
+		let wallRubblechance = ((!altType || !altType.noClutter) && MapParams.wallRubblechance) ? MapParams.wallRubblechance : 0;
 		let barrelChance = MapParams.barrelChance ? MapParams.barrelChance : 0.08;
 		let foodChance = MapParams.foodChance ? MapParams.foodChance : 0.2;
 		let cageChance = MapParams.cageChance ? MapParams.cageChance : 0.25;
