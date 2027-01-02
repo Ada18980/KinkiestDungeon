@@ -458,7 +458,7 @@ let KDToggleCollectionInfo = false;
  */
 function KDDrawSelectedCollectionMember(value: KDCollectionEntry, x: number, y: number, index: number, tab: string = "") {
 
-	FillRectKD(kdcanvas, kdpixisprites, "collectionselectionbg", {
+	KDDrawPanelRectKD(kdcanvas, kdpixisprites, "collectionselectionbg", {
 		Left: x,
 		Top: y,
 		Width: 440,
@@ -467,16 +467,6 @@ function KDDrawSelectedCollectionMember(value: KDCollectionEntry, x: number, y: 
 		LineWidth: 1,
 		zIndex: -20,
 		alpha: 0.5
-	});
-	DrawRectKD(kdcanvas, kdpixisprites, "collectionselectionbg2", {
-		Left: x,
-		Top: y,
-		Width: 440,
-		Height: KDToggleBigView || KDToggleCollectionInfo ? 830 : 730,
-		Color: "#888888",
-		LineWidth: 1,
-		zIndex: -19,
-		alpha: 0.9
 	});
 
 	let II = 0;
@@ -1233,6 +1223,8 @@ function KDDrawCollectionInventory(x: number, y: number, drawCallback?: (value: 
 			centered: true,
 			hotkey: (tabHotkey && KDCollectionTabStatus != option) ? KDHotkeyToText(tabHotkey) : undefined,
 			hotkeyPress: tabHotkey || undefined,
+			tab: KDTabPos(i, KDCollectionTabStatusOptions.length),
+			tabGap: xpad,
 		});
 	}
 

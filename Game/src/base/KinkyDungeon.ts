@@ -5766,7 +5766,7 @@ function KDDrawLoadMenu() {
 		return true;
 	}, true, CombarXX + 20, 880, 180, 64, TextGet("LoadFromFileButton"), KDBaseWhite, "");
 	// Draw Save Slot details display
-	FillRectKD(kdcanvas, kdpixisprites, "maintogglebg", {
+	KDDrawPanelRectKD(kdcanvas, kdpixisprites, "maintogglebg", {
 		Left: CombarXX + 500,
 		Top: YYstart - 10,
 		Width: 900,
@@ -5775,16 +5775,6 @@ function KDDrawLoadMenu() {
 		LineWidth: 1,
 		zIndex: -19,
 		alpha: 0.3
-	});
-	DrawRectKD(kdcanvas, kdpixisprites, "maintogglebg2", {
-		Left: CombarXX + 500,
-		Top: YYstart - 10,
-		Width: 900,
-		Height: 700,
-		Color: KDBaseBlack,
-		LineWidth: 1,
-		zIndex: -19,
-		alpha: 0.9
 	});
 	// Save Slot Text
 	if (LoadMenuCurrentSlot == -1) {
@@ -8396,6 +8386,8 @@ function KDDrawGameSetupTabs(_xOffset: number = 500, xpad: number = 10, num: num
 	{
 			hotkey: KDHotkeyToText(KinkyDungeonKeyTab[ii]),
 			hotkeyPress: KinkyDungeonKeyTab[ii],
+			tab: KDTabPos(ii, 3),
+			tabGap: xpad,
 		});
 		ii++;
 		DrawButtonKDEx("TabChallenge", (_b) => {
@@ -8407,6 +8399,8 @@ function KDDrawGameSetupTabs(_xOffset: number = 500, xpad: number = 10, num: num
 	{
 			hotkey: KDHotkeyToText(KinkyDungeonKeyTab[ii]),
 			hotkeyPress: KinkyDungeonKeyTab[ii],
+			tab: KDTabPos(ii, 3),
+			tabGap: xpad,
 		});
 		ii++;
 		DrawButtonKDEx("TabConsent", (_b) => {
@@ -8419,6 +8413,8 @@ function KDDrawGameSetupTabs(_xOffset: number = 500, xpad: number = 10, num: num
 	{
 			hotkey: KDHotkeyToText(KinkyDungeonKeyTab[ii]),
 			hotkeyPress: KinkyDungeonKeyTab[ii],
+			tab: KDTabPos(ii, 3),
+			tabGap: xpad,
 		});
 		ii++;
 	}
@@ -8460,7 +8456,7 @@ let KDToggleTab = "Main";
 
 function KDDrawToggleTabs(xOffset: number) {
 	let w = 1990 - xOffset;
-	FillRectKD(kdcanvas, kdpixisprites, "maintogglebg", {
+	KDDrawPanelRectKD(kdcanvas, kdpixisprites, "maintogglebg", {
 		Left: xOffset,
 		Top: canvasOffsetY_ui - 157,
 		Width: w,
@@ -8469,16 +8465,6 @@ function KDDrawToggleTabs(xOffset: number) {
 		LineWidth: 1,
 		zIndex: -19,
 		alpha: 0.3
-	});
-	DrawRectKD(kdcanvas, kdpixisprites, "maintogglebg2", {
-		Left: xOffset,
-		Top: canvasOffsetY_ui - 157,
-		Width: w,
-		Height: 977,
-		Color: KDBaseBlack,
-		LineWidth: 1,
-		zIndex: -19,
-		alpha: 0.9
 	});
 	let list = KDToggleGroups;
 	let II = 0;
@@ -8491,6 +8477,8 @@ function KDDrawToggleTabs(xOffset: number) {
 		KDToggleTab != tab, KDButtonColor, undefined, undefined, {
 			hotkey: KDHotkeyToText(KinkyDungeonKeySpell[II]),
 			hotkeyPress: KinkyDungeonKeySpell[II],
+			tab: KDTabPos(II, list.length),
+			tabGap: 4,
 		});
 		II++;
 	}

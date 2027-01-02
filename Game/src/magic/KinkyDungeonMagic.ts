@@ -1877,25 +1877,15 @@ function KinkyDungeonDrawMagic() {
 	KinkyDungeonDrawMessages(true);
 	let xOffset = -125;
 
-	FillRectKD(kdcanvas, kdpixisprites, "mainmagicbg", {
-		Left: canvasOffsetX_ui + xOffset + 40,
-		Top: canvasOffsetY_ui - 60,
-		Width: 1965 - (canvasOffsetX_ui + 40),
-		Height: 815,
+	KDDrawPanelRectKD(kdcanvas, kdpixisprites, "mainmagicbg", {
+		Left: canvasOffsetX_ui + xOffset,
+		Top: 4,
+		Width: 1965 - (canvasOffsetX_ui),
+		Height: 1000 - (4),
 		Color: KDInvBG,
 		LineWidth: 1,
 		zIndex: -19,
 		alpha: 0.7
-	});
-	DrawRectKD(kdcanvas, kdpixisprites, "mainmagicbg2", {
-		Left: canvasOffsetX_ui + xOffset + 40,
-		Top: canvasOffsetY_ui - 60,
-		Width: 1965 - (canvasOffsetX_ui + 40),
-		Height: 815,
-		Color: KDBaseBlack,
-		LineWidth: 1,
-		zIndex: -19,
-		alpha: 0.9
 	});
 
 	if (KDToggles.SpellBook) {
@@ -2052,25 +2042,15 @@ function KDFilterSpell(spell: spell): boolean {
 function KinkyDungeonListSpells(Mode: string): spell {
 	let xOffset = -125;
 
-	FillRectKD(kdcanvas, kdpixisprites, "mainmagicspellsbg", {
-		Left: canvasOffsetX_ui + xOffset - 25,
-		Top: canvasOffsetY_ui - 150,
-		Width: 1990 - (canvasOffsetX_ui),
-		Height: 1000 - (canvasOffsetY_ui - 150),
+	KDDrawPanelRectKD(kdcanvas, kdpixisprites, "mainmagicspellsbg", {
+		Left: canvasOffsetX_ui + xOffset,
+		Top: 4,
+		Width: 1965 - (canvasOffsetX_ui),
+		Height: 1000 - (4),
 		Color: KDInvBG,
 		LineWidth: 1,
 		zIndex: -19,
 		alpha: 0.7
-	});
-	DrawRectKD(kdcanvas, kdpixisprites, "mainmagicspellsbg2", {
-		Left: canvasOffsetX_ui + xOffset - 25,
-		Top: canvasOffsetY_ui - 150,
-		Width: 1990 - (canvasOffsetX_ui),
-		Height: 1000 - (canvasOffsetY_ui - 150),
-		Color: KDBaseBlack,
-		LineWidth: 1,
-		zIndex: -19,
-		alpha: 0.9
 	});
 
 	let i = 0;
@@ -2082,7 +2062,7 @@ function KinkyDungeonListSpells(Mode: string): spell {
 	let ypadding = 3;
 	let yPad = 120 + MagicSpellsUIShift;
 	let buttonwidth = 280;
-	let filterWidth = 190;
+	let filterWidth = 220;
 	let xpadding = 20;
 	let col = 0;
 	let ypadding_min = -2;
@@ -2124,7 +2104,10 @@ function KinkyDungeonListSpells(Mode: string): spell {
 			}
 		}
 		// Now we have our total filters, time to draw
-		for (let f of filterlist) {
+		let filterHeight = 40;
+		let filterGap = 4;
+		for (let fi = 0; fi < filterlist.length; fi++) {
+			let f = filterlist[fi];
 			let ticked = selectedFilters.includes(f);
 			DrawButtonKDEx("filter" + f, (_bdata) => {
 				if (selectedFilters.includes(f))
@@ -2132,8 +2115,11 @@ function KinkyDungeonListSpells(Mode: string): spell {
 				else
 					selectedFilters.push(f);
 				return true;
-			}, true, canvasOffsetX_ui + xOffset + x + 30, y, filterWidth, 32, TextGet("KinkyDungeonFilter" + f), selectedFilters.includes(f) ? KDBaseWhite : "#999999", ticked ? (KinkyDungeonRootDirectory + "UI/Tick.png") : "", "", false, true, KDButtonColor, 22);
-			y += 38;
+			}, true, canvasOffsetX_ui + xOffset + x + 30, y, filterWidth, filterHeight, TextGet("KinkyDungeonFilter" + f), selectedFilters.includes(f) ? KDBaseWhite : "#999999", ticked ? (KinkyDungeonRootDirectory + "UI/Tick.png") : "", "", false, !ticked, KDButtonColor, 24, undefined, {
+				list: KDListPos(fi, filterlist.length),
+				listGap: filterGap,
+			});
+			y += filterHeight + filterGap;
 		}
 	}
 
@@ -2176,6 +2162,7 @@ function KinkyDungeonListSpells(Mode: string): spell {
 		let iii = 0;
 
 		let YY = 0;
+		let columnButtons: ((pos?: "Top" | "Mid" | "Bot" | "Single") => void)[] = [];
 		for (let sp of pg) {
 			let spell = KinkyDungeonFindSpell(sp, false);
 
@@ -2238,7 +2225,7 @@ function KinkyDungeonListSpells(Mode: string): spell {
 							},
 						);
 
-					DrawButtonKDExScroll("spellmagiclist" + spell.name,
+					columnButtons.push((pos) => DrawButtonKDExScroll("spellmagiclist" + spell.name,
 						(amount) => {
 							KDSpellListIndex = Math.max(0, Math.min(longestList - KDMaxSpellPerColumn + 1,
 								KDSpellListIndex + Math.round(amount/h)));
@@ -2263,14 +2250,15 @@ function KinkyDungeonListSpells(Mode: string): spell {
 						w,
 						h,
 						"", color,
-						"", "", false, true, (index >= 0) ? "#070707" : "#040404",
+						"", "", false, index < 0, undefined,
 						// Image: KinkyDungeonSpellChoices.includes(index) ? (KinkyDungeonRootDirectory + "UI/Tick.png") : ""
 						(spell.upcastFrom ? 20 : 24),
 						false,
 						{
-							alpha: index >= 0 ? 0.9 : 0.9,
 							zIndex: 20,
-						});
+							list: pos,
+							listGap: 2,
+						}));
 					DrawTextFitKD(TextGet("KinkyDungeonSpell" + spell.name),
 						xx + h + 2 + (spell.upcastFrom ? 0 : 8),
 						yy + h/2,
@@ -2288,6 +2276,11 @@ function KinkyDungeonListSpells(Mode: string): spell {
 				i++;
 				YY += h + ypadding_min;
 			} else if (YY >= KDMaxSpellYY + spacing) {cutoff = true;}
+		}
+
+		// do it at the end once we know
+		for (let b = 0; b < columnButtons.length; b++) {
+			columnButtons[b](KDListPos(b, columnButtons.length));
 		}
 		col++;
 	}
@@ -2322,7 +2315,10 @@ function KinkyDungeonListSpells(Mode: string): spell {
 		//TextGet("KinkyDungeonSpellsPage" + KinkyDungeonCurrentSpellsPage)
 		//.replace("NUM", "" + (currentPage + 1))
 		//.replace("TOTAL", "" + (pages.length)) + ": " + TextGet("KinkyDungeonSpellsPage" + pageNames[currentPage]),
-		KDBaseWhite, "", undefined, undefined, false, KDButtonColor);
+		KDBaseWhite, "", undefined, undefined, false, KDButtonColor, undefined, undefined, undefined, undefined, {
+			tab: (left.length > 0 && right.length > 0) ? "Mid" : (left.length > 0 ? "Right" : (right.length > 0 ? "Left" : undefined)),
+			tabGap: 1,
+		});
 
 	drawHorizList(right, center + tabWidth + 1, 40, 200, tabHeight, 3 + Math.max(0, 3 - left.length), 24, (data) => {
 		return (_bdata) => {

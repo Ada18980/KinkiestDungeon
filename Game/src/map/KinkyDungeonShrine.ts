@@ -502,7 +502,7 @@ function KinkyDungeonDrawShrine() {
 			KDModalArea_height = shopHeight + 100;
 			KDModalArea_width = 900;
 
-			FillRectKD(kdcanvas, kdpixisprites, "shopbg", {
+			KDDrawPanelRectKD(kdcanvas, kdpixisprites, "shopbg", {
 				Left: KDModalArea_x - 25,
 				Top: KDModalArea_y,// + 80 - shopHeight,
 				Width: KDModalArea_width + 25,
@@ -511,16 +511,6 @@ function KinkyDungeonDrawShrine() {
 				LineWidth: 1,
 				zIndex: 60,
 				alpha: 0.8,
-			});
-			DrawRectKD(kdcanvas, kdpixisprites, "shopbg2", {
-				Left: KDModalArea_x - 25,
-				Top: KDModalArea_y,// + 80 - shopHeight,
-				Width: KDModalArea_width + 25,
-				Height: shopHeight + 20,
-				Color: KDBorderColor,
-				LineWidth: 1,
-				zIndex: 60.1,
-				alpha: 1.0,
 			});
 			// Wrap around shop index to prevent errors
 			if (KinkyDungeonShopIndex > KDMapData.ShopItems.length) {
@@ -725,7 +715,7 @@ function KinkyDungeonDrawShrine() {
 		KDModalArea_width = 1000;
 		KDModalArea_height = shrineHeight;
 
-		FillRectKD(kdcanvas, kdpixisprites, "shrinebg", {
+		KDDrawPanelRectKD(kdcanvas, kdpixisprites, "shrinebg", {
 			Left: KDModalArea_x - 25,
 			Top: KDModalArea_y,// + 110 - shrineHeight,
 			Width: KDModalArea_width + 25,
@@ -734,16 +724,6 @@ function KinkyDungeonDrawShrine() {
 			LineWidth: 1,
 			zIndex: 60,
 			alpha: 0.8,
-		});
-		DrawRectKD(kdcanvas, kdpixisprites, "shrinebg2", {
-			Left: KDModalArea_x - 25,
-			Top: KDModalArea_y,// + 110 - shrineHeight,
-			Width: KDModalArea_width + 25,
-			Height: shrineHeight,
-			Color: KDBorderColor,
-			LineWidth: 1,
-			zIndex: 60.1,
-			alpha: 1.0,
 		});
 	}
 }
@@ -920,7 +900,7 @@ function KinkyDungeonDrawPerkOrb() {
     KDModalArea_y = YY - perkshrineheight + 80;
     KDModalArea_height = perkshrineheight + 100;
     KDModalArea_width = 1100;
-    FillRectKD(kdcanvas, kdpixisprites, "perkshrinebg", {
+    KDDrawPanelRectKD(kdcanvas, kdpixisprites, "perkshrinebg", {
         Left: KDModalArea_x - 25,
         Top: KDModalArea_y,
         Width: KDModalArea_width + 25,
@@ -929,16 +909,6 @@ function KinkyDungeonDrawPerkOrb() {
         LineWidth: 1,
         zIndex: 60,
         alpha: 0.8,
-    });
-    DrawRectKD(kdcanvas, kdpixisprites, "perkshrinebg2", {
-        Left: KDModalArea_x - 25,
-        Top: KDModalArea_y,
-        Width: KDModalArea_width + 25,
-        Height: perkshrineheight + 20,
-        Color: KDBorderColor,
-        LineWidth: 1,
-        zIndex: 60.1,
-        alpha: 1.0,
     });
     DrawTextKD(TextGet("KinkyDungeonPerkIntro"), 1120, 110, KDBaseWhite, KDTextGray2, 26);
     let perkOrbChoices = [];

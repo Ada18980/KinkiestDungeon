@@ -1255,12 +1255,12 @@ function KDInventoryItemHover(item: item): InventoryHoverObject {
     return hoverobject
 }
 
-/**
- * @param item
- * @param [noscroll]
- * @param [treatAsHover]
- * @param [xOffset]
- */
+/** lighter than normal because the 9slice tex is kinda dark */
+let KDInvalidActionTint = "#fe9f9f";
+function KDActionPanelTint(color: string): string {
+	return (!color || color == KDButtonColor || color == KDTextGray1) ? undefined : color;
+}
+
 function KinkyDungeonDrawInventorySelected (
 	 item:           itemPreviewEntry,
 	noscroll?:       boolean,
@@ -1286,7 +1286,7 @@ function KinkyDungeonDrawInventorySelected (
 		} else {
 			KDTextTan = KDTextTanNew;
 			KDBookText = KDBookTextNew;
-			FillRectKD(kdcanvas, kdpixisprites, "magicBook", {
+			KDDrawPanelRectKD(kdcanvas, kdpixisprites, "magicBookPanel", {
 				Left: canvasOffsetX_ui + xOffset + 70,
 				Top: canvasOffsetY_ui + yOffset + 90,
 				Width: 590*KinkyDungeonBookScale - 75,
@@ -1295,16 +1295,6 @@ function KinkyDungeonDrawInventorySelected (
 				LineWidth: 1,
 				zIndex: zIndexOffset + 128,
 				alpha: 1,
-			});
-			DrawRectKD(kdcanvas, kdpixisprites, "magicBook2", {
-				Left: canvasOffsetX_ui + xOffset + 70,
-				Top: canvasOffsetY_ui + yOffset + 90,
-				Width: 590*KinkyDungeonBookScale - 75,
-				Height: 450*KinkyDungeonBookScale - 50,
-				Color: KDBorderColor,
-				LineWidth: 1,
-				zIndex: zIndexOffset + 128,
-				alpha: 0.9
 			});
 		}
 
@@ -1803,6 +1793,11 @@ function KDDrawInventoryContainer (
 								}
 							}, 
 							*/
+							let invFill = colorcallback ? colorcallback(filteredInventory[index]) : 
+								(KDInventoryAction[KDGameData.InventoryAction]?.highlight ?
+								KDInventoryAction[KDGameData.InventoryAction].highlight(KDPlayer(),
+								filteredInventory[index].item) : KDButtonColor);
+							let invTint = (invFill == KDTextGray1 || invFill == KDButtonColor) ? undefined : invFill;
 							if (DrawButtonKDExTo(container, prefix + "invchoice_" + index, (bdata) => {
 								let diff = false;
 								if (prefix) {
@@ -1833,12 +1828,11 @@ function KDDrawInventoryContainer (
 							useIcons ? filteredInventory[index].preview || "" : "",
 							undefined, undefined, index !=
 								currentPage,
-							colorcallback ? colorcallback(filteredInventory[index]) : 
-							(KDInventoryAction[KDGameData.InventoryAction]?.highlight ?
-								KDInventoryAction[KDGameData.InventoryAction].highlight(KDPlayer(),
-								filteredInventory[index].item) : KDButtonColor), undefined, undefined, {
+							invFill, undefined, undefined, {
 								scaleImage: true,
-								bordercolor: bordercolor,
+								panel: "PanelGreySmall",
+								paneltint: invTint,
+								bordercolor: bordercolor != KDBaseLightGrey ? bordercolor : undefined,
 								highlightcolor: highlightcolor,
 								hotkey: hk ? KDHotkeyToText(hk) : undefined,
 								hotkeyPress: hk,
@@ -2032,6 +2026,7 @@ function KDDrawInventoryContainer (
 			let xx = 0;
 			let yy = i - index;
 			let show = i >= index && i < index + KDMaxFilters && i < filters.length;
+			let listPos = KDListPos(yy, KDMaxFilters);
 			if (!show && i < filters.length &&  KDFilterFilters[CurrentFilter][filters[i][0]]) {
 				if (i < index) {
 					activeUp = true;
@@ -2057,9 +2052,11 @@ function KDDrawInventoryContainer (
 					return true;
 				}, true, canvasOffsetX_ui + xOffset + xx * 200 + 640*KinkyDungeonBookScale + 132, yOffset + KDBaseInventoryOffset + KDDefaultYOffForInventoryContainer + 40 * yy, 159, 36,
 				"", KDBaseWhite, KinkyDungeonRootDirectory + "Up.png", undefined, undefined, !activeUp,
-				KDTextGray1, 20, undefined, {
+				KDButtonColor, 20, undefined, {
 					centered: true,
 					scaleImage: false,
+					list: listPos,
+					listGap: 4,
 				});
 			} else if (filters.length > KDMaxFilters && i == KDMaxFilters + index - 1 &&
 				scroll(1) != scroll(0) // Test for limit
@@ -2072,9 +2069,11 @@ function KDDrawInventoryContainer (
 					return true;
 				}, true, canvasOffsetX_ui + xOffset + xx * 200 + 640*KinkyDungeonBookScale + 132, yOffset + KDBaseInventoryOffset + KDDefaultYOffForInventoryContainer + 40 * yy, 159, 36,
 				"", KDBaseWhite, KinkyDungeonRootDirectory + "Down.png", undefined, undefined, !activeDown,
-				KDTextGray1, 20, undefined, {
+				KDButtonColor, 20, undefined, {
 					centered: true,
 					scaleImage: false,
+					list: listPos,
+					listGap: 4,
 				});
 			} else if (i - index < KDMaxFilters && i - index >= 0) {
 				// Draw filter
@@ -2111,7 +2110,10 @@ function KDDrawInventoryContainer (
 					return true;
 				}, true, canvasOffsetX_ui + xOffset + xx * 200 + 640*KinkyDungeonBookScale + 132, yOffset + KDBaseInventoryOffset + KDDefaultYOffForInventoryContainer + 40 * yy, 159, 36,
 				show ? TextGet("KDFilterFilters" + filters[i][0]) : "", (show && filters[i][1]) ? KDBaseWhite : "#aaaaaa", undefined, undefined, undefined, (!show || !filters[i][1]),
-				KDTextGray1, 20);
+				KDButtonColor, 20, undefined, {
+					list: listPos,
+					listGap: 4,
+				});
 			}
 
 
@@ -2346,6 +2348,10 @@ function KinkyDungeonDrawInventory() {
 							KDInventoryAction[action].highlight ? KDInventoryAction[action].highlight(KDPlayer(), filteredInventory[KinkyDungeonCurrentPageInventory].item) : KDButtonColor
 						) : "rgba(255, 50, 50, 0.5)",
 						undefined, KDInventoryAction[action]?.doubleSize, {
+							panel: "PanelGrey",
+							paneltint: !KDInventoryAction[action].valid(KinkyDungeonPlayerEntity, filteredInventory[KinkyDungeonCurrentPageInventory].item) ?
+								KDInvalidActionTint
+								: KDActionPanelTint(KDInventoryAction[action].highlight?.(KDPlayer(), filteredInventory[KinkyDungeonCurrentPageInventory].item)),
 							centered: !KDInventoryAction[action]?.doubleSize,
 							hotkey: KDInventoryAction[action].hotkey ? KDInventoryAction[action].hotkey() : undefined,
 							hotkeyPress: KDInventoryAction[action].hotkeyPress ? KDInventoryAction[action].hotkeyPress() : undefined,
@@ -2623,11 +2629,11 @@ function KinkyDungeonDrawQuickInv() {
 	
 
 	FillRectKD(kdcanvas, kdpixisprites, "quickinvbg", {
-		Left: 5,
-		Top: 5,
-		Width: 490,
-		Height: 990,
-		Color: KDBaseBlack,
+		Left: 0,
+		Top: 0,
+		Width: 500,
+		Height: 1000,
+		Color: KDPanelFillColor,
 		LineWidth: 1,
 		zIndex: 59,
 		alpha: 0.9
@@ -2819,6 +2825,7 @@ function KinkyDungeonDrawQuickInv() {
 				{
 					zIndex: 109,
 					scaleImage: true,
+					smallpanel: true,
 				}
 			);
 			/*
@@ -2872,6 +2879,7 @@ function KinkyDungeonDrawQuickInv() {
 					(KDGameData.ItemPriority && KDGameData.ItemPriority[item.item?.name|| item.name] > 0 ? "UI/Star.png" : "UI/StarOff.png"),
 				"", false, true, undefined, undefined, undefined, {
 					zIndex: 111,
+					nopanel: true,
 				});
 			}
 			//DrawImageEx(item.preview, point.x, point.y + 30, {Width: 80, Height: 80});
@@ -2937,6 +2945,7 @@ function KinkyDungeonDrawQuickInv() {
 				{
 					zIndex: 109,
 					scaleImage: true,
+					smallpanel: true,
 				}
 			);
 			/*KDDraw(kdcanvas, kdpixisprites, "weaponsicon" + w,
@@ -2988,6 +2997,7 @@ function KinkyDungeonDrawQuickInv() {
 					(KDGameData.ItemPriority && KDGameData.ItemPriority[item.item?.name|| item.name] > 0 ? "UI/Star.png" : "UI/StarOff.png"),
 				"", false, true, undefined, undefined, undefined, {
 					zIndex: 111,
+					nopanel: true,
 				});
 			}
 			//DrawImageEx(item.preview, point.x, 1000 - V - Wheight + point.y, {Width: 80, Height: 80});
@@ -3083,6 +3093,7 @@ function KinkyDungeonDrawQuickInv() {
 				{
 					zIndex: 109,
 					scaleImage: true,
+					smallpanel: true,
 				}
 			);
 			if (item.preview2)
@@ -3140,6 +3151,7 @@ function KinkyDungeonDrawQuickInv() {
 					(KDGameData.ItemPriority && KDGameData.ItemPriority[item.item?.name|| item.name] > 0 ? "UI/Star.png" : "UI/StarOff.png"),
 				"", false, true, undefined, undefined, undefined, {
 					zIndex: 111,
+					nopanel: true,
 				});
 			}
 			DrawTextKD("" + (item.item.quantity || 1), point.x, 1000 - V - Rheight + point.y, KDBaseWhite, undefined, 18, "left");
@@ -4015,18 +4027,7 @@ function KDDrawHotbarBottom(selected: KDFilteredInventoryItem, spells: boolean, 
 	KDCullSpellChoices();
 
 	//if (!KDToggles.TransparentUI) {
-	DrawRectKD(
-		kdcanvas, kdpixisprites, "Ahotbarborder", {
-			Left: hotBarX - 5, Top: HotbarStart - 5, Width: 72 * 11,
-			Height: 82,
-			Color: KDUIColorHighlight, alpha: KDUIAlphaHighlight, zIndex: -20,
-			LineWidth: 2,
-			
-			hidden: KDToggles.TransparentUI,
-			blockControl: true,
-		}
-	);
-	FillRectKD(
+	KDDrawPanelRectKD(
 		kdcanvas, kdpixisprites, "Ahotbarbg", {
 			Left: hotBarX - 5, Top: HotbarStart - 5, Width: 72 * 11,
 			Height: 82,

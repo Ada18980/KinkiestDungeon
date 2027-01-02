@@ -196,6 +196,9 @@ function KDLinearScale(percent: number, min: number, max: number): number {
 }
 
 /** return function of callback is if this is selected or not */
+/** When using bg */
+let KDScrollbarTrackInset = 4;
+
 function KDDrawScrollableList(name: string, useContainer: boolean, drawCallback: (
 	container: PIXIContainer,
 	isClickable: boolean,
@@ -279,19 +282,8 @@ function KDDrawScrollableList(name: string, useContainer: boolean, drawCallback:
 	if (scrollbarSize > 0) {
 
 		if (drawBG) {
-			if (alphaborder > 0 || alphaborder == undefined)
-				DrawRectKD(container, kdpixisprites, name + "borderbg", {
-					Left: list.x - pad,
-					Top: list.y - pad,
-					Width: list.w + 2*pad,
-					Height: list.h + 2*pad,
-					Color: color != undefined ? color :  KDBaseBlack, 
-					alpha: alphaborder != undefined ? alphaborder :  KDUIAlpha,
-					LineWidth: 2,
-					zIndex: - 1,
-				});
 			if (alpha > 0 || alpha == undefined)
-				FillRectKD(container, kdpixisprites, name + "border", {
+				KDDrawPanelRectKD(container, kdpixisprites, name + "border", {
 					Left: list.x - pad,
 					Top: list.y - pad,
 					Width: list.w + 2*pad,
@@ -301,29 +293,28 @@ function KDDrawScrollableList(name: string, useContainer: boolean, drawCallback:
 					LineWidth: 2,
 					zIndex: - 0.9,
 				});
-		} else {
-			FillRectKD(
-				container,
-				kdpixisprites,
-				name + "scrollBg",
-				{
-					Left: barX,
-					Top: barY,
-					Width: barW + (horizontal ? 0 : pad),
-					Height: barH, // TODO may need padding. test when we have a horizontal case
-					Color: "#181a1c",
-					alpha: 1.0,
-					LineWidth: 2,
-					zIndex: -1.1,
-				}
-			);
 		}
 	}
-	
+
+	const scrollable = list.items.length > list.num_per_page;
+	const showScrollbar = scrollbarSize > 0 && scrollable;
+	// the tab sits within this many pixels of the track background
+	const trackInset = showScrollbar ? KDScrollbarTrackInset : 0;
+	if (showScrollbar) {
+		KDDrawPanelRectKD(container, kdpixisprites, name + "scrollBg", {
+			Left: gutterX,
+			Top: gutterY,
+			Width: gutterW,
+			Height: gutterH,
+			Color: "#181a1c",
+			alpha: 1.0,
+			zIndex: 99,
+		}, true);
+	}
 
 	// draw the scrollbar
 
-	if (scrollButtons) {
+	if (scrollButtons && (showScrollbar || scrollbarSize <= 0)) {
 
 		DrawButtonKDEx(
 			name + "upbtn", (): boolean => KDScrollScrollableList(name, -1), true,
@@ -344,6 +335,7 @@ function KDDrawScrollableList(name: string, useContainer: boolean, drawCallback:
 				hotkey: scrollhotkeyUp ? KDHotkeyToText(scrollhotkeyUp) : undefined,
 				centered: true,
 				scaleImage: scrollbarSize < 36,
+				nopanel: true,
 				zIndex: (container.zIndex || 0) + 0.1
 			},
 		);
@@ -369,6 +361,7 @@ function KDDrawScrollableList(name: string, useContainer: boolean, drawCallback:
 				centered: true,
 				scaleImage: scrollbarSize < 36,
 				hotkey: scrollhotkeyDown ? KDHotkeyToText(scrollhotkeyDown) : undefined,
+				nopanel: true,
 				zIndex: (container.zIndex || 0) + 0.1
 			}
 		);
@@ -376,25 +369,30 @@ function KDDrawScrollableList(name: string, useContainer: boolean, drawCallback:
 
 	
 
-	const tabThickness = Math.min(gutterW, gutterH);
+	const trackX = gutterX + trackInset;
+	const trackY = gutterY + trackInset;
+	const trackW = Math.max(0, gutterW - 2 * trackInset);
+	const trackH = Math.max(0, gutterH - 2 * trackInset);
+	const tabThickness = Math.min(trackW, trackH);
 	const tabMinLength = tabThickness;
-	const tabMaxLength = Math.max(gutterW, gutterH);
+	const tabMaxLength = Math.max(trackW, trackH);
 	const scale = list.num_per_page / (list.items.length || 1);
 	const tabLength = KDLinearScale(scale, tabMinLength, tabMaxLength);
 
-	const tabCenterMin = (horizontal ? gutterX : gutterY) + tabLength / 2;
+	const tabCenterMin = (horizontal ? trackX : trackY) + tabLength / 2;
 	const tabCenterMax = tabCenterMin + tabMaxLength - tabLength;
 	const tabCenter = list.max == 0 ?
 		// avoid division by 0. if max = 0, then it's not scrollable so the tab is the full height
 		KDLinearScale(0.5, tabCenterMin, tabCenterMax) :
 		KDLinearScale(list.index / list.max, tabCenterMin, tabCenterMax);
 
-	const tabX = horizontal ? (tabCenter - tabLength / 2) : gutterX;
-	const tabY = horizontal ? gutterY : (tabCenter - tabLength / 2);
+	const tabX = horizontal ? (tabCenter - tabLength / 2) : trackX;
+	const tabY = horizontal ? trackY : (tabCenter - tabLength / 2);
 	const tabW = horizontal ? tabLength : tabThickness;
 	const tabH = horizontal ? tabThickness : tabLength;
 
 	const scrollTabName = name + "_tab";
+	if (showScrollbar || scrollbarSize <= 0)
 	DrawHoldButtonKDExTo(
 		container,
 		scrollTabName,
@@ -424,6 +422,7 @@ function KDDrawScrollableList(name: string, useContainer: boolean, drawCallback:
 	);
 
 	const scrollGutterName = name + "scrollGutter";
+	if (showScrollbar || scrollbarSize <= 0)
 	DrawHoldButtonKDExTo(
 		container,
 		scrollGutterName,
@@ -447,7 +446,7 @@ function KDDrawScrollableList(name: string, useContainer: boolean, drawCallback:
 		undefined,
 		undefined,
 		undefined,
-		undefined,
+		{nopanel: true},
 		2
 	);
 

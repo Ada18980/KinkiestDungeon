@@ -129,7 +129,7 @@ function KinkyDungeonDrawLore() {
 	} else {
 		KDTextTan = KDTextTanNew;
 		KDBookText = KDBookTextNew;
-		FillRectKD(kdcanvas, kdpixisprites, "magicbook", {
+		KDDrawPanelRectKD(kdcanvas, kdpixisprites, "magicbookpanel", {
 			Left: canvasOffsetX_ui,
 			Top: canvasOffsetY_ui- 20,
 			Width: w,
@@ -138,16 +138,6 @@ function KinkyDungeonDrawLore() {
 			LineWidth: 1,
 			zIndex: 19,
 			alpha: 1
-		});
-		DrawRectKD(kdcanvas, kdpixisprites, "magicbook2", {
-			Left: canvasOffsetX_ui,
-			Top: canvasOffsetY_ui - 20,
-			Width: w,
-			Height: h,
-			Color: KDBorderColor,
-			LineWidth: 1,
-			zIndex: 19,
-			alpha: 0.9
 		});
 	}
 
@@ -485,11 +475,14 @@ function KDDrawLoreCategoryList(x: number, y: number, w: number, h: number) {
 			TextGet("KinkyDungeonCheckpointLoreUnknown"),
 			listItem == KinkyDungeonCurrentLoreTab ? KDBaseWhite : (newLore ? KDBaseMint :KDBaseWhite),
 			undefined, undefined, undefined, 
-			listItem != KinkyDungeonCurrentLoreTab,KDButtonColor);
+			listItem != KinkyDungeonCurrentLoreTab,KDButtonColor, undefined, undefined, {
+				list: KDListPos(listRow, list.items.length),
+				listGap: 2,
+			});
 
 		return listItem == KinkyDungeonCurrentLoreTab;
 
-	}, undefined, false, 18, undefined, 
+	}, false, false, 18, undefined, 
     hotkeyUp, hotkeyDown, undefined, undefined, undefined, undefined, undefined,
 	undefined, undefined, undefined, (items, listItemTo, index, amount) => {
 		let listItem = items[Math.max(0, index + amount)];
@@ -558,10 +551,13 @@ function KDDrawLoreList(x: number, y: number, w: number, h: number) {
 					KDBaseWhite
 					: (KinkyDungeonNewLoreList.includes(loreNum) ? KDBaseMint: KDBaseWhite),
 				undefined, undefined, undefined, 
-				loreNum != KinkyDungeonCurrentLore, KDButtonColor);
+				loreNum != KinkyDungeonCurrentLore, KDButtonColor, undefined, undefined, {
+					list: KDListPos(listRow, list.items.length),
+					listGap: 2,
+				});
 
 		return loreNum == KinkyDungeonCurrentLore;
-	}, undefined, false, 18, undefined, 
+	}, false, false, 18, undefined, 
     hotkeyUp, hotkeyDown, undefined, undefined, 
 	undefined, undefined, undefined,
 	undefined, undefined, undefined, (items, listItemTo, index, amount) => {
@@ -577,7 +573,7 @@ function KDDrawLoreList(x: number, y: number, w: number, h: number) {
 }
 
 function KDDrawLoreRepTabs(xOffset: number = -125) {
-	FillRectKD(kdcanvas, kdpixisprites, "mainlorebg", {
+	KDDrawPanelRectKD(kdcanvas, kdpixisprites, "mainlorebg", {
 		Left: canvasOffsetX_ui + xOffset,
 		Top: 4,
 		Width: 1965 - (canvasOffsetX_ui),
@@ -586,16 +582,6 @@ function KDDrawLoreRepTabs(xOffset: number = -125) {
 		LineWidth: 1,
 		zIndex: -19,
 		alpha: 0.7
-	});
-	DrawRectKD(kdcanvas, kdpixisprites, "mainlorebg2", {
-		Left: canvasOffsetX_ui + xOffset,
-		Top: 4,
-		Width: 1965 - (canvasOffsetX_ui),
-		Height: 1000 - (4),
-		Color: "#222222",
-		LineWidth: 1,
-		zIndex: -19,
-		alpha: 0.9
 	});
 	let scrollFunc = (amount: number) => {
 		switch (KinkyDungeonDrawState) {
@@ -608,7 +594,7 @@ function KDDrawLoreRepTabs(xOffset: number = -125) {
 		}
 	};
 	let xxstart = 560;
-	let yy = 4;
+	let yy = KDMenuTabY;
 	let num = KDPlayerTitlesEnabled ? 5 : 4;
 	let width = 1100 / num;
 	let II = 0;
@@ -620,6 +606,8 @@ function KDDrawLoreRepTabs(xOffset: number = -125) {
 {
 		hotkey: KDHotkeyToText(KinkyDungeonKeyTab[II]),
 		hotkeyPress: KinkyDungeonKeyTab[II],
+		tab: KDTabPos(II, num),
+		tabGap: 10,
 	}); II++;
 	DrawButtonKDExScroll("TabRep", scrollFunc, (_b) => {
 		KDGoToScreen("Reputation");
@@ -629,6 +617,8 @@ function KDDrawLoreRepTabs(xOffset: number = -125) {
 {
 		hotkey: KDHotkeyToText(KinkyDungeonKeyTab[II]),
 		hotkeyPress: KinkyDungeonKeyTab[II],
+		tab: KDTabPos(II, num),
+		tabGap: 10,
 	}); II++;
 	DrawButtonKDExScroll("TabQuest", scrollFunc, (_b) => {
 		KDGoToScreen("Quest");
@@ -639,6 +629,8 @@ function KDDrawLoreRepTabs(xOffset: number = -125) {
 {
 		hotkey: KDHotkeyToText(KinkyDungeonKeyTab[II]),
 		hotkeyPress: KinkyDungeonKeyTab[II],
+		tab: KDTabPos(II, num),
+		tabGap: 10,
 	}); II++;
 	DrawButtonKDExScroll("TabJourneyMap", scrollFunc, (_b) => {
 		KDGoToScreen("JourneyMap");
@@ -649,6 +641,8 @@ function KDDrawLoreRepTabs(xOffset: number = -125) {
 {
 		hotkey: KDHotkeyToText(KinkyDungeonKeyTab[II]),
 		hotkeyPress: KinkyDungeonKeyTab[II],
+		tab: KDTabPos(II, num),
+		tabGap: 10,
 	}); II++;
 	if (KDPlayerTitlesEnabled) {
 		DrawButtonKDExScroll("TabTitles", scrollFunc, (_b) => {
@@ -659,6 +653,8 @@ function KDDrawLoreRepTabs(xOffset: number = -125) {
 {
 		hotkey: KDHotkeyToText(KinkyDungeonKeyTab[II]),
 		hotkeyPress: KinkyDungeonKeyTab[II],
+		tab: KDTabPos(II, num),
+		tabGap: 10,
 	}); II++;
 	}
 	/*DrawButtonKDExScroll("TabCollection", scrollFunc, (b) => {
@@ -676,11 +672,13 @@ function KDDrawLoreRepTabs(xOffset: number = -125) {
 }
 
 let KDInvBG = "#222222";
+/** Y of the menu tabs, inside the top border of the menu background */
+let KDMenuTabY = 14;
 
 
 function KDDrawInventoryTabs(xOffset: number, drawBG: boolean = true): void {
 	if (drawBG) {
-		FillRectKD(kdcanvas, kdpixisprites, "mainlorebg", {
+		KDDrawPanelRectKD(kdcanvas, kdpixisprites, "mainlorebg", {
 			Left: canvasOffsetX_ui + xOffset,
 			Top: 4,
 			Width: 1965 - (canvasOffsetX_ui),
@@ -690,16 +688,6 @@ function KDDrawInventoryTabs(xOffset: number, drawBG: boolean = true): void {
 			zIndex: -19,
 			alpha: 0.7
 		});
-		DrawRectKD(kdcanvas, kdpixisprites, "mainlorebg2", {
-			Left: canvasOffsetX_ui + xOffset,
-			Top: 4,
-			Width: 1965 - (canvasOffsetX_ui),
-			Height: 1000 - (4),
-			Color: KDBaseBlack,
-			LineWidth: 1,
-			zIndex: -19,
-			alpha: 0.9
-		});
 	}
 	let scrollFunc = (amount: number) => {
 		switch (KinkyDungeonDrawState) {
@@ -708,7 +696,7 @@ function KDDrawInventoryTabs(xOffset: number, drawBG: boolean = true): void {
 		}
 	};
 	let xxstart = 560;
-	let yy = 6;
+	let yy = KDMenuTabY;
 	let num = 2;
 	let width = 1100 / num;
 	let II = 0;
@@ -722,6 +710,8 @@ function KDDrawInventoryTabs(xOffset: number, drawBG: boolean = true): void {
 {
 		hotkey: KDHotkeyToText(KinkyDungeonKeyTab[II]),
 		hotkeyPress: KinkyDungeonKeyTab[II],
+		tab: KDTabPos(II, num),
+		tabGap: 10,
 	}); II++;
 	DrawButtonKDExScroll("TabProgress", scrollFunc, (b) => {
 		KDGoToScreen("Progress");
@@ -731,6 +721,8 @@ function KDDrawInventoryTabs(xOffset: number, drawBG: boolean = true): void {
 {
 		hotkey: KDHotkeyToText(KinkyDungeonKeyTab[II]),
 		hotkeyPress: KinkyDungeonKeyTab[II],
+		tab: KDTabPos(II, num),
+		tabGap: 10,
 	}); II++;
 
 
@@ -740,7 +732,7 @@ function KDDrawInventoryTabs(xOffset: number, drawBG: boolean = true): void {
 
 function KDDrawCollectionTabs(xOffset: number, drawBG: boolean = true): void {
 	if (drawBG) {
-		FillRectKD(kdcanvas, kdpixisprites, "mainlorebg", {
+		KDDrawPanelRectKD(kdcanvas, kdpixisprites, "mainlorebg", {
 			Left: canvasOffsetX_ui + xOffset,
 			Top: 4,
 			Width: 1965 - (canvasOffsetX_ui),
@@ -750,16 +742,6 @@ function KDDrawCollectionTabs(xOffset: number, drawBG: boolean = true): void {
 			zIndex: -19,
 			alpha: 0.7
 		});
-		DrawRectKD(kdcanvas, kdpixisprites, "mainlorebg2", {
-			Left: canvasOffsetX_ui + xOffset,
-			Top: 4,
-			Width: 1965 - (canvasOffsetX_ui),
-			Height: 1000 - (4),
-			Color: KDBaseBlack,
-			LineWidth: 1,
-			zIndex: -19,
-			alpha: 0.9
-		});
 	}
 	let scrollFunc = (amount: number) => {
 		switch (KinkyDungeonDrawState) {
@@ -768,7 +750,7 @@ function KDDrawCollectionTabs(xOffset: number, drawBG: boolean = true): void {
 		}
 	};
 	let xxstart = 560;
-	let yy = 6;
+	let yy = KDMenuTabY;
 	let num = 2;
 	let width = 1100 / num;
 	let II = 0;
@@ -784,6 +766,8 @@ function KDDrawCollectionTabs(xOffset: number, drawBG: boolean = true): void {
 {
 		hotkey: KDHotkeyToText(KinkyDungeonKeyTab[II]),
 		hotkeyPress: KinkyDungeonKeyTab[II],
+		tab: KDTabPos(II, num),
+		tabGap: 10,
 	}); II++;
 	DrawButtonKDExScroll("TabFacilities", scrollFunc, (b) => {
 		KDGoToScreen("Facilities", true);
@@ -793,6 +777,8 @@ function KDDrawCollectionTabs(xOffset: number, drawBG: boolean = true): void {
 {
 		hotkey: KDHotkeyToText(KinkyDungeonKeyTab[II]),
 		hotkeyPress: KinkyDungeonKeyTab[II],
+		tab: KDTabPos(II, num),
+		tabGap: 10,
 	}); II++;
 }
 

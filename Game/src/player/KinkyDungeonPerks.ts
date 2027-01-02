@@ -1381,10 +1381,14 @@ function drawVertList(list: any[], x: number, y: number, w: number, h: number, m
  * @param reverse
  */
 function drawHorizList(list: any[], x: number, y: number, w: number, h: number, max: number, fontSize: number, clickfnc: (a: any) => ((a: any) => boolean), prefix: string, reverse: boolean) {
-	for (let i = 0; i < list.length && i < max; i++) {
+	let count = Math.min(list.length, max);
+	for (let i = 0; i < count; i++) {
 		let name = list[i];
 		DrawButtonKDEx(name + x + "," + y, clickfnc({name: name}), true, x + (reverse ? -1 : 1) * (w+1) * i - w/2, y, w, h,
-			TextGet(prefix + name), KDTextWhite, undefined, undefined, undefined, true, KDButtonColor, fontSize);
+			TextGet(prefix + name), KDTextWhite, undefined, undefined, undefined, true, KDButtonColor, fontSize, undefined, {
+				tab: i == count - 1 ? (reverse ? "Left" : "Right") : "Mid",
+				tabGap: 1,
+			});
 	}
 }
 

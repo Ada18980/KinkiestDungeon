@@ -3319,6 +3319,20 @@ function DrawBoxKDTo(Container: PIXIContainer, Left: number, Top: number, Width:
 }
 
 let KD9SliceScale = 1;
+/** Fill color at the center of the Gui panels */
+let KDPanelFillColor = "#1b1c1e";
+
+function KDTabPos(index: number, count: number): "Left" | "Mid" | "Right" {
+	if (count <= 1) return undefined;
+	return index == 0 ? "Left" : (index >= count - 1 ? "Right" : "Mid");
+}
+
+function KDListPos(index: number, count: number): "Top" | "Mid" | "Bot" | "Single" {
+	if (count <= 0) return undefined;
+	if (count == 1) return "Single";
+	return index == 0 ? "Top" : (index >= count - 1 ? "Bot" : "Mid");
+}
+
 let KD9SliceLayers: WeakMap<PIXIContainer, Map<number, string>> = new WeakMap();
 let KD9SliceLayerCount = 0;
 
@@ -3360,6 +3374,26 @@ function KDGet9SliceTex(Panel: string): PIXITexture {
 function Draw9SliceKD(Panel: string, Left: number, Top: number, Width: number, Height: number,
 	Alpha: number = 1, zIndex: number = 90, name?: string, tint?: string, Scale: number = KD9SliceScale): boolean {
 	return Draw9SliceKDTo(kdcanvas, Panel, Left, Top, Width, Height, Alpha, zIndex, name, tint, Scale);
+}
+
+/** Same as FillRectKD, but draws a background panel picked by size. Falls back to the fill if the panel isn't loaded */
+function KDDrawPanelRectKD(Container: PIXIContainer, Map: Map<string, any>, id: string, Params: RectParams, Dark: boolean = false): void {
+	if (Params.blockControl) {
+		KDBlockControlCache[id] = {Left: Params.Left, Top: Params.Top, Width: Params.Width, Height: Params.Height};
+	}
+	if (Params.hidden) return;
+	let panel = ((Params.Width >= PanelThreshSmall && Params.Height >= PanelThreshSmall) ? "PanelGrey" : "PanelGreySmall") + (Dark ? "Dark" : "");
+	if (!Draw9SliceKDTo(Container, panel, Params.Left, Params.Top, Params.Width, Params.Height,
+		Params.alpha ?? 1, Params.zIndex ?? 0, id))
+		FillRectKD(Container, Map, id + "_fill", Object.assign({}, Params, {blockControl: false}));
+}
+
+/** Draws a background panel picked by size, falling back to a box if the panel isn't loaded */
+function KDDrawPanelBoxKD(Left: number, Top: number, Width: number, Height: number, zIndex: number = 90,
+	Dark: boolean = false, Alpha: number = 1, FallbackColor: string = KDButtonColor, FallbackAlpha: number = 0.5): void {
+	let panel = ((Width >= PanelThreshSmall && Height >= PanelThreshSmall) ? "PanelGrey" : "PanelGreySmall") + (Dark ? "Dark" : "");
+	if (!Draw9SliceKD(panel, Left, Top, Width, Height, Alpha, zIndex))
+		DrawBoxKD(Left, Top, Width, Height, FallbackColor, Dark, FallbackAlpha, zIndex);
 }
 
 function Draw9SliceKDTo(Container: PIXIContainer, Panel: string, Left: number, Top: number, Width: number, Height: number,
@@ -4482,6 +4516,15 @@ function FillCircleBarKD(Container: PIXIContainer, Map: Map<string, any>, id: st
 }
 
 type ButtonOptions = {
+	tab?: "Left" | "Mid" | "Right";
+	tabGap?: number;
+	list?: "Top" | "Mid" | "Bot" | "Single";
+	listGap?: number;
+	/** Don't draw the automatic panel */
+	nopanel?: boolean;
+	/** Always use the small panel */
+	smallpanel?: boolean;
+	paneltint?: string;
 	///  Dont show text backgrounds
 	noTextBG?:    boolean;
 	alpha?:       number;
@@ -4586,6 +4629,8 @@ function DrawButtonVis (
 }
 
 
+let PanelThreshSmall = 49;
+
 /**
  * Draws a button component
  * @param Container - Container to draw to
@@ -4642,15 +4687,34 @@ function DrawButtonVisTo (
 	let panel = options?.panel;
 	let darkPanel = false;
 	let tab = FillColor == KDButtonColor;
-	if (!panel && !options?.fillcolor && !options?.bordercolor && !options?.alpha && (!FillColor || tab)) {
-		panel = (tab || (Width >= 48 && Height >= 48)) ? "PanelGrey" : "PanelGreySmall";
+	let panelLeft = Left;
+	let panelRight = Left + Width;
+	let panelTop = Top;
+	let panelBot = Top + Height;
+	if (!panel && !options?.nopanel && !options?.fillcolor && !options?.bordercolor && !options?.alpha && (!FillColor || tab)) {
+		panel = (!options?.smallpanel && Width >= PanelThreshSmall && Height >= PanelThreshSmall) ? "PanelGrey" : "PanelGreySmall";
+		if (options?.tab) {
+			panel = "TabGrey" + options.tab;
+			let gap = (options.tabGap || 0) / 2;
+			if (options.tab != "Left") panelLeft -= gap;
+			if (options.tab != "Right") panelRight += gap;
+		} else if (options?.list) {
+			panel = "ButtonGrey" + (options.list == "Single" ? "" : options.list);
+			let gap = (options.listGap || 0) / 2;
+			if (options.list == "Mid" || options.list == "Bot") panelTop -= gap;
+			if (options.list == "Mid" || options.list == "Top") panelBot += gap;
+		}
 		if (NoBorder) {
 			panel = panel + "Dark";
 			darkPanel = true;
 		}
+	} else if (panel && options?.panel && NoBorder) {
+		panel = panel + "Dark";
+		darkPanel = true;
 	}
-	let panelDrawn = panel && (!NoBorder || darkPanel) && (!FillColor || tab) && Draw9SliceKDTo(Container, panel, Left, Top, Width, Height,
-		options?.alpha ?? 1, zIndex, name ? name + "_|||panel" : undefined);
+	let panelDrawn = panel && (!NoBorder || darkPanel) && (options?.panel || !FillColor || tab) && Draw9SliceKDTo(Container, panel,
+		panelLeft, panelTop, panelRight - panelLeft, panelBot - panelTop,
+		options?.alpha ?? 1, zIndex, name ? name + "_|||panel" : undefined, options?.paneltint);
 	if (!panelDrawn && (!NoBorder || FillColor))
 		DrawBoxKDTo(Container, Left, Top, Width, Height,
 			options?.fillcolor != undefined ? options.fillcolor : (FillColor ? FillColor : (hover ? (KDTextGray2) : KDButtonColor)),
@@ -4692,7 +4756,7 @@ function DrawButtonVisTo (
 			};
 			if (options?.tint) o['tint'] = options.tint;
 			if (options?.spritealpha) o['alpha'] = options.spritealpha;
-			KDDraw(Container || kdcanvas, kdpixisprites, name ? name + "_|||sprite" : (
+			KDDraw(Container || kdcanvas, kdpixisprites, name ? name + "_|||sprite" + (imgIdx || "") : (
 				Left + "," + Top + imgPath + "w" + Width + "h" + Height
 			),
 				imgPath, Left, Top,
@@ -4707,7 +4771,7 @@ function DrawButtonVisTo (
 			let centered = options?.centered
 				|| (img.orig.width > Width
 				&& img.orig.height > Height)
-			KDDraw(Container || kdcanvas, kdpixisprites, name ? name + "_|||spritestre" : (
+			KDDraw(Container || kdcanvas, kdpixisprites, name ? name + "_|||spritestre" + (imgIdx || "") : (
 				Left + "," + Top + imgPath + "w" + Width + "h" + Height
 			),
 				imgPath, (centered ? Width/2 - img.orig.width/2 : 2) + Left,
@@ -4925,7 +4989,8 @@ function DrawBackNextButtonVis (
 	const LeftSplit = Left + ArrowWidth;
 	const RightSplit = Left + Width - ArrowWidth;
 
-	if (options?.alpha || !Draw9SliceKD(options?.panel || "PanelGreySmall", Left, Top, Width, Height))
+	if (options?.alpha || !Draw9SliceKD(options?.panel
+		|| ((Width >= PanelThreshSmall && Height >= PanelThreshSmall) ? "PanelGrey" : "PanelGreySmall"), Left, Top, Width, Height))
 		DrawBoxKD(Left, Top, Width, Height,
 			KDButtonColor, undefined, options?.alpha || KDBaseButtonAlpha
 		);

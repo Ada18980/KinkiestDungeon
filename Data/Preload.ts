@@ -436,6 +436,20 @@ let guiList = [
 	"Gui/PanelGreyDark.png",
 	"Gui/PanelGreySmall.png",
 	"Gui/PanelGreySmallDark.png",
+	"Gui/TabGreyLeft.png",
+	"Gui/TabGreyLeftDark.png",
+	"Gui/TabGreyMid.png",
+	"Gui/TabGreyMidDark.png",
+	"Gui/TabGreyRight.png",
+	"Gui/TabGreyRightDark.png",
+	"Gui/ButtonGrey.png",
+	"Gui/ButtonGreyDark.png",
+	"Gui/ButtonGreyTop.png",
+	"Gui/ButtonGreyTopDark.png",
+	"Gui/ButtonGreyMid.png",
+	"Gui/ButtonGreyMidDark.png",
+	"Gui/ButtonGreyBot.png",
+	"Gui/ButtonGreyBotDark.png",
 ];
 
 /** use instead of box as border*/

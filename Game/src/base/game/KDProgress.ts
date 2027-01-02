@@ -253,17 +253,7 @@ function KDDrawProgressList(xOffset) {
 let KDProgressDrawTypes: Record<string, (container: PIXIContainer, z: number, id: string, data: ProgressListData, drawData: ProgressListDrawData, x: number, y: number, width: number, height: number) => void> = {
     Base: (container: PIXIContainer, z: number, id: string, item: ProgressListData, drawData: ProgressListDrawData, x: number, y: number, width: number, height: number) => {
         // draw the usual background
-        DrawRectKD(container, kdpixisprites, id + "mainborder", {
-            Left: x,
-            Height: height + 8,
-            Top: y - 4,
-            Width: width,
-			Color: KDBaseBlack, 
-			alpha: KDUIAlpha,
-			LineWidth: 2,
-			zIndex: z - 1,
-        });
-        FillRectKD(container, kdpixisprites, id + "mainfill", {
+        KDDrawPanelRectKD(container, kdpixisprites, id + "mainfill", {
             Left: x,
             Height: height + 8,
             Top: y - 4,
@@ -348,17 +338,7 @@ let KDProgressDrawTypes: Record<string, (container: PIXIContainer, z: number, id
                         x + 50, yy, width - 100, KDTextWhite, 
                         KDTextGray0, 24, "left");
                     yy += 30;
-                    DrawRectKD(container, kdpixisprites, id + "rmborder", {
-                        Left: x + 40,
-                        Height: hh,
-                        Top: yy,
-                        Width: width - 80,
-                        zIndex: z + 12,
-                        Color: KDBaseBlack, 
-                        alpha: KDUIAlpha,
-                        LineWidth: 1
-                    });
-                    FillRectKD(container, kdpixisprites, id + "rmfill", {
+                    KDDrawPanelRectKD(container, kdpixisprites, id + "rmfill", {
                         Left: x + 40,
                         Height: hh,
                         Top: yy,

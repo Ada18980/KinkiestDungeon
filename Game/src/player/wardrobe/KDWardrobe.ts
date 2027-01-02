@@ -457,11 +457,11 @@ let KDPropsSlider = false;
  * @param Model
  */
 function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): void {
-	DrawTextFitKD(TextGet("KDFilters"), X - 5 - 245 + 300, 25, 500, KDBaseWhite, KDTextGray0, undefined, "center");
+	DrawTextFitKD(TextGet("KDFilters"), X + 40, 25, 500, KDBaseWhite, KDTextGray0, undefined, "center");
 
-	DrawBoxKD(X, 50, 310, 600, KDButtonColor, true, 0.5, -10);
-	DrawBoxKD(X - 5 - 245, 5, 600, 700, KDButtonColor, false, 0.5, -10);
-	DrawTextFitKD(TextGet("KDLayers"), X - 120, 80, 300, KDBaseWhite, KDTextGray0, 22, "center");
+	KDDrawPanelBoxKD(X - 10, 50, 320, 600, -9, true);
+	KDDrawPanelBoxKD(X - 250, 5, 580, 700, -10);
+	DrawTextFitKD(TextGet("KDLayers"), X - 130, 80, 300, KDBaseWhite, KDTextGray0, 22, "center");
 
 	let YY = Y;
 	let width = 300;
@@ -879,33 +879,33 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 		KDSaveToggles();
 		KDPropsSlider = false;
 		return true;
-	}, true, X - 240, YY + 40, 140, 30, TextGet("KDColorPickerSimple"), 
+	}, true, X - 240, YY + 40, 136.25, 30, TextGet("KDColorPickerSimple"), 
 		KDBaseWhite, undefined, undefined, undefined,
-		KDToggles.PaletteColorPicker || KDPropsSlider || !KDToggles.SimpleColorPicker, KDButtonColor);
+		KDToggles.PaletteColorPicker || KDPropsSlider || !KDToggles.SimpleColorPicker, KDButtonColor, undefined, undefined, {tab: "Left", tabGap: 5});
 	DrawButtonKDEx("tab_ColorPickerPalette", (_b) => {
 		KDToggles.PaletteColorPicker = true;
 		KDSaveToggles();
 		KDPropsSlider = false;
 		return true;
-	}, true, X - 240 + 290, YY + 40, 140, 30, 
+	}, true, X - 240 + 2 * 141.25, YY + 40, 136.25, 30, 
 	TextGet("KDColorPickerPalette"), KDBaseWhite, undefined, undefined, undefined,
 	KDPropsSlider || !KDToggles.PaletteColorPicker, 
-	(Model.factionFilters && Model.factionFilters[KDCurrentLayer]) ? KDTextGray3 : KDButtonColor);
+	(Model.factionFilters && Model.factionFilters[KDCurrentLayer]) ? KDTextGray3 : KDButtonColor, undefined, undefined, {tab: "Mid", tabGap: 5});
 	DrawButtonKDEx("tab_ColorPickerAdvanced", (_b) => {
 		KDToggles.SimpleColorPicker = false;
 		KDToggles.PaletteColorPicker = false;
 		KDSaveToggles();
 		KDPropsSlider = false;
 		return true;
-	}, true, X - 240 + 145, YY + 40, 140, 30, TextGet("KDColorPickerAdvanced"), KDBaseWhite, undefined, undefined, undefined,
-	KDToggles.PaletteColorPicker || KDPropsSlider || KDToggles.SimpleColorPicker, KDButtonColor);
+	}, true, X - 240 + 141.25, YY + 40, 136.25, 30, TextGet("KDColorPickerAdvanced"), KDBaseWhite, undefined, undefined, undefined,
+	KDToggles.PaletteColorPicker || KDPropsSlider || KDToggles.SimpleColorPicker, KDButtonColor, undefined, undefined, {tab: "Mid", tabGap: 5});
 	DrawButtonKDEx("tab_ColorPickerProperties", (_b) => {
 		KDPropsSlider = true;
 		KDToggles.PaletteColorPicker = false;
 		KDSaveToggles();
 		return true;
-	}, true, X - 240 + 435, YY + 40, 140, 30, TextGet("KDColorPickerProperties"), KDBaseWhite, undefined, undefined, undefined,
-	!KDPropsSlider, KDButtonColor);
+	}, true, X - 240 + 3 * 141.25, YY + 40, 136.25, 30, TextGet("KDColorPickerProperties"), KDBaseWhite, undefined, undefined, undefined,
+	!KDPropsSlider, KDButtonColor, undefined, undefined, {tab: "Right", tabGap: 5});
 
 
 	YY += 60;
@@ -940,9 +940,12 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 					}
 					KDRefreshProps = true;
 					return true;
-				}, true, X - 220, YY, 200, buttonSpacing - 1,
+				}, true, X - 230, YY, 200, buttonSpacing - 1,
 				l ? str : "",
-				KDBaseWhite, undefined, undefined, undefined, KDCurrentLayer != l, KDButtonColor);
+				KDBaseWhite, undefined, undefined, undefined, KDCurrentLayer != l, KDButtonColor, undefined, undefined, {
+					list: "Mid",
+					listGap: 1,
+				});
 			YY += buttonSpacing;
 		}
 		ii += 1;
@@ -952,11 +955,13 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 		KDLayerIndex = Math.min(KDLayerIndex, layers.length - 10);
 		KDLayerIndex = Math.max(0, KDLayerIndex);
 		return true;
-	}, true, X-220, 620, 200, buttonSpacing - 1,
+	}, true, X-230, YY, 200, buttonSpacing - 1,
 	"",
-	KDModelList_Toplevel_viewindex.index + KDModelListMax < KDModelList_Toplevel_viewindex.index ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Down.png", undefined, undefined, undefined, undefined,
+	KDModelList_Toplevel_viewindex.index + KDModelListMax < KDModelList_Toplevel_viewindex.index ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Down.png", undefined, undefined, true, undefined,
 	undefined, undefined, {
 		centered: true,
+		list: "Bot",
+		listGap: 1,
 	});
 
 	DrawButtonKDEx("SelectLayer_^", (_bdata) => {
@@ -964,11 +969,13 @@ function KDDrawColorSliders(X: number, Y: number, C: Character, Model: Model): v
 		KDLayerIndex = Math.min(KDLayerIndex, layers.length - 10);
 		KDLayerIndex = Math.max(0, KDLayerIndex);
 		return true;
-	}, true, X-220, 100, 200, buttonSpacing - 1,
+	}, true, X-230, Y + 35 - buttonSpacing, 200, buttonSpacing - 1,
 	"",
-	KDModelList_Toplevel_viewindex.index > 0 ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Up.png", undefined, undefined, undefined, undefined,
+	KDModelList_Toplevel_viewindex.index > 0 ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Up.png", undefined, undefined, true, undefined,
 	undefined, undefined, {
 		centered: true,
+		list: "Top",
+		listGap: 1,
 	});
 
 	if (KDLayerIndex > layers.length - 10) KDLayerIndex = Math.max(0, layers.length - 10);
@@ -1359,9 +1366,9 @@ function KDDrawModelList(X: number, C: Character) {
 	let buttonSpacing = 40;
 
 	DrawTextFitKD(TextGet("KDItemMenu"), X + 10, 25, 220, KDBaseWhite, KDTextGray0, undefined, "left");
-	DrawBoxKD(X - 5, 5, 650, 700, KDButtonColor, false, 0.5, -10);
+	KDDrawPanelBoxKD(X - 5, 5, 650, 700, -10);
 
-	let MF = KDTextField("KDModelListFilter", X+220, 10, 400, buttonHeight, undefined, undefined, "30");
+	let MF = KDTextField("KDModelListFilter", X+220, 16, 400, buttonHeight - 4, undefined, undefined, "30");
 	if (MF.Created) {
 		MF.Element.oninput = (_event: any) => {
 			KDModelListFilter = ElementValue("KDModelListFilter");
@@ -1410,7 +1417,10 @@ function KDDrawModelList(X: number, C: Character) {
 			clickCategory(category, index_cat, sublevel), true, X+0, 100 + buttonSpacing * i, 190, buttonHeight,
 			!category ? "" : TextGet("cat_" + category),
 			hasCategories[category] ? KDBaseWhite : faded, "",
-			undefined, undefined, index_cat != KDModelList_Categories_index, KDButtonColor);
+			undefined, undefined, index_cat != KDModelList_Categories_index, KDButtonColor, undefined, undefined, {
+				list: "Mid",
+				listGap: buttonSpacing - buttonHeight,
+			});
 
 
 		let index_top = i + KDModelList_Toplevel_viewindex.index;
@@ -1427,7 +1437,10 @@ function KDDrawModelList(X: number, C: Character) {
 			undefined, undefined, 
 			KDCategoryFilterSpecialTopNoBorder[mainCat] ?
 				KDCategoryFilterSpecialTopNoBorder[mainCat](C, toplevel, index_top, toplevel)
-				: index_top != KDModelList_Toplevel_index, KDButtonColor);
+				: index_top != KDModelList_Toplevel_index, KDButtonColor, undefined, undefined, {
+				list: "Mid",
+				listGap: buttonSpacing - buttonHeight,
+			});
 
 
 
@@ -1441,7 +1454,10 @@ function KDDrawModelList(X: number, C: Character) {
 			undefined, undefined, 
 			KDCategoryFilterSpecialSubNoBorder[mainCat] ?
 				KDCategoryFilterSpecialSubNoBorder[mainCat](C, sublevel, index_sub, sublevel)
-				: index_sub != KDModelList_Sublevel_index, KDButtonColor);
+				: index_sub != KDModelList_Sublevel_index, KDButtonColor, undefined, undefined, {
+				list: "Mid",
+				listGap: buttonSpacing - buttonHeight,
+			});
 
 
 		if (!KDSelectedModel && sublevel) {
@@ -1465,43 +1481,51 @@ function KDDrawModelList(X: number, C: Character) {
 		KDModelList_Toplevel_viewindex.index += 5;
 		cullIndex();
 		return true;
-	}, true, X+220, 100 + buttonSpacing * KDModelListMax, 200, buttonHeight,
+	}, true, X+220, 100 + buttonSpacing * KDModelListMax, 190, buttonHeight,
 	"",
-	KDModelList_Toplevel_viewindex.index + KDModelListMax < KDModelList_Toplevel_viewindex.index ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Down.png", undefined, undefined, undefined, undefined,
+	KDModelList_Toplevel_viewindex.index + KDModelListMax < KDModelList_Toplevel_viewindex.index ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Down.png", undefined, undefined, true, undefined,
 	undefined, undefined, {
 		centered: true,
+		list: "Bot",
+		listGap: buttonSpacing - buttonHeight,
 	});
 
 	DrawButtonKDEx("KDModelList_Toplevel_^", (_bdata) => {
 		KDModelList_Toplevel_viewindex.index -= 5;
 		cullIndex();
 		return true;
-	}, true, X+220, 100 + buttonSpacing * -1, 200, buttonHeight,
+	}, true, X+220, 100 + buttonSpacing * -1, 190, buttonHeight,
 	"",
-	KDModelList_Toplevel_viewindex.index > 0 ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Up.png", undefined, undefined, undefined, undefined,
+	KDModelList_Toplevel_viewindex.index > 0 ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Up.png", undefined, undefined, true, undefined,
 	undefined, undefined, {
 		centered: true,
+		list: "Top",
+		listGap: buttonSpacing - buttonHeight,
 	});
 
 	DrawButtonKDEx("KDModelList_Sublevel_V", (_bdata) => {
 		KDModelList_Sublevel_viewindex.index += 5;
 		cullIndex();
 		return true;
-	}, true, X+440, 100 + buttonSpacing * KDModelListMax, 200, buttonHeight,
+	}, true, X+440, 100 + buttonSpacing * KDModelListMax, 190, buttonHeight,
 	"",
-	KDModelList_Sublevel_viewindex.index + KDModelListMax < KDModelList_Sublevel_viewindex.index ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Down.png", undefined, undefined, undefined, undefined,
+	KDModelList_Sublevel_viewindex.index + KDModelListMax < KDModelList_Sublevel_viewindex.index ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Down.png", undefined, undefined, true, undefined,
 	undefined, undefined, {
 		centered: true,
+		list: "Bot",
+		listGap: buttonSpacing - buttonHeight,
 	});
 	DrawButtonKDEx("KDModelList_Sublevel_^", (_bdata) => {
 		KDModelList_Sublevel_viewindex.index -= 5;
 		cullIndex();
 		return true;
-	}, true, X+440, 100 + buttonSpacing * -1, 200, buttonHeight,
+	}, true, X+440, 100 + buttonSpacing * -1, 190, buttonHeight,
 	"",
-	KDModelList_Sublevel_viewindex.index > 0 ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Up.png", undefined, undefined, undefined, undefined,
+	KDModelList_Sublevel_viewindex.index > 0 ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Up.png", undefined, undefined, true, undefined,
 	undefined, undefined, {
 		centered: true,
+		list: "Top",
+		listGap: buttonSpacing - buttonHeight,
 	});
 
 
@@ -1510,21 +1534,25 @@ function KDDrawModelList(X: number, C: Character) {
 		KDModelList_Categories_viewindex.index += 5;
 		cullIndex();
 		return true;
-	}, true, X+0, 100 + buttonSpacing * KDModelListMax, 200, buttonHeight,
+	}, true, X+0, 100 + buttonSpacing * KDModelListMax, 190, buttonHeight,
 	"",
-	(KDModelList_Categories_viewindex.index + KDModelListMax < KDModelList_Categories_viewindex.index) ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Down.png", undefined, undefined, undefined, undefined,
+	(KDModelList_Categories_viewindex.index + KDModelListMax < KDModelList_Categories_viewindex.index) ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Down.png", undefined, undefined, true, undefined,
 	undefined, undefined, {
 		centered: true,
+		list: "Bot",
+		listGap: buttonSpacing - buttonHeight,
 	});
 	DrawButtonKDEx("KDModelList_Categories_^", (_bdata) => {
 		KDModelList_Categories_viewindex.index -= 5;
 		cullIndex();
 		return true;
-	}, true, X+0, 100 + buttonSpacing * -1, 200, buttonHeight,
+	}, true, X+0, 100 + buttonSpacing * -1, 190, buttonHeight,
 	"",
-	KDModelList_Categories_viewindex.index > 0 ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Up.png", undefined, undefined, undefined, undefined,
+	KDModelList_Categories_viewindex.index > 0 ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Up.png", undefined, undefined, true, undefined,
 	undefined, undefined, {
 		centered: true,
+		list: "Top",
+		listGap: buttonSpacing - buttonHeight,
 	});
 
 
@@ -1797,13 +1825,13 @@ function KDDrawWardrobe(_screen: string, Character: Character) {
 				KDPropsSlider = false;
 				return true;
 			}, true, X - 200, res.YY + 20, 240, 30, TextGet("KDColorPickerSimple"), KDBaseWhite, undefined, undefined, undefined,
-			KDPropsSlider || !KDToggles.SimpleColorPicker, KDButtonColor);
+			KDPropsSlider || !KDToggles.SimpleColorPicker, KDButtonColor, undefined, undefined, {tab: "Left", tabGap: 10});
 			DrawButtonKDEx("tab_ColorPickerAdvanced", (_b) => {
 				KDToggles.SimpleColorPicker = false;
 				KDPropsSlider = false;
 				return true;
 			}, true, X - 200 + 250, res.YY + 20, 240, 30, TextGet("KDColorPickerAdvanced"), KDBaseWhite, undefined, undefined, undefined,
-			KDPropsSlider || KDToggles.SimpleColorPicker, KDButtonColor);
+			KDPropsSlider || KDToggles.SimpleColorPicker, KDButtonColor, undefined, undefined, {tab: "Right", tabGap: 10});
 			
 			DrawButtonKDEx("KDResetAllLayers", (_bdata) => {
 				if (C.metadata?.customColors[selectedPalette]) {
@@ -1819,7 +1847,7 @@ function KDDrawWardrobe(_screen: string, Character: Character) {
 			TextGet("KDResetAllLayers"), KDTextWhite);
 
 
-			DrawBoxKD(1625 - 225, top - 50, 350 + 200, res.YY - top + 125, KDButtonColor, false, 0.5, -10);
+			KDDrawPanelBoxKD(1625 - 225, top - 50, 350 + 200, res.YY - top + 125, -10);
 			
 			let spacing = 64;
 			let yyColor = top - 50 + (res.YY - top + 100) / 2 - spacing/2*GenericPaletteLayers.length;
@@ -1875,7 +1903,7 @@ function KDDrawWardrobe(_screen: string, Character: Character) {
 		KDDrawModelList(720, C);
 	}
 
-	DrawBoxKD(1025, 710, 950, 285, KDButtonColor, false, 0.5, -10);
+	KDDrawPanelBoxKD(1025, 710, 950, 285, -10);
 	if (KDPlayerSetPose) {
 		KDDrawPoseButtons(C, 1050, undefined, undefined, undefined, KDCanForcePose(C));
 	} else {
@@ -2020,11 +2048,13 @@ function KDDrawWardrobe(_screen: string, Character: Character) {
 		KDMaxOutfitsIndex += 3;
 		if (KDMaxOutfitsIndex > KDMaxOutfits-9) KDMaxOutfitsIndex = Math.floor(KDMaxOutfits-9);
 		return true;
-	}, true, 475, 110 + 50 * (1 + KDMaxOutfitsDisplay), 200, 45,
+	}, true, 475, 140 + 50 * KDMaxOutfitsDisplay, 200, 45,
 	"",
-	KDModelList_Toplevel_viewindex.index + KDModelListMax < KDModelList_Toplevel_viewindex.index ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Down.png", undefined, undefined, undefined, undefined,
+	KDModelList_Toplevel_viewindex.index + KDModelListMax < KDModelList_Toplevel_viewindex.index ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Down.png", undefined, undefined, true, undefined,
 	undefined, undefined, {
 		centered: true,
+		list: "Bot",
+		listGap: 5,
 	});
 
 	DrawButtonKDEx("KDOutfitSaved_^^", (_bdata) => {
@@ -2033,9 +2063,11 @@ function KDDrawWardrobe(_screen: string, Character: Character) {
 		return true;
 	}, true, 475, 90, 200, 45,
 	"",
-	KDModelList_Toplevel_viewindex.index > 0 ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Up.png", undefined, undefined, undefined, undefined,
+	KDModelList_Toplevel_viewindex.index > 0 ? KDBaseWhite : "#888888", KinkyDungeonRootDirectory + "Up.png", undefined, undefined, true, undefined,
 	undefined, undefined, {
 		centered: true,
+		list: "Top",
+		listGap: 5,
 	});
 
 	for (let i = 0; i < KDOutfitInfo.length && i < KDMaxOutfitsDisplay; i++) {
@@ -2054,15 +2086,17 @@ function KDDrawWardrobe(_screen: string, Character: Character) {
 			clickButton(index), true, 475, 140 + 50 * i, 200, 45,
 			KDOutfitInfo[index] + ((!!KDOutfitOriginalStore[index]) ? "(*)" : ""),
 				index == KDCurrentCharacterOutfit(C) ? KDBaseWhite : "#888888", "", undefined, undefined, 
-				index != KDCurrentCharacterOutfit(C));
+				index != KDCurrentCharacterOutfit(C), undefined, undefined, undefined, {
+					list: "Mid",
+					listGap: 5,
+				});
 
 	}
-	DrawBoxKD(450, 55, 250, 56 + (2+KDMaxOutfitsDisplay) * 50, KDButtonColor,
-		false, 0.5, -10);
+	KDDrawPanelBoxKD(450, 55, 250, 56 + (2+KDMaxOutfitsDisplay) * 50, -10);
 
 
 	DrawTextFitKD(TextGet("KDManageOutfits"), 445 + 520/2, 740, 260, KDBaseWhite, KDTextGray0);
-	DrawBoxKD(450, 710, 520, 285, KDButtonColor, false, 0.5, -10);
+	KDDrawPanelBoxKD(450, 710, 520, 285, -10);
 
 
 
@@ -3030,8 +3064,7 @@ function KDWToolsDrawSettingsMenu(X, Y, C, Model, Width) {
 	Y += 35;
 	let zIndex = 150
 
-	DrawBoxKD(X, Y, Width, 520, "rgba(10, 10, 10, 0.5)",
-		false, 1, zIndex - 10);
+	KDDrawPanelBoxKD(X, Y, Width, 520, zIndex - 10, false, 1, "rgba(10, 10, 10, 0.5)", 1);
 
 	let fields = KDGetLayerPropFields();
 	//Hide property fields
@@ -3077,7 +3110,7 @@ function KDWToolsDrawSettingsMenu(X, Y, C, Model, Width) {
 function KDWToolsDrawOptionEntry(X, Y, Width, Height, Label, funcPrev, funcNext, zIndex = undefined, alpha = 0.5) {
 	let ArrowWidth = Width*0.1; //in % of Width
 
-	DrawBoxKD(X, Y, Width, Height, KDButtonColor, false, undefined, zIndex - 10);
+	KDDrawPanelBoxKD(X, Y, Width, Height, zIndex - 10, true, 1, KDButtonColor, undefined);
 
 	//DrawButtonKDEx(name, func, enabled, Left, Top, Width, Height, Label, Color, Image, HoveringText, Disabled, NoBorder, FillColor, FontSize, ShiftText, options) {
 	DrawButtonKDEx("KDWTools_"+Label+"<", funcPrev, true, X, Y, ArrowWidth, Height, "<", KDBaseWhite,
@@ -3708,7 +3741,7 @@ function KDDrawColorPicker(id: string,
 	if (!KDToggles.PaletteColorPicker) {
 		if (!KDToggles.HSL || KDToggles.SimpleColorPicker) {
 			DrawTextFitKD(TextGet("KDColorHex"),X + width/2, YY - 40, 300, KDBaseWhite, KDTextGray0, undefined, "center");
-			let TF = KDTextField("KDSelectedColor", X, YY - 20, width, 30);
+			let TF = KDTextField("KDSelectedColor", X + 5, YY - 20, width - 10, 26);
 			TF.Element.kdCurrent = {targetFilters, currentLayerName, callback_textfield, updateFunc};
 			if (TF.Created) {
 				TF.Element.oninput = (_event: any) => {

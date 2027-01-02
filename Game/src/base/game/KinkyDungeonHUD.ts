@@ -249,6 +249,9 @@ let KDStatsOrder = {
 };
 
 let KDUIColor = "#111111";
+let KDPotionButtonSize = 26;
+let KDChargeBarOffsetX = 0;
+let KDChargeBarOffsetY = 0;
 let KDUIAlpha = 0.5;
 let KDUIAlphaHighlight = 0.7;
 
@@ -452,17 +455,7 @@ function KDDrawSpellChoices() {
 	if (KinkyDungeonSpellChoices.length > 0) {
 		let hasUpcast = KDCanUpcast();
 		if (!KDToggles.TransparentUI) {
-			DrawRectKD(
-				kdcanvas, kdpixisprites, "hotbarborder", {
-					Left: hotBarX - 5 - hotBarSpacing, Top: HotbarStart - 5, Width: 72 * 12,
-					Height: 82,
-					Color: KDUIColorHighlight, alpha: KDUIAlphaHighlight, zIndex: -2,
-					LineWidth: 2,
-					hidden: KDToggles.TransparentUI,
-					blockControl: true,
-				}
-			);
-			FillRectKD(
+			KDDrawPanelRectKD(
 				kdcanvas, kdpixisprites, "hotbarbg", {
 					Left: hotBarX - 5 - hotBarSpacing, Top: HotbarStart - 5, Width: 72 * 12,
 					Height: 82,
@@ -731,6 +724,7 @@ function KDDrawSpellChoices() {
 					true, buttonDimSmall.x, buttonDimSmall.y, buttonDim.wsmall, buttonDim.hsmall, "",
 					"rgba(0, 0, 0, 0)", KinkyDungeonRootDirectory + "Spells/" + spellPaged.name + ".png", "", false, true,
 					undefined, undefined, undefined, {
+						smallpanel: true,
 						scaleImage: true,
 						hoverData: spellPaged,//TextGet("KinkyDungeonSpell" + spellPaged.name),
 						onHover: KDRenderHotbarTooltipSpell,
@@ -774,6 +768,7 @@ function KDDrawSpellChoices() {
 						enabled, buttonDimSmall.x, buttonDimSmall.y, buttonDim.wsmall, buttonDim.hsmall, "",
 						"rgba(0, 0, 0, 0)", [prev.preview, prev.preview2], "", false, true,
 						undefined, undefined, undefined, {
+							smallpanel: true,
 							zIndex: 71,
 							scaleImage: true,
 							hoverData: item,//TextGet((arm ? "Restraint" : "KinkyDungeonInventoryItem") + itemName),
@@ -902,7 +897,7 @@ function KDDrawStatusBars(x: number, y: number, width: number = 125) {
 		//else KinkyDungeonSendActionMessage(7, TextGet("KinkyDungeonPotionGagged"), "orange", 1);
 		return true;
 	}, KinkyDungeonConsumableCount("PotionStamina") && KinkyDungeonStatStamina < KinkyDungeonStatStaminaMax,
-	x - buttonWidth/1.85 , y - 5 - 2.5*heightPerBar + 10, buttonWidth, 26, "", (KinkyDungeonStatStamina < KinkyDungeonStatStaminaMax && KinkyDungeonConsumableCount("PotionStamina")) ? "#AAFFAA" : "#333333",
+	x - buttonWidth/1.85 + buttonWidth/2 - KDPotionButtonSize - 4, y - 5 - 2.5*heightPerBar + 10, KDPotionButtonSize, KDPotionButtonSize, "", (KinkyDungeonStatStamina < KinkyDungeonStatStaminaMax && KinkyDungeonConsumableCount("PotionStamina")) ? "#AAFFAA" : "#333333",
 	KinkyDungeonRootDirectory + "UI/UsePotion" + ((suff == "Unavailable") ? "" : "Stamina") + suff + ".png", "", false, true);
 	DrawTextFitKD(KinkyDungeonConsumableCount("PotionStamina") + 'x',
 		x - buttonWidth, y - 5 - 2*heightPerBar + heightPerBar/2, buttonWidth, KDBaseWhite, "#333333", 14, "left");
@@ -926,7 +921,7 @@ function KDDrawStatusBars(x: number, y: number, width: number = 125) {
 		//else KinkyDungeonSendActionMessage(7, TextGet("KinkyDungeonPotionGagged"), "orange", 1);
 		return true;
 	}, KinkyDungeonConsumableCount("PotionMana") && (KinkyDungeonStatMana < KinkyDungeonStatManaMax || KinkyDungeonStatManaPool < KinkyDungeonStatManaPoolMax),
-	x - buttonWidth/1.85, y - 1.5*heightPerBar + 10, buttonWidth, 26, "", (KinkyDungeonStatMana < KinkyDungeonStatManaMax && KinkyDungeonConsumableCount("PotionMana")) ? "#AAAAFF" : "#333333",
+	x - buttonWidth/1.85 + buttonWidth/2 - KDPotionButtonSize - 4, y - 1.5*heightPerBar + 10, KDPotionButtonSize, KDPotionButtonSize, "", (KinkyDungeonStatMana < KinkyDungeonStatManaMax && KinkyDungeonConsumableCount("PotionMana")) ? "#AAAAFF" : "#333333",
 	KinkyDungeonRootDirectory + "UI/UsePotion" + ((suff == "Unavailable") ? "" : "Mana") + suff + ".png", "", false, true);
 
 	DrawTextFitKD(KinkyDungeonConsumableCount("PotionMana") + 'x',
@@ -979,7 +974,7 @@ function KDDrawStatusBars(x: number, y: number, width: number = 125) {
 		//else KinkyDungeonSendActionMessage(7, TextGet("KinkyDungeonPotionGagged"), "orange", 1);
 		return true;
 	}, KinkyDungeonConsumableCount("PotionFrigid") && KinkyDungeonStatDistraction > 0,
-	x - buttonWidth/1.85 + width * barWidthOffset2ndSet, y + heightPerBar * barHeightOffset2ndSet - 1.5*heightPerBar + 10, buttonWidth, 26, "", (KinkyDungeonStatDistraction > 0 && KinkyDungeonConsumableCount("PotionFrigid")) ? "#333333" : "Pink",
+	x - buttonWidth/1.85 + buttonWidth/2 - KDPotionButtonSize - 4 + width * barWidthOffset2ndSet, y + heightPerBar * barHeightOffset2ndSet - 1.5*heightPerBar + 10, KDPotionButtonSize, KDPotionButtonSize, "", (KinkyDungeonStatDistraction > 0 && KinkyDungeonConsumableCount("PotionFrigid")) ? "#333333" : "Pink",
 	KinkyDungeonRootDirectory + "UI/UsePotion" + ((suff == "Unavailable") ? "" : "Frigid") + suff + ".png", "", false, true);
 
 	DrawTextFitKD(KinkyDungeonConsumableCount("PotionFrigid") + 'x',
@@ -1028,7 +1023,7 @@ function KDDrawStatusBars(x: number, y: number, width: number = 125) {
 		//else KinkyDungeonSendActionMessage(7, TextGet("KinkyDungeonPotionGagged"), "orange", 1);
 		return true;
 	}, KinkyDungeonConsumableCount("PotionWill") && KinkyDungeonStatWill < KinkyDungeonStatWillMax,
-	x - buttonWidth/1.85 + width * barWidthOffset2ndSet, y + heightPerBar * barHeightOffset2ndSet - 5 - 2.5*heightPerBar + 10, buttonWidth, 26, "", (KinkyDungeonStatWill < KinkyDungeonStatWillMax && KinkyDungeonConsumableCount("PotionWill")) ? "#ff4444" : "#333333",
+	x - buttonWidth/1.85 + buttonWidth/2 - KDPotionButtonSize - 4 + width * barWidthOffset2ndSet, y + heightPerBar * barHeightOffset2ndSet - 5 - 2.5*heightPerBar + 10, KDPotionButtonSize, KDPotionButtonSize, "", (KinkyDungeonStatWill < KinkyDungeonStatWillMax && KinkyDungeonConsumableCount("PotionWill")) ? "#ff4444" : "#333333",
 	KinkyDungeonRootDirectory + "UI/UsePotion" + ((suff == "Unavailable") ? "" : "Will") + suff + ".png", "", false, true);
 
 	DrawTextFitKD(KinkyDungeonConsumableCount("PotionWill") + 'x',
@@ -1088,19 +1083,20 @@ function KDDrawStatusResources(x: number, y: number, width: number) {
 function KDDrawWeaponSwap(x: number, y: number): boolean {
 	let heightPerBar = 24;
 	let buttonWidth = 48;
-	let chargeX = 1775;
+	let chargeX = 1775 + KDChargeBarOffsetX;
+	let chargeY = 830 + KDChargeBarOffsetY;
 
 	//let stats = KDGetStatsWeaponCast();
 
 	// Draw ancient
 	if (KDGameData.AncientEnergyLevel > 0 || KinkyDungeonInventoryGet("AncientPowerSource")) {
-		KinkyDungeonBar(chargeX + 5, 830 + 0.25*heightPerBar - 72, 200, heightPerBar*0.5, 100*KDGameData.AncientEnergyLevel, "#ffee83", "#3b2027", 100*KDGameData.OrigEnergyLevel, KDBaseWhite);
+		KinkyDungeonBar(chargeX + 10, chargeY + 0.25*heightPerBar - 79, 200, heightPerBar*0.5, 100*KDGameData.AncientEnergyLevel, "#ffee83", "#3b2027", 100*KDGameData.OrigEnergyLevel, KDBaseWhite);
 
 		DrawTextFitKD(TextGet("StatAncient").replace("PERCENT", Math.round(KDGameData.AncientEnergyLevel*1000) + ""),
-			chargeX + 100, 830 - 72, 200 , (KDGameData.AncientEnergyLevel > 0.01) ? KDBaseWhite : "pink", "#333333", 16, "center");
+			chargeX + 100, chargeY - 79, 200 , (KDGameData.AncientEnergyLevel > 0.01) ? KDBaseWhite : "pink", "#333333", 16, "center");
 		
 		if (CommonTime() < KinkyDungeonCrystalWarningTime + KinkyDungeonCrystalWarningDuration) {
-			DrawBoxKD(chargeX, 830 - 128, 340, 120, KDBaseWhite, false, 0.1 + 0.05 * Math.sin(CommonTime()/200), 100);
+			DrawBoxKD(chargeX, chargeY - 127, 340, 120, KDBaseWhite, false, 0.1 + 0.05 * Math.sin(CommonTime()/200), 100);
 																				
 		}
 		DrawButtonKDEx("potionAncient",
@@ -1108,11 +1104,11 @@ function KDDrawWeaponSwap(x: number, y: number): boolean {
 				KDSendInput("consumable", {item: "AncientPowerSource", quantity: 1});
 				return true;
 			}, KDGameData.AncientEnergyLevel < 1.0 && KinkyDungeonConsumableCount("AncientPowerSource") != 0,
-			chargeX-buttonWidth, 830 - 0.5*heightPerBar + 10 - 72, buttonWidth, 26, "",
+			chargeX - buttonWidth/2 - KDPotionButtonSize/2 - 15, chargeY - 0.5*heightPerBar + 2 - 72, KDPotionButtonSize, KDPotionButtonSize, "",
 			(KDGameData.AncientEnergyLevel < 1.0 && KinkyDungeonConsumableCount("AncientPowerSource")) ? "#ffee83" : "#333333",
 			KinkyDungeonRootDirectory + "UI/UsePotionAncient.png", "", false, true);
 
-		DrawTextFitKD("x" + KinkyDungeonConsumableCount("AncientPowerSource"), chargeX, 830 + heightPerBar/2 - 72, buttonWidth, KDBaseWhite, "#333333", 18, "right");
+		DrawTextFitKD("x" + KinkyDungeonConsumableCount("AncientPowerSource"), chargeX + 5, chargeY + heightPerBar/2 - 80, buttonWidth, KDBaseWhite, "#333333", 18, "right");
 	}
 
 
@@ -1364,7 +1360,7 @@ function KinkyDungeonDrawActionBar(_x: number, _y: number) {
 
 
 	// Weapon Switch
-	KDDrawWeaponSwap(actionBarXX-5 + 72, actionBarYY - 5 - 80);
+	KDDrawWeaponSwap(actionBarXX-5 + 72, actionBarYY - 5 - 72);
 	if (KinkyDungeonPlayerDamage && KinkyDungeonPlayerDamage.special) {
 		if (MouseIn(580, 825, 50, 90)) DrawTextFitKD(TextGet("KinkyDungeonSpecial" + KinkyDungeonPlayerDamage.name), MouseX, MouseY - 150, 750, KDBaseWhite, "#333333");
 		DrawButtonKDEx("rangedattackButton", (_b) => {
@@ -1465,17 +1461,7 @@ function KinkyDungeonDrawActionBar(_x: number, _y: number) {
 	// Horizontal
 	actionBarII = 0;
 
-	DrawRectKD(
-		kdcanvas, kdpixisprites, "actionborder", {
-			Left: actionBarXX-5, Top: actionBarYY - 5 - actionBar2nDOffset, Width: actionBarSpacing*5 + 5,
-			Height: actionbarHeight + 25 +actionBar2nDOffset,
-			Color: KDUIColorHighlight, alpha: KDUIAlphaHighlight, zIndex: -2,
-			LineWidth: 2,
-			hidden: KDToggles.TransparentUI,
-			blockControl: true,
-		}
-	);
-	FillRectKD(
+	KDDrawPanelRectKD(
 		kdcanvas, kdpixisprites, "actionbg", {
 			Left: actionBarXX-5, Top: actionBarYY - 5 -actionBar2nDOffset, Width: actionBarSpacing*5 + 5,
 			Height: actionbarHeight + 25 +actionBar2nDOffset,
@@ -1626,17 +1612,7 @@ function KinkyDungeonDrawActionBar(_x: number, _y: number) {
 			}, KDButtonTooltip(TextGet("KDFocusControls" + setTo + button[0]), undefined, "right"));
 			xx += spacing;
 		}
-		DrawRectKD(
-			kdcanvas, kdpixisprites, "hotbarborder", {
-				Left: xxstart - pad, Top: yy - bHeight + 15 - pad,
-				Width: (xx + pad) - (xxstart - pad),
-				Height: bHeight + 2*pad,
-				Color: KDUIColorHighlight, alpha: KDUIAlphaHighlight, zIndex: -2,
-				LineWidth: 2,
-				blockControl: true,
-			}
-		);
-		FillRectKD(
+		KDDrawPanelRectKD(
 			kdcanvas, kdpixisprites, "hotbarbg", {
 				Left: xxstart - pad, Top: yy - bHeight + 15 - pad,
 				Width: (xx + pad) - (xxstart - pad),
@@ -3221,6 +3197,7 @@ function KDDrawBuffIcons(minXX: number, minYY: number, statsDraw: Record<string,
 	KinkyDungeonRootDirectory + (side ? "Buffs/BuffDotsSide.png" : "Buffs/BuffDots.png"), undefined, false, true, undefined, undefined, true,
 	{
 		zIndex: 10,
+		nopanel: true,
 		hotkey: KDHotkeyToText(KinkyDungeonKeyToggle[11]),
 		hotkeyPress: KinkyDungeonKeyToggle[11],
 	})) {
