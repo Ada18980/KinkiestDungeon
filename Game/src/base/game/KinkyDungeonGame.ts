@@ -421,6 +421,16 @@ function KinkyDungeonNewGamePlus(increaseDiff: boolean): void {
 	for (let item of lostItems) {
 		KDAddLostItemSingle(item.name, 1);
 	}
+	let summit = KDMapData?.RoomType === "Summit"
+		? KDMapData
+		: KDWorldMap["0,0"]?.data?.Summit;
+	if (summit?.Entities) {
+		let summitLoc = KDGetCoordFromMapData(summit);
+		summit.Entities = summit.Entities.filter((e) => {
+			let npc = KDPersistentNPCs[e.id];
+			return npc && KDGameData.Collection[e.id + ""] && KDCompareLocation(npc, summitLoc);
+		});
+	}
 	let newPersistent: {
 		[_: string]: KDPersistentNPC
 	} = {};
@@ -430,7 +440,13 @@ function KinkyDungeonNewGamePlus(increaseDiff: boolean): void {
 			newPersistent[V.id] = V;
 			if (KDGameData.Collection[V.id + ""]) {
 				if (V.mapX != 0 || V.mapY != 0 || V.room != "Summit") {
+					if (V.entity && (V.captured || KDIsImprisoned(V.entity))) {
+						let packed = KDUnPackEnemy(V.entity);
+						KDFreeNPC(V.entity, false);
+						if (packed) KDPackEnemy(V.entity);
+					}
 					V.spawned = false;
+					V.jailed = undefined;
 					V.mapX = 0;
 					V.mapY = 0;
 					V.room = "Summit";

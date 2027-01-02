@@ -5020,7 +5020,14 @@ let KinkyDungeonGameFlag = false;
 
 function KDInitializeJourney(Journey: string, Level: number = 0) {
 	KDCurrentWorldSlot = {x: 0, y: Level || 0};
+	let summit = KDMapData?.RoomType === "Summit"
+		? KDMapData
+		: KDWorldMap["0,0"]?.data?.Summit;
 	KDWorldMap = {};
+	if (summit) {
+		KDCreateWorldLocation(0, 0, 0, 0);
+		KDWorldMap["0,0"].data["Summit"] = summit;
+	}
 
 	InitPersistentGen();
 
